@@ -1,0 +1,122 @@
+{
+ "_about": "Category packs for Unlimited, Party and Race. Each pack is a list of core words. The daily schedule still comes from cores.txt.",
+ "anime": {
+  "name": "Anime",
+  "cores": [
+   "ninja",
+   "samurai",
+   "titan",
+   "demon",
+   "mecha",
+   "katana",
+   "manga",
+   "otaku",
+   "sakura",
+   "shinobi",
+   "hero",
+   "villain",
+   "dragon",
+   "pirate",
+   "robot",
+   "ghost",
+   "sword",
+   "magic",
+   "tokyo",
+   "ramen"
+  ]
+ },
+ "movies": {
+  "name": "Movies & TV",
+  "cores": [
+   "superhero",
+   "wizard",
+   "sequel",
+   "cinema",
+   "actor",
+   "popcorn",
+   "alien",
+   "spy",
+   "detective",
+   "cowboy",
+   "sitcom",
+   "cartoon",
+   "horror",
+   "comedy",
+   "hollywood",
+   "bollywood",
+   "vampire",
+   "zombie",
+   "villain",
+   "monster"
+  ]
+ },
+ "sports": {
+  "name": "Sports & Cricket",
+  "cores": [
+   "cricket",
+   "wicket",
+   "bowler",
+   "batsman",
+   "umpire",
+   "stadium",
+   "referee",
+   "trophy",
+   "olympics",
+   "tennis",
+   "rugby",
+   "boxing",
+   "marathon",
+   "coach",
+   "champion",
+   "basketball",
+   "football",
+   "swimming"
+  ]
+ },
+ "food": {
+  "name": "Food",
+  "cores": [
+   "rice",
+   "curry",
+   "pizza",
+   "bread",
+   "cake",
+   "soup",
+   "spice",
+   "noodle",
+   "burger",
+   "sushi",
+   "dessert",
+   "breakfast",
+   "cheese",
+   "chocolate",
+   "mango",
+   "coconut",
+   "tea",
+   "coffee",
+   "biryani",
+   "honey"
+  ]
+ },
+ "gaming": {
+  "name": "Gaming",
+  "cores": [
+   "arcade",
+   "joystick",
+   "multiplayer",
+   "minecraft",
+   "pokemon",
+   "nintendo",
+   "playstation",
+   "xbox",
+   "quest",
+   "loot",
+   "avatar",
+   "respawn",
+   "dragon",
+   "castle",
+   "treasure",
+   "monster"
+  ]
+ }
+}

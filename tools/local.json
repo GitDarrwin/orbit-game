@@ -1,0 +1,226 @@
+{
+ "_about": "Local layer: hand-picked words the vectors miss or under-rank. Format: core -> {word: rank to place it at}. Lower rank = closer.",
+ "coffee": {
+  "kopi": 30,
+  "nescafe": 60,
+  "dalgona": 45
+ },
+ "tea": {
+  "ceylon": 4,
+  "dilmah": 25,
+  "kahata": 30,
+  "estate": 40
+ },
+ "rice": {
+  "kiribath": 8,
+  "lamprais": 18,
+  "biryani": 10
+ },
+ "curry": {
+  "parippu": 12,
+  "dhal": 9,
+  "sambol": 15,
+  "kottu": 20,
+  "lunumiris": 40
+ },
+ "rain": {
+  "monsoon": 3,
+  "yala": 90,
+  "maha": 90
+ },
+ "beach": {
+  "mirissa": 25,
+  "unawatuna": 30,
+  "hikkaduwa": 30,
+  "arugam": 40,
+  "bentota": 40
+ },
+ "ocean": {
+  "mirissa": 80,
+  "trincomalee": 120
+ },
+ "festival": {
+  "perahera": 6,
+  "vesak": 8,
+  "poson": 20,
+  "avurudu": 12
+ },
+ "holiday": {
+  "poya": 12,
+  "vesak": 15,
+  "avurudu": 15
+ },
+ "cricket": {
+  "murali": 40,
+  "sangakkara": 40,
+  "jayasuriya": 40,
+  "malinga": 50,
+  "jayawardene": 45
+ },
+ "elephant": {
+  "pinnawala": 15,
+  "perahera": 25,
+  "yala": 30,
+  "tusker": 6
+ },
+ "temple": {
+  "dagoba": 8,
+  "kovil": 10,
+  "vihara": 10,
+  "dalada": 20
+ },
+ "bread": {
+  "paan": 10,
+  "roti": 6,
+  "hoppers": 30
+ },
+ "market": {
+  "pola": 10
+ },
+ "dance": {
+  "kandyan": 30,
+  "baila": 15
+ },
+ "party": {
+  "baila": 40
+ },
+ "wedding": {
+  "poruwa": 15
+ },
+ "money": {
+  "rupee": 6,
+  "salli": 20
+ },
+ "spice": {
+  "cinnamon": 2,
+  "goraka": 60
+ },
+ "train": {
+  "ella": 60
+ },
+ "coconut": {
+  "thambili": 12,
+  "pol": 15,
+  "sambol": 30
+ },
+ "mango": {
+  "karthakolomban": 40
+ },
+ "banana": {
+  "ambul": 30,
+  "kolikuttu": 30
+ },
+ "honey": {
+  "kithul": 20,
+  "treacle": 8
+ },
+ "ninja": {
+  "naruto": 4,
+  "sasuke": 7,
+  "kakashi": 10,
+  "shuriken": 5,
+  "kunai": 8
+ },
+ "shinobi": {
+  "naruto": 3,
+  "sasuke": 5,
+  "kakashi": 8,
+  "kunai": 10
+ },
+ "pirate": {
+  "luffy": 8,
+  "zoro": 20
+ },
+ "titan": {
+  "eren": 10,
+  "levi": 15
+ },
+ "demon": {
+  "tanjiro": 15,
+  "nezuko": 15
+ },
+ "mecha": {
+  "gundam": 2,
+  "evangelion": 4
+ },
+ "robot": {
+  "gundam": 12,
+  "evangelion": 25
+ },
+ "dragon": {
+  "goku": 20
+ },
+ "spirit": {
+  "totoro": 20,
+  "ghibli": 15
+ },
+ "sensei": {
+  "gojo": 20,
+  "kakashi": 12
+ },
+ "superhero": {
+  "batman": 3,
+  "superman": 2,
+  "spiderman": 4,
+  "ironman": 6
+ },
+ "wizard": {
+  "gandalf": 4,
+  "merlin": 5,
+  "hogwarts": 10,
+  "potter": 8
+ },
+ "spy": {
+  "bond": 3
+ },
+ "alien": {
+  "et": 40
+ },
+ "villain": {
+  "vader": 12,
+  "joker": 6
+ },
+ "bollywood": {
+  "shahrukh": 10
+ },
+ "batsman": {
+  "sangakkara": 6,
+  "jayasuriya": 6,
+  "jayawardene": 8,
+  "kohli": 5,
+  "tendulkar": 4,
+  "dhoni": 7
+ },
+ "bowler": {
+  "malinga": 5,
+  "murali": 6,
+  "muralitharan": 7
+ },
+ "wicket": {
+  "malinga": 15,
+  "murali": 15
+ },
+ "football": {
+  "ronaldo": 10,
+  "messi": 10
+ },
+ "nintendo": {
+  "mario": 3,
+  "zelda": 5,
+  "pokemon": 6,
+  "kirby": 10,
+  "bowser": 15
+ },
+ "gamer": {
+  "fortnite": 15,
+  "roblox": 15,
+  "minecraft": 12
+ },
+ "multiplayer": {
+  "fortnite": 10,
+  "roblox": 15
+ },
+ "arcade": {
+  "pacman": 5
+ }
+}
