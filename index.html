@@ -323,7 +323,10 @@ function find(W, input){
   if (!e && raw.includes(' ')){ const parts = raw.split(' ');
     // "xbox game pass" -> "game pass", then "pass"
     if (parts.length > 2){ e = tryKey(norm(parts.slice(-2).join(''))); if (e && e.far) e = null; }
-    if (!e){ e = tryKey(norm(parts[parts.length - 1])); if (e && e.far) e = {...e, name: raw}; } }
+    // "ceylon tea" for tea: the last word is the core word itself, so score the word before it
+    const last = norm(parts[parts.length - 1]);
+    if (!e && last === W.core && parts.length <= 3){ e = tryKey(norm(parts[parts.length - 2])); if (e && e.far) e = null; }
+    if (!e){ e = tryKey(last); if (e && e.far) e = {...e, name: raw}; } }
   if (e) return e;
   // typo tolerance against the ranked list
   const n = norm(raw); let best = null, bd = 99;

@@ -63,7 +63,13 @@ The build also filters typos, groups plurals, blocks offensive words, and maps a
 
 ## Changing words
 
-Edit `tools/cores.txt`, `tools/local.json` (extra words the vectors miss, like local names) or `tools/aliases.json`, then rebuild:
+- `tools/cores.txt`: the core words.
+- `tools/themes_packs.json` and `tools/themes_daily.json`: strong associations the vectors miss, like pop culture, names and second meanings (batman for detective, fire and water for avatar). Each word goes in `core` (ranks 1–10), `close` (11–60) or `warm` (61–400). Only add names that are obvious to most players.
+- `tools/local.json`: words placed at an exact rank.
+- `tools/aliases.json`: alternative spellings (fireman → firefighter).
+- `tools/blocklist.txt`: words that never count.
+
+Then rebuild:
 
 ```
 python3 -m venv .venv && . .venv/bin/activate

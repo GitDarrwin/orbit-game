@@ -416,8 +416,7 @@
   "inventory": 12,
   "farming": 14,
   "grind": 15,
-  "rng": 13,
-  "loot box": 3
+  "rng": 13
  },
  "quest": {
   "npc": 7,
@@ -428,19 +427,6 @@
   "level": 12,
   "boss": 11,
   "questline": 6,
-  "rpg": 4,
-  "side quest": 3
- },
- "avatar": {
-  "skin": 3,
-  "profile": 2,
-  "customize": 4,
-  "emote": 7,
-  "outfit": 6,
-  "cosmetic": 8,
-  "pfp": 5,
-  "aang": 9,
-  "pandora": 12,
-  "navi": 10
+  "rpg": 4
  }
 }

@@ -59,6 +59,43 @@ def edits1(w):
     inserts = [a + c + b for a, b in splits for c in letters]
     return set(deletes + transposes + replaces + inserts)
 
+BANDS = {"core": (1, 10), "close": (11, 60), "warm": (61, 400)}   # rank bands that match the score tiers
+
+def apply_themes(core, top, theme, blocked):
+    """Lift hand-written associations into their tier: a word already ranked inside (or above) its band stays put,
+    anything ranked lower (or missing) is moved into the band, spread evenly in the order listed."""
+    if not theme: return top
+    ck = normalise(core); stem = ck[:-1] if ck.endswith("e") and len(ck) > 3 else ck
+    def ok(w):
+        k = normalise(w)
+        if len(k) < 2 or k == ck or w in blocked or k in blocked: return False
+        if core in w.lower().split(): return False                          # "dark chocolate" for chocolate
+        if k.startswith(stem) and len(k) - len(stem) <= 4: return False      # plain forms of the core word
+        if w.lower().startswith(core) and len(w) - len(core) <= 3: return False
+        return True
+    keyed = lambda: {normalise(t): i for i, t in reversed(list(enumerate(top)))}
+    pos0, done, plan = keyed(), set(), []
+    for tier in ("core", "close", "warm"):
+        for w in theme.get(tier, []):
+            k = normalise(w)
+            if k in done or not ok(w): continue
+            done.add(k); plan.append((tier, w, pos0.get(k)))
+    # take every themed word out, then place each tier's words inside its band:
+    # evenly spread in the listed order, or at the old rank if that was already better
+    top = [t for t in top if normalise(t) not in done]
+    for tier in ("core", "close", "warm"):
+        lo, hi = BANDS[tier]
+        items = [(w, p) for tr, w, p in plan if tr == tier]
+        n = len(items); targets = []
+        for i, (w, p) in enumerate(items):
+            t = lo - 1 + (i * (hi - lo + 1)) // max(n, 1)
+            if p is not None and p < t: t = max(lo - 1, p)
+            targets.append((t, i, w))
+        prev = -1
+        for t, i, w in sorted(targets):
+            t = max(t, prev + 1); top.insert(t, w); prev = t
+    return top
+
 def main():
     import spacy
     from wordfreq import zipf_frequency
@@ -80,6 +117,10 @@ def main():
     aliases = json.loads((HERE / "aliases.json").read_text())
     local = {k: v for k, v in local.items() if not k.startswith("_")}
     aliases = {k: v for k, v in aliases.items() if not k.startswith("_")}
+    themes = {}
+    for f in ("themes_packs.json", "themes_daily.json"):
+        if (HERE / f).exists():
+            themes.update({k: v for k, v in json.loads((HERE / f).read_text()).items() if not k.startswith("_")})
 
     # ---- candidate vocabulary: lowercase words that have a vector
     words, zipf = [], {}
@@ -137,6 +178,7 @@ def main():
             # no freebies: forms of the core word (fires, fired, firing, coffees)
             stem = ck[:-1] if ck.endswith("e") and len(ck) > 3 else ck
             if (k.startswith(stem) and len(k) - len(stem) <= 4) or (ck.startswith(k) and len(ck) - len(k) <= 2): continue
+            if w.startswith(core) and len(w) - len(core) <= 3: continue          # raw check too: "detectives" normalises to "detectif"
             if k in groups:
                 # keep the most common spelling as the display name
                 g = groups[k]
@@ -152,6 +194,7 @@ def main():
             k = normalise(w)
             top = [t for t in top if normalise(t) != k]
             top.insert(max(0, rank - 1), w)
+        top = apply_themes(core, top, themes.get(core, {}), blocked)
         top = top[:TOP_N]
         vocab_keys.update(normalise(t) for t in top)
         (OUT / "words" / f"{core}.json").write_text(json.dumps({"w": core, "top": top}, separators=(",", ":")))
