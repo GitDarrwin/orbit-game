@@ -36,6 +36,8 @@ OUT = HERE.parent / "data"
 TOP_N = 5000            # ranked words stored per core word
 MIN_ZIPF_TOP = 2.0      # ranked list: word must be at least this common (or in the dictionary)
 MIN_ZIPF_ANY = 2.3      # a non-dictionary word counts as "real" at this frequency
+MIN_ZIPF_NICHE = 1.2    # rarer words (enderman, ghast) are allowed only for category words...
+NICHE_TOP = 300         # ...and only if they land in that word's top 300
 ALPHA = re.compile(r"[a-z]{2,20}")
 
 def normalise(s: str) -> str:
@@ -86,7 +88,7 @@ def main():
         if not ALPHA.fullmatch(w) or w in blocked or normalise(w) in blocked: continue
         z = zipf_frequency(w, "en")
         indict = w in dictionary
-        if not (indict or z >= MIN_ZIPF_ANY): continue
+        if not (indict or z >= MIN_ZIPF_NICHE): continue
         words.append(w); zipf[w] = (z, indict)
     words = sorted(set(words))
     print(f"real words with vectors: {len(words)}")
@@ -100,6 +102,9 @@ def main():
             if e in common and zipf[e][0] >= z + 1.0: return True
         return False
     words = [w for w in words if not is_typo(w)]
+    niche = {w for w in words if not zipf[w][1] and zipf[w][0] < MIN_ZIPF_ANY}
+    pack_cores = {c for p in packs.values() for c in p["cores"]}
+    print(f"niche words (category lists only): {len(niche)}")
     print(f"after typo filter: {len(words)}")
 
     M = np.array([vec[nlp.vocab.strings[w]] for w in words], dtype=np.float32)
@@ -107,13 +112,11 @@ def main():
     index = {w: i for i, w in enumerate(words)}
 
     # ---- vocab (normalised keys) players may guess
-    vocab_keys = {normalise(w) for w in words}
+    vocab_keys = {normalise(w) for w in words if w not in niche}
     for core, extra in local.items():
         vocab_keys.update(normalise(w) for w in extra)
     vocab_keys.update(normalise(a) for a in aliases)
     (OUT / "words").mkdir(parents=True, exist_ok=True)
-    (OUT / "vocab.txt").write_text("\n".join(sorted(vocab_keys)))
-    print(f"vocab keys: {len(vocab_keys)}")
 
     ok_cores = []
     for core in cores:
@@ -126,7 +129,9 @@ def main():
         for i in order:
             w = words[i]
             z, indict = zipf[w]
-            if z < MIN_ZIPF_TOP and not indict: continue
+            if w in niche:
+                if core not in pack_cores or len(ranked) >= NICHE_TOP: continue
+            elif z < MIN_ZIPF_TOP and not indict: continue
             k = normalise(w)
             if k == ck: continue
             # no freebies: forms of the core word (fires, fired, firing, coffees)
@@ -148,9 +153,13 @@ def main():
             top = [t for t in top if normalise(t) != k]
             top.insert(max(0, rank - 1), w)
         top = top[:TOP_N]
+        vocab_keys.update(normalise(t) for t in top)
         (OUT / "words" / f"{core}.json").write_text(json.dumps({"w": core, "top": top}, separators=(",", ":")))
         ok_cores.append(core)
         print(f"  {core:12s} → {', '.join(top[:8])}")
+
+    (OUT / "vocab.txt").write_text("\n".join(sorted(vocab_keys)))
+    print(f"vocab keys: {len(vocab_keys)}")
 
     # ---- daily order: shuffled with a fixed seed (stable between builds as long as cores.txt keeps its order)
     # existing days stay locked; new core words are shuffled and appended

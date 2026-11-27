@@ -4,3 +4,15 @@ boob boobs tit tits titty penis vagina dick dicks cock cocks pussy fuck fucking 
 slut sluts whore whores hooker stripper milf dildo horny orgasm cum anal masturbate masturbation incest pedophile paedophile
 molest molester rape raped rapist nigger nigga niggas faggot fag fags retard retarded cunt twat wank wanker bollocks
 bastard skank tranny dyke spic chink kike gook raghead coon hoe hoes thot jizz semen ejaculate genital genitals
+
+# rare words that came in with the category vocabulary and should not count
+# adult / slurs
+beastiality faggotry futanari lolicon kamasutra xnxx teabagging smexy catfight imouto
+# piracy / downloads
+descargar rapidshare megaupload mediafire skidrow winrar
+# not English
+jeux juego juegos spiele giochi gioco capitulo srbija
+# misspellings (typo tolerance maps them to the real word)
+restaraunt basicly dissapear hardrive harddrive blueray cappucino brocolli carribean phillipines omlette doppleganger automaticly probly flinstones fettucine fettuccini linguini weirdoes interwebz theres thats
+# unrelated brands
+thermaltake rosewill roxio onkyo viewsonic bulova netgear linksys kohls bestbuy cyberpower evenflo sentra lexmark kyocera vizio bravia magnavox autozone travelocity rediff gsxr benchmade leatherman kydex sdhc quadcore bodog sopcast shoutcast tinychat orkut bebo friendster photobucket
