@@ -1,0 +1,81 @@
+// Discord Activity support. Only runs when ORBIT is opened inside Discord (as an Activity);
+// on the normal website this file does nothing and the Discord SDK is never loaded.
+//
+// Inside Discord it:
+//   - routes Supabase (party mode) through Discord's proxy
+//   - signs the player in with Discord and uses their name for party mode
+//   - keeps their Discord status up to date ("Daily #4 · 5/8 launches · 312 pts")
+(function(){
+  const q = new URLSearchParams(location.search);
+  const IN_DISCORD = (q.has('frame_id') && q.has('instance_id')) || /\.discordsays\.com$/.test(location.hostname);
+  window.IN_DISCORD = IN_DISCORD;
+  if (!IN_DISCORD) return;
+  document.documentElement.classList.add('in-discord');
+
+  const CFG = window.ORBIT_CONFIG || {};
+  const D = window.DISCORD = { sdk: null, user: null, live: false, sent: '', sentAt: 0, mode: '', start: Date.now() };
+
+  const ordinal = n => n + (['th','st','nd','rd'][(n % 100 - 20) % 10] || ['th','st','nd','rd'][n % 100] || 'th');
+  const packName = id => { try { return (DATA.packs[id] || DATA.packs.all).name; } catch(e){ return 'Everything'; } };
+
+  // what the player is doing right now, as Discord status lines
+  function describe(){
+    if (typeof Party !== 'undefined' && Party.st){
+      const st = Party.st, n = st.players.filter(p => !p.gone).length;
+      const party = { id: 'orbit-' + st.code, size: [Math.max(1, n), 8] };
+      if (st.phase === 'lobby') return { mode: 'party-lobby', details: 'In a party lobby', state: `${n} player${n === 1 ? '' : 's'} · waiting to start`, party };
+      if (st.phase === 'final'){ const me = st.players.find(p => p.id === Party.me.id), rank = [...st.players].sort((a, b) => b.total - a.total).indexOf(me) + 1;
+        return { mode: 'party-final', details: 'Party · final results', state: me ? `Finished ${ordinal(rank)} with ${me.total} pts` : 'Watching', party }; }
+      const r = st.round; if (!r) return null;
+      return { mode: 'party-' + r.n, details: `Party · ${r.mode === 'race' ? 'Race' : 'Orbit'} · round ${r.n}/${st.settings.rounds}`, state: packName(st.settings.pack), party };
+    }
+    if (window.RACE_ON && typeof RACE !== 'undefined' && RACE.me){
+      const me = RACE.me, pk = packName(RACE.soloPack);
+      if (me.fin !== null && me.fin !== undefined){ const place = 1 + RACE.cars.filter(c => c !== me && c.fin !== null && c.fin < me.fin).length;
+        return { mode: 'race', details: `Racing · ${pk}`, state: `Finished ${ordinal(place)}` }; }
+      if (RACE.phase === 'count') return { mode: 'race', details: `Racing · ${pk}`, state: 'On the grid' };
+      const pct = Math.round(Math.min(1, me.d / (typeof R_LEN !== 'undefined' ? R_LEN : 1000)) * 100);
+      return { mode: 'race', details: `Racing · ${pk}`, state: `${RACE.lastPlace ? ordinal(RACE.lastPlace) + ' place · ' : ''}${pct}% done` };
+    }
+    if (typeof G !== 'undefined' && G && G.word){
+      const pts = G.guesses.reduce((a, g) => a + ptsOf(g.s), 0), max = typeof maxG === 'function' ? maxG() : 8;
+      const details = G.mode === 'daily' ? `Daily #${G.day}` : G.mode === 'unlimited' ? `Unlimited · ${packName(store.get('orbit:pack', 'all'))}` : 'Playing a challenge';
+      const state = G.done ? `Done · ${pts} pts` : `${G.guesses.length}/${max} launches · ${pts} pts`;
+      return { mode: G.mode + ':' + G.wi, details, state };
+    }
+    return { mode: 'menu', details: 'In the menu', state: 'Picking a mode' };
+  }
+
+  function update(){
+    if (!D.live) return;
+    const a = describe(); if (!a) return;
+    if (a.mode !== D.mode){ D.mode = a.mode; D.start = Date.now(); }        // the timer restarts per game
+    const key = a.details + '|' + a.state, now = Date.now();
+    if (key === D.sent || now - D.sentAt < 4000) return;                     // Discord rate-limits status updates
+    D.sent = key; D.sentAt = now;
+    const activity = { type: 0, details: a.details, state: a.state, timestamps: { start: D.start },
+      assets: { large_image: 'orbit', large_text: 'ORBIT' } };
+    if (a.party) activity.party = a.party;
+    D.sdk.commands.setActivity({ activity }).catch(e => console.warn('[orbit] setActivity failed', e));
+  }
+
+  async function init(){
+    if (!CFG.discordClientId){ console.warn('[orbit] discordClientId missing in config.js'); return; }
+    const { DiscordSDK, patchUrlMappings } = await import('./vendor/discord/discord-sdk.js');
+    // Discord only lets the activity talk to its own proxy: send Supabase through the "/supabase" mapping
+    if (CFG.supabaseUrl) patchUrlMappings([{ prefix: '/supabase', target: new URL(CFG.supabaseUrl).host }]);
+    const sdk = D.sdk = new DiscordSDK(CFG.discordClientId);
+    await sdk.ready();
+    // sign in: Discord gives a one-time code, our Netlify function swaps it for a token (the secret stays on the server)
+    const { code } = await sdk.commands.authorize({ client_id: CFG.discordClientId, response_type: 'code', state: '', prompt: 'none', scope: ['identify', 'rpc.activities.write'] });
+    const res = await fetch('/.proxy/api/discord-token', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+    if (!res.ok) throw new Error('token exchange failed: ' + res.status);
+    const { access_token } = await res.json();
+    const auth = await sdk.commands.authenticate({ access_token });
+    D.user = auth.user;
+    if (!store.get('orbit:name', '')){ const nm = (auth.user.global_name || auth.user.username || '').replace(/[^\w .-]/g, '').trim().slice(0, 12); if (nm) store.set('orbit:name', nm); }
+    D.live = true; update();
+    setInterval(update, 2000);
+  }
+  init().catch(e => console.warn('[orbit] Discord setup failed; the game still works, just without status updates.', e));
+})();

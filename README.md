@@ -9,7 +9,7 @@ Modes:
 - **Party**: up to 8 players with a room code. Each round is either Orbit (3 launches, highest score wins) or Race.
 - **Race**: type words close to the core word to boost your car. Closer words give bigger boosts.
 
-Plain HTML/JS, no build step. Three.js is bundled in `vendor/`.
+Plain HTML/JS, no build step. Libraries are bundled in `vendor/`.
 
 ## Run locally
 
@@ -35,10 +35,29 @@ Party mode uses Supabase Realtime broadcast, so there are no tables to create.
 
 To test without Supabase, add `#localtest` to the URL and open the game in a few tabs.
 
+## Discord Activity
+
+ORBIT can run inside Discord as an Activity, the same way Wordle does. Players launch it from a voice call or DM, and their Discord status shows what they're doing (for example "Daily #4 · 5/8 launches · 312 pts"). All the Discord code is in `discord.js` and only runs inside Discord.
+
+Setup:
+
+1. Create an app at discord.com/developers/applications and put its Application ID in `config.js` as `discordClientId`.
+2. OAuth2: add `https://127.0.0.1` as a redirect (Discord requires one), then reset and copy the Client Secret.
+3. In Netlify, add the environment variables `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET`, then redeploy. `netlify/functions/discord-token.mjs` uses them to sign players in, so the secret never reaches the browser.
+4. Activities → Settings: enable Activities. Activities → URL Mappings: `/` → your site's domain, and `/supabase` → your Supabase project's domain.
+5. Installation: tick User Install and Guild Install.
+6. Rich Presence → Art Assets: upload `assets/orbit-icon-1024.png` with the name `orbit`.
+
+Until the app is verified by Discord, only you, your developer team and up to 50 App Testers can launch it.
+
+Discord blocks inline scripts and outside URLs inside Activities, so all the JavaScript lives in separate files and the libraries (Three.js, Supabase, fonts) are bundled in `vendor/`.
+
 ## Files
 
 ```
-index.html          game, UI, party mode
+index.html          page layout and styles
+app.js              game, UI, party mode
+discord.js          Discord Activity support
 race.js             race logic, bots, 2D fallback
 race3d.js           3D race renderer
 raceaudio.js        race music and sound (synthesised, no audio files)

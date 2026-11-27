@@ -18,11 +18,9 @@ function init3D(){
     try {
       const test = document.createElement('canvas');
       if (!(test.getContext('webgl2') || test.getContext('webgl'))) throw new Error('no webgl');
-      const THREE = await import('three');
-      const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { ShaderPass }, { OutputPass }] = await Promise.all([
-        import('three/addons/postprocessing/EffectComposer.js'), import('three/addons/postprocessing/RenderPass.js'),
-        import('three/addons/postprocessing/UnrealBloomPass.js'), import('three/addons/postprocessing/ShaderPass.js'),
-        import('three/addons/postprocessing/OutputPass.js')]);
+      // one bundled module (three + the post-processing passes), so no import map is needed
+      const THREE = await import('./vendor/three/three-bundle.js');
+      const { EffectComposer, RenderPass, UnrealBloomPass, ShaderPass, OutputPass } = THREE;
       R3.T = THREE;
       build3D(THREE, { EffectComposer, RenderPass, UnrealBloomPass, ShaderPass, OutputPass });
       R3.ok = true; return true;

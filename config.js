@@ -5,5 +5,8 @@
    Security enabled on any database tables you add later. */
 window.ORBIT_CONFIG = {
   supabaseUrl: 'https://hegvylarpaxwdclpjibb.supabase.co',
-  supabaseKey: 'sb_publishable_Q1gZN21wCirzdGCoO-64lw_IDxVN3XX'
+  supabaseKey: 'sb_publishable_Q1gZN21wCirzdGCoO-64lw_IDxVN3XX',
+  // Discord Activity: the Application ID from discord.com/developers (public, safe to commit).
+  // The client SECRET never goes here: it lives in Netlify's environment variables.
+  discordClientId: ''
 };
