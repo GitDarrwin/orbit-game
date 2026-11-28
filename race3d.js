@@ -277,11 +277,7 @@ function build3D(THREE, PP){
     const idx = []; for (let i = 0; i < 17; i++){ const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } g.setIndex(idx);
     const m = new T.Mesh(g, R3.trailMat); m.frustumCulled = false; scene.add(m); return m; }) };
   R3.waves = []; R3.waveGeo = new T.RingGeometry(.86, 1, 56);
-  // NFS-style wheel FX: comic wing texture + cartoon smoke puffs (pool)
-  R3.wingTex = wingTexture(T); R3.puffTex = puffTexture(T);
-  R3.puffs = Array.from({ length: 80 }, () => { const sp = new T.Sprite(new T.SpriteMaterial({ map: R3.puffTex, transparent: true, depthWrite: false, opacity: 0 })); sp.visible = false; scene.add(sp);
-    return { sp, life: 0, max: 1, v: new T.Vector3(), s0: 1, s1: 2 }; });
-  R3.puffNext = 0;
+
 
   // post-processing: bloom + vignette/chromatic aberration
   const composer = new PP.EffectComposer(renderer); R3.composer = composer;
@@ -488,45 +484,7 @@ function makeCar(color, style){
   const flameMat = new T.MeshBasicMaterial({ color: new T.Color(4, 1.6, .4), transparent: true, opacity: .9, blending: T.AdditiveBlending, depthWrite: false });
   const fg = new T.ConeGeometry(.1, 1, 8); fg.rotateZ(Math.PI / 2); fg.translate(-.5, 0, 0);
   const flames = tips.map(([z, y]) => { const f = new T.Mesh(fg, flameMat); f.position.set(rx - .12, y, z); f.visible = false; model.add(f); return f; });
-  // NFS-style wheel FX: neon rim rings (while boosting) and comic wings (on a boost burst)
-  const rimMat = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false });
-  const rimG = new T.TorusGeometry(WHEEL_R + .012, .03, 6, 28);
-  const wingMat = new T.MeshBasicMaterial({ map: R3.wingTex, transparent: true, side: T.DoubleSide, depthWrite: false, toneMapped: false });
-  const wingG = new T.PlaneGeometry(1.7, .85); wingG.translate(-.8, .4, 0);          // sweeps back (-x) and up from the wheel
-  const rims = [], wings = [];
-  holders.forEach((h, i) => {
-    const r = new T.Mesh(rimG, rimMat); r.position.z = .17; h.add(r); rims.push(r);
-    const wp = new T.Group(); wp.position.set(0, .05, .28); wp.rotation.y = .75; h.add(wp);   // splayed outwards so it reads from behind
-    const w = new T.Mesh(wingG, wingMat); w.visible = false; wp.add(w); wings.push({ g: wp, m: w, rear: i < 2 }); });
-  return { car, wheels, flames, flameMat, light, glow, holders, rims, rimMat, wings, wingMat, fx: { last: 0, wingT: -1e9, col: '#ffffff' } };
-}
-
-// pixel-comic feather wing, pivot at the bottom-left (the wheel), sweeping back and up
-function wingTexture(T){
-  const c = document.createElement('canvas'); c.width = 64; c.height = 32; const g = c.getContext('2d');
-  // three solid blades fanning back and up from the pivot (bottom-left)
-  const blades = [[[2, 30], [24, 20], [63, 2], [50, 14], [20, 30]], [[2, 30], [26, 24], [56, 13], [44, 22], [18, 31]], [[2, 31], [24, 27], [46, 22], [34, 29], [14, 31]]];
-  const path = pts => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); g.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]); g.quadraticCurveTo(pts[3][0], pts[3][1], pts[4][0], pts[4][1]); g.closePath(); };
-  g.lineJoin = 'round'; g.lineWidth = 3; g.strokeStyle = '#160c30';
-  blades.forEach(b => { path(b); g.stroke(); });
-  blades.forEach((b, i) => { path(b); g.fillStyle = i === 0 ? '#ffffff' : i === 1 ? '#e8e4ff' : '#cfc8ff'; g.fill(); });
-  g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.5;
-  blades.forEach(b => { g.beginPath(); g.moveTo(b[0][0] + 4, b[0][1] - 1); g.quadraticCurveTo(b[1][0], b[1][1] - 1, b[2][0] - 2, b[2][1] + 1); g.stroke(); });
-  const t = new T.CanvasTexture(c); t.magFilter = t.minFilter = T.NearestFilter; t.generateMipmaps = false; t.colorSpace = T.SRGBColorSpace; return t;
-}
-// cartoon smoke cloud with a dark outline
-function puffTexture(T){
-  const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d');
-  const B = [[16, 19, 8], [9, 21, 5.5], [23, 21, 5.5], [12, 14, 5.5], [20, 13, 5]];
-  g.fillStyle = '#2a1a4a'; B.forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r + 1.6, 0, 7); g.fill(); });
-  g.fillStyle = '#ffffff'; B.forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); });
-  g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(150,125,230,.55)'; B.forEach(([x, y, r]) => { g.beginPath(); g.arc(x + 1.5, y + 2.8, r * .75, 0, 7); g.fill(); });
-  const t = new T.CanvasTexture(c); t.magFilter = t.minFilter = T.NearestFilter; t.generateMipmaps = false; t.colorSpace = T.SRGBColorSpace; return t;
-}
-function puffEmit(x, y, z, vx, vy, vz, col, life, s0, s1){
-  const P = R3.puffs[R3.puffNext]; R3.puffNext = (R3.puffNext + 1) % R3.puffs.length;
-  P.sp.position.set(x, y, z); P.v.set(vx, vy, vz); P.life = P.max = life; P.s0 = s0; P.s1 = s1;
-  P.sp.material.color.set(col); P.sp.visible = true; P.sp.scale.setScalar(s0);
+  return { car, wheels, flames, flameMat, light, glow, holders, fx: { boostT: -1e9, col: '#ffffff' } };
 }
 
 function newStreak(L, z){
@@ -576,19 +534,6 @@ function render3D(t, dt){
     m.flames.forEach(fm => { fm.visible = fl > .04; fm.scale.set(.35 + fl * (c.nitro ? .55 : .4) * (.75 + Math.random() * .5), .7 + fl * .35, .7 + fl * .35); });
     if (fl > .04) m.flameMat.color.setRGB(c.nitro ? .5 : 1.6, c.nitro ? .28 : .6, c.nitro ? 1.5 : .15);
     m.light.intensity = 6 + fl * 5;
-    // wheel wings: burst out on a boost (yours via r3Word, everyone else when their flame jumps)
-    const now = performance.now(), F = m.fx;
-    if (c !== me && fl > .55 && F.last < .35){ F.wingT = now; F.col = c.color; }
-    F.last = fl;
-    if (fl > .6 && now - F.wingT > 600 && now - F.wingT < 3000) F.wingT = Math.min(F.wingT + dt, now - 600);   // hold while the flame burns
-    const wk = (now - F.wingT) / 1600;
-    if (wk >= 0 && wk < 1){
-      const e = 1 - Math.pow(1 - Math.min(1, wk / .14), 3);
-      m.wingMat.color.set(F.col); m.wingMat.opacity = wk < .7 ? 1 : 1 - (wk - .7) / .3;
-      m.wings.forEach((w, i) => { w.m.visible = true; w.g.scale.setScalar(.15 + e * (w.rear ? 1.3 : .9)); w.g.rotation.x = Math.sin(now / 50 + i * 1.7) * .2 * (1 - wk); });
-    } else if (m.wings[0].m.visible) m.wings.forEach(w => w.m.visible = false);
-    // neon rims while boosting
-    m.rimMat.opacity = Math.min(.75, fl * .8); if (fl > .03) m.rimMat.color.set(c === me && wk < 2 ? F.col : c.color);
   });
   // chase camera
   const cf = frameAt(me.d - 7.4), lf = frameAt(me.d + 12);
@@ -658,7 +603,6 @@ function r3Reset(){
   R3.air.hist = [];
   R3.waves.forEach(w => { R3.scene.remove(w.ring, w.halo); w.ring.material.dispose(); w.halo.material.dispose(); }); R3.waves = [];
   R3.trails && R3.trails.forEach(tr => [...tr.meshes, ...(tr.tyre || [])].forEach(m => R3.scene.remove(m)));
-  R3.puffs.forEach(P => { P.life = 0; P.sp.visible = false; });
   R3.trails = new Map();
   RACE.cars.forEach(c => {
     const N = 26, meshes = [-1, 1].map(() => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(N * 2 * 3), 3)); g.setAttribute('color', new T.BufferAttribute(new Float32Array(N * 2 * 3), 3));
@@ -699,8 +643,8 @@ function r3Word(e, b){
   pg.scale.setScalar(.4); R3.sky.add(pg);
   const from = m.car.position.clone().sub(R3.camera.position); from.y += 2;
   R3.planets.push({ g: pg, t0: performance.now(), from, size, ang: Math.random() * 6.28, rad: 250 + Math.random() * 160, spd: (.25 + Math.random() * .25) * (Math.random() < .5 ? -1 : 1), tilt: (Math.random() - .5) * .8 });
+  m.fx.boostT = performance.now(); m.fx.col = b.col;
   if (b.dv >= 24){
-    m.fx.wingT = performance.now(); m.fx.col = b.col;
     const wc = new T.Color(b.col), big = !!b.nitro, cp = m.car.position;
     const ring = new T.Mesh(R3.waveGeo, new T.MeshBasicMaterial({ color: wc.clone().multiplyScalar(2.4), transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false }));
     ring.rotation.x = -Math.PI / 2; R3.scene.add(ring);
@@ -776,31 +720,34 @@ function renderFX(t, s, me, cam){
       else sparkEmit(x, p.y + .1, z, f.fx * bk + (Math.random() - .5) * 3, .5 + Math.random() * 1.5, f.fz * bk + (Math.random() - .5) * 3, 1.8, 1.8, 2.6, .25 + Math.random() * .2);
     }
   });
-  // neon tyre trails on the asphalt + cartoon smoke off the rear tyres (NFS Unbound style)
+  // Rocket League-style wheel trails: glowing ribbons from the rear wheels whenever the car moves.
+  // Longer with speed; brighter and in the boost colour right after a boost.
   RACE.cars.forEach(c => {
     const tr = R3.trails.get(c.id), m = R3.cars.get(c.id); if (!tr || !m || !tr.tyre) return;
-    const f = frameAt(c.d), p = m.car.position, boost = c.flame > .15, col = c === RACE.me && (now - m.fx.wingT) < 2500 ? new T.Color(m.fx.col) : tr.col;
-    const wheel = sd => [p.x - f.fx * 1.42 + f.rx * sd * .86, p.y + .03, p.z - f.fz * 1.42 + f.rz * sd * .86];
+    const f = frameAt(c.d), p = m.car.position, boost = c.flame > .15;
+    const bc = (now - m.fx.boostT) < 1800 && c === RACE.me ? new T.Color(m.fx.col) : null, col = bc || tr.col;
+    const wheel = sd => [p.x - f.fx * 1.42 + f.rx * sd * .86, p.y + .06, p.z - f.fz * 1.42 + f.rz * sd * .86];
     tr.thist.unshift({ t: now, w: [-1, 1].map(wheel) });
-    const life = boost ? 450 : c.v > 50 ? 170 : 0, inten = boost ? Math.min(.85, c.flame * .6 + .25) : Math.min(.35, (c.v - 50) / 60);
+    const moving = c.v > 4 && RACE.phase !== 'count';
+    const life = !moving ? 0 : (boost ? 600 : 340 + Math.min(220, c.v * 3));
+    const inten = !moving ? 0 : (boost ? 1 : .55 + Math.min(.3, c.v / 120));
     tr.thist = tr.thist.filter((h, i) => i === 0 || now - h.t < life).slice(0, tr.N);
+    const hw = boost ? .17 : .13;
     tr.tyre.forEach((mesh, side) => { const P = mesh.geometry.attributes.position, C = mesh.geometry.attributes.color, H = tr.thist;
-      for (let i = 0; i < tr.N; i++){ const h = H[Math.min(i, H.length - 1)], [x, y, z] = h.w[side], fd = (1 - i / tr.N) * inten * (H.length > 1 ? 1 : 0) * .9;
-        P.setXYZ(i * 2, x - f.rx * .11, y, z - f.rz * .11); P.setXYZ(i * 2 + 1, x + f.rx * .11, y, z + f.rz * .11);
-        C.setXYZ(i * 2, col.r * fd, col.g * fd, col.b * fd); C.setXYZ(i * 2 + 1, col.r * fd, col.g * fd, col.b * fd); }
+      for (let i = 0; i < tr.N; i++){ const h = H[Math.min(i, H.length - 1)], [x, y, z] = h.w[side], k = i / tr.N, fd = Math.pow(1 - k, 1.4) * inten * (H.length > 1 ? 1 : 0);
+        const w = hw * (1 - k * .6);                                                       // tapers towards the tail
+        P.setXYZ(i * 2, x - f.rx * w, y, z - f.rz * w); P.setXYZ(i * 2 + 1, x + f.rx * w, y, z + f.rz * w);
+        const r = col.r * fd + fd * .25, g = col.g * fd + fd * .25, b = col.b * fd + fd * .25;     // a little white in the core
+        C.setXYZ(i * 2, r, g, b); C.setXYZ(i * 2 + 1, r, g, b); }
       P.needsUpdate = true; C.needsUpdate = true; });
-    // smoke: only for cars near you, mostly while boosting
-    if (Math.abs(c.d - RACE.me.d) < 70 && (boost || c.v > 55)){
-      const mine = c === RACE.me, rate = boost ? (mine ? .35 : .3) : .06;
-      [-1, 1].forEach(sd => { if (Math.random() > rate) return; const [x, y, z] = wheel(sd), out = (Math.random() * .8 + .3) * sd;
-        const tint = new T.Color('#ffffff').lerp(col, boost ? .35 : .1);
-        const carry = c.v * (mine ? .96 : .88);
-        puffEmit(x + f.rx * out * .3, y + .25, z + f.rz * out * .3, f.rx * out * 1.6 + f.fx * carry, .7 + Math.random() * .8, f.rz * out * 1.6 + f.fz * carry, tint, (mine ? .45 : .55) + Math.random() * .3, .45, (mine ? 1.2 : 1.7) + Math.random() * (mine ? .5 : .9)); });
+    // sparkle off the wheels (more at speed and on boosts), only for cars near you
+    if (moving && Math.abs(c.d - RACE.me.d) < 60){
+      const rate = boost ? .9 : Math.min(.45, c.v / 120);
+      [-1, 1].forEach(sd => { if (Math.random() > rate) return; const [x, y, z] = wheel(sd), br = boost ? 2.4 : 1.6;
+        sparkEmit(x + (Math.random() - .5) * .2, y + .05, z + (Math.random() - .5) * .2, f.fx * c.v * .85 + (Math.random() - .5) * 1.5, .6 + Math.random() * 1.6, f.fz * c.v * .85 + (Math.random() - .5) * 1.5,
+          col.r * br + .3, col.g * br + .3, col.b * br + .3, .25 + Math.random() * .25); });
     }
   });
-  R3.puffs.forEach(P => { if (P.life <= 0) return; P.life -= s; if (P.life <= 0){ P.sp.visible = false; return; }
-    const k = 1 - P.life / P.max; P.sp.position.addScaledVector(P.v, s); P.sp.scale.setScalar(P.s0 + (P.s1 - P.s0) * (1 - Math.pow(1 - k, 2)));
-    P.sp.material.opacity = (k < .15 ? k / .15 : 1 - (k - .15) / .85) * .9; });
   // air trails peeling off the back corners of your car
   { const A = R3.air, c = RACE.me, m = R3.cars.get(c.id);
     if (m){ const f = frameAt(c.d), p = m.car.position, nit = c.nitro && c.flame > .3;
@@ -831,8 +778,10 @@ function renderFX(t, s, me, cam){
       sparkEmit(f.x + f.rx * fw.lat, f.y + fw.h, f.z + f.rz * fw.lat, Math.cos(a) * rr * sp, u * sp + 3, Math.sin(a) * rr * sp, c.r * 3, c.g * 3, c.b * 3, 1.2 + Math.random() * .6); }
     if (typeof raCrash === 'function' && RA.ctx) { const tt = RA.ctx.currentTime; raNoise(tt, .5, 'lowpass', 900, .7, .25); }
     return false; });
-  const SP = R3.sparks;
-  for (let i = 0; i < SP.n; i++){ if (SP.life[i] <= 0){ SP.col[i * 3] = SP.col[i * 3 + 1] = SP.col[i * 3 + 2] = 0; continue; }
+  const SP = R3.sparks, cp = cam.position;
+  for (let i = 0; i < SP.n; i++){
+    if (SP.life[i] > 0){ const dx = SP.pos[i * 3] - cp.x, dy = SP.pos[i * 3 + 1] - cp.y, dz = SP.pos[i * 3 + 2] - cp.z; if (dx * dx + dy * dy + dz * dz < 16) SP.life[i] = 0; }
+    if (SP.life[i] <= 0){ SP.col[i * 3] = SP.col[i * 3 + 1] = SP.col[i * 3 + 2] = 0; continue; }
     SP.life[i] -= s; SP.vel[i * 3 + 1] -= 9 * s * .6;
     SP.pos[i * 3] += SP.vel[i * 3] * s; SP.pos[i * 3 + 1] += SP.vel[i * 3 + 1] * s; SP.pos[i * 3 + 2] += SP.vel[i * 3 + 2] * s;
     const k = Math.max(0, SP.life[i] / SP.max[i]); SP.col[i * 3] = SP.base[i * 3] * k; SP.col[i * 3 + 1] = SP.base[i * 3 + 1] * k; SP.col[i * 3 + 2] = SP.base[i * 3 + 2] * k; }
