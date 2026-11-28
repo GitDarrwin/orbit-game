@@ -162,8 +162,7 @@ function soloEnd(){
       <div class="rtab">${order.map((c, i) => `<div class="rh" style="--pc:${c.color}"><span class="rplace">${i === 0 ? ic('trophy') : ''}${PLACE(i + 1).toUpperCase()}</span><img class="pi" src="${planetIcon(c.color)}" alt=""><b>${esc(c.name)}${c === RACE.me && c.name !== 'YOU' ? ' (YOU)' : ''}</b><span class="rs">${c.fin !== null ? c.fin.toFixed(1) + 's' : Math.round(c.d / R_LEN * 100) + '%'}</span></div>`).join('')}</div>
       <div class="sec">YOUR WORDS · ${words.length}</div>
       <div class="miss">${words.map(g => `<span class="chip" style="color:${TIER(g.s).c}">${ic(TIER(g.s).ic)}${esc(cap(g.name))} <span class="mute">${rankTxt(g)}</span></span>`).join('') || '<span class="mute small">no words</span>'}</div>
-      <div class="sec">CLOSEST WORDS</div>
-      <div class="miss">${RACE.word.entries.slice(0, 8).map(e => `<span class="chip">${esc(cap(e.name))}</span>`).join('')}</div>
+      ${closestBlock(RACE.word, new Set(words.map(g => g.key)))}
       <button class="btn pink wide" id="rAgain" style="margin-top:14px">${ic('play')}RACE AGAIN</button>
       <button class="btn alt wide" id="rShare">${ic('share')}SHARE</button>
       <button class="btn ghost wide" id="rHome">HOME</button>`);

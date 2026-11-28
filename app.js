@@ -63,6 +63,12 @@ function find(W, input){
   return best;
 }
 const rankTxt = e => e.rank ? '#' + e.rank.toLocaleString() : '#5000+';
+// "THE 10 CLOSEST WORDS" block for result screens; words someone found get a tick
+function closestBlock(W, gotKeys, n = 10){
+  if (!W || !W.entries) return '';
+  return `<div class="sec">THE ${n} CLOSEST WORDS</div>
+    <div class="miss">${W.entries.slice(0, n).map(e => `<span class="chip ${gotKeys.has(e.key) ? 'got' : ''}">${gotKeys.has(e.key) ? ic('check') : ''}${esc(cap(e.name))}</span>`).join('')}</div>`;
+}
 const ptsOf = s => Math.max(1, Math.round(s*s/100));
 const TIER = s => s>=76 ? {ic:'fire',  em:'🔥', c:'#ff5a36', nm:'CORE'}
                : s>=58 ? {ic:'pClose',em:'🟠', c:'#ffb627', nm:'CLOSE'}
@@ -1063,8 +1069,7 @@ function revealCard(st){
         <div class="rh"><img class="pi" src="${planetIcon(p.color)}" alt=""><b>${esc(p.name)}</b><span class="rs">+${p.last}</span></div>
         <div class="miss">${(st.guesses[p.id] || []).sort((a,b) => b.s - a.s).map(g => `<span class="chip" style="color:${TIER(g.s).c}">${ic(TIER(g.s).ic)}${esc(cap(g.name))} <span class="mute">${rankTxt(g)}</span> ${ptsOf(g.s)}</span>`).join('') || '<span class="mute small">no launches</span>'}</div>
       </div>`).join('')}</div>
-    <div class="sec">CLOSEST WORDS</div>
-    <div class="miss">${G && G.word ? G.word.entries.slice(0, 8).map(e => `<span class="chip">${esc(cap(e.name))}</span>`).join('') : ''}</div>
+    ${G && G.word ? closestBlock(G.word, new Set(Object.values(st.guesses || {}).flat().map(g => g.key))) : ''}
     ${Party.isHost ? `<button class="btn pink wide" id="pNext" style="margin-top:14px">${ic('play')}${last ? 'FINAL RESULTS' : 'NEXT ROUND'}</button>`
                    : `<p class="center mute" style="margin:14px 0 4px">Waiting for the host…</p>`}
     <button class="btn ghost wide" id="pView">${ic('ringed')}VIEW ORBIT</button>`);
@@ -1080,6 +1085,7 @@ function raceRevealCard(st, rows){
     <div class="rtab">${res.map(r => { const p = playerOf(r.id); if (!p) return ''; const gs = st.guesses[p.id] || [];
       return `<div class="rr" style="--pc:${p.color}"><div class="rh"><span class="rplace">${r.place === 1 ? ic('trophy') : ''}${PLACE(r.place).toUpperCase()}</span><img class="pi" src="${planetIcon(p.color)}" alt=""><b>${esc(p.name)}</b><span class="mute small">${r.time !== null ? r.time.toFixed(1) + 's' : 'DNF ' + r.pct + '%'}</span><span class="rs">+${p.last}</span></div>
         <div class="miss">${gs.map(g => `<span class="chip" style="color:${TIER(g.s).c}">${ic(TIER(g.s).ic)}${esc(cap(g.name))} <span class="mute">${rankTxt(g)}</span></span>`).join('') || '<span class="mute small">no words</span>'}</div></div>`; }).join('')}</div>
+    ${closestBlock(RACE.word && RACE.word.w === st.round.core ? RACE.word : null, new Set(Object.values(st.guesses || {}).flat().map(g => g.key)))}
     ${Party.isHost ? `<button class="btn pink wide" id="pNext" style="margin-top:14px">${ic('play')}${last ? 'FINAL RESULTS' : 'NEXT RACE'}</button>` : `<p class="center mute" style="margin:14px 0 4px">Waiting for the host…</p>`}
     <button class="btn ghost wide" id="pView">VIEW TRACK</button>`);
   $('#pView').onclick = closeOv;
