@@ -263,21 +263,39 @@ function build3D(THREE, PP){
   R3.trailMat = new T.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide });
   R3.pops = [];
 
-  // speed lines (attached to the camera)
-  const sl = new T.PlaneGeometry(.025, 1); sl.rotateX(Math.PI / 2);
-  R3.lines = new T.InstancedMesh(sl, new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false }), 140);
-  R3.lineData = Array.from({ length: 140 }, () => ({ a: Math.random() * 6.283, r: 2.6 + Math.random() * 3.4, z: -Math.random() * 40 }));
+  // wind streaks around the camera (Asphalt-style). Soft-ended, and each one is turned to face the camera.
+  const stc = document.createElement('canvas'); stc.width = 4; stc.height = 128; const stg = stc.getContext('2d');
+  const sgr = stg.createLinearGradient(0, 0, 0, 128); sgr.addColorStop(0, '#000'); sgr.addColorStop(.3, '#fff'); sgr.addColorStop(.75, '#555'); sgr.addColorStop(1, '#000');
+  stg.fillStyle = sgr; stg.fillRect(0, 0, 4, 128);
+  const sl = new T.PlaneGeometry(1, 1); sl.rotateX(Math.PI / 2);
+  R3.lines = new T.InstancedMesh(sl, new T.MeshBasicMaterial({ map: new T.CanvasTexture(stc), color: 0xffffff, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false, toneMapped: false }), 180);
+  R3.lines.frustumCulled = false; R3.lines.count = 0;
+  R3.lineData = Array.from({ length: 180 }, () => newStreak({}, -Math.random() * 45));
   camera.add(R3.lines);
+  // air trails off the back corners of your car, nitro shockwaves
+  R3.air = { N: 18, hist: [], meshes: [0, 1].map(() => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(18 * 6), 3)); g.setAttribute('color', new T.BufferAttribute(new Float32Array(18 * 6), 3));
+    const idx = []; for (let i = 0; i < 17; i++){ const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } g.setIndex(idx);
+    const m = new T.Mesh(g, R3.trailMat); m.frustumCulled = false; scene.add(m); return m; }) };
+  R3.waves = []; R3.waveGeo = new T.RingGeometry(.86, 1, 56);
 
   // post-processing: bloom + vignette/chromatic aberration
   const composer = new PP.EffectComposer(renderer); R3.composer = composer;
   composer.addPass(new PP.RenderPass(scene, camera));
   R3.bloom = new PP.UnrealBloomPass(new T.Vector2(256, 256), .62, .42, .82); composer.addPass(R3.bloom);
-  R3.fx = new PP.ShaderPass({ uniforms: { tDiffuse: { value: null }, uCA: { value: .0015 }, uVig: { value: 1.05 } },
+  R3.fx = new PP.ShaderPass({ uniforms: { tDiffuse: { value: null }, uCA: { value: .0015 }, uVig: { value: 1.05 }, uBlur: { value: 0 }, uTint: { value: new T.Color(.35, .85, 1) }, uTintAmt: { value: 0 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float uCA; uniform float uVig; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uCA; uniform float uVig; uniform float uBlur; uniform vec3 uTint; uniform float uTintAmt; varying vec2 vUv;
       void main(){ vec2 d = vUv - .5; float r2 = dot(d,d);
         vec3 c = vec3(texture2D(tDiffuse, vUv + d * uCA * 8.).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - d * uCA * 8.).b);
+        if (uBlur > .001){
+          // zoom blur towards the horizon; fades out around the car (lower middle) so it stays sharp
+          vec2 dd = vUv - vec2(.5, .56);
+          float m = smoothstep(.01, .14, dot(dd, dd)) * smoothstep(.35, .8, length((vUv - vec2(.5, .24)) * vec2(1.5, 2.6)));
+          vec3 acc = c; float ws = 1.;
+          for (int i = 1; i < 6; i++){ float t = float(i) / 5.; float w = 1. - t * .6; acc += texture2D(tDiffuse, vUv - dd * uBlur * m * t).rgb * w; ws += w; }
+          c = acc / ws;
+        }
+        c += uTint * uTintAmt * smoothstep(.06, .4, r2);
         c *= 1. - r2 * uVig; gl_FragColor = vec4(c, 1.); }` });
   composer.addPass(R3.fx); composer.addPass(new PP.OutputPass());
 
@@ -468,6 +486,12 @@ function makeCar(color, style){
   return { car, wheels, flames, flameMat, light, glow };
 }
 
+function newStreak(L, z){
+  let a; do { a = Math.random() * 6.283; } while (a > 4.2 && a < 5.2);          // not straight below the camera, where your car is
+  L.a = a; L.r = 1.7 + Math.random() * 3.6; L.z = z; L.w = .03 + Math.random() * .06; L.len = .6 + Math.random() * .9;
+  return L;
+}
+
 /* ---------------- per race ---------------- */
 async function setupRace3D(){
   const T = R3.T, scene = R3.scene;
@@ -518,20 +542,31 @@ function render3D(t, dt){
   cam.position.copy(R3.camPos);
   if (RACE.shake > 0){ const k = Math.min(1, RACE.shake / 400) * .16; cam.position.x += (Math.random() - .5) * k; cam.position.y += (Math.random() - .5) * k; }
   RACE.shake = Math.max(0, RACE.shake - dt);
+  { const vib = Math.min(1, Math.max(0, me.v - 14) / 60) * (me.nitro && me.flame > .3 ? .07 : .028);   // engine/road vibration at speed
+    cam.position.x += (Math.random() - .5) * vib; cam.position.y += (Math.random() - .5) * vib; }
   cam.lookAt(lf.x + lf.rx * me.x * .7, lf.y + 1.1, lf.z + lf.rz * me.x * .7);
   cam.rotation.z += (frameAt(me.d + 30).h - frameAt(me.d).h) * -.35;            // lean into curves
   if (me.flame > .6 && me.nitro) R3.fovKick = Math.min(10, R3.fovKick + s * 60);
   R3.fovKick = Math.max(0, R3.fovKick - s * 6);
   cam.fov = Math.min(88, 60 + Math.max(0, me.v - 12) * .26 + R3.fovKick * .7); cam.updateProjectionMatrix();
   R3.sky.position.copy(cam.position);
-  // speed lines
-  const sp = Math.max(0, me.v - 30), op = Math.min(.32, sp / 90), o = new T.Object3D();
-  R3.lines.material.opacity = op; R3.lines.material.color.set(me.nitro && me.flame > .3 ? 0xc79bff : 0xffffff);
-  if (op > 0) R3.lineData.forEach((L, i) => { L.z += me.v * s * 1.4; if (L.z > 2){ L.z = -40; L.a = Math.random() * 6.283; L.r = 2.6 + Math.random() * 3.4; }
-    o.position.set(Math.cos(L.a) * L.r, Math.sin(L.a) * L.r * .75, L.z); o.scale.set(1, 1, 1.5 + sp * .05); o.updateMatrix(); R3.lines.setMatrixAt(i, o.matrix); });
+  // wind streaks: start at normal speed, more / longer / cyan on nitro
+  const sp = Math.max(0, me.v - 30), vk = Math.max(0, me.v - 7), nit = me.nitro && me.flame > .3, o = new T.Object3D();
+  const op = Math.min(.8, .12 + vk / 30) * (RACE.phase === 'go' || RACE.phase === 'done' ? 1 : 0) + (nit ? .15 : 0);
+  R3.lines.material.opacity = op; R3.lines.material.color.set(nit ? 0x9fe8ff : 0xffffff);
+  R3.lines.count = op > .01 && vk > 0 ? (nit ? 180 : Math.min(170, 70 + (vk * 2.6 | 0))) : 0;
+  for (let i = 0; i < R3.lines.count; i++){ const L = R3.lineData[i];
+    L.z += me.v * s * 1.7; if (L.z > 3) newStreak(L, -42 - Math.random() * 8);
+    o.position.set(Math.cos(L.a) * L.r, Math.sin(L.a) * L.r * .8, L.z); o.rotation.set(0, 0, L.a + Math.PI / 2);
+    o.scale.set(L.w * (nit ? 1.5 : 1), 1, (2.5 + vk * .16) * (nit ? 1.5 : 1) * L.len); o.updateMatrix(); R3.lines.setMatrixAt(i, o.matrix); }
   R3.lines.instanceMatrix.needsUpdate = true;
-  // post FX
-  R3.fx.uniforms.uCA.value = .0008 + Math.min(.0022, sp / 25000) + R3.fovKick * .00012;
+  // post FX: motion blur grows with speed (and jumps on nitro), cyan glow at the edges during nitro
+  const U = R3.fx.uniforms;
+  R3.dtAvg = (R3.dtAvg || 16) * .95 + Math.min(100, dt) * .05;            // slow device: drop the blur, keep everything else
+  const blurOK = R3.dtAvg < 28;
+  U.uBlur.value += ((blurOK ? Math.min(.04, vk / 1100) + (nit ? Math.min(.03, .025 * me.flame) : 0) : 0) - U.uBlur.value) * Math.min(1, s * 6);
+  U.uTintAmt.value += ((nit ? Math.min(.16, .14 * me.flame) : 0) - U.uTintAmt.value) * Math.min(1, s * 8);
+  U.uCA.value = .0008 + Math.min(.0022, sp / 25000) + R3.fovKick * .00012;
   R3.bloom.strength = .6 + (me.nitro ? me.flame * .18 : 0);
   renderFX(t, s, me, cam);
   R3.composer.render(s);
@@ -564,6 +599,8 @@ function r3Reset(){
   R3.planets.forEach(p => R3.sky.remove(p.g)); R3.planets = [];
   R3.pops.forEach(p => R3.scene.remove(p.sp)); R3.pops = [];
   R3.fireworks = []; R3.sparks.life.fill(0);
+  R3.air.hist = [];
+  R3.waves.forEach(w => { R3.scene.remove(w.ring, w.halo); w.ring.material.dispose(); w.halo.material.dispose(); }); R3.waves = [];
   R3.trails && R3.trails.forEach(tr => tr.meshes.forEach(m => R3.scene.remove(m)));
   R3.trails = new Map();
   RACE.cars.forEach(c => {
@@ -602,6 +639,15 @@ function r3Word(e, b){
   pg.scale.setScalar(.4); R3.sky.add(pg);
   const from = m.car.position.clone().sub(R3.camera.position); from.y += 2;
   R3.planets.push({ g: pg, t0: performance.now(), from, size, ang: Math.random() * 6.28, rad: 250 + Math.random() * 160, spd: (.25 + Math.random() * .25) * (Math.random() < .5 ? -1 : 1), tilt: (Math.random() - .5) * .8 });
+  if (b.dv >= 24){
+    const wc = new T.Color(b.col), big = !!b.nitro, cp = m.car.position;
+    const ring = new T.Mesh(R3.waveGeo, new T.MeshBasicMaterial({ color: wc.clone().multiplyScalar(2.4), transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false }));
+    ring.rotation.x = -Math.PI / 2; R3.scene.add(ring);
+    const halo = new T.Sprite(new T.SpriteMaterial({ map: R3.glowTex, color: wc.clone().multiplyScalar(.9), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false })); R3.scene.add(halo);
+    R3.waves.push({ ring, halo, car: m.car, big, t0: performance.now() });
+    for (let k = 0; k < (big ? 60 : 30); k++){ const a = Math.random() * 6.283, v = 8 + Math.random() * (big ? 12 : 7);
+      sparkEmit(cp.x, cp.y + .5, cp.z, Math.cos(a) * v, 1 + Math.random() * 3, Math.sin(a) * v, wc.r * 3, wc.g * 3, wc.b * 3, .45 + Math.random() * .35); }
+  }
   if (b.nitro){ const fl = $('#raceFlash'); if (fl){ fl.style.setProperty('--fc', b.col); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); } }
 }
 function r3Fireworks(){
@@ -669,6 +715,30 @@ function renderFX(t, s, me, cam){
       else sparkEmit(x, p.y + .1, z, f.fx * bk + (Math.random() - .5) * 3, .5 + Math.random() * 1.5, f.fz * bk + (Math.random() - .5) * 3, 1.8, 1.8, 2.6, .25 + Math.random() * .2);
     }
   });
+  // air trails peeling off the back corners of your car
+  { const A = R3.air, c = RACE.me, m = R3.cars.get(c.id);
+    if (m){ const f = frameAt(c.d), p = m.car.position, nit = c.nitro && c.flame > .3;
+      const k = Math.min(1, Math.max(0, (c.v - 12) / 30)) + (nit ? .6 : 0);
+      A.hist.unshift({ t: now, p: [-1, 1].map(sd => [p.x - f.fx * 1.95 + f.rx * sd * 1.0, p.y + .92, p.z - f.fz * 1.95 + f.rz * sd * 1.0]) });
+      A.hist = A.hist.filter((h, i) => i === 0 || now - h.t < 230).slice(0, A.N);
+      A.meshes.forEach((mesh, side) => { const P = mesh.geometry.attributes.position, C = mesh.geometry.attributes.color, H = A.hist;
+        for (let i = 0; i < A.N; i++){ const h = H[Math.min(i, H.length - 1)], [x, y, z] = h.p[side], fd = (1 - i / A.N) * k * (H.length > 1 ? 1 : 0) * 1.3;
+          P.setXYZ(i * 2, x, y - .018, z); P.setXYZ(i * 2 + 1, x, y + .018, z);
+          const r = nit ? .7 : 1.6, g = nit ? 1.7 : 1.6, b = nit ? 2.2 : 1.8;
+          C.setXYZ(i * 2, r * fd, g * fd, b * fd); C.setXYZ(i * 2 + 1, r * fd, g * fd, b * fd); }
+        P.needsUpdate = true; C.needsUpdate = true; }); } }
+  // wind particles: specks in the air ahead that whip past at speed
+  { const c = RACE.me, nit = c.nitro && c.flame > .3;
+    if (c.v > 10 && RACE.phase === 'go'){ const n = Math.min(7, .6 + (c.v - 10) / 10 + (nit ? 3 : 0)); let cnt = Math.floor(n) + (Math.random() < n % 1 ? 1 : 0);
+      while (cnt-- > 0){ const f = frameAt(c.d + 16 + Math.random() * 44), lat = (Math.random() - .5) * 15, h = .25 + Math.random() * 4.2, br = .45 + Math.random() * .6;
+        sparkEmit(f.x + f.rx * lat, f.y + h, f.z + f.rz * lat, 0, 2.6, 0, (nit ? .55 : 1) * br, (nit ? 1.25 : 1) * br, (nit ? 1.9 : 1.15) * br, .9 + Math.random() * .4); } } }
+  // boost shockwaves: a ring along the road and a flash around the car
+  R3.waves = R3.waves.filter(w => { const k = (now - w.t0) / (w.big ? 650 : 460);
+    if (k >= 1){ R3.scene.remove(w.ring, w.halo); w.ring.material.dispose(); w.halo.material.dispose(); return false; }
+    const e = 1 - Math.pow(1 - k, 3), cp = w.car.position;
+    w.ring.position.set(cp.x, cp.y + .15, cp.z); w.ring.scale.setScalar(1 + e * (w.big ? 17 : 10)); w.ring.material.opacity = 1 - k;
+    w.halo.position.set(cp.x, cp.y + .9, cp.z); w.halo.scale.setScalar(2.5 + e * (w.big ? 6 : 4)); w.halo.material.opacity = (1 - k) * (1 - k) * .5;
+    return true; });
   // fireworks
   R3.fireworks = R3.fireworks.filter(fw => { if (now < fw.at) return true; const f = frameAt(fw.s), c = new T.Color(fw.col);
     for (let k = 0; k < 70; k++){ const a = Math.random() * Math.PI * 2, u = Math.random() * 2 - 1, sp = 9 + Math.random() * 6, rr = Math.sqrt(1 - u * u);
