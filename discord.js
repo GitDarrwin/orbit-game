@@ -69,7 +69,7 @@
     // sign in: Discord gives a one-time code, our Netlify function swaps it for a token (the secret stays on the server)
     const { code } = await sdk.commands.authorize({ client_id: CFG.discordClientId, response_type: 'code', state: '', prompt: 'none', scope: ['identify', 'rpc.activities.write'] });
     const res = await fetch('/.proxy/api/discord-token', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
-    if (!res.ok) throw new Error('token exchange failed: ' + res.status);
+    if (!res.ok){ const j = await res.json().catch(() => ({})); throw new Error(res.status === 500 ? 'server keys missing' : j.detail ? 'Discord refused sign-in (' + j.detail + ')' : 'token exchange failed: ' + res.status); }
     const { access_token } = await res.json();
     const auth = await sdk.commands.authenticate({ access_token });
     D.user = auth.user; D.token = access_token; D.channelId = sdk.channelId; D.guildId = sdk.guildId;
@@ -79,10 +79,11 @@
     setInterval(update, 2000);
   }
   // send a finished Daily / Mystery Sun to the channel's results post (needs the ORBIT bot in that server)
-  const say = m => { if (typeof toast === 'function') toast(m); };
+  const say = m => { if (typeof toast !== 'function') return; toast(m); clearTimeout(toast.t); toast.t = setTimeout(() => { const t = document.getElementById('toast'); if (t) t.style.display = 'none'; }, 5000); };   // long enough to read
   D.report = r => {
+    if (D.failed){ say('NOT POSTED: DISCORD SIGN-IN FAILED'); return; }
     if (!D.live){ D.pending = r; return; }                                    // still signing in: send once ready
-    if (!D.token || !D.channelId) return;
+    if (!D.token || !D.channelId){ say('NOT POSTED: NO CHANNEL'); return; }
     if (!D.guildId){ say('RESULTS POSTS ONLY WORK IN SERVERS'); return; }
     fetch('/.proxy/api/discord-result', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...r, access_token: D.token, channel_id: D.channelId, guild_id: D.guildId }) })
@@ -92,5 +93,6 @@
           say(/access|permission/i.test(j.error || '') || j.status === 403 ? "ORBIT BOT CAN'T POST IN THIS CHANNEL" : j.error === 'bot not configured' ? 'RESULTS BOT NOT SET UP YET' : 'COULD NOT POST RESULT'); }
       }).catch(e => { console.warn('[orbit] results post failed', e); say('COULD NOT POST RESULT'); });
   };
-  init().catch(e => console.warn('[orbit] Discord setup failed; the game still works, just without status updates.', e));
+  init().catch(e => { console.warn('[orbit] Discord setup failed; the game still works, just without status updates.', e);
+    D.failed = String(e && e.message || e).slice(0, 60); setTimeout(() => say('DISCORD SIGN-IN FAILED: ' + D.failed.toUpperCase()), 1500); });
 })();

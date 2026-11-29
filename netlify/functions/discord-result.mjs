@@ -8,7 +8,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export default async (req) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
-  if (!process.env.DISCORD_BOT_TOKEN) return json({ error: 'bot not configured' }, 500);
+  if (!process.env.DISCORD_BOT_TOKEN){ console.log('[discord-result] DISCORD_BOT_TOKEN is missing'); return json({ error: 'bot not configured' }, 500); }
   let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
   const { access_token, channel_id, mode } = b || {}, day = int(b && b.day, 0, 1e6);
   if (typeof access_token !== 'string' || access_token.length > 200 || !/^\d{5,25}$/.test(channel_id || '')) return json({ error: 'bad request' }, 400);
@@ -18,12 +18,13 @@ export default async (req) => {
 
   // who is this? (so nobody can post results as someone else)
   const me = await discord('/users/@me', { token: access_token });
-  if (!me.ok || !me.data.id) return json({ error: 'not signed in' }, 401);
+  if (!me.ok || !me.data.id){ console.log('[discord-result] could not identify the player:', me.status); return json({ error: 'not signed in' }, 401); }
+  console.log(`[discord-result] ${mode} #${day} from ${me.data.username} in channel ${channel_id}`);
   const name = String(me.data.global_name || me.data.username || 'player').slice(0, 32);
 
   const S = store(), key = `res/${day}/${channel_id}/${me.data.id}`;
   const p = (await S.get(key, { type: 'json' })) || { id: me.data.id };
-  if (p[mode]) return json({ ok: true, already: true });                       // your first finish of the day counts
+  if (p[mode]){ console.log('[discord-result] already recorded today'); return json({ ok: true, already: true }); }                       // your first finish of the day counts
   p.name = name;
   p[mode] = mode === 'daily' ? { score: int(b.score, 0, 800), grid } : { won: !!b.won, k: int(b.k, 1, 6), grid };
   await S.setJSON(key, p);
@@ -41,7 +42,8 @@ export default async (req) => {
     if (!claim.modified){ await sleep(1500); saved = await S.get(mkey, { type: 'json' });
       if (saved && saved.id){ const r = await discord(`/channels/${channel_id}/messages/${saved.id}`, { method: 'PATCH', body: msg }); if (r.ok) return json({ ok: true, edited: true }); } } }
   const r = await discord(`/channels/${channel_id}/messages`, { method: 'POST', body: msg });
-  if (!r.ok){ await S.delete(mkey).catch(() => {}); return json({ ok: false, status: r.status, error: r.data && r.data.message }, 502); }
+  if (!r.ok){ console.log(`[discord-result] posting failed: ${r.status} ${r.data && r.data.message} (code ${r.data && r.data.code})`); await S.delete(mkey).catch(() => {}); return json({ ok: false, status: r.status, error: r.data && r.data.message }, 502); }
+  console.log('[discord-result] posted message', r.data.id);
   await S.setJSON(mkey, { id: r.data.id, t: Date.now() });
   return json({ ok: true, posted: true });
 };
