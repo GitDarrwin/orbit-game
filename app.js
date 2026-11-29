@@ -615,6 +615,7 @@ async function intro(){
   $('#bLC').onclick = () => lastCall();
   $('#bParty').onclick = () => partyMenu();
   if (ROOM_LINK){ const c = ROOM_LINK; ROOM_LINK = null; partyMenu(c); }
+  else if (typeof LC_LINK !== 'undefined' && LC_LINK){ const c = LC_LINK; LC_LINK = null; lastCall(c); }
 }
 function unlimited(packId){
   packId = packId || store.get('orbit:pack', 'all');

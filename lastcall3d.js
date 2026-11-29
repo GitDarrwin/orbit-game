@@ -7,7 +7,7 @@
    Seats: 0 = you (the camera), 1 = left, 2 = across, 3 = right.
    ===================================================================== */
 const LC3 = { ok: false, failed: false, loading: null, active: false, seats: [], t: 0, shake: 0, flash: 0 };
-const LC_SEAT_A = [0, -Math.PI / 2, Math.PI, Math.PI / 2];   // around the table, clockwise from you
+let LC_SEAT_A = [0, -Math.PI / 2, Math.PI, Math.PI / 2];   // around the table, clockwise from you (set per game: 2-6 seats)
 const LC_SEAT_R = 1.45, LC_TABLE_R = 1.05, LC_TABLE_H = .78;
 
 function lc3Init(){
@@ -232,7 +232,7 @@ function lc3Build(){
   lcCyl(.4, .45, .04, 8, lam(0x1a0c06), 0, .02, 0, table);
   lcBottle(0x1d4a1d, -.18, LC_TABLE_H, .12, table, 1.15);
   const ash = lcCyl(.07, .06, .03, 7, lam(0x333338), .3, LC_TABLE_H + .015, -.25, table);
-  LC3.glasses = [0, 1, 2, 3].map(i => { const a = LC_SEAT_A[i]; return lcGlass(Math.sin(a) * .72 + Math.cos(a) * .22, Math.cos(a) * .72 - Math.sin(a) * .22, table); });
+  LC3.glasses = [];
   const gun = LC3.gun = lcRevolver(); gun.scale.setScalar(1.6); gun.position.set(.05, LC_TABLE_H + .02, -.05); gun.rotation.set(-Math.PI / 2, 0, .6); table.add(gun);
   LC3.gunHome = { p: gun.position.clone(), r: gun.rotation.clone() };
 
@@ -270,8 +270,13 @@ function lc3Resize(){
 }
 
 /* ---------------- seating ---------------- */
-function lc3Seat(players){
+function lc3Seat(players, n){
+  n = n || Math.max(4, players.length);
+  LC_SEAT_A = Array.from({ length: n }, (_, i) => -i * Math.PI * 2 / n);
+  LC3.n = n;
   LC3.seats.forEach(p => p && LC3.scene.remove(p.root)); LC3.seats = [null];
+  LC3.glasses.forEach(g => LC3.table.remove(g));
+  LC3.glasses = LC_SEAT_A.map(a => lcGlass(Math.sin(a) * .72 + Math.cos(a) * .2, Math.cos(a) * .72 - Math.sin(a) * .2, LC3.table, Math.random() < .8));
   players.forEach(pl => { if (pl.seat === 0) return;
     const P = lcPerson(pl.look); const a = LC_SEAT_A[pl.seat];
     P.root.position.set(Math.sin(a) * LC_SEAT_R, 0, Math.cos(a) * LC_SEAT_R); P.root.lookAt(0, 0, 0);
@@ -284,7 +289,7 @@ const lcHeadPos = seat => { const a = LC_SEAT_A[seat]; return new LC3.T.Vector3(
 // camera: 'table' (your view), {seat} (turn towards someone), {close: seat} (hard cut close-up), 'self' (you, accused)
 function lc3Cam(c){
   const T = LC3.T; LC3.camMode = c;
-  if (c === 'table' || !c){ if (innerWidth < innerHeight){ LC3.camTP.set(0, 2.35, 3.55); LC3.camTL.set(0, .72, .05); } else { LC3.camTP.set(0, 1.32, 1.85); LC3.camTL.set(0, .92, -.3); } return; }
+  if (c === 'table' || !c){ const big = (LC3.n || 4) > 4; if (innerWidth < innerHeight){ LC3.camTP.set(0, big ? 2.6 : 2.35, big ? 3.75 : 3.55); LC3.camTL.set(0, .72, .05); } else if (big){ LC3.camTP.set(0, 1.55, 2.3); LC3.camTL.set(0, .86, -.25); } else { LC3.camTP.set(0, 1.32, 1.85); LC3.camTL.set(0, .92, -.3); } return; }
   if (c === 'keep'){ LC3.camTP.set(.35, 1.4, 1.6); LC3.camTL.set(.9, 1.35, -3.4); return; }
   if (c === 'self'){ LC3.camTP.set(0, 1.22, 1.62); LC3.camTL.set(0, .84, .2); return; }
   if (c.close !== undefined){

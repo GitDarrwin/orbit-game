@@ -1,0 +1,621 @@
+# Last Call categories. "Q <prompt>" starts a category; items follow, comma separated,
+# with alternate names joined by "/". tools/build_lc_cats.py turns this into data/lc_cats.json
+# and rates each item by how commonly it's known (wordfreq), most common = House Wine.
+
+Q Name a country in Africa
+algeria, angola, benin, botswana, burkina faso, burundi, cameroon, cape verde/cabo verde, central african republic/car, chad, comoros,
+democratic republic of the congo/drc/dr congo/congo kinshasa, republic of the congo/congo/congo brazzaville, djibouti, egypt, equatorial guinea,
+eritrea, eswatini/swaziland, ethiopia, gabon, gambia/the gambia, ghana, guinea, guinea-bissau, ivory coast/cote d'ivoire, kenya, lesotho,
+liberia, libya, madagascar, malawi, mali, mauritania, mauritius, morocco, mozambique, namibia, niger, nigeria, rwanda, sao tome and principe,
+senegal, seychelles, sierra leone, somalia, south africa, south sudan, sudan, tanzania, togo, tunisia, uganda, zambia, zimbabwe
+
+Q Name a country in Europe
+albania, andorra, austria, belarus, belgium, bosnia and herzegovina/bosnia, bulgaria, croatia, cyprus, czech republic/czechia, denmark, estonia,
+finland, france, germany, greece, hungary, iceland, ireland, italy, kosovo, latvia, liechtenstein, lithuania, luxembourg, malta, moldova, monaco,
+montenegro, netherlands/holland, north macedonia/macedonia, norway, poland, portugal, romania, russia, san marino, serbia, slovakia, slovenia,
+spain, sweden, switzerland, ukraine, united kingdom/uk/britain/great britain, vatican city/vatican/holy see, england, scotland, wales,
+northern ireland, turkey/turkiye, georgia, armenia, azerbaijan, kazakhstan
+
+Q Name a country in Asia
+afghanistan, armenia, azerbaijan, bahrain, bangladesh, bhutan, brunei, cambodia, china, cyprus, georgia, india, indonesia, iran, iraq, israel,
+japan, jordan, kazakhstan, kuwait, kyrgyzstan, laos, lebanon, malaysia, maldives, mongolia, myanmar/burma, nepal, north korea, oman, pakistan,
+palestine, philippines, qatar, russia, saudi arabia, singapore, south korea/korea, sri lanka, syria, taiwan, tajikistan, thailand,
+timor-leste/east timor, turkey/turkiye, turkmenistan, united arab emirates/uae, uzbekistan, vietnam, yemen
+
+Q Name a country in North or South America
+antigua and barbuda, argentina, bahamas/the bahamas, barbados, belize, bolivia, brazil, canada, chile, colombia, costa rica, cuba, dominica,
+dominican republic, ecuador, el salvador, grenada, guatemala, guyana, haiti, honduras, jamaica, mexico, nicaragua, panama, paraguay, peru,
+saint kitts and nevis/st kitts and nevis, saint lucia/st lucia, saint vincent and the grenadines/st vincent, suriname, trinidad and tobago/trinidad,
+united states/usa/us/america/united states of america, uruguay, venezuela
+
+Q Name a US state
+alabama, alaska, arizona, arkansas, california, colorado, connecticut, delaware, florida, georgia, hawaii, idaho, illinois, indiana, iowa,
+kansas, kentucky, louisiana, maine, maryland, massachusetts, michigan, minnesota, mississippi, missouri, montana, nebraska, nevada,
+new hampshire, new jersey, new mexico, new york, north carolina, north dakota, ohio, oklahoma, oregon, pennsylvania, rhode island,
+south carolina, south dakota, tennessee, texas, utah, vermont, virginia, washington, west virginia, wisconsin, wyoming
+
+Q Name a capital city
+london, paris, berlin, madrid, rome, tokyo, beijing, moscow, washington/washington dc, ottawa, canberra, wellington, new delhi/delhi,
+islamabad, dhaka, sri jayawardenepura kotte/kotte, kathmandu, thimphu, bangkok, hanoi, vientiane, phnom penh, kuala lumpur, singapore,
+jakarta, manila, seoul, pyongyang, ulaanbaatar/ulan bator, taipei, kabul, tehran, baghdad, damascus, beirut, amman, jerusalem, riyadh, doha,
+abu dhabi, muscat, sanaa, kuwait city, manama, ankara, athens, lisbon, dublin, brussels, amsterdam, luxembourg, bern, vienna, prague,
+bratislava, budapest, warsaw, vilnius, riga, tallinn, helsinki, stockholm, oslo, copenhagen, reykjavik, kyiv/kiev, minsk, chisinau,
+bucharest, sofia, belgrade, zagreb, ljubljana, sarajevo, podgorica, skopje, tirana, valletta, nicosia, tbilisi, yerevan, baku, astana,
+tashkent, bishkek, dushanbe, ashgabat, cairo, tripoli, tunis, algiers, rabat, khartoum, addis ababa, nairobi, kampala, kigali, dodoma,
+lusaka, harare, pretoria, gaborone, windhoek, maputo, antananarivo, luanda, kinshasa, brazzaville, yaounde, abuja, accra, dakar, bamako,
+niamey, ouagadougou, monrovia, freetown, conakry, lome, porto-novo, mogadishu, asmara, juba, libreville, malabo, bangui, n'djamena,
+lilongwe, maseru, mbabane, port louis, praia, banjul, bissau, nouakchott, mexico city, havana, kingston, port-au-prince, santo domingo,
+guatemala city, san salvador, tegucigalpa, managua, san jose, panama city, bogota, caracas, quito, lima, la paz, sucre, santiago,
+buenos aires, montevideo, asuncion, brasilia, georgetown, paramaribo, nassau, bridgetown, port of spain, male, naypyidaw, dili,
+bandar seri begawan, suva, port moresby, honiara, apia, edinburgh, cardiff, belfast, monaco, vaduz, andorra la vella, san marino
+
+Q Name a dog breed
+labrador retriever/labrador/lab, golden retriever, german shepherd/alsatian, bulldog/english bulldog, french bulldog/frenchie, poodle, beagle,
+rottweiler, dachshund/sausage dog, yorkshire terrier/yorkie, boxer, siberian husky/husky, chihuahua, pug, shih tzu, great dane,
+doberman/dobermann/doberman pinscher, border collie, cocker spaniel, pomeranian, corgi/pembroke welsh corgi/welsh corgi, maltese, shiba inu,
+akita/akita inu, dalmatian, saint bernard/st bernard, bernese mountain dog, newfoundland/newfie, greyhound, whippet, basset hound,
+bloodhound, bichon frise, cavalier king charles spaniel, australian shepherd/aussie, pit bull/american pit bull terrier/pitbull,
+staffordshire bull terrier/staffie, jack russell terrier/jack russell, schnauzer/miniature schnauzer, samoyed, alaskan malamute/malamute,
+chow chow, shar pei, weimaraner, vizsla, rhodesian ridgeback, afghan hound, borzoi, basenji, bull terrier, scottish terrier/scottie,
+west highland white terrier/westie, airedale terrier/airedale, irish setter, english setter, irish wolfhound, mastiff, bullmastiff,
+cane corso, great pyrenees, leonberger, papillon, pekingese, lhasa apso, havanese, cockapoo, labradoodle, goldendoodle,
+springer spaniel/english springer spaniel, german shorthaired pointer/pointer, rough collie/collie, shetland sheepdog/sheltie,
+old english sheepdog, belgian malinois/malinois, komondor, puli, xoloitzcuintli/xolo, saluki, pharaoh hound, lagotto romagnolo, keeshond,
+schipperke, dogue de bordeaux, tibetan mastiff, kerry blue terrier, bedlington terrier, norfolk terrier, cairn terrier, boston terrier,
+italian greyhound, miniature pinscher, brussels griffon, chinese crested, coton de tulear, portuguese water dog, rajapalayam, indian pariah,
+mudhol hound, kombai, bergamasco, catahoula, plott hound, coonhound, redbone coonhound, treeing walker coonhound, otterhound, sloughi
+
+Q Name a cat breed
+persian, siamese, maine coon, ragdoll, bengal, sphynx, british shorthair, scottish fold, abyssinian, russian blue, birman, burmese,
+norwegian forest cat, siberian, devon rex, cornish rex, exotic shorthair, oriental shorthair, american shorthair, tonkinese, savannah,
+himalayan, turkish angora, turkish van, manx, bombay, egyptian mau, ocicat, chartreux, somali, balinese, havana brown, japanese bobtail,
+korat, laperm, munchkin, selkirk rex, singapura, snowshoe, toyger, nebelung, pixie-bob, american curl, lykoi, peterbald, burmilla,
+khao manee, ragamuffin, sokoke, chausie, cymric, american bobtail, kurilian bobtail, donskoy, minuet, highlander, serengeti, australian mist,
+european shorthair, arabian mau, aegean, colorpoint shorthair, german rex, ukrainian levkoy, cheetoh
+
+Q Name a dinosaur
+tyrannosaurus/t rex/tyrannosaurus rex/trex, triceratops, velociraptor/raptor, stegosaurus, brachiosaurus, diplodocus, ankylosaurus,
+spinosaurus, allosaurus, iguanodon, parasaurolophus, pachycephalosaurus, apatosaurus, brontosaurus, archaeopteryx, carnotaurus,
+dilophosaurus, gallimimus, giganotosaurus, compsognathus, deinonychus, oviraptor, protoceratops, therizinosaurus, utahraptor, baryonyx,
+microraptor, argentinosaurus, mamenchisaurus, edmontosaurus, maiasaura, corythosaurus, styracosaurus, kentrosaurus, coelophysis,
+herrerasaurus, eoraptor, plateosaurus, ceratosaurus, megalosaurus, hadrosaurus, albertosaurus, gorgosaurus, daspletosaurus, tarbosaurus,
+troodon, struthiomimus, ornithomimus, psittacosaurus, euoplocephalus, nodosaurus, amargasaurus, sauroposeidon, suchomimus, irritator,
+acrocanthosaurus, carcharodontosaurus, majungasaurus, yutyrannus, dreadnoughtus, patagotitan, lambeosaurus, chasmosaurus, centrosaurus,
+einiosaurus, pachyrhinosaurus, minmi, leaellynasaura, muttaburrasaurus, australovenator, tsintaosaurus, sinosauropteryx, mapusaurus,
+kosmoceratops, nasutoceratops, dracorex, stygimoloch, sinraptor, guanlong, dimetrodon?
+
+Q Name a bird
+eagle, hawk, falcon, owl, parrot, pigeon, dove, sparrow, crow, raven, robin, blue jay, cardinal, flamingo, penguin, ostrich, emu, kiwi,
+peacock/peafowl, swan, duck, goose, chicken, turkey, seagull/gull, pelican, stork, heron, crane, hummingbird, woodpecker, kingfisher,
+toucan, macaw, cockatoo, budgie/budgerigar/parakeet, canary, finch, starling, magpie, albatross, puffin, vulture, condor, kookaburra,
+lyrebird, cassowary, roadrunner, swallow, swift, wren, nightingale, lark, thrush, blackbird, bluebird, oriole, warbler, quail, pheasant,
+partridge, grouse, ptarmigan, sandpiper, plover, cormorant, gannet, booby, frigatebird, osprey, kestrel, buzzard, harrier, kite, egret,
+ibis, spoonbill, hornbill, hoopoe, bee-eater, cuckoo, nuthatch, chickadee, titmouse, great tit/blue tit, jay, jackdaw, rook, mockingbird,
+tanager, grosbeak, junco, waxwing, shrike, dipper, loon, grebe, coot, moorhen, kakapo, kea, takahe, bowerbird, quetzal, secretary bird,
+shoebill, hoatzin, oxpecker, sunbird, weaverbird/weaver, motmot, potoo, nightjar, frogmouth, cockatiel, lovebird, mynah/myna, bulbul,
+koel, drongo, barbet, robin redbreast, guineafowl, turaco, trogon, jacana, avocet, curlew, godwit, lapwing, oystercatcher, skua, tern,
+petrel, shearwater, kittiwake, rhea, tinamou, dodo
+
+Q Name a bone in the human body
+skull/cranium, femur/thigh bone, tibia/shinbone, fibula, humerus, radius, ulna, patella/kneecap, clavicle/collarbone, scapula/shoulder blade,
+sternum/breastbone, rib, vertebra/vertebrae, pelvis/hip bone, mandible/jawbone/jaw, maxilla, sacrum, coccyx/tailbone, carpal, metacarpal,
+phalanx/phalanges, tarsal, metatarsal, calcaneus/heel bone, talus/ankle bone, hyoid, stapes/stirrup, incus/anvil, malleus/hammer,
+frontal bone, parietal bone, occipital bone, temporal bone, sphenoid, ethmoid, zygomatic bone/cheekbone, nasal bone, lacrimal bone,
+palatine bone, vomer, atlas, axis, ilium, ischium, pubis, scaphoid, lunate, triquetrum, pisiform, trapezium, trapezoid, capitate, hamate,
+navicular, cuboid, cuneiform, inferior nasal concha, sesamoid
+
+Q Name a chemical element
+hydrogen, helium, lithium, beryllium, boron, carbon, nitrogen, oxygen, fluorine, neon, sodium, magnesium, aluminium/aluminum, silicon,
+phosphorus, sulfur/sulphur, chlorine, argon, potassium, calcium, scandium, titanium, vanadium, chromium, manganese, iron, cobalt, nickel,
+copper, zinc, gallium, germanium, arsenic, selenium, bromine, krypton, rubidium, strontium, yttrium, zirconium, niobium, molybdenum,
+technetium, ruthenium, rhodium, palladium, silver, cadmium, indium, tin, antimony, tellurium, iodine, xenon, caesium/cesium, barium,
+lanthanum, cerium, praseodymium, neodymium, promethium, samarium, europium, gadolinium, terbium, dysprosium, holmium, erbium, thulium,
+ytterbium, lutetium, hafnium, tantalum, tungsten, rhenium, osmium, iridium, platinum, gold, mercury, thallium, lead, bismuth, polonium,
+astatine, radon, francium, radium, actinium, thorium, protactinium, uranium, neptunium, plutonium, americium, curium, berkelium,
+californium, einsteinium, fermium, mendelevium, nobelium, lawrencium, rutherfordium, dubnium, seaborgium, bohrium, hassium, meitnerium,
+darmstadtium, roentgenium, copernicium, nihonium, flerovium, moscovium, livermorium, tennessine, oganesson
+
+Q Name a planet or moon in our solar system
+mercury, venus, earth, mars, jupiter, saturn, uranus, neptune, pluto, ceres, eris, haumea, makemake, the moon/moon/luna, phobos, deimos,
+io, europa, ganymede, callisto, amalthea, himalia, thebe, metis, adrastea, titan, enceladus, mimas, tethys, dione, rhea, iapetus,
+hyperion, phoebe, pan, atlas, prometheus, pandora, janus, epimetheus, miranda, ariel, umbriel, titania, oberon, puck, cordelia, ophelia,
+bianca, juliet, desdemona, portia, rosalind, belinda, caliban, sycorax, triton, nereid, proteus, larissa, galatea, despina, thalassa,
+naiad, charon, nix, hydra, kerberos, styx, dysnomia, hippocamp, setebos, prospero, elara, carme, ananke, pasiphae, sinope, leda
+
+Q Name a constellation
+orion, ursa major/great bear, ursa minor/little bear, cassiopeia, scorpius/scorpio, leo, taurus, gemini, cancer, virgo, libra, sagittarius,
+capricornus/capricorn, aquarius, pisces, aries, andromeda, perseus, pegasus, cygnus, lyra, aquila, draco, hercules, cepheus, centaurus,
+crux/southern cross, canis major, canis minor, bootes, corona borealis, corona australis, carina, vela, puppis, hydra, lupus, ophiuchus,
+serpens, auriga, eridanus, cetus, columba, delphinus, lepus, monoceros, phoenix, pavo, grus, tucana, dorado, volans, musca, apus,
+chamaeleon, octans, indus, telescopium, microscopium, sculptor, fornax, caelum, horologium, reticulum, pictor, mensa, norma, circinus,
+triangulum, triangulum australe, ara, sagitta, vulpecula, lacerta, lynx, leo minor, camelopardalis, coma berenices, canes venatici,
+sextans, crater, corvus, antlia, pyxis, equuleus, scutum, hydrus, piscis austrinus
+
+Q Name a Greek god or goddess
+zeus, hera, poseidon, hades, athena, apollo, artemis, ares, aphrodite, hephaestus, hermes, dionysus, demeter, hestia, persephone, eros,
+nike, hecate, pan, gaia, uranus, cronus/kronos, rhea, helios, selene, eos, nyx, erebus, chaos, tartarus, thanatos, hypnos, morpheus,
+nemesis, tyche, iris, hebe, eris, asclepius, hygieia, aeolus, boreas, zephyrus, notus, eurus, triton, amphitrite, nereus, proteus,
+oceanus, tethys, themis, mnemosyne, hyperion, theia, coeus, phoebe, crius, iapetus, atlas, prometheus, epimetheus, leto, metis, dione,
+harmonia, phobos, deimos, priapus, hymenaeus, plutus, psyche, calliope, clio, erato, euterpe, melpomene, polyhymnia, terpsichore, thalia,
+urania, enyo, pheme, momus, nike, persephone, aether, hemera, pontus, ourea, eileithyia, palaemon, glaucus, aristaeus, hesperus, astraeus
+
+Q Name a Norse god
+odin, thor, loki, freya/freyja, frigg, baldur/balder/baldr, tyr, heimdall, freyr/frey, njord, idun/idunn, bragi, hel, skadi, vidar, vali,
+forseti, ullr, hodr/hod/hoder, sif, nanna, mimir, kvasir, aegir, ran, hermod, sigyn, jord, magni, modi, thrud, gefjon, eir, saga, sol,
+mani, nott, dagr, lofn, sjofn, var, syn, hlin, snotra, fulla, gna, ymir, surtr
+
+Q Name an Egyptian god
+ra, osiris, isis, horus, anubis, set/seth, thoth, bastet, hathor, sekhmet, ptah, amun/amon, aten, sobek, khnum, nut, geb, shu, tefnut,
+nephthys, maat, bes, taweret, khonsu, mut, atum, apep/apophis, ammit, serqet/selket, neith, wadjet, nekhbet, hapi, min, montu, khepri,
+heka, seshat, meretseger, anuket, satet, renenutet, imhotep, wepwawet, nefertum, sopdet, babi, aker, heh, nun, amunet, amun-ra
+
+Q Name a Pokemon
+pikachu, charizard, bulbasaur, squirtle, charmander, eevee, mewtwo, mew, jigglypuff, snorlax, gengar, psyduck, meowth, lucario, greninja,
+gyarados, dragonite, magikarp, ditto, vaporeon, jolteon, flareon, espeon, umbreon, leafeon, glaceon, sylveon, togepi, machamp, alakazam,
+onix, geodude, golem, arcanine, growlithe, vulpix, ninetales, lapras, articuno, zapdos, moltres, lugia, ho-oh, celebi, raichu, pidgey,
+pidgeot, rattata, caterpie, butterfree, weedle, beedrill, ekans, arbok, sandshrew, nidoking, nidoqueen, clefairy, zubat, oddish, paras,
+diglett, mankey, poliwag, abra, kadabra, tentacool, ponyta, rapidash, slowpoke, slowbro, magnemite, farfetch'd, doduo, seel, grimer, muk,
+shellder, cloyster, gastly, haunter, drowzee, hypno, krabby, voltorb, electrode, exeggcute, cubone, marowak, hitmonlee, hitmonchan,
+lickitung, koffing, weezing, rhydon, chansey, tangela, kangaskhan, horsea, goldeen, staryu, starmie, mr mime, scyther, jynx, electabuzz,
+magmar, pinsir, tauros, porygon, omanyte, kabuto, aerodactyl, dratini, dragonair, chikorita, cyndaquil, totodile, typhlosion, feraligatr,
+meganium, pichu, marill, sudowoodo, wobbuffet, scizor, heracross, tyranitar, larvitar, suicune, entei, raikou, treecko, torchic, mudkip,
+blaziken, sceptile, swampert, gardevoir, ralts, absol, rayquaza, kyogre, groudon, latias, latios, jirachi, deoxys, metagross, salamence,
+milotic, piplup, turtwig, chimchar, infernape, garchomp, riolu, darkrai, dialga, palkia, giratina, arceus, snivy, tepig, oshawott,
+zoroark, zorua, froakie, fennekin, chespin, rowlet, litten, popplio, incineroar, decidueye, mimikyu, grookey, scorbunny, sobble,
+cinderace, wooloo, sprigatito, fuecoco, quaxly, pawmi, wingull, spheal, bidoof, shinx, luxray, tinkaton, corviknight, toxtricity,
+dragapult, zacian, zamazenta, eternatus, koraidon, miraidon, blastoise, venusaur, ivysaur, wartortle, charmeleon, lopunny, buneary,
+pachirisu, emolga, dedenne, togekiss, gallade, hydreigon, volcarona, haxorus, gible, axew, solgaleo, lunala, necrozma
+
+Q Name a Marvel character
+spider-man/spiderman, iron man, captain america, thor, hulk, black widow, hawkeye, black panther, doctor strange, scarlet witch/wanda,
+vision, ant-man/antman, wasp, captain marvel, falcon, winter soldier/bucky, loki, thanos, groot, rocket/rocket raccoon, star-lord/starlord,
+gamora, drax, nebula, mantis, wolverine, deadpool, cyclops, storm, jean grey, professor x/charles xavier, magneto, mystique, rogue, gambit,
+beast, iceman, nightcrawler, colossus, jubilee, psylocke, cable, domino, juggernaut, sabretooth, venom, carnage, green goblin,
+doctor octopus/doc ock, sandman, vulture, mysterio, kraven, electro, lizard, rhino, kingpin, daredevil, elektra, punisher, jessica jones,
+luke cage, iron fist, moon knight, ghost rider, blade, silver surfer, galactus, doctor doom, mister fantastic, invisible woman,
+human torch, the thing, namor, ultron, red skull, hela, ms marvel/kamala khan, she-hulk, shang-chi, nick fury, agatha harkness/agatha,
+kang, quicksilver, war machine, spider-gwen/ghost-spider/gwen stacy, miles morales, silk, black cat, squirrel girl, howard the duck, nova,
+adam warlock, yondu, ronan, ego, taskmaster, bullseye, mephisto, dormammu, wong, okoye, shuri, valkyrie, sentry, gorr, apocalypse,
+mister sinister, emma frost, x-23/laura kinney, morbius, absorbing man, hobgoblin, scorpion, shocker, killmonger, ikaris, sersi, thena
+
+Q Name a DC character
+batman, superman, wonder woman, the flash/flash, aquaman, green lantern, cyborg, joker, harley quinn, catwoman, robin, nightwing, batgirl,
+alfred, commissioner gordon/jim gordon, two-face, penguin, riddler, scarecrow, poison ivy, mr freeze, bane, ra's al ghul, lex luthor,
+lois lane, supergirl, darkseid, brainiac, general zod/zod, doomsday, martian manhunter, green arrow, black canary, hawkman, hawkgirl, shazam,
+black adam, deathstroke, constantine, zatanna, raven, starfire, beast boy, red hood, damian wayne, killer croc, mad hatter, hush, deadshot,
+captain boomerang, sinestro, reverse-flash, gorilla grodd, cheetah, steppenwolf, blue beetle, booster gold, plastic man, swamp thing, lobo,
+jonah hex, peacemaker, amanda waller, bizarro, krypto, static, firestorm, the atom/atom, kid flash, huntress, oracle, the spectre/spectre,
+etrigan, metallo, parasite, mongul, black manta, ocean master, mera, vixen, doctor fate, clayface, firefly, zsasz, man-bat, talia al ghul,
+bat-mite, ambush bug, harley, solomon grundy, toyman, captain cold, heat wave, mirror master, trickster, weather wizard, king shark
+
+Q Name a Harry Potter character
+harry potter/harry, hermione granger/hermione, ron weasley/ron, dumbledore/albus dumbledore, voldemort/tom riddle, snape/severus snape,
+hagrid, draco malfoy/draco, sirius black/sirius, remus lupin/lupin, mcgonagall, dobby, neville longbottom/neville, luna lovegood/luna,
+ginny weasley/ginny, fred weasley/fred, george weasley/george, percy weasley/percy, bill weasley, charlie weasley, molly weasley,
+arthur weasley, bellatrix lestrange/bellatrix, lucius malfoy, narcissa malfoy, cedric diggory/cedric, cho chang, peter pettigrew/wormtail,
+dolores umbridge/umbridge, gilderoy lockhart/lockhart, mad-eye moody/moody, tonks/nymphadora tonks, kingsley shacklebolt/kingsley,
+fleur delacour/fleur, viktor krum/krum, hedwig, crookshanks, scabbers, fawkes, buckbeak, aragog, fluffy, nagini, kreacher, winky,
+filch/argus filch, mrs norris, peeves, nearly headless nick, moaning myrtle, slughorn, quirrell, trelawney, flitwick, sprout, madam hooch,
+madam pomfrey, ollivander, griphook, grindelwald, dudley dursley/dudley, vernon dursley, petunia dursley, lily potter, james potter,
+seamus finnigan, dean thomas, lavender brown, parvati patil, padma patil, oliver wood, crabbe, goyle, pansy parkinson, fenrir greyback,
+barty crouch, cornelius fudge, rufus scrimgeour, aberforth dumbledore, xenophilius lovegood, teddy lupin, scorpius malfoy,
+albus severus potter, newt scamander, grawp, firenze, bathilda bagshot, rita skeeter, the fat lady, bloody baron, grey lady, fat friar,
+mundungus fletcher, gellert grindelwald, ariana dumbledore, rose weasley, hugo weasley, colin creevey, katie bell, angelina johnson
+
+Q Name a Star Wars character
+luke skywalker/luke, darth vader/vader/anakin skywalker/anakin, leia/princess leia, han solo/han, chewbacca/chewie, yoda, obi-wan kenobi/obi-wan,
+r2-d2/r2d2, c-3po/c3po, palpatine/emperor palpatine/darth sidious, boba fett, jango fett, lando calrissian/lando, jabba the hutt/jabba,
+darth maul, count dooku, qui-gon jinn, padme amidala/padme, mace windu, jar jar binks, general grievous, kylo ren/ben solo, rey, finn,
+poe dameron, bb-8, snoke, general hux/hux, captain phasma, rose tico, ahsoka tano/ahsoka, grogu/baby yoda, din djarin/the mandalorian/mando,
+cassian andor/andor, jyn erso, k-2so, chirrut imwe, saw gerrera, grand moff tarkin/tarkin, wedge antilles, admiral ackbar, greedo, wicket,
+bossk, ig-88, dengar, mon mothma, bail organa, asajj ventress, cad bane, thrawn, ezra bridger, kanan jarrus, hera syndulla, sabine wren,
+zeb, chopper, bo-katan, moff gideon, cara dune, fennec shand, kuiil, ig-11, shmi skywalker, watto, sebulba, nute gunray, plo koon,
+kit fisto, ki-adi-mundi, aayla secura, shaak ti, captain rex, commander cody, savage opress, maz kanata, bodhi rook, orson krennic, qi'ra,
+enfys nest, dryden vos, tobias beckett, nien nunb, biggs darklighter, salacious crumb, max rebo, bib fortuna, rancor, wampa, ewok, jawa,
+tusken raider, lor san tekka, l3-37, quinlan vos, barriss offee, dexter jettster, zam wesell, cal kestis, merrin, second sister, reva
+
+Q Name a Disney or Pixar animated movie
+snow white, pinocchio, fantasia, dumbo, bambi, cinderella, alice in wonderland, peter pan, lady and the tramp, sleeping beauty,
+101 dalmatians/one hundred and one dalmatians, the sword in the stone, the jungle book, the aristocats, robin hood, the rescuers,
+the fox and the hound, the black cauldron, the great mouse detective, oliver and company, the little mermaid, beauty and the beast, aladdin,
+the lion king, pocahontas, the hunchback of notre dame, hercules, mulan, tarzan, fantasia 2000, dinosaur, the emperor's new groove,
+atlantis, lilo and stitch, treasure planet, brother bear, home on the range, chicken little, meet the robinsons, bolt,
+the princess and the frog, tangled, winnie the pooh, wreck-it ralph, frozen, big hero 6, zootopia/zootropolis, moana,
+ralph breaks the internet, frozen 2/frozen ii, raya and the last dragon, encanto, strange world, wish, toy story, a bug's life,
+toy story 2, monsters inc, finding nemo, the incredibles/incredibles, cars, ratatouille, wall-e/walle, up, toy story 3, cars 2, brave,
+monsters university, inside out, the good dinosaur, finding dory, cars 3, coco, incredibles 2, toy story 4, onward, soul, luca,
+turning red, lightyear, elemental, inside out 2, moana 2, elio, zootopia 2
+
+Q Name a Shakespeare play
+hamlet, macbeth, romeo and juliet, othello, king lear, a midsummer night's dream, the tempest, julius caesar, much ado about nothing,
+twelfth night, the merchant of venice, as you like it, the taming of the shrew, richard iii/richard the third, henry v/henry the fifth,
+antony and cleopatra, the comedy of errors, the winter's tale, coriolanus, titus andronicus, measure for measure,
+all's well that ends well, love's labour's lost, the two gentlemen of verona, the merry wives of windsor, troilus and cressida,
+timon of athens, pericles, cymbeline, henry iv/henry the fourth, henry vi/henry the sixth, henry viii/henry the eighth,
+richard ii/richard the second, king john, the two noble kinsmen, edward iii
+
+Q Name a musical instrument
+piano, guitar, violin, drums, flute, trumpet, saxophone/sax, cello, clarinet, harp, ukulele, bass guitar/bass, double bass, viola, trombone,
+tuba, french horn/horn, oboe, bassoon, piccolo, harmonica, accordion, banjo, mandolin, xylophone, marimba, vibraphone, glockenspiel,
+tambourine, triangle, cymbal, gong, bongo, conga, djembe, tabla, sitar, veena, tanpura, sarod, shehnai, erhu, guzheng, pipa, koto,
+shamisen, shakuhachi, bagpipes, didgeridoo, kazoo, ocarina, recorder, synthesizer/synth, keyboard, organ, harpsichord, celesta, theremin,
+lute, lyre, zither, dulcimer, hurdy-gurdy, balalaika, bouzouki, oud, kalimba, steelpan/steel drum, cajon, timpani, castanets, maracas,
+cowbell, washboard, melodica, euphonium, sousaphone, cornet, flugelhorn, bugle, mbira, kora, charango, cuatro, bandoneon, concertina,
+pan flute/panpipes, tin whistle, fiddle, mridangam, dhol, harmonium, santoor, rubab, ektara, nadaswaram, ghatam, thavil, kanjira,
+bodhran, glass harmonica, hang drum/handpan, tabor, sackbut, crumhorn, shawm, serpent, ophicleide, contrabassoon, cor anglais/english horn
+
+Q Name a cheese
+cheddar, mozzarella, brie, camembert, parmesan/parmigiano reggiano/parmigiano, gouda, feta, swiss cheese, emmental/emmentaler, gruyere,
+blue cheese, stilton, gorgonzola, roquefort, ricotta, mascarpone, cream cheese, cottage cheese, halloumi, paneer, manchego, pecorino,
+provolone, monterey jack, colby, pepper jack, edam, havarti, jarlsberg, burrata, asiago, fontina, taleggio, raclette, reblochon, comte,
+munster, limburger, brunost/gjetost, wensleydale, red leicester, double gloucester, caerphilly, lancashire, cheshire, port salut, boursin,
+epoisses, pont-l'eveque, chevre/goat cheese, queso fresco, cotija, oaxaca, labneh, quark, scamorza, stracchino, robiola, grana padano,
+bocconcini, leerdammer, maasdam, tilsit, appenzeller, tete de moine, morbier, saint-nectaire, cantal, mimolette, banon, valencay, crottin,
+saint agur, cambozola, danish blue, kashkaval, sulguni, bryndza, oscypek, mizithra, kefalotyri, graviera, manouri, idiazabal, mahon,
+tetilla, cabrales, torta del casar, queso blanco, american cheese, string cheese, cheese curds, stracciatella, provola, caciocavallo,
+pule, casu marzu, vacherin, langres, chaource, neufchatel, brillat-savarin, livarot, ossau-iraty, beaufort, abondance, tomme
+
+Q Name a type of pasta
+spaghetti, penne, fusilli, macaroni, lasagna/lasagne, ravioli, tortellini, linguine, fettuccine, rigatoni, farfalle/bow tie, orzo, gnocchi,
+tagliatelle, pappardelle, cannelloni, conchiglie/shells, orecchiette, ziti, bucatini, vermicelli, capellini/angel hair, rotini, cavatappi,
+ditalini, gemelli, radiatori, campanelle, paccheri, trofie, strozzapreti, casarecce, mafalde/mafaldine, tortelloni, agnolotti, cappelletti,
+anelli, stelline, acini di pepe, fregola, cavatelli, malloreddus, pici, bigoli, garganelli, maltagliati, lumache, tortiglioni,
+mezze maniche, calamarata, manicotti, spaghettini, fedelini, rotelle/wagon wheels, alfabeto, corzetti, lagane, scialatielli, busiate,
+mostaccioli, tagliolini, tajarin, culurgiones, sedanini, mezzi rigatoni, pastina, quadretti, tubetti, conchiglioni, lumaconi, fiori
+
+Q Name a fruit
+apple, banana, orange, mango, strawberry, grape, pineapple, watermelon, cherry, peach, pear, plum, kiwi/kiwifruit, lemon, lime, coconut,
+papaya, blueberry, raspberry, blackberry, pomegranate, apricot, fig, date, grapefruit, cantaloupe, honeydew, melon, avocado, tomato, guava,
+lychee, passion fruit, dragon fruit/pitaya, durian, jackfruit, rambutan, mangosteen, persimmon, quince, nectarine, tangerine, clementine,
+mandarin, kumquat, cranberry, gooseberry, elderberry, mulberry, blackcurrant/currant, redcurrant, starfruit/carambola, soursop/guanabana,
+custard apple/cherimoya, sapodilla/chikoo, longan, salak/snake fruit, loquat, feijoa, tamarind, plantain, breadfruit, acai, yuzu, pomelo,
+ugli fruit, jabuticaba, cloudberry, lingonberry, boysenberry, huckleberry, wood apple, bael, jamun, ackee, noni, miracle fruit,
+kiwano/horned melon, olive, goji berry/wolfberry, medlar, physalis/cape gooseberry, marula, cupuacu, langsat, santol, rose apple,
+wax apple, sugar apple, ice apple, star apple, mamey, lucuma, pawpaw, damson, greengage, sloe, rowanberry, salmonberry, ambarella
+
+Q Name a vegetable
+carrot, potato, broccoli, onion, lettuce, spinach, cabbage, cauliflower, cucumber, bell pepper/pepper/capsicum, corn/sweetcorn, peas,
+green beans, celery, garlic, mushroom, zucchini/courgette, eggplant/aubergine/brinjal, pumpkin, sweet potato, kale, asparagus,
+beetroot/beet, radish, turnip, parsnip, leek, artichoke, brussels sprouts, okra/ladies finger, squash, butternut squash, chili/chilli, yam,
+cassava/manioc, taro, bok choy/pak choi, arugula/rocket, watercress, chard/swiss chard, collard greens, endive, chicory, fennel, kohlrabi,
+rutabaga/swede, celeriac, jicama, daikon, lotus root, bamboo shoots, bitter gourd/bitter melon/karela, bottle gourd/lauki,
+drumstick/moringa, snake gourd, ash gourd, shallot, spring onion/scallion/green onion, chives, edamame, bean sprouts, water chestnut,
+salsify, jerusalem artichoke/sunchoke, romanesco, mustard greens, purslane, nettle, samphire, tomatillo, chayote, broad beans/fava beans,
+runner beans, snow peas, sugar snap peas, radicchio, frisee, mizuna, tatsoi, horseradish, wasabi, burdock, ridge gourd, ivy gourd,
+pointed gourd, cluster beans, yardlong beans, colocasia, gotukola, kangkong/water spinach, malabar spinach, fiddlehead, ramps, okra
+
+Q Name a herb or spice
+black pepper/pepper, cinnamon, turmeric, cumin, paprika, ginger, oregano, basil, thyme, rosemary, parsley, coriander/cilantro, mint, sage,
+dill, bay leaf, nutmeg, cloves, cardamom, chili powder, cayenne, saffron, vanilla, star anise, anise, fennel seeds, mustard seeds,
+fenugreek/methi, curry leaves, garam masala, allspice, mace, tarragon, chives, marjoram, lemongrass, galangal, kaffir lime leaves/makrut lime,
+sumac, za'atar, caraway, celery seed, asafoetida/hing, nigella/kalonji, ajwain/carom, sesame, poppy seeds, juniper berries,
+sichuan pepper/szechuan pepper, white pepper, pink peppercorn, long pepper, grains of paradise, mahlab, amchur, annatto/achiote, epazote,
+lovage, chervil, sorrel, borage, savory, hyssop, angelica, licorice root, smoked paprika, chipotle, ancho, five spice, herbes de provence,
+ras el hanout, berbere, baharat, dukkah, shichimi, kokum, pandan, rampe, goraka, cubeb, wattleseed, sassafras, file powder, perilla/shiso
+
+Q Name a cocktail
+mojito, margarita, martini, cosmopolitan, pina colada, daiquiri, old fashioned, manhattan, negroni, bloody mary, long island iced tea,
+mai tai, whiskey sour, gin and tonic, moscow mule, caipirinha, mimosa, bellini, aperol spritz/spritz, tequila sunrise, sex on the beach,
+white russian, black russian, espresso martini, cuba libre, dark and stormy, tom collins, gimlet, sidecar, mint julep, sazerac, paloma,
+french 75, pisco sour, singapore sling, zombie, hurricane, kir royale, irish coffee, grasshopper, brandy alexander, sangria, michelada,
+bramble, aviation, last word, boulevardier, vesper, gibson, rob roy, rusty nail, godfather, amaretto sour, blue lagoon, b-52, kamikaze,
+lemon drop, mudslide, painkiller, planter's punch, sea breeze, screwdriver, harvey wallbanger, salty dog, greyhound, appletini,
+pornstar martini, hanky panky, corpse reviver, clover club, penicillin, paper plane, jungle bird, el diablo, bee's knees, french martini,
+tommy's margarita, ramos gin fizz, gin fizz, americano, bamboo, between the sheets, caipiroska, hot toddy, eggnog, snowball, pink lady,
+mint mojito, bahama mama, lynchburg lemonade, tom and jerry, vieux carre, toronto, martinez, brooklyn, bijou, hemingway daiquiri
+
+Q Name a car brand
+toyota, honda, ford, bmw, mercedes/mercedes-benz, audi, volkswagen/vw, tesla, ferrari, lamborghini, porsche, nissan, hyundai, kia,
+chevrolet/chevy, jeep, subaru, mazda, mitsubishi, lexus, volvo, jaguar, land rover, range rover, bentley, rolls-royce, aston martin,
+mclaren, bugatti, maserati, alfa romeo, fiat, peugeot, renault, citroen, skoda, seat, dacia, opel, vauxhall, mini, smart, suzuki, isuzu,
+infiniti, acura, cadillac, buick, gmc, dodge, chrysler, ram, lincoln, genesis, tata, mahindra, maruti/maruti suzuki, proton, perodua, byd,
+geely, chery, great wall, nio, xpeng, lotus, koenigsegg, pagani, rimac, lancia, saab, pontiac, hummer, polestar, rivian, lucid, cupra,
+ds, mg, holden, daihatsu, lada, ssangyong, datsun, scion, mercury, oldsmobile, plymouth, saturn, trabant, spyker, morgan, tvr, caterham,
+noble, alpine, abarth, hindustan, micro, zotye, haval, hongqi, li auto, zeekr, lynk and co, vinfast, togg, ariel, de tomaso, delorean
+
+Q Name a football (soccer) club
+real madrid, barcelona/barca, manchester united/man united/man utd, manchester city/man city, liverpool, chelsea, arsenal,
+tottenham/spurs/tottenham hotspur, bayern munich/bayern, juventus/juve, ac milan/milan, inter milan/inter, psg/paris saint-germain,
+borussia dortmund/dortmund, atletico madrid/atletico, ajax, benfica, porto, sporting/sporting cp/sporting lisbon, celtic, rangers, napoli,
+roma/as roma, lazio, sevilla, valencia, villarreal, real sociedad, athletic bilbao, real betis/betis, newcastle/newcastle united,
+aston villa, everton, west ham, leicester/leicester city, leeds/leeds united, wolves/wolverhampton, brighton, crystal palace, fulham,
+brentford, nottingham forest, bournemouth, southampton, burnley, sunderland, middlesbrough, sheffield united, sheffield wednesday, norwich,
+watford, stoke, west brom, bayer leverkusen/leverkusen, rb leipzig/leipzig, schalke, werder bremen, hamburg, eintracht frankfurt,
+borussia monchengladbach/gladbach, stuttgart, wolfsburg, marseille, lyon, monaco, lille, nice, rennes, fiorentina, atalanta, torino,
+genoa, sampdoria, bologna, feyenoord, psv/psv eindhoven, galatasaray, fenerbahce, besiktas, olympiacos, panathinaikos, shakhtar donetsk,
+dynamo kyiv, red star belgrade, club brugge, anderlecht, boca juniors, river plate, flamengo, corinthians, palmeiras, santos, sao paulo,
+gremio, fluminense, al nassr, al hilal, al ahly, inter miami, la galaxy, red bull salzburg/salzburg, basel, young boys, copenhagen,
+rosenborg, malmo, zenit, spartak moscow, cska moscow, dinamo zagreb, sparta prague, slavia prague, legia warsaw, ferencvaros
+
+Q Name an NBA team
+lakers/los angeles lakers, celtics/boston celtics/boston, warriors/golden state warriors/golden state, bulls/chicago bulls/chicago,
+heat/miami heat/miami, knicks/new york knicks, nets/brooklyn nets/brooklyn, 76ers/sixers/philadelphia 76ers/philadelphia,
+raptors/toronto raptors/toronto, bucks/milwaukee bucks/milwaukee, cavaliers/cavs/cleveland cavaliers/cleveland,
+pistons/detroit pistons/detroit, pacers/indiana pacers/indiana, hawks/atlanta hawks/atlanta, hornets/charlotte hornets/charlotte,
+magic/orlando magic/orlando, wizards/washington wizards, spurs/san antonio spurs/san antonio, mavericks/mavs/dallas mavericks/dallas,
+rockets/houston rockets/houston, grizzlies/memphis grizzlies/memphis, pelicans/new orleans pelicans/new orleans,
+thunder/oklahoma city thunder/okc, nuggets/denver nuggets/denver, jazz/utah jazz/utah, timberwolves/minnesota timberwolves/minnesota,
+trail blazers/blazers/portland trail blazers/portland, kings/sacramento kings/sacramento, suns/phoenix suns/phoenix,
+clippers/la clippers/los angeles clippers
+
+Q Name an Olympic sport
+athletics/track and field, swimming, gymnastics, football/soccer, basketball, tennis, boxing, cycling, rowing, sailing, archery, fencing,
+judo, taekwondo, wrestling, weightlifting, shooting, equestrian, volleyball, beach volleyball, handball, field hockey/hockey, ice hockey,
+golf, rugby sevens/rugby, table tennis/ping pong, badminton, diving, water polo, canoeing/kayaking/canoe, triathlon, modern pentathlon,
+skateboarding, surfing, sport climbing/climbing, breaking/breakdancing, karate, baseball, softball, artistic swimming/synchronized swimming,
+trampoline, bmx, mountain biking, marathon swimming, alpine skiing/skiing, cross-country skiing, ski jumping, biathlon, snowboarding,
+figure skating, speed skating, short track, bobsleigh/bobsled, luge, skeleton, curling, freestyle skiing, nordic combined, cricket,
+lacrosse, squash, flag football, ski mountaineering, marathon, decathlon, heptathlon, pole vault, javelin, discus, shot put, hammer throw
+
+Q Name a phobia
+arachnophobia, claustrophobia, acrophobia, agoraphobia, aerophobia, ophidiophobia, trypophobia, nyctophobia, coulrophobia, glossophobia,
+aquaphobia/hydrophobia, emetophobia, mysophobia/germophobia, thanatophobia, technophobia, cynophobia, ailurophobia, entomophobia,
+hemophobia/haemophobia, trypanophobia, dentophobia, astraphobia, autophobia, philophobia, gamophobia, triskaidekaphobia,
+hexakosioihexekontahexaphobia, hippopotomonstrosesquippedaliophobia, nomophobia, thalassophobia, megalophobia, submechanophobia,
+ombrophobia, chionophobia, heliophobia, selenophobia, pyrophobia, ornithophobia, musophobia, apiphobia, lepidopterophobia, ichthyophobia,
+equinophobia, batrachophobia, herpetophobia, scoleciphobia, phasmophobia, necrophobia, somniphobia, atychiphobia, decidophobia,
+ergophobia, sociophobia, anthropophobia, gerascophobia, pediophobia, automatonophobia, spectrophobia, catoptrophobia, chromophobia,
+chrometophobia, arithmophobia, bibliophobia, logophobia, papyrophobia, phonophobia, ligyrophobia, cibophobia, lachanophobia,
+alektorophobia, tokophobia, iatrophobia, nosocomephobia, odontophobia, koumpounophobia, omphalophobia, xanthophobia, cyberphobia,
+anuptaphobia, eisoptrophobia, globophobia, turophobia, ablutophobia, basiphobia, kakorrhaphiophobia, xenophobia, haphephobia,
+mottephobia, arachibutyrophobia, ephebiphobia, ergasiophobia, hodophobia, kenophobia, oikophobia, pogonophobia, venustraphobia
+
+Q Name a gemstone
+diamond, ruby, emerald, sapphire, amethyst, topaz, opal, pearl, jade, garnet, aquamarine, turquoise, peridot, onyx, quartz, rose quartz,
+citrine, tanzanite, tourmaline, lapis lazuli, moonstone, obsidian, jasper, agate, amber, coral, malachite, alexandrite, spinel, zircon,
+beryl, morganite, tiger's eye, carnelian, bloodstone, sunstone, labradorite, aventurine, chrysoberyl, kunzite, iolite, tsavorite,
+spessartite, rhodolite, jet, sodalite, howlite, hematite, pyrite, fluorite, rhodochrosite, chalcedony, chrysoprase, sardonyx, kyanite,
+apatite, benitoite, painite, taaffeite, grandidierite, musgravite, larimar, ammolite, sugilite, charoite, prehnite, zoisite, danburite,
+andalusite, sphene/titanite, demantoid, cat's eye, padparadscha, heliodor, goshenite, smoky quartz, star sapphire, black opal, fire opal
+
+Q Name a type of cloud
+cumulus, stratus, cirrus, nimbus, cumulonimbus, stratocumulus, altocumulus, altostratus, cirrostratus, cirrocumulus, nimbostratus, mammatus,
+lenticular, noctilucent, nacreous/mother of pearl, shelf cloud/arcus, roll cloud, wall cloud, funnel cloud, asperitas, fog, pileus, virga,
+contrail, pyrocumulus, fluctus/kelvin-helmholtz, morning glory, castellanus, fractus, undulatus, incus/anvil cloud, velum, cap cloud,
+banner cloud, flammagenitus, homogenitus, cauda, murus, tuba, pannus
+
+Q Name a programming language
+python, javascript, java, c, c++, c#/c sharp, ruby, php, swift, kotlin, go/golang, rust, typescript, sql, r, matlab, perl, scala, haskell,
+lua, dart, julia, elixir, erlang, clojure, f#/f sharp, objective-c, visual basic/vb, fortran, cobol, pascal, assembly, lisp, scheme,
+prolog, ada, groovy, bash, powershell, delphi, smalltalk, ocaml, elm, zig, nim, crystal, solidity, racket, tcl, awk, simula, algol,
+basic, logo, scratch, apl, forth, haxe, hack, verilog, vhdl, apex, abap, mojo, carbon, gleam, d, raku, idris, agda, purescript,
+coffeescript, reasonml, eiffel, modula-2, oberon, chapel, pony, rebol, factor, coldfusion, actionscript, wolfram, labview, autohotkey,
+vala, odin, hare, roc, unison, koka, zsh, sed, miranda, sml/standard ml, common lisp, emacs lisp, prolog, mercury, curry, clean
+
+Q Name a currency
+dollar, euro, pound/pound sterling, yen, rupee, yuan/renminbi, franc, peso, ruble/rouble, won, real, rand, lira, krona, krone, dinar,
+dirham, riyal/rial, shekel, baht, ringgit, rupiah, dong, zloty, forint, koruna, lev, leu, kuna, lek, denar, hryvnia, lari, dram, manat,
+tenge, som, somoni, afghani, taka, ngultrum, kyat, kip, riel, tugrik, rufiyaa, naira, cedi, shilling, birr, kwacha, kwanza, metical,
+pula, loti, lilangeni, dalasi, leone, ariary, ouguiya, nakfa, guarani, boliviano, sol, colon, cordoba, lempira, quetzal, balboa, gourde,
+florin, guilder, drachma, deutsche mark/mark, peseta, escudo, sucre, austral, pa'anga, vatu, kina, tala, bitcoin, ducat, doubloon,
+denarius, sestertius, groat, shilling, farthing, guinea, sovereign, crown
+
+Q Name a famous painter
+leonardo da vinci/da vinci/leonardo, michelangelo, pablo picasso/picasso, vincent van gogh/van gogh, claude monet/monet, rembrandt,
+salvador dali/dali, frida kahlo/frida/kahlo, andy warhol/warhol, raphael, johannes vermeer/vermeer, edvard munch/munch, gustav klimt/klimt,
+henri matisse/matisse, paul cezanne/cezanne, pierre-auguste renoir/renoir, edgar degas/degas, edouard manet/manet, paul gauguin/gauguin,
+georges seurat/seurat, jackson pollock/pollock, mark rothko/rothko, wassily kandinsky/kandinsky, piet mondrian/mondrian,
+rene magritte/magritte, caravaggio, titian, botticelli, el greco, diego velazquez/velazquez, francisco goya/goya, hieronymus bosch/bosch,
+pieter bruegel/bruegel, jan van eyck/van eyck, albrecht durer/durer, peter paul rubens/rubens, jmw turner/turner, john constable/constable,
+william blake, caspar david friedrich, eugene delacroix/delacroix, jacques-louis david, gustave courbet/courbet, camille pissarro/pissarro,
+mary cassatt, berthe morisot, toulouse-lautrec, egon schiele/schiele, amedeo modigliani/modigliani, marc chagall/chagall, joan miro/miro,
+paul klee/klee, georgia o'keeffe/o'keeffe, edward hopper/hopper, grant wood, norman rockwell, roy lichtenstein/lichtenstein,
+jean-michel basquiat/basquiat, keith haring/haring, david hockney/hockney, francis bacon, lucian freud, banksy, yayoi kusama/kusama,
+hokusai, hiroshige, diego rivera, tamara de lempicka, artemisia gentileschi, giotto, fra angelico, tintoretto, canaletto,
+thomas gainsborough/gainsborough, joshua reynolds, james whistler/whistler, john singer sargent/sargent, winslow homer, bob ross,
+gerhard richter, damien hirst, jasper johns, willem de kooning, raja ravi varma, amrita sher-gil, mf husain, kazimir malevich/malevich,
+marcel duchamp/duchamp, georges braque/braque, max ernst, hilma af klint, alphonse mucha/mucha, henri rousseau/rousseau, george stubbs
+
+Q Name a classical composer
+mozart, beethoven, bach, chopin, vivaldi, tchaikovsky, handel, haydn, schubert, brahms, wagner, verdi, puccini, debussy, ravel, liszt,
+mendelssohn, schumann, strauss, dvorak, grieg, rachmaninoff, stravinsky, prokofiev, shostakovich, mahler, bruckner, sibelius, elgar,
+holst, vaughan williams, purcell, monteverdi, palestrina, rossini, bizet, berlioz, saint-saens, faure, satie, gershwin, copland, bernstein,
+barber, philip glass, steve reich, arvo part, rimsky-korsakov, mussorgsky, borodin, smetana, janacek, bartok, kodaly, telemann,
+scarlatti, corelli, albinoni, pachelbel, gluck, paganini, offenbach, delibes, massenet, gounod, donizetti, bellini, weber, hummel, czerny,
+clementi, franck, poulenc, messiaen, britten, walton, tippett, ligeti, penderecki, gorecki, schoenberg, berg, webern, hindemith, orff,
+ives, john cage, hildegard of bingen, tallis, byrd, dowland, lully, rameau, couperin, boccherini, salieri, nielsen, respighi, mascagni,
+leoncavallo, khachaturian, glinka, scriabin, villa-lobos, piazzolla, einaudi, rutter, whitacre, part, tavener, elfman?
+
+Q Name a tree
+oak, pine, maple, birch, willow, palm, elm, ash, cedar, spruce, fir, redwood, sequoia, cypress, beech, poplar, aspen, chestnut, walnut,
+cherry, apple, olive, eucalyptus, baobab, banyan, mango, magnolia, dogwood, hickory, sycamore, plane tree, linden/lime tree, larch,
+juniper, yew, holly, hawthorn, rowan/mountain ash, hazel, alder, hornbeam, sweetgum, tulip tree, catalpa, mahogany, teak, ebony,
+rosewood, sandalwood, neem, peepal/bodhi tree/sacred fig, tamarind, acacia, jacaranda, gulmohar/flame tree/royal poinciana,
+frangipani/plumeria, cork oak, joshua tree, dragon tree, monkey puzzle, ginkgo, hemlock, tamarack, buckeye, horse chestnut, locust,
+mesquite, cottonwood, boxelder, pecan, persimmon, pawpaw, kapok, ceiba, balsa, banksia, wattle, jarrah, karri, kauri, totara, rimu,
+pohutukawa, ironwood, lignum vitae, rubber tree, cinnamon tree, cacao, breadfruit tree, jackfruit tree, arjun, sal, deodar, khejri,
+ashoka, kumbuk, na tree/ironwood, jak, mara, kitul, palmyra, coconut palm, date palm, oil palm, bonsai?
+
+Q Name a flower
+rose, tulip, sunflower, daisy, lily, orchid, lotus, lavender, daffodil, carnation, jasmine, hibiscus, marigold, peony, chrysanthemum,
+poppy, iris, violet, lilac, magnolia, dahlia, hydrangea, geranium, begonia, petunia, pansy, zinnia, cosmos, aster, gerbera, freesia,
+gardenia, camellia, azalea, rhododendron, bougainvillea, frangipani/plumeria, lily of the valley, bluebell, snowdrop, crocus, hyacinth,
+gladiolus, anemone, ranunculus, foxglove, snapdragon, sweet pea, larkspur, delphinium, lupin, columbine, primrose, cyclamen, amaryllis,
+protea, bird of paradise, anthurium, calla lily, edelweiss, forget-me-not, buttercup, dandelion, cornflower, morning glory, honeysuckle,
+wisteria, clematis, passionflower, heather, oleander, periwinkle, verbena, salvia, statice, alstroemeria, lisianthus, scabiosa, hellebore,
+aconite, bleeding heart, trillium, ixora, champak, night jasmine/parijat, tuberose, kadupul, plumbago, celosia, gomphrena, portulaca,
+nasturtium, calendula, chamomile, yarrow, echinacea, black-eyed susan, goldenrod, sweet william, stock, wallflower, gaillardia,
+coreopsis, rudbeckia, hollyhock, canna, water lily, rafflesia/corpse flower, titan arum, blue water lily/nil manel, araliya
+
+Q Name an insect
+ant, bee, butterfly, mosquito, fly/housefly, beetle, ladybug/ladybird, grasshopper, cricket, dragonfly, moth, wasp, termite, cockroach,
+flea, louse/lice, firefly, cicada, praying mantis/mantis, stick insect, bumblebee, hornet, aphid, weevil, earwig, silverfish, mayfly,
+damselfly, lacewing, caddisfly, stonefly, horsefly, gnat, midge, fruit fly, tsetse fly, bedbug, stink bug, water strider, backswimmer,
+cockchafer, dung beetle, stag beetle, rhinoceros beetle, goliath beetle, hercules beetle, scarab, locust, katydid, mole cricket,
+leafhopper, planthopper, thrips, mealybug, scale insect, sawfly, ichneumon wasp, yellowjacket, carpenter bee, leafcutter ant, bullet ant,
+army ant, fire ant, monarch butterfly, swallowtail, atlas moth, luna moth, silkworm, hawk moth, glowworm, antlion, assassin bug,
+leaf insect, springtail, booklouse, snakefly, dobsonfly, alderfly, scorpionfly, cicada killer, jewel beetle, bombardier beetle,
+tiger beetle, click beetle, bark beetle, june bug, crane fly, botfly, blowfly, hoverfly, robber fly, sand fly, black fly, deer fly
+
+Q Name an anime
+naruto, one piece, dragon ball/dragon ball z/dbz, attack on titan, death note, demon slayer, my hero academia, jujutsu kaisen,
+fullmetal alchemist, pokemon, sailor moon, bleach, hunter x hunter, one punch man, tokyo ghoul, cowboy bebop, evangelion/neon genesis evangelion,
+spy x family, chainsaw man, haikyu, sword art online, code geass, steins gate, mob psycho 100, black clover, fairy tail,
+jojo's bizarre adventure/jojo, gintama, vinland saga, your lie in april, your name, spirited away, my neighbor totoro/totoro,
+princess mononoke, howl's moving castle, akira, ghost in the shell, dr stone, blue lock, frieren, solo leveling, oshi no ko, kaiju no 8,
+dandadan, bocchi the rock, made in abyss, the promised neverland, erased, parasyte, clannad, toradora, anohana, violet evergarden, re zero,
+konosuba, overlord, that time i got reincarnated as a slime, mushoku tensei, tokyo revengers, kuroko's basketball, slam dunk,
+captain tsubasa, yu-gi-oh, digimon, beyblade, inuyasha, rurouni kenshin, trigun, samurai champloo, berserk, hellsing, black lagoon,
+psycho-pass, monster, durarara, baccano, noragami, soul eater, blue exorcist, fire force, kill la kill, gurren lagann, flcl, lucky star,
+k-on, nichijou, azumanga daioh, ouran high school host club, fruits basket, kaguya-sama, horimiya, dragon maid, mushishi,
+natsume's book of friends, barakamon, march comes in like a lion, hajime no ippo, initial d, detective conan/case closed, doraemon,
+shin-chan/crayon shin-chan, astro boy, lupin iii, gundam, macross, paprika, perfect blue, a silent voice, weathering with you, suzume,
+grave of the fireflies, kiki's delivery service, ponyo, the wind rises, castle in the sky, nausicaa, wolf children, summer wars,
+hell's paradise, mashle, ranking of kings, cyberpunk edgerunners, devilman crybaby, dorohedoro, banana fish, given, yuri on ice, free,
+assassination classroom, food wars, bungo stray dogs, classroom of the elite, danmachi, no game no life, log horizon, angel beats,
+charlotte, darling in the franxx, 86, akame ga kill, elfen lied, another, higurashi, serial experiments lain, ergo proxy, gto, nana
+
+Q Name a video game console
+playstation/ps1/psx, playstation 2/ps2, playstation 3/ps3, playstation 4/ps4, playstation 5/ps5, psp, ps vita/vita, xbox, xbox 360,
+xbox one, xbox series x, xbox series s, nintendo switch/switch, switch 2, wii, wii u, gamecube, nintendo 64/n64, snes/super nintendo,
+nes, game boy/gameboy, game boy color, game boy advance/gba, nintendo ds/ds, 3ds, virtual boy, sega genesis/mega drive, sega saturn,
+dreamcast, master system, game gear, atari 2600, atari jaguar, atari lynx, atari 7800, neo geo, turbografx-16/pc engine, 3do, steam deck,
+ouya, colecovision, intellivision, magnavox odyssey, vectrex, wonderswan, n-gage, sega cd, 32x, pippin, cd-i, amiga cd32,
+neo geo pocket, analogue pocket, evercade, playdate, nvidia shield, stadia, meta quest/oculus quest, famicom, super famicom, sega nomad,
+atari 5200, fairchild channel f, nintendo ds lite, psp go, xbox one x, ps4 pro, rog ally, legion go
+
+Q Name a Roman emperor
+augustus, tiberius, caligula, claudius, nero, galba, otho, vitellius, vespasian, titus, domitian, nerva, trajan, hadrian, antoninus pius,
+marcus aurelius, lucius verus, commodus, pertinax, didius julianus, septimius severus, caracalla, geta, macrinus, elagabalus,
+severus alexander, maximinus thrax, gordian, philip the arab, decius, valerian, gallienus, claudius gothicus, aurelian, tacitus, probus,
+carus, diocletian, maximian, constantius, galerius, constantine/constantine the great, licinius, constantius ii, julian/julian the apostate,
+jovian, valentinian, valens, gratian, theodosius, honorius, arcadius, romulus augustulus, justinian, majorian, anthemius, avitus,
+petronius maximus, maxentius, carinus, numerian, florian, quintillus, aemilian, trebonianus gallus, hostilian, pupienus, balbinus
+
+Q Name a Japanese food
+sushi, ramen, tempura, sashimi, udon, soba, miso soup/miso, teriyaki, yakitori, tonkatsu, onigiri, gyoza, takoyaki, okonomiyaki, edamame,
+mochi, japanese curry/kare raisu, donburi, gyudon, katsudon, oyakodon, sukiyaki, shabu-shabu, karaage, natto, tamagoyaki, unagi, dorayaki,
+taiyaki, dango, matcha, yakisoba, nikujaga, chawanmushi, oden, tsukemen, bento, temaki, nigiri, maki, chirashi, inari, omurice,
+hambagu, korokke, ebi fry, agedashi tofu, tsukemono, umeboshi, kaiseki, monjayaki, champon, hiyashi chuka, zaru soba, kakigori,
+castella, anpan, melon pan, senbei, ochazuke, zosui, kitsune udon, motsunabe, yudofu, katsu sando, tonjiru, sanma, tataki, hotpot/nabe,
+kushikatsu, wagyu, ikayaki, imagawayaki, warabi mochi, yokan, daifuku
+
+Q Name an Indian dish
+biryani, butter chicken, samosa, dosa, idli, paneer tikka, chicken tikka masala/tikka masala, dal makhani/dal, chana masala/chole,
+palak paneer, aloo gobi, rogan josh, vindaloo, korma, tandoori chicken, pav bhaji, vada pav, pani puri/golgappa, bhel puri, dhokla, upma,
+poha, paratha, aloo paratha, naan, chapati/roti, puri, kheer, gulab jamun, jalebi, rasgulla, ladoo, gajar halwa/halwa, rasmalai, kulfi,
+lassi, pakora/bhaji, uttapam, vada/medu vada, sambar, rasam, khichdi, malai kofta, saag, baingan bharta, dum aloo, rajma, kadhi,
+misal pav, dabeli, kachori, chaat, aloo tikki, momos, thukpa, appam, puttu, avial, fish moilee, kerala parotta, chettinad chicken,
+haleem, nihari, seekh kebab, galouti kebab, shahi paneer, kadai paneer, matar paneer, pongal, bisi bele bath, pesarattu, dhansak,
+sorpotel, xacuti, litti chokha, sarson ka saag, makki di roti, thepla, undhiyu, handvo, khandvi, shrikhand, modak, puran poli, sandesh,
+mishti doi, macher jhol, kosha mangsho, payasam, mysore pak, soan papdi, barfi, peda, falooda, chicken 65, gobi manchurian, keema
+
+Q Name a type of bread
+baguette, sourdough, ciabatta, focaccia, brioche, croissant, naan, pita, tortilla, bagel, rye bread/rye, pumpernickel, challah,
+chapati/roti, paratha, cornbread, soda bread, english muffin, crumpet, matzo, lavash, injera, arepa, bao/mantou, pretzel,
+grissini/breadsticks, flatbread, white bread, wholemeal/whole wheat, multigrain, banana bread, garlic bread, pandesal, pan dulce, concha,
+bolillo, kaiser roll, panettone, pandoro, stollen, babka, kulich, rugbrod, crispbread/knackebrod, zopf, fougasse, pain de mie, ficelle,
+boule, batard, khubz, barbari, sangak, taftoon, kulcha, bhatura, damper, bammy, roti canai, milk bread/shokupan, bannock, farl, bloomer,
+tiger bread/dutch crunch, potato bread, piadina, carasau, simit, pogaca, lepinja, chorek, borodinsky, vetkoek, bazlama, tsoureki,
+pan de muerto, rosca de reyes, monkey bread, beer bread, spelt bread, kimbula banis, roast paan, malu paan, string hoppers?
+
+Q Name a dance style
+ballet, salsa, tango, hip hop, breakdance/breaking, waltz, tap, jazz, contemporary, swing, foxtrot, cha-cha/cha cha, rumba, samba,
+flamenco, belly dance, bachata, merengue, kizomba, line dancing, square dance, polka, lindy hop, charleston, jive, quickstep, paso doble,
+bolero, mambo, krumping, popping, locking, voguing, twerking, disco, bharatanatyam, kathak, kuchipudi, odissi, manipuri, mohiniyattam,
+kathakali, bhangra, garba, dandiya, lavani, kandyan dance, haka, hula, capoeira, irish dance, morris dance, clogging, highland dance,
+ceilidh, hora, sirtaki, hopak, czardas, mazurka, polonaise, quadrille, minuet, cancan, burlesque, pole dance, butoh, lambada, forro,
+frevo, cumbia, reggaeton, dancehall, soca, kuduro, azonto, pantsula, gumboot dance, tarantella, fandango, jota, sardana, shuffle, tutting,
+west coast swing, hustle, boogie-woogie, house, waacking, tango argentino?
+
+Q Name a sea creature that isn't a fish
+octopus, squid, jellyfish, starfish/sea star, crab, lobster, shrimp/prawn, whale, dolphin, seal, sea lion, walrus, sea otter/otter,
+manatee, dugong, sea turtle, sea urchin, sea cucumber, sea anemone, coral, sponge, oyster, clam, mussel, scallop, cuttlefish, nautilus,
+krill, barnacle, sea slug, nudibranch, orca/killer whale, narwhal, beluga, blue whale, humpback whale, sperm whale, porpoise, sea snake,
+sea spider, horseshoe crab, hermit crab, mantis shrimp, conch, abalone, limpet, whelk, cockle, sand dollar, brittle star, crinoid/sea lily,
+sea pen, portuguese man o' war, box jellyfish, comb jelly, salp, sea squirt/tunicate, lugworm, christmas tree worm, tube worm,
+sea butterfly, sea angel, giant squid, colossal squid, vampire squid, dumbo octopus, blue-ringed octopus, mimic octopus, spider crab,
+king crab, snow crab, giant isopod/isopod, amphipod, copepod, sea hare, chiton, elephant seal, leopard seal, fur seal, harp seal,
+bowhead whale, minke whale, gray whale, fin whale, pilot whale, coconut crab, fiddler crab, ghost crab, mud crab, slipper lobster
+
+Q Name a fish
+salmon, tuna, cod, shark, goldfish, trout, catfish, carp, clownfish, swordfish, marlin, sardine, anchovy, mackerel, herring, halibut,
+tilapia, bass, perch, pike, eel, stingray, manta ray, piranha, barracuda, grouper, snapper, mahi-mahi, haddock, pollock, sole, flounder,
+plaice, turbot, monkfish, angelfish, betta/siamese fighting fish, guppy, molly, tetra, neon tetra, koi, pufferfish/fugu, lionfish,
+seahorse, sunfish/mola, anglerfish, blobfish, sturgeon, paddlefish, gar, bowfin, arapaima, arowana, oscar, discus, cichlid, zebrafish,
+danio, barb, gourami, pleco, loach, minnow, dace, roach, bream, tench, chub, rudd, zander, walleye, muskellunge/musky, bluegill, crappie,
+wahoo, kingfish, amberjack, cobia, bonito, skipjack, yellowtail, bluefin, sea bream, dorado, branzino/sea bass, red mullet, john dory,
+hake, whiting, ling, coley, lingcod, rockfish, sculpin, wolffish, hagfish, lamprey, coelacanth, lungfish, oarfish, flying fish,
+needlefish, triggerfish, parrotfish, wrasse, blue tang/tang, surgeonfish, butterflyfish, damselfish, goby, blenny, moray eel, frogfish,
+stonefish, scorpionfish, remora, hilsa, rohu, pomfret, seer fish/king mackerel, sprat, whitebait, sailfish, hammerhead, great white shark,
+whale shark, tiger shark, mako shark, nurse shark, bull shark, thresher shark, goblin shark, megamouth, sawfish, skate, electric eel
+
+Q Name a board game
+chess, monopoly, scrabble, checkers/draughts, cluedo/clue, risk, catan/settlers of catan, ludo, snakes and ladders, connect four,
+battleship, trivial pursuit, guess who, operation, mouse trap, the game of life/game of life, sorry, backgammon, go, mahjong, dominoes,
+carrom, pictionary, scattergories, taboo, boggle, ticket to ride, carcassonne, pandemic, codenames, azul, wingspan, dixit, splendor,
+7 wonders, terraforming mars, gloomhaven, twilight imperium, agricola, puerto rico, power grid, small world, king of tokyo,
+betrayal at house on the hill, dead of winter, arkham horror, root, scythe, brass, everdell, cascadia, patchwork, hive, blokus,
+othello/reversi, mancala, stratego, mastermind, chinese checkers, parcheesi/pachisi, trouble, candy land, chutes and ladders,
+hungry hungry hippos, kerplunk, cranium, balderdash, articulate, rummikub, qwirkle, sequence, labyrinth, the resistance, avalon,
+secret hitler, shogi, xiangqi, nine men's morris, senet, royal game of ur, hnefatafl, quoridor, santorini, onitama, kingdomino, takenoko,
+mysterium, photosynthesis, viticulture, castles of burgundy, spirit island, mage knight, war of the ring, axis and allies, diplomacy,
+acquire, hare and tortoise, heroquest, space alert, cosmic encounter, eldritch horror, lords of waterdeep, jaipur, sagrada, tsuro
+
+Q Name a famous scientist
+albert einstein/einstein, isaac newton/newton, marie curie/curie, charles darwin/darwin, galileo/galileo galilei, nikola tesla/tesla,
+stephen hawking/hawking, thomas edison/edison, aristotle, archimedes, pythagoras, copernicus, johannes kepler/kepler,
+louis pasteur/pasteur, gregor mendel/mendel, alexander fleming/fleming, michael faraday/faraday, james clerk maxwell/maxwell,
+niels bohr/bohr, max planck/planck, richard feynman/feynman, rosalind franklin, ada lovelace, alan turing/turing, carl sagan/sagan,
+neil degrasse tyson, edwin hubble/hubble, dmitri mendeleev/mendeleev, antoine lavoisier/lavoisier, robert boyle/boyle,
+ernest rutherford/rutherford, jj thomson, enrico fermi/fermi, werner heisenberg/heisenberg, erwin schrodinger/schrodinger,
+paul dirac/dirac, wolfgang pauli/pauli, robert oppenheimer/oppenheimer, lise meitner/meitner, jane goodall/goodall, rachel carson,
+hippocrates, galen, avicenna/ibn sina, al-khwarizmi, ibn al-haytham/alhazen, cv raman/raman, srinivasa ramanujan/ramanujan,
+apj abdul kalam/abdul kalam, homi bhabha, jagadish chandra bose, subrahmanyan chandrasekhar/chandrasekhar, satyendra nath bose,
+tycho brahe, christiaan huygens/huygens, robert hooke/hooke, antonie van leeuwenhoek, carl linnaeus/linnaeus, alfred russel wallace,
+lamarck, ivan pavlov/pavlov, jonas salk/salk, edward jenner/jenner, robert koch/koch, joseph lister/lister, francis crick/crick,
+james watson, barbara mcclintock, dorothy hodgkin, linus pauling/pauling, fritz haber, alfred nobel/nobel, emmy noether/noether, euclid,
+leonhard euler/euler, carl friedrich gauss/gauss, leibniz, fibonacci, rene descartes/descartes, blaise pascal/pascal, pierre de fermat/fermat,
+bernhard riemann/riemann, david hilbert/hilbert, kurt godel/godel, john von neumann/von neumann, claude shannon, tim berners-lee,
+katherine johnson, hedy lamarr, grace hopper, margaret hamilton, wernher von braun, robert goddard, konstantin tsiolkovsky,
+benjamin franklin, alessandro volta/volta, andre-marie ampere/ampere, georg ohm/ohm, james watt/watt, heinrich hertz/hertz,
+guglielmo marconi/marconi, alexander graham bell, lord kelvin/kelvin, james joule/joule, anders celsius/celsius, fahrenheit,
+christian doppler/doppler, peter higgs/higgs, cyril ponnamperuma
+
+Q Name a social media app
+instagram, facebook, tiktok, twitter/x, snapchat, youtube, whatsapp, reddit, pinterest, linkedin, tumblr, discord, telegram, threads,
+bereal, twitch, vine, myspace, clubhouse, wechat, weibo, qq, line, kakaotalk/kakao, viber, signal, mastodon, bluesky, quora, flickr,
+periscope, google plus/google+, orkut, friendster, bebo, hi5, xanga, livejournal, ask.fm/askfm, yik yak, kik, tinder, bumble, hinge,
+musical.ly/musically, dubsmash, likee, kwai, douyin, xiaohongshu/rednote, vk/vkontakte, odnoklassniki, truth social, parler, gab,
+rumble, nextdoor, strava, letterboxd, goodreads, medium, substack, patreon, deviantart, behance, dribbble, vimeo, dailymotion,
+soundcloud, tellonym, lemon8, poparazzi, dispo, koo, sharechat, moj, josh, roposo, hike, stumbleupon, digg, path, google buzz, meerkat,
+houseparty, imgur, 9gag, steam, roblox?
+
+Q Name a nut or seed
+almond, cashew, peanut, walnut, pistachio, hazelnut, pecan, macadamia, brazil nut, chestnut, pine nut, coconut, acorn, sunflower seed,
+pumpkin seed/pepita, chia seed, flaxseed/linseed, sesame seed, hemp seed, poppy seed, kola nut, betel nut/areca nut, candlenut, tiger nut,
+beechnut, butternut, hickory nut, ginkgo nut, lotus seed/makhana/fox nut, watermelon seed, cacao nib/cocoa bean, mustard seed,
+fennel seed, caraway seed, nigella seed, sacha inchi, baru nut, pili nut, marcona almond, monkey nut, cobnut, filbert, chufa,
+charoli/chironji, jackfruit seed, breadnut, mongongo, shea nut, bunya nut, kukui nut, quinoa, coffee bean, cumin seed, coriander seed,
+cardamom seed, apricot kernel, tamarind seed, okra seed?
+
+Q Name a sauce or condiment
+ketchup, mayonnaise/mayo, mustard, soy sauce, hot sauce, sriracha, barbecue sauce/bbq sauce, ranch, salsa, guacamole, pesto, hummus,
+tahini, tzatziki, aioli, hollandaise, bechamel, gravy, marinara, alfredo, teriyaki, hoisin, oyster sauce, fish sauce, worcestershire sauce,
+tabasco, tartar sauce, thousand island, honey mustard, chimichurri, harissa, sambal, gochujang, ponzu, miso, tamari, chutney, mint sauce,
+cranberry sauce, apple sauce, horseradish, wasabi, relish, piccalilli, branston pickle, brown sauce/hp sauce, salad cream, vinaigrette,
+balsamic vinegar/balsamic, malt vinegar, sweet chili sauce, peri peri, buffalo sauce, blue cheese dressing, caesar dressing, romesco,
+salsa verde, mole, enchilada sauce, queso, raita, nuoc cham, xo sauce, doubanjiang, chili oil, chili crisp, tonkatsu sauce,
+okonomiyaki sauce, yum yum sauce, remoulade, bearnaise, veloute, espagnole, demi-glace, beurre blanc, bordelaise, mornay, cocktail sauce,
+zhug, toum, muhammara, baba ganoush, satay sauce/peanut sauce, curry sauce, jerk sauce, ajvar, adjika, tkemali, mojo, nam prik,
+sambal oelek, lunu miris, pol sambol, seeni sambol, katta sambol
+
+Q Name a breakfast food
+pancakes, waffles, cereal, oatmeal/porridge, eggs, scrambled eggs, omelette, bacon, sausage, toast, french toast, bagel, croissant,
+muffin, granola, yogurt, smoothie, hash browns, eggs benedict, avocado toast, breakfast burrito, huevos rancheros, shakshuka, congee,
+idli, dosa, poha, upma, paratha, kaya toast, nasi lemak, roti canai, chilaquiles, full english/fry up, black pudding, kippers, baked beans,
+crepes, muesli, grits, biscuits and gravy, donut, danish, cinnamon roll, scone, crumpet, english muffin, quiche, frittata,
+breakfast sandwich, acai bowl, chia pudding, overnight oats, menemen, simit, pan con tomate, churros, tamagoyaki, natto, gallo pinto,
+arepa, pao de queijo, ful medames, kedgeree, bubble and squeak, latkes/potato pancakes, blintzes, dutch baby, eggs florentine,
+kaiserschmarrn, syrniki, appam, puttu, string hoppers/idiyappam, kiribath/milk rice, pol roti, egg hoppers, fried eggs, poached eggs,
+boiled eggs, cornflakes, cheerios, pop tarts, toaster strudel, hash, corned beef hash, breakfast tacos, migas, bircher muesli
+
+Q Name an ocean or sea
+pacific/pacific ocean, atlantic/atlantic ocean, indian ocean, arctic ocean, southern ocean, mediterranean, caribbean, red sea, black sea,
+dead sea, caspian sea, north sea, baltic sea, arabian sea, south china sea, east china sea, yellow sea, sea of japan/east sea, bering sea,
+coral sea, tasman sea, adriatic, aegean, ionian sea, tyrrhenian sea, ligurian sea, balearic sea, alboran sea, sea of marmara,
+sea of azov, barents sea, kara sea, laptev sea, beaufort sea, chukchi sea, norwegian sea, greenland sea, labrador sea, sargasso sea,
+irish sea, celtic sea, weddell sea, ross sea, amundsen sea, bellingshausen sea, philippine sea, celebes sea, sulu sea, java sea,
+banda sea, timor sea, arafura sea, andaman sea, laccadive sea, sea of okhotsk, bismarck sea, solomon sea, aral sea, salton sea,
+sea of galilee, white sea, wadden sea, molucca sea, flores sea, bali sea, savu sea, ceram sea, sibuyan sea, sea of crete, libyan sea,
+levantine sea, east siberian sea, pechora sea, scotia sea, lazarev sea, davis strait?

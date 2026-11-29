@@ -246,6 +246,9 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 #lc{position:fixed;inset:0;z-index:30;display:none;background:#000;overflow:hidden;font-family:'VT323',monospace}
 #lc3d{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 #lcPlates.hide .lcp:not(.me){display:none}
+#lcRoom{position:absolute;left:12px;top:64px;z-index:3;font-family:'Press Start 2P',monospace;font-size:8px;color:#9a93d6;text-shadow:2px 2px 0 #000}
+.lcw.away{border-left-color:#ff3d5a;background:rgba(40,4,14,.9)}
+#lcDock .btn.ghost{background:#2a2350;color:#cfc8e8}
 .steps .hl{font-style:normal;color:var(--amber)}
 #lc.dead #lc3d{filter:grayscale(1) brightness(.7)}
 #lc.shake{animation:lcshake .45s steps(6)}
@@ -254,7 +257,8 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 #lcTop>*{pointer-events:auto}
 #lcPrompt{text-align:center;background:rgba(10,4,10,.82);padding:8px 18px 10px;box-shadow:0 -4px 0 0 #000,0 4px 0 0 #000,-4px 0 0 0 #000,4px 0 0 0 #000;border-top:3px solid #ff3d7f}
 #lcPrompt small{display:block;font-family:'Press Start 2P',monospace;font-size:8px;color:#d9a0b4;letter-spacing:1px}
-#lcPrompt b{display:block;font-family:'Press Start 2P',monospace;font-size:clamp(18px,3.4vw,30px);font-weight:normal;color:#ffe08a;margin-top:6px;text-shadow:2px 2px 0 #c2410c,4px 4px 0 #000}
+#lcPrompt{max-width:min(720px,72vw)}
+#lcPrompt b{display:block;font-family:'Press Start 2P',monospace;font-size:clamp(13px,2.5vw,24px);line-height:1.3;font-weight:normal;color:#ffe08a;margin-top:6px;text-shadow:2px 2px 0 #c2410c,4px 4px 0 #000}
 .lcp{position:absolute;transform:translate(-50%,-100%);z-index:2;background:rgba(8,4,12,.8);padding:6px 9px;font-family:'Press Start 2P',monospace;font-size:9px;color:var(--cream);box-shadow:0 0 0 2px #000;border-left:4px solid var(--pc);white-space:nowrap;pointer-events:none}
 .lcp .pn{color:var(--pc)} .lcp .ps{margin-top:5px;display:flex;align-items:center;gap:6px} .lcp .plie{margin-top:4px;color:#ff8fae}
 .lcp.cur{box-shadow:0 0 0 2px #000,0 0 0 4px var(--pc);animation:lcpulse 1s steps(2) infinite}
@@ -289,11 +293,11 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 #lcBurst svg{width:100%;display:block;filter:drop-shadow(8px 8px 0 #000)} #lcBurst polygon{fill:var(--bc);stroke:#fff;stroke-width:8;stroke-linejoin:miter}
 #lcBurst span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;font-size:clamp(40px,10vw,78px);color:#fff;text-shadow:4px 4px 0 #000,-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000;transform:rotate(-6deg)}
 @keyframes lcslam{0%{transform:scale(3) rotate(10deg);opacity:0}60%{transform:scale(.92) rotate(-3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
-#lcVerdict,#lcPull{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:6;text-align:center;display:none;pointer-events:none}
+#lcVerdict,#lcPull{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:6;text-align:center;display:none;pointer-events:none}
 #lcVerdict.on,#lcPull.on{display:block}
 #lcVerdict .vw,#lcPull .who{font-family:'Press Start 2P',monospace;font-size:clamp(14px,2.6vw,22px);color:#fff;text-shadow:3px 3px 0 #000}
 #lcVerdict .vs{font-size:28px;margin-top:10px;text-shadow:2px 2px 0 #000;color:#e8dff5}
-.stamp{display:inline-block;margin-top:14px;font-family:'Press Start 2P',monospace;font-size:clamp(22px,5vw,40px);padding:12px 16px;border:6px solid currentColor;transform:rotate(-8deg);animation:lcstamp .3s cubic-bezier(.2,1.8,.4,1);background:rgba(0,0,0,.6)}
+.stamp{display:inline-block;white-space:nowrap;margin-top:14px;font-family:'Press Start 2P',monospace;font-size:clamp(15px,3.4vw,28px);padding:12px 16px;border:6px solid currentColor;transform:rotate(-8deg);animation:lcstamp .3s cubic-bezier(.2,1.8,.4,1);background:rgba(0,0,0,.6)}
 .stamp.ok{color:#3ee6c4}.stamp.no{color:#ff3d5a}
 @keyframes lcstamp{0%{transform:scale(2.4) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
 #lcPull .odds{font-family:'Press Start 2P',monospace;font-size:clamp(30px,7vw,58px);color:#ff3d5a;margin-top:12px;text-shadow:4px 4px 0 #000}
@@ -356,14 +360,14 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=12"></script>
-<script src="app.js?v=12"></script>
-<script src="raceaudio.js?v=12"></script>
-<script src="race3d.js?v=12"></script>
-<script src="race.js?v=12"></script>
-<script src="lastcallaudio.js?v=12"></script>
-<script src="lastcall3d.js?v=12"></script>
-<script src="lastcall.js?v=12"></script>
-<script src="discord.js?v=12"></script>
+<script src="config.js?v=13"></script>
+<script src="app.js?v=13"></script>
+<script src="raceaudio.js?v=13"></script>
+<script src="race3d.js?v=13"></script>
+<script src="race.js?v=13"></script>
+<script src="lastcallaudio.js?v=13"></script>
+<script src="lastcall3d.js?v=13"></script>
+<script src="lastcall.js?v=13"></script>
+<script src="discord.js?v=13"></script>
 </body>
 </html>
