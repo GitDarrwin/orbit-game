@@ -38,7 +38,7 @@ async function startRace(opts){
     goAt: performance.now() + (opts.goIn ?? 3600), finishedShown: false, packName: opts.packName || '' });
   RACE.endAt = RACE.goAt + R_LIMIT * 1000;
   RACE.cars = opts.players.map((p, i) => ({ id: p.id, name: p.name, color: p.color, bot: !!p.bot, skill: p.skill || 1,
-    d: 0, v: 0, lane: R_LANES[[1, 2, 0, 3][i % 4]] + (i >= 4 ? (i % 2 ? .7 : -.7) : 0), x: 0, style: i % 3,
+    d: 0, gridOff: i >= 4 ? -9 : 0, v: 0, lane: R_LANES[[1, 2, 0, 3][i % 4]], x: 0, style: i % 3,
     fin: null, flame: 0, nitro: 0, nextBot: 0, at: performance.now() }));
   RACE.cars.forEach(c => { c.x = c.lane; });
   RACE.me = RACE.cars.find(c => c.id === opts.meId);
@@ -103,42 +103,48 @@ function applyBoost(c, b){
    Each car picks where to be on the road like a racer would: its own line, the inside of bends,
    pulling out to overtake the car ahead and cutting back in, bots covering a car that's catching
    them, and never overlapping a car alongside. Purely positional: it doesn't change anyone's speed. */
-const R_XMAX = 6.0;                                     // road half-width is 7.6, cars are ~2 wide
+const R_XMAX = 6.0;
+const VD = c => c.d + (c.gridOff || 0);         // where the car is drawn: second-row cars start a car length back                                     // road half-width is 7.6, cars are ~2 wide
 const clampX = (v, a) => Math.max(-a, Math.min(a, v));
-function crowdAt(c, x){ let k = 0; RACE.cars.forEach(o => { if (o !== c && Math.abs(o.d - c.d) < 14 && Math.abs(o.x - x) < 2.4) k += 4; }); return k; }
+function crowdAt(c, x){ let k = 0; RACE.cars.forEach(o => { if (o !== c && Math.abs(o.vd - c.vd) < 14 && Math.abs(o.x - x) < 2.4) k += 4; }); return k; }
 function steerCars(dt){
   if (RACE.phase === 'count') return;
   const s = dt / 1000, now = performance.now(), cars = RACE.cars;
   const has3D = typeof R3 !== 'undefined' && R3.ok && typeof frameAt === 'function';
+  // first seconds: everyone holds their grid lane, then eases into racing lines (no stampede to the middle)
+  const settle = Math.max(0, Math.min(1, ((now - RACE.goAt) / 1000 - 1.8) / 3.2));
+  cars.forEach(c => { c.vd = VD(c); });
   cars.forEach(c => {
-    const A = c.ai || (c.ai = { tx: c.x, vx: 0, mode: 'line', target: null, until: 0, pref: c.lane * .5, aggr: .5 + Math.random(), defend: 0, defX: 0 });
+    const A = c.ai || (c.ai = { tx: c.x, vx: 0, mode: 'line', target: null, until: 0, pref: c.lane * .72, aggr: .5 + Math.random(), defend: 0, defX: 0 });
     // racing line: own spot on the road, pulled towards the inside of the next bend
     let line = A.pref;
-    if (has3D){ const f0 = frameAt(c.d + 6), f1 = frameAt(c.d + 50); const lat = (f1.x - f0.x) * f0.rx + (f1.z - f0.z) * f0.rz; line += clampX(lat * .3, 3.2); }
+    if (has3D){ const f0 = frameAt(c.vd + 6), f1 = frameAt(c.vd + 50); const lat = (f1.x - f0.x) * f0.rx + (f1.z - f0.z) * f0.rz; line += clampX(lat * .3, 3.2); }
+    line = c.lane + (line - c.lane) * settle;
     // who's in front of me, and how fast am I closing on them
     let ahead = null, gap = 1e9;
-    cars.forEach(o => { if (o === c) return; const dd = o.d - c.d, look = 14 + Math.max(0, c.v - o.v) * 1.9;
+    cars.forEach(o => { if (o === c) return; const dd = o.vd - c.vd, look = 14 + Math.max(0, c.v - o.v) * 1.9;
       if (dd > 0 && dd < look && Math.abs(o.x - c.x) < 2.3 && dd < gap){ gap = dd; ahead = o; } });
-    if (A.mode === 'pass' && (!A.target || c.d > A.target.d + 5 || c.d < A.target.d - 30 || now > A.until)){ A.mode = 'line'; A.target = null; }
-    if (A.mode === 'line' && ahead && c.v > ahead.v - .3){
+    if (A.mode === 'pass' && (!A.target || c.vd > A.target.vd + 5 || c.vd < A.target.vd - 30 || now > A.until)){ A.mode = 'line'; A.target = null; }
+    if (A.mode === 'line' && ahead && c.v > ahead.v + .8 && (settle > .5 || c.v > ahead.v + 3)){
       const opts = [ahead.x - 2.75, ahead.x + 2.75].filter(x => Math.abs(x) <= R_XMAX)
         .map(x => ({ x, cost: Math.abs(x - c.x) + Math.abs(x - line) * .3 + crowdAt(c, x) })).sort((a, b) => a.cost - b.cost);
       if (opts.length){ A.mode = 'pass'; A.target = ahead; A.tx = opts[0].x; A.until = now + 7000; }
     }
     // drafting: tuck in behind a car not far ahead (then pull out when closing on it)
-    if (A.mode === 'line'){ let lead = null, lg = 1e9;
-      cars.forEach(o => { const dd = o.d - c.d; if (o !== c && dd > 6 && dd < 32 && Math.abs(o.x - c.x) < 4.5 && dd < lg){ lg = dd; lead = o; } });
+    if (A.mode === 'line' && settle >= 1){ let lead = null, lg = 1e9;
+      cars.forEach(o => { const dd = o.vd - c.vd; if (o !== c && dd > 6 && dd < 32 && Math.abs(o.x - c.x) < 4.5 && dd < lg){ lg = dd; lead = o; } });
       A.tx = lead ? line + (lead.x - line) * .65 : line; }
+    else if (A.mode === 'line') A.tx = line;
     let tgt = A.tx;
     // bots being caught sometimes move across to cover the line, briefly
-    if (c !== RACE.me && !c.fin){
-      if (now > A.defend){ const chaser = cars.find(o => o !== c && o.d < c.d && c.d - o.d < 11 && o.v > c.v + 1.5 && o.ai && o.ai.mode === 'pass');
+    if (c !== RACE.me && !c.fin && settle >= 1){
+      if (now > A.defend){ const chaser = cars.find(o => o !== c && o.vd < c.vd && c.vd - o.vd < 11 && o.v > c.v + 1.5 && o.ai && o.ai.mode === 'pass');
         if (chaser && Math.random() < s * .5 * A.aggr){ A.defend = now + 1300; A.defX = chaser.ai.tx; } }
       if (now < A.defend) tgt += (A.defX - tgt) * .55;
     }
     // never overlap a car alongside; and move over a little for a car coming up fast behind in the same spot
     let tight = false;
-    cars.forEach(o => { if (o === c) return; const dd = o.d - c.d, dx = c.x - o.x, side = dx >= 0 ? 1 : -1;
+    cars.forEach(o => { if (o === c) return; const dd = o.vd - c.vd, dx = c.x - o.x, side = dx >= 0 ? 1 : -1;
       if (Math.abs(dd) < 6 && Math.abs(dx) < 2.5){ tgt += (2.5 - Math.abs(dx)) * side * 1.6; tight = true; }
       if (dd < 0 && dd > -12 && o.v > c.v + 4 && Math.abs(dx) < 2.2) tgt += side * 1.2; });
     tgt = clampX(tgt, R_XMAX);
@@ -149,10 +155,10 @@ function steerCars(dt){
   });
   // last-moment swerve: if two cars would still overlap (a big boost right behind someone), both dodge apart fast
   for (let i = 0; i < cars.length; i++) for (let j = i + 1; j < cars.length; j++){
-    const a = cars[i], b = cars[j], dd = Math.abs(a.d - b.d), dx = a.x - b.x;
+    const a = cars[i], b = cars[j], dd = Math.abs(a.vd - b.vd), dx = a.x - b.x;
     if (dd < 4.8 && Math.abs(dx) < 2.3){
       let side = dx >= 0 ? 1 : -1; if (Math.abs(a.x + side) > R_XMAX + .4 || Math.abs(b.x - side) > R_XMAX + .4) side = -side;
-      const need = (2.3 - Math.abs(dx)) * Math.min(1, s * 14) * .5;
+      const need = (2.3 - Math.abs(dx)) * Math.min(1, s * 26) * .5;
       a.x = clampX(a.x + side * need, R_XMAX + .4); b.x = clampX(b.x - side * need, R_XMAX + .4);
       if (a.ai) a.ai.vx += side * need * 6; if (b.ai) b.ai.vx -= side * need * 6;
     }
@@ -166,6 +172,11 @@ function stepCar(c, dt){
   const target = c.fin ? R_BASE * .6 : R_BASE;
   c.v = target + (c.v - target) * Math.exp(-s / R_TAU);
   c.d += c.v * s;
+  // second-row cars close the visual gap only when there's open road ahead of them
+  if (c.gridOff && RACE.phase !== 'count' && performance.now() > RACE.goAt + 800){
+    const vd = VD(c), blocked = RACE.cars.some(o => o !== c && VD(o) - vd > 0 && VD(o) - vd < 8 && Math.abs(o.x - c.x) < 2.4);
+    if (!blocked){ c.gridOff *= Math.exp(-s / 1.6); if (c.gridOff > -.05) c.gridOff = 0; }
+  }
   c.flame = Math.max(0, c.flame - s * 1.6);
   if (!c.fin && c.d >= R_LEN){
     c.fin = (performance.now() - RACE.goAt) / 1000;

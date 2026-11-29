@@ -527,12 +527,12 @@ function render3D(t, dt){
   // cars
   RACE.cars.forEach(c => {
     const m = R3.cars.get(c.id); if (!m) return;
-    const f = frameAt(c.d);
+    const f = frameAt(VD(c));
     // body motion: the nose points where the car is steering (racing lines come from steerCars in race.js),
     // roll in corners and lane changes, nose up on a boost, dip when slowing, light suspension bob
     const L = m.life || (m.life = { p1: Math.random() * 6.28, p3: Math.random() * 6.28, pv: c.v, acc: 0, pitch: 0, roll: 0, pvx: 0 });
     const tm = t / 1000, live = Math.min(1, c.v / 18), vx = c.ai ? c.ai.vx : 0;
-    const turn = frameAt(c.d + 9).h - frameAt(c.d - 3).h;
+    const turn = frameAt(VD(c) + 9).h - frameAt(VD(c) - 3).h;
     const steer = Math.atan2(vx, Math.max(6, c.v)) * 1.6;
     const ax = (vx - L.pvx) / Math.max(s, .001); L.pvx = vx;
     L.acc += ((c.v - L.pv) / Math.max(s, .001) - L.acc) * Math.min(1, s * 5); L.pv = c.v;
@@ -548,7 +548,7 @@ function render3D(t, dt){
     m.light.intensity = 6 + fl * 5;
   });
   // chase camera
-  const cf = frameAt(me.d - 7.4), lf = frameAt(me.d + 12);
+  const cf = frameAt(VD(me) - 7.4), lf = frameAt(VD(me) + 12);
   const want = new T.Vector3(cf.x + cf.rx * me.x * .85, cf.y + 2.75, cf.z + cf.rz * me.x * .85);
   if (!R3.camPos) R3.camPos = want.clone();
   R3.camPos.lerp(want, 1 - Math.exp(-s * 22));
@@ -558,7 +558,7 @@ function render3D(t, dt){
   { const vib = Math.min(1, Math.max(0, me.v - 14) / 60) * (me.nitro && me.flame > .3 ? .07 : .028);   // engine/road vibration at speed
     cam.position.x += (Math.random() - .5) * vib; cam.position.y += (Math.random() - .5) * vib; }
   cam.lookAt(lf.x + lf.rx * me.x * .7, lf.y + 1.1, lf.z + lf.rz * me.x * .7);
-  cam.rotation.z += (frameAt(me.d + 30).h - frameAt(me.d).h) * -.35;            // lean into curves
+  cam.rotation.z += (frameAt(VD(me) + 30).h - frameAt(VD(me)).h) * -.35;            // lean into curves
   if (me.flame > .6 && me.nitro) R3.fovKick = Math.min(10, R3.fovKick + s * 60);
   R3.fovKick = Math.max(0, R3.fovKick - s * 6);
   cam.fov = Math.min(88, 60 + Math.max(0, me.v - 12) * .26 + R3.fovKick * .7); cam.updateProjectionMatrix();
@@ -707,7 +707,7 @@ function renderFX(t, s, me, cam){
   // light trails (taillight streaks; car colour on nitro)
   RACE.cars.forEach(c => {
     const tr = R3.trails.get(c.id), m = R3.cars.get(c.id); if (!tr || !m) return;
-    const f = frameAt(c.d), base = m.car.position;
+    const f = frameAt(VD(c)), base = m.car.position;
     tr.hist.unshift({ t: now, p: [-1, 1].map(sd => [base.x - f.fx * 2.3 + f.rx * sd * .66, base.y + .8, base.z - f.fz * 2.3 + f.rz * sd * .66]) });
     const life = c === RACE.me ? (c.nitro && c.flame > .3 ? 140 : 0) : 320;           // your own trail stays short so it doesn't streak into the camera
     tr.hist = tr.hist.filter((h, i) => i === 0 || now - h.t < life).slice(0, tr.N);
@@ -723,7 +723,7 @@ function renderFX(t, s, me, cam){
   // sparks: exhausts while boosting, tyres at high speed
   RACE.cars.forEach(c => {
     if (c.flame < .15 && c.v < 55) return; const m = R3.cars.get(c.id); if (!m) return;
-    const f = frameAt(c.d), p = m.car.position, n = c.flame > .15 ? (c.nitro ? 4 : 2) : 1;
+    const f = frameAt(VD(c)), p = m.car.position, n = c.flame > .15 ? (c.nitro ? 4 : 2) : 1;
     for (let k = 0; k < n; k++){
       const side = Math.random() < .5 ? -1 : 1, nitro = c.nitro && c.flame > .3;
       const x = p.x - f.fx * 2.4 + f.rx * side * (.3 + Math.random() * .4), z = p.z - f.fz * 2.4 + f.rz * side * (.3 + Math.random() * .4);
@@ -736,7 +736,7 @@ function renderFX(t, s, me, cam){
   // Longer with speed; brighter and in the boost colour right after a boost.
   RACE.cars.forEach(c => {
     const tr = R3.trails.get(c.id), m = R3.cars.get(c.id); if (!tr || !m || !tr.tyre) return;
-    const f = frameAt(c.d), p = m.car.position, boost = c.flame > .15;
+    const f = frameAt(VD(c)), p = m.car.position, boost = c.flame > .15;
     const bc = (now - m.fx.boostT) < 1800 && c === RACE.me ? new T.Color(m.fx.col) : null, col = bc || tr.col;
     const wheel = sd => [p.x - f.fx * 1.42 + f.rx * sd * .86, p.y + .06, p.z - f.fz * 1.42 + f.rz * sd * .86];
     tr.thist.unshift({ t: now, w: [-1, 1].map(wheel) });
@@ -753,7 +753,7 @@ function renderFX(t, s, me, cam){
         C.setXYZ(i * 2, r, g, b); C.setXYZ(i * 2 + 1, r, g, b); }
       P.needsUpdate = true; C.needsUpdate = true; });
     // sparkle off the wheels (more at speed and on boosts), only for cars near you
-    if (moving && Math.abs(c.d - RACE.me.d) < 60){
+    if (moving && Math.abs(VD(c) - VD(RACE.me)) < 60){
       const rate = boost ? .9 : Math.min(.45, c.v / 120);
       [-1, 1].forEach(sd => { if (Math.random() > rate) return; const [x, y, z] = wheel(sd), br = boost ? 2.4 : 1.6;
         sparkEmit(x + (Math.random() - .5) * .2, y + .05, z + (Math.random() - .5) * .2, f.fx * c.v * .85 + (Math.random() - .5) * 1.5, .6 + Math.random() * 1.6, f.fz * c.v * .85 + (Math.random() - .5) * 1.5,
@@ -762,7 +762,7 @@ function renderFX(t, s, me, cam){
   });
   // air trails peeling off the back corners of your car
   { const A = R3.air, c = RACE.me, m = R3.cars.get(c.id);
-    if (m){ const f = frameAt(c.d), p = m.car.position, nit = c.nitro && c.flame > .3;
+    if (m){ const f = frameAt(VD(c)), p = m.car.position, nit = c.nitro && c.flame > .3;
       const k = Math.min(1, Math.max(0, (c.v - 12) / 30)) + (nit ? .6 : 0);
       A.hist.unshift({ t: now, p: [-1, 1].map(sd => [p.x - f.fx * 1.95 + f.rx * sd * 1.0, p.y + .92, p.z - f.fz * 1.95 + f.rz * sd * 1.0]) });
       A.hist = A.hist.filter((h, i) => i === 0 || now - h.t < 230).slice(0, A.N);
@@ -775,7 +775,7 @@ function renderFX(t, s, me, cam){
   // wind particles: specks in the air ahead that whip past at speed
   { const c = RACE.me, nit = c.nitro && c.flame > .3;
     if (c.v > 10 && RACE.phase === 'go'){ const n = Math.min(7, .6 + (c.v - 10) / 10 + (nit ? 3 : 0)); let cnt = Math.floor(n) + (Math.random() < n % 1 ? 1 : 0);
-      while (cnt-- > 0){ const f = frameAt(c.d + 16 + Math.random() * 44), lat = (Math.random() - .5) * 15, h = .25 + Math.random() * 4.2, br = .45 + Math.random() * .6;
+      while (cnt-- > 0){ const f = frameAt(VD(c) + 16 + Math.random() * 44), lat = (Math.random() - .5) * 15, h = .25 + Math.random() * 4.2, br = .45 + Math.random() * .6;
         sparkEmit(f.x + f.rx * lat, f.y + h, f.z + f.rz * lat, 0, 2.6, 0, (nit ? .55 : 1) * br, (nit ? 1.25 : 1) * br, (nit ? 1.9 : 1.15) * br, .9 + Math.random() * .4); } } }
   // boost shockwaves: a ring along the road and a flash around the car
   R3.waves = R3.waves.filter(w => { const k = (now - w.t0) / (w.big ? 650 : 460);
