@@ -438,7 +438,35 @@ function renderHUD(){
 function countUp(el, to){ const from = +el.dataset.v || 0; el.dataset.v = to; const t0 = performance.now();
   const step = () => { const k = Math.min(1,(performance.now()-t0)/600); el.textContent = Math.round(from + (to-from)*k) + ' PTS'; if (k<1) requestAnimationFrame(step); }; step(); }
 
+// ---- a little note for Nattie (temporary) ----
+// Shows once per visit, before the game starts, when the player's name is "nattie".
+// Send her ?for=nattie to set the name on her phone. To remove: delete this block and the loveNote() calls.
+function pixelHeart(px, col = '#ff5d8f'){
+  const g = ['.XX.XX.', 'XXXXXXX', 'XXXXXXX', '.XXXXX.', '..XXX..', '...X...'];
+  let r = ''; g.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === 'X') r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${(x === 1 && y === 1) || (x === 2 && y === 1) ? '#ffd0df' : col}"/>`; }));
+  return `<svg class="lheart" width="${px * 7}" height="${px * 6}" viewBox="0 0 7 6" shape-rendering="crispEdges">${r}</svg>`;
+}
+function isNattie(){ return (store.get('orbit:name', '') || '').trim().toLowerCase() === 'nattie'; }
+function loveNote(){
+  if (!isNattie() || sessionStorage.getItem('orbit:loved')) return Promise.resolve();
+  sessionStorage.setItem('orbit:loved', '1');
+  return new Promise(done => {
+    const el = document.createElement('div'); el.id = 'love';
+    const cols = ['#ff5d8f', '#ff9fbf', '#ffffff', '#c79bff', '#ff3d6e'];
+    let hearts = '';
+    for (let i = 0; i < 22; i++){ const px = 3 + (Math.random() * 6 | 0);
+      hearts += `<div class="lh" style="left:${Math.random() * 100}%;animation-duration:${5 + Math.random() * 6}s;animation-delay:${-Math.random() * 8}s">${pixelHeart(px, cols[i % cols.length]).replace('class="lheart"', '')}</div>`; }
+    el.innerHTML = `${hearts}<div class="lc">${pixelHeart(12)}<div class="lbig">I LOVE YOU</div><div class="lname">NATTIE</div>
+      <div class="lsub">this one's just for you</div><button class="btn pink" id="loveGo">${ic('play')}PLAY</button></div>`;
+    document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
+    const close = () => { el.classList.remove('on'); setTimeout(() => el.remove(), 500); done(); };
+    $('#loveGo').onclick = close;
+  });
+}
+(() => { const f = new URLSearchParams(location.search).get('for'); if (f && f.toLowerCase() === 'nattie') store.set('orbit:name', 'Nattie'); })();
+
 async function start(mode, core, challenge){
+  await loveNote();
   stopRace();
   let word;
   try { word = await loadWord(core); } catch(e){ toast('COULD NOT LOAD WORD'); return; }
@@ -738,8 +766,8 @@ function partyMenu(prefill){
     <div class="fb" id="pErr" style="margin-top:8px"></div>
     <button class="btn ghost wide" id="pBack">◀ BACK</button>`);
   const getName = () => { const n = $('#pName').value.trim().slice(0, 12); if (!n){ $('#pErr').textContent = 'Enter your name first!'; $('#pName').focus(); return null; } store.set('orbit:name', n); return n; };
-  $('#pCreate').onclick = () => { const n = getName(); if (n) createRoom(n); };
-  $('#pJoin').onclick = () => { const n = getName(); if (!n) return; const c = $('#pCode').value.trim().toUpperCase(); if (!/^[A-Z]{4}$/.test(c)){ $('#pErr').textContent = 'Room codes are 4 letters.'; return; } joinRoom(n, c); };
+  $('#pCreate').onclick = () => { const n = getName(); if (n) loveNote().then(() => createRoom(n)); };
+  $('#pJoin').onclick = () => { const n = getName(); if (!n) return; const c = $('#pCode').value.trim().toUpperCase(); if (!/^[A-Z]{4}$/.test(c)){ $('#pErr').textContent = 'Room codes are 4 letters.'; return; } loveNote().then(() => joinRoom(n, c)); };
   $('#pCode').onkeydown = e => { if (e.key === 'Enter') $('#pJoin').click(); };
   $('#pBack').onclick = intro;
   if (prefill) $('#pName').focus();

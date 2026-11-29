@@ -62,7 +62,8 @@ async function startRace(opts){
   document.body.classList.remove('raceload');
   return true;
 }
-function startSoloRace(packId){
+async function startSoloRace(packId){
+  if (typeof loveNote === 'function') await loveNote();
   const pack = DATA.packs[packId] || DATA.packs.all, pool = pack.cores;
   const core = pool[Math.floor(Math.random() * pool.length)];
   const me = { id: 'me', name: store.get('orbit:name', '') || 'YOU', color: '#3ee6c4' };
