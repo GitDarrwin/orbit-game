@@ -406,6 +406,13 @@ addEventListener('pointermove', e => {
   cam.tPitch = .5 + (e.clientY/innerHeight) * .3;
   cam.lastMove = performance.now();
 });
+// iPhone/iPad (iOS 13+) only send tilt events after the page asks, and only from a tap.
+// Android doesn't need this. Ask once, on the first tap anywhere.
+if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'){
+  const askTilt = () => { removeEventListener('click', askTilt, true); removeEventListener('touchend', askTilt, true);
+    DeviceOrientationEvent.requestPermission().catch(() => {}); };
+  addEventListener('click', askTilt, true); addEventListener('touchend', askTilt, true);
+}
 addEventListener('deviceorientation', e => {
   if (e.gamma == null) return;
   cam.tYaw = Math.max(-.6, Math.min(.6, e.gamma/40)); cam.tPitch = Math.max(.42, Math.min(.78, .42 + (e.beta||45)/150)); cam.lastMove = performance.now();
