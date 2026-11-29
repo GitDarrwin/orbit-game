@@ -1,58 +1,70 @@
 // Called by the game (inside Discord) when someone finishes the Daily or Mystery Sun.
-// Saves their result and posts / updates the channel's message for the day ("Ana and Kasun were playing").
-import { store, dayNum, discord, json, dayMessage, playersFor } from '../lib/orbit.mjs';
+// Saves their result and posts / updates the server's message for the day ("Ana and Kasun were playing").
+import { store, dayNum, discord, json, dayMessage, playersFor, channelCandidates } from '../lib/orbit.mjs';
 
-const GRID = new Set(['🔥', '🟠', '🟡', '🔵', '☀️', '🧊', '☀']);
+const GRID = new Set(['🌕', '🌔', '🌓', '🌒', '🔥', '🟠', '🟡', '🔵', '☀️', '🧊', '☀']);
 const int = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+v || 0)));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const ID = /^\d{5,25}$/;
 
 export default async (req) => {
   console.log('[discord-result] called');
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
+  // errors go back as 200: Discord's proxy hides the body of 5xx replies
   if (!process.env.DISCORD_BOT_TOKEN){ console.log('[discord-result] DISCORD_BOT_TOKEN is missing'); return json({ error: 'bot not configured' }); }
   let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
-  const { access_token, channel_id, mode } = b || {}, day = int(b && b.day, 0, 1e6);
+  const { access_token, channel_id, guild_id, mode } = b || {}, day = int(b && b.day, 0, 1e6);
   const bad = why => { console.log('[discord-result] refused:', why); return json({ error: why }, 400); };
-  if (typeof access_token !== 'string' || access_token.length > 200 || !/^\d{5,25}$/.test(channel_id || '')) return bad('bad request');
+  if (typeof access_token !== 'string' || access_token.length > 200 || !ID.test(channel_id || '') || !ID.test(guild_id || '')) return bad('bad request');
   if (mode !== 'daily' && mode !== 'mystery') return bad('bad mode');
   if (Math.abs(day - dayNum()) > 1) return bad(`wrong day (${day}, server says ${dayNum()})`);
   const grid = typeof b.grid === 'string' ? [...b.grid.replace(/️/g, '')].filter(ch => GRID.has(ch)).slice(0, 12).join('').replace(/☀/g, '☀️') : '';
 
-  // who is this? (so nobody can post results as someone else)
+  // who is this, and are they really in that server? (so nobody can post as someone else, or into other servers)
   const me = await discord('/users/@me', { token: access_token });
   if (!me.ok || !me.data.id){ console.log('[discord-result] could not identify the player:', me.status); return json({ error: 'not signed in' }, 401); }
-  console.log(`[discord-result] ${mode} #${day} from ${me.data.username} in channel ${channel_id}`);
-  const name = String(me.data.global_name || me.data.username || 'player').slice(0, 32);
+  const member = await discord(`/guilds/${guild_id}/members/${me.data.id}`);
+  if (!member.ok){ console.log(`[discord-result] ${me.data.username} not found in server ${guild_id}: ${member.status}`);
+    return json({ ok: false, status: 403, error: member.status === 403 || member.status === 404 ? 'ORBIT bot is not in this server' : 'could not check server' }); }
+  console.log(`[discord-result] ${mode} #${day} from ${me.data.username} in server ${guild_id} (launched in ${channel_id})`);
+  const name = String(member.data.nick || me.data.global_name || me.data.username || 'player').slice(0, 32);
 
-  const S = store(), key = `res/${day}/${channel_id}/${me.data.id}`;
-  const p = (await S.get(key, { type: 'json' })) || { id: me.data.id };
   // your first finish of the day counts; a repeat only makes sure the day's message exists
+  const S = store(), key = `res/${day}/${guild_id}/${me.data.id}`;
+  const p = (await S.get(key, { type: 'json' })) || { id: me.data.id };
   const already = !!p[mode];
-  if (already) console.log('[discord-result] already recorded today, checking the message');
-  else {
+  if (!already){
     p.name = name;
-    p[mode] = mode === 'daily' ? { score: int(b.score, 0, 800), grid } : { won: !!b.won, k: int(b.k, 1, 6), grid };
+    p[mode] = mode === 'daily' ? { score: int(b.score, 0, 800), best: int(b.best, 0, 5000), grid } : { won: !!b.won, k: int(b.k, 1, 6), grid };
     await S.setJSON(key, p);
   }
 
-  const msg = dayMessage(day, await playersFor(S, day, channel_id));
-  const mkey = `msg/${day}/${channel_id}`;
+  const msg = dayMessage(day, await playersFor(S, day, guild_id));
+  const mkey = `msg/${day}/${guild_id}`;
+  const edit = async m => { const r = await discord(`/channels/${m.channel}/messages/${m.id}`, { method: 'PATCH', body: msg }); return r.ok; };
   let saved = await S.get(mkey, { type: 'json' });
   // someone else is posting the first message right now: wait for it, then edit it
   if (saved && !saved.id && Date.now() - saved.t < 8000) for (let i = 0; i < 6 && saved && !saved.id; i++){ await sleep(700); saved = await S.get(mkey, { type: 'json' }); }
-  if (saved && saved.id){
-    const r = await discord(`/channels/${channel_id}/messages/${saved.id}`, { method: 'PATCH', body: msg });
-    if (r.ok) return json({ ok: true, edited: true, already });
-    console.log(`[discord-result] editing failed (${r.status}), posting a new message`);
+  if (saved && saved.id){ if (await edit(saved)) return json({ ok: true, edited: true, already }); console.log('[discord-result] editing failed, posting a new message'); }
+  else if (!saved){
+    const claim = await S.setJSON(mkey, { id: null, t: Date.now() }, { onlyIfNew: true });
+    if (!claim.modified){ await sleep(1500); saved = await S.get(mkey, { type: 'json' }); if (saved && saved.id && await edit(saved)) return json({ ok: true, edited: true, already }); }
   }
-  if (!saved){ const claim = await S.setJSON(mkey, { id: null, t: Date.now() }, { onlyIfNew: true });
-    if (!claim.modified){ await sleep(1500); saved = await S.get(mkey, { type: 'json' });
-      if (saved && saved.id){ const r = await discord(`/channels/${channel_id}/messages/${saved.id}`, { method: 'PATCH', body: msg }); if (r.ok) return json({ ok: true, edited: true, already }); } } }
-  const r = await discord(`/channels/${channel_id}/messages`, { method: 'POST', body: msg });
-  if (!r.ok){ console.log(`[discord-result] posting failed: ${r.status} ${r.data && r.data.message} (code ${r.data && r.data.code})`); await S.delete(mkey).catch(() => {}); return json({ ok: false, status: r.status, error: r.data && r.data.message, code: r.data && r.data.code }); }   // 200: Discord's proxy hides the body of 5xx replies
-  console.log('[discord-result] posted message', r.data.id);
-  await S.setJSON(mkey, { id: r.data.id, t: Date.now() });
-  return json({ ok: true, posted: true, already });
+
+  // post in the first channel that lets the bot in
+  let last;
+  for (const ch of await channelCandidates(S, guild_id, channel_id)){
+    const r = await discord(`/channels/${ch}/messages`, { method: 'POST', body: msg });
+    if (r.ok){
+      console.log(`[discord-result] posted message ${r.data.id} in channel ${ch}`);
+      await S.setJSON(mkey, { id: r.data.id, channel: ch, t: Date.now() });
+      await S.setJSON(`guild/${guild_id}`, { channel: ch });
+      return json({ ok: true, posted: true, already });
+    }
+    last = r; console.log(`[discord-result] can't post in ${ch}: ${r.status} ${r.data && r.data.message}`);
+  }
+  await S.delete(mkey).catch(() => {});
+  return json({ ok: false, status: last ? last.status : 403, error: last ? last.data && last.data.message : 'no text channel found' });
 };
 
 export const config = { path: '/api/discord-result' };

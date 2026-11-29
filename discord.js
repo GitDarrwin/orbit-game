@@ -84,7 +84,7 @@
   D.line = () => D.failed ? 'Discord sign-in failed: results won\'t post'
     : !D.live ? 'Signing in to Discord…'
     : !D.guildId ? 'In a DM: results only post in server channels'
-    : 'Signed in · your Daily and Mystery Sun results post in this channel';
+    : 'Signed in · Daily and Mystery Sun results post in this server';
   D.paint = () => { const el = document.getElementById('dcLine'); if (el) el.textContent = D.line(); };
   D.report = r => {
     if (D.failed){ say('NOT POSTED: DISCORD SIGN-IN FAILED'); return; }
@@ -97,7 +97,8 @@
       .then(x => x.json().catch(() => ({ ok: false, error: 'http ' + x.status }))).then(j => {
         if (j.posted || j.edited) say(j.already ? 'RESULT IS IN THE CHANNEL POST' : 'RESULT POSTED TO THE CHANNEL');
         else { console.warn('[orbit] results post:', j);
-          say(/access|permission/i.test(j.error || '') || j.status === 403 ? "ORBIT BOT CAN'T POST IN THIS CHANNEL"
+          say(/not in this server/i.test(j.error || '') ? 'ADD THE ORBIT BOT TO THIS SERVER TO POST RESULTS'
+            : /access|permission/i.test(j.error || '') || j.status === 403 ? "ORBIT BOT CAN'T POST IN ANY CHANNEL HERE"
             : j.error === 'bot not configured' ? 'RESULTS BOT NOT SET UP YET'
             : 'COULD NOT POST: ' + String(j.error || 'unknown').toUpperCase().slice(0, 40)); }
       }).catch(e => { console.warn('[orbit] results post failed', e); say('COULD NOT REACH THE SERVER'); });

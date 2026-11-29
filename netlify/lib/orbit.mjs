@@ -30,20 +30,22 @@ export function playingLine(names){
 const byDaily = (a, b) => b.daily.score - a.daily.score;
 const byMystery = (a, b) => (b.mystery.won - a.mystery.won) || (a.mystery.k - b.mystery.k);
 
-// the one message per channel per day, edited as more people finish
+// the one message per server per day, edited as more people finish
 export function dayMessage(day, players){
   const embeds = [];
   const d = players.filter(p => p.daily).sort(byDaily);
   if (d.length){
     const top = d[0].daily.score;
-    embeds.push({ title: `ORBIT #${day}`, color: 0xffb627,
-      description: d.map(p => `${p.daily.score === top ? '👑' : '▫️'} <@${p.id}> · **${p.daily.score} pts**\n${p.daily.grid || ''}`).join('\n\n') });
+    embeds.push({ title: `🪐 ORBIT #${day}`, color: 0xffb627,
+      description: d.map(p => `${p.daily.score === top ? '👑' : '▫️'} <@${p.id}> · **${p.daily.score} pts**${p.daily.best ? ` · closest #${p.daily.best}` : ''}\n${p.daily.grid || ''}`).join('\n\n'),
+      footer: { text: '🌕 core   🌔 close   🌓 warm   🌒 far' } });
   }
   const m = players.filter(p => p.mystery).sort(byMystery);
   if (m.length){
     const best = m[0].mystery;
     embeds.push({ title: `☀️ Mystery Sun #${day}`, color: 0xc79bff,
-      description: m.map(p => `${p.mystery.won && best.won && p.mystery.k === best.k ? '👑' : '▫️'} <@${p.id}> · **${p.mystery.won ? p.mystery.k : 'X'}/6**\n${p.mystery.grid || ''}`).join('\n\n') });
+      description: m.map(p => `${p.mystery.won && best.won && p.mystery.k === best.k ? '👑' : '▫️'} <@${p.id}> · **${p.mystery.won ? `solved in ${p.mystery.k}/6` : 'not solved'}**\n${p.mystery.grid || ''}`).join('\n\n'),
+      footer: { text: '☀️ found it   🌕🌔🌓🌒 how close each guess was   🧊 way off' } });
   }
   const names = [...new Map(players.map(p => [p.id, p.name])).values()];
   return { content: `**${playingLine(names)}**`, embeds, components: playButton(), allowed_mentions: NO_PINGS };
@@ -69,7 +71,27 @@ export function recapMessage(streak, players){
   return { content: [head, ...lines].join('\n'), components: playButton(), allowed_mentions: NO_PINGS };
 }
 
-export async function playersFor(S, day, channel){
-  const { blobs } = await S.list({ prefix: `res/${day}/${channel}/` });
+// results are kept per server ("guild"): res/<day>/<guild>/<user>
+export async function playersFor(S, day, guild){
+  const { blobs } = await S.list({ prefix: `res/${day}/${guild}/` });
   return (await Promise.all(blobs.map(b => S.get(b.key, { type: 'json' })))).filter(Boolean);
+}
+
+// Where a server's results go, best first: the channel used before, the channel ORBIT was launched from
+// (if it's a text channel), then #general, the server's welcome channel, and any other text channel.
+// Voice-channel launches end up in #general, like Wordle.
+const TEXTY = new Set([0, 5, 10, 11, 12]);            // text, announcement, threads
+export async function channelCandidates(S, guild, launch){
+  const out = [], add = id => id && !out.includes(id) && out.push(id);
+  const meta = (await S.get(`guild/${guild}`, { type: 'json' })) || {};
+  add(meta.channel);
+  const lc = await discord(`/channels/${launch}`);
+  if (lc.ok && TEXTY.has(lc.data.type)) add(launch);
+  const [g, chans] = await Promise.all([discord(`/guilds/${guild}`), discord(`/guilds/${guild}/channels`)]);
+  const text = chans.ok && Array.isArray(chans.data) ? chans.data.filter(c => c.type === 0).sort((a, b) => a.position - b.position) : [];
+  text.filter(c => c.name === 'general').forEach(c => add(c.id));
+  if (g.ok) add(g.data.system_channel_id);
+  text.filter(c => /general|chat|lounge|main/.test(c.name)).forEach(c => add(c.id));
+  text.forEach(c => add(c.id));
+  return out.slice(0, 8);
 }
