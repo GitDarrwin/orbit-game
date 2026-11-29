@@ -303,7 +303,7 @@ function lc3Cam(c){
 function lc3Talk(seat, ms){ const P = LC3.seats[seat] || (seat === 'keep' ? LC3.keep : null); if (P) P.talkT = performance.now() + ms; }
 function lc3Look(seat, target){ const P = LC3.seats[seat]; if (P) P.lookAt = target; }
 function lc3Mode(seat, mode){ const P = LC3.seats[seat]; if (P){ P.mode = mode; P.modeT = performance.now(); } }
-function lc3GunHome(){ const g = LC3.gun; if (!g) return; LC3.gunAt = null; LC3.youGun = false; LC3.table.add(g); g.scale.setScalar(1.6); g.position.copy(LC3.gunHome.p); g.rotation.copy(LC3.gunHome.r); }
+function lc3GunHome(){ const g = LC3.gun; if (!g) return; g.visible = true; LC3.gunAt = null; LC3.youGun = false; LC3.table.add(g); g.scale.setScalar(1.6); g.position.copy(LC3.gunHome.p); g.rotation.copy(LC3.gunHome.r); }
 function lc3Point(seat, target){ const P = LC3.seats[seat]; if (!P) return; const me = LC_SEAT_A[seat], them = LC_SEAT_A[target]; P.pointD = -((them - me + Math.PI * 3) % (Math.PI * 2) - Math.PI) * .6; lc3Mode(seat, 'point'); }
 function lc3GunTo(seat){
   const g = LC3.gun; LC3.gunAt = seat;

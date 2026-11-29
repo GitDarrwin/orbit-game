@@ -201,7 +201,7 @@ const lcPub = p => ({ id: p.id, name: p.name, bot: p.bot, color: p.color, look: 
 function lcSnap(){
   const H = LC.H;
   return { players: H.players.map(lcPub), round: H.round, rounds: LC_ROUNDS, q: H.cat >= 0 ? LC.cats[H.cat].q : '', cur: H.cur, turnLeft: H.turnLeft,
-    busy: H.busy, lastCall: H.lastCall, code: H.code, phase: H.phase,
+    busy: H.busy, lastCall: H.lastCall, code: H.code, phase: H.phase, ready: [...(H.ready || [])],
     words: H.words.filter(w => w.round === H.round).map(w => ({ id: w.id, pid: w.pid, name: w.name, tier: w.tier, status: w.status, called: w.called, real: w.shown ? w.real : undefined, gotAway: w.gotAway })) };
 }
 function lcSync(){ if (!LC.H) return; const st = lcSnap(); lcSetView(st); if (LC.H.net) LC.H.net.send({ t: 'st', from: LC.me, st }); }
@@ -254,7 +254,9 @@ async function lcHTurn(p){
   else await new Promise(res => {
     H.turnDone = r => { clearInterval(H.tIv); H.turnDone = null; res(r); };
     let last = performance.now(), n = 0;
+    const hintAt = Math.random() < .4 ? LC_TURN_MS - (6000 + Math.random() * 9000) : -1; let hinted = false;
     H.tIv = setInterval(() => { const now = performance.now(); if (!H.busy) H.turnLeft -= now - last; last = now;
+      if (!hinted && hintAt > 0 && H.turnLeft < hintAt && !H.busy){ hinted = true; const h = lcHint(); if (h) lcEmit({ k: 'hint', name: h }, p.id); }
       if (++n % 25 === 0) lcSync();                                         // keep guests' clocks honest
       if (!LC.on){ H.turnDone('abort'); return; }
       if (!p.alive){ H.turnDone('dead'); return; }
@@ -267,6 +269,7 @@ async function lcHTurn(p){
 function lcHostAct(from, a){
   const H = LC.H; if (!H || !LC.on) return;
   if (a.k === 'pulled'){ if (H.pullWait === from) H.pullDone(); return; }
+  if (a.k === 'again'){ if (H.phase === 'end'){ (H.ready = H.ready || new Set()).add(from); lcSync(); } return; }
   const p = lcHP(from); if (!p || !p.alive) return;
   H.seen[from] = Date.now();
   if (a.k === 'liar'){ const w = H.words.find(x => x.id === a.wid); if (w) lcHCall(p, w); return; }
@@ -293,6 +296,11 @@ async function lcHFumble(p, why){
   p.bullets = Math.min(6, p.bullets + 1); lcSync();
   await lcEmit({ k: 'fumble', pid: p.id, why, line: why === 'pass' ? `${lcName(p)} passes. Load one.` : `Too slow, ${lcName(p)}. Load one.` });
 }
+
+// an unused, obscure but real answer: true, but it'll sound like a lie
+function lcHint(){ const H = LC.H, items = LC.cats[H.cat].items;
+  for (const t of [3, 2]){ const pool = items.filter((it, i) => it[1] === t && !H.used.has('i' + i)); if (pool.length) return pick(pool)[0]; }
+  return null; }
 
 /* ---------------- bots ---------------- */
 // what a regular knows is decided once per answer, so they're consistent
@@ -383,10 +391,10 @@ async function lcGuestStart(m){
   LC.lastHost = Date.now(); clearInterval(LC.hbIv);
   const early = LC.early; LC.early = null; early.forEach(lcOnNet);           // anything that arrived while loading
   LC.hbIv = setInterval(() => { if (!LC.on) return; LC.net && LC.net.send({ t: 'ping', from: LC.me });
-    if (Date.now() - LC.lastHost > 15000){ LC.on = false; lcModal(`<div class="lcbig">CLOSING TIME</div><div class="mute center">Lost the host. The game is over.</div><button class="btn wide" id="lcBye">BACK TO MENU</button>`); el('lcBye').onclick = lcExit; } }, 3000);
+    if (Date.now() - LC.lastHost > (LC.V && LC.V.phase === 'end' ? 180000 : 45000)){ LC.on = false; lcModal(`<div class="lcbig">CLOSING TIME</div><div class="mute center">Lost the host. The game is over.</div><button class="btn wide" id="lcBye">BACK TO MENU</button>`); el('lcBye').onclick = lcExit; } }, 3000);
 }
 function lcEnterBar(st){
-  LC.g++; LC.on = true; LC.q = []; LC.qBusy = false; LC.outShown = false; LC.picking = false;
+  LC.g++; LC.on = true; LC.q = []; LC.qBusy = false; LC.outShown = false; LC.picking = false; LC.endShown = false;
   closeOv(); lcModal(null); document.body.classList.add('lcgame'); el('lc').style.display = 'block'; el('lc').classList.remove('dead');
   lcSetView(st);
   lc3Seat(st.players.map(p => ({ ...p, seat: lcSeat(p.id) })), Math.max(4, st.players.length)); lc3Cam('table'); lc3Start(); lcaStart();
@@ -401,7 +409,7 @@ function lcExit(){
   goHome();
 }
 function lcSetView(st){
-  const prev = LC.V; LC.V = st; LC.V.recv = performance.now();
+  const prev = LC.V; LC.V = st; LC.V.recv = performance.now(); if (st.phase === 'end') lcReadyLine();
   if (prev && LC3.ok) st.players.forEach(p => { const q = prev.players.find(x => x.id === p.id); if (q && q.alive && !p.alive && lcSeat(p.id) > 0) lc3Mode(lcSeat(p.id), 'slump'); });
   if (LC.on) lcRender();
 }
@@ -440,6 +448,7 @@ async function lcPresent(ev){
       lcSfx.err(); lcFloat(ev.pid, ev.why === 'pass' ? 'PASS' : 'TIME!', '#9a93d6');
       await lcSay('keep', ev.line, { hold: 400 }); return;
     case 'float': lcFloat(ev.pid, ev.txt, ev.c); return;
+    case 'hint': if (lcMyTurn()) lcShowHint(ev.name); return;
     case 'say': await lcSay(ev.who, ev.text, { hold: ev.hold, quick: ev.quick }); return;
     case 'call': {
       const cs = seat(ev.caller), os = seat(ev.owner), w = { name: ev.name };
@@ -460,10 +469,11 @@ async function lcPresent(ev){
     case 'pull': {
       const s = seat(ev.pid), mine = ev.pid === me;
       LC.V.players.forEach(p => { const q = seat(p.id); if (q > 0 && q !== s) lc3Look(q, s); });
-      if (s > 0){ lc3GunTo(s); lc3Mode(s, 'gun'); lc3Cam({ close: s }); } else { lc3GunTo(0); lc3Cam('self'); }
+      if (s > 0){ lc3GunTo(s); lc3Mode(s, 'gun'); lc3Cam({ close: s }); } else { LC3.gun.visible = false; lc3Cam('self'); }   // your own gun is the one on screen
       lcPullText(mine ? 'YOU' : P(ev.pid).name, `${ev.odds} IN 6`);
       lc3Spin(); lcSfx.spin(); await lcSleep(1500); lcSfx.cock();
       if (mine) lcPullText('YOU', `${ev.odds} IN 6`, true, () => lcAct({ k: 'pulled' }));
+      else lcPullText(P(ev.pid).name, `${ev.odds} IN 6`);
       return; }
     case 'shot': {
       const s = seat(ev.pid), p = P(ev.pid); lcPullText(null);
@@ -489,6 +499,12 @@ async function lcPresent(ev){
     case 'end': return lcEndScreen(ev);
   }
 }
+// who's in for another round (shown on the closing-time card)
+function lcReadyLine(){ const r = el('lcReady'); if (!r || !LC.V) return;
+  const humans = LC.V.players.filter(p => !p.id.startsWith('bot-') && !p.gone); if (humans.length < 2){ r.textContent = ''; return; }
+  const ready = new Set(LC.V.ready || []); if (LC.isHost) ready.add(LC.me);
+  r.innerHTML = humans.map(p => `<span style="color:${ready.has(p.id) ? p.color : '#5a5480'}">${ready.has(p.id) ? '✓' : '…'} ${esc(p.name)}</span>`).join(' &nbsp; ')
+    + (LC.isHost ? '<br>Start whenever you like. Anyone not ready can still join in.' : ''); }
 function lcEndScreen(ev){
   const P = id => lcP(id) || { name: '?', color: '#888' }, win = P(ev.win), me = LC.me;
   const s = lcSeat(ev.win); lc3Cam(s > 0 ? { close: s } : 'table'); if (s > 0) lc3Mode(s, 'gloat');
@@ -497,10 +513,13 @@ function lcEndScreen(ev){
     <div class="lcbig" style="color:${win.color}">${ev.win === me ? 'YOU WIN' : esc(win.name) + ' WINS'}</div>
     <div class="mute center">${ev.last ? 'Last one standing.' : 'Best score at closing time.'}</div>
     <div class="lcrank">${ev.ranked.map((id, i) => { const p = P(id); return `<div style="color:${p.color}${p.alive ? '' : ';opacity:.5'}"><span>${i + 1}. ${esc(p.name)}${p.alive ? '' : ' · OUT'}</span><span>${p.score} PTS${p.caught ? ` · LIED ${p.caught}×` : ''}</span></div>`; }).join('')}</div>
-    ${LC.isHost ? '<button class="btn wide pink" id="lcAgain">ANOTHER ROUND</button>' : '<div class="mute center" style="margin:8px 0">The host can start another round.</div>'}
-    <button class="btn ghost wide" id="lcMenu">BACK TO MENU</button>`);
-  const again = el('lcAgain');
-  if (again) again.onclick = () => { const H = LC.H, humans = H.players.filter(p => !p.id.startsWith('bot-') && !p.gone).map(p => ({ id: p.id, name: p.name, bot: false }));
+    <div class="mute center" id="lcReady" style="margin:6px 0 10px"></div>
+    <button class="btn wide pink" id="lcAgain">${LC.isHost ? 'ANOTHER ROUND' : "I'M IN FOR ANOTHER ROUND"}</button>
+    <button class="btn ghost wide" id="lcMenu">${LC.isHost && LC.net ? 'CLOSE THE ROOM' : 'BACK TO MENU'}</button>`);
+  LC.endShown = true; lcReadyLine();
+  el('lcAgain').onclick = () => {
+    if (!LC.isHost){ lcAct({ k: 'again' }); el('lcAgain').disabled = true; el('lcAgain').textContent = 'WAITING FOR THE HOST…'; return; }
+    const H = LC.H, humans = H.players.filter(p => !p.id.startsWith('bot-') && !p.gone).map(p => ({ id: p.id, name: p.name, bot: false }));
     const i0 = humans.findIndex(p => p.id === LC.me); if (i0 > 0) humans.unshift(humans.splice(i0, 1)[0]);
     lcModal(null); lcHostStart(humans, H.players.length, LC.net, H.code); };
   el('lcMenu').onclick = lcExit;
@@ -515,6 +534,11 @@ function lcSubmit(){
   const i = el('lcIn'), raw = i.value.trim(); if (!raw) return;
   if (!/^[a-zA-ZÀ-ɏ0-9][a-zA-ZÀ-ɏ0-9 '\-.&+#]{0,29}$/.test(raw)) return lcNope('Letters only.');
   i.value = ''; LC.lastRaw = raw; lcAct({ k: 'say', raw });
+}
+function lcShowHint(name){
+  const h = el('lcHint'); lcSfx.clink();
+  h.innerHTML = `<div class="hk">PSST. THE BARKEEP SLIDES YOU A NAPKIN:</div><button class="hw" id="lcHintW">${esc(name.toUpperCase())}</button><div class="hs">It's real. Nobody will believe you.</div>`;
+  h.classList.add('on'); el('lcHintW').onclick = () => { const i = el('lcIn'); if (i){ i.value = name; i.focus(); } h.classList.remove('on'); };
 }
 function lcPass(){ if (!lcMyTurn() || LC.picking) return; lcAct({ k: 'pass' }); }
 function lcPicker(raw){
@@ -545,9 +569,15 @@ function lcEnsureDom(){
     <div id="lcDock"></div>
     <div id="lcVerdict"></div><div id="lcPull"></div><div id="lcBang"></div>
     <div id="lcBurst"></div><div id="lcToast"></div>
+    <div id="lcHint"></div>
+    <div id="lcLegend">${LC_TIERS.map(t => `<div><i style="background:${t.c}"></i><span>${t.nm}</span><b style="color:${t.c}">${t.pts}</b></div>`).join('')}<div class="lgx">Catch a liar <b style="color:#3ee6c4">+${LC_LIAR_BONUS}</b></div></div>
     <div id="lcModal"><div class="card"></div></div>`;
   document.body.appendChild(d);
-  el('lcBack').onclick = () => { const me = lcMeP(); if (!LC.on || !me || !me.alive || (LC.V && LC.V.phase === 'end') || window.confirm(LC.isHost && LC.net ? 'Leave the table? You are the host, so the game ends for everyone.' : 'Leave the table?')) lcExit(); };
+  el('lcBack').onclick = () => { const me = lcMeP();
+    if (!LC.on || !me || !me.alive || (LC.V && LC.V.phase === 'end')) return lcExit();
+    lcModal(`<div class="lcbig">LEAVE THE TABLE?</div><div class="mute center" style="margin-bottom:12px">${LC.isHost && LC.net ? "You're the host, so the game ends for everyone." : 'A regular will take your seat.'}</div>
+      <button class="btn wide pink" id="lcLeaveY">LEAVE</button><button class="btn ghost wide" id="lcLeaveN">STAY</button>`);
+    el('lcLeaveY').onclick = lcExit; el('lcLeaveN').onclick = () => lcModal(null); };
   el('lcMute').onclick = () => { muted = !muted; store.set('orbit:mute', muted); lcMuteIcon(); };
   el('lcDlg').onclick = () => LC.skip && LC.skip();
   lcMuteIcon();
@@ -566,9 +596,43 @@ function lcVerdict(real, w){ const v = el('lcVerdict');
     : real === 'away' ? `<div class="vs">${esc(w.who)} said</div><div class="vw">"${esc(w.name.toUpperCase())}"</div><div class="stamp no">GOT AWAY WITH IT</div>`
     : `<div class="vw">"${esc(w.name.toUpperCase())}"</div><div class="stamp ${real ? 'ok' : 'no'}">${real ? 'ON THE LIST' : 'NOT ON THE LIST'}</div>`;
   v.classList.add('on'); }
-function lcPullText(who, odds, btn, onPull){ const e = el('lcPull'); if (!who){ e.classList.remove('on'); return; }
-  e.innerHTML = `<div class="who">${esc(who)} ${who === 'YOU' ? 'PULL' : 'PULLS'} THE TRIGGER</div><div class="odds">${odds}</div>${btn ? '<button class="btn pink" id="lcPullBtn">PULL THE TRIGGER</button>' : ''}`; e.classList.add('on');
-  const b = el('lcPullBtn'); if (b) b.onclick = () => { b.disabled = true; onPull && onPull(); }; }
+function lcPullText(who, odds, mine, onPull){ const e = el('lcPull'); cancelAnimationFrame(LC.trigRaf); if (!who){ e.classList.remove('on'); return; }
+  e.innerHTML = `<div class="who">${esc(who)} ${who === 'YOU' ? 'PULL' : 'PULLS'} THE TRIGGER</div><div class="odds">${odds}</div>${mine ? lcGunSvg() : ''}`; e.classList.add('on');
+  if (mine) lcTrigger(onPull); }
+// a side-on revolver: press and hold to squeeze; the hammer cocks back as the trigger moves,
+// let go and it eases back. All the way = it fires. Space works too.
+function lcGunSvg(){ return `<div class="trig" id="lcTrig"><svg viewBox="0 0 230 130" shape-rendering="crispEdges">
+  <rect x="104" y="34" width="112" height="14" fill="#6b6d78"/><rect x="104" y="34" width="112" height="3" fill="#9a9ca8"/><rect x="208" y="28" width="6" height="6" fill="#6b6d78"/>
+  <polygon points="58,28 108,28 108,64 92,72 58,72" fill="#4a4b55"/>
+  <g id="lcCyl"><rect x="64" y="30" width="42" height="30" fill="#33343c"/><rect x="64" y="30" width="42" height="4" fill="#5a5b66"/>
+    <rect id="lcFl1" x="70" y="38" width="30" height="3" fill="#22232a"/><rect id="lcFl2" x="70" y="47" width="30" height="3" fill="#22232a"/></g>
+  <g id="lcHam" style="transform-origin:60px 32px"><polygon points="60,32 46,12 38,14 52,36" fill="#33343c"/><rect x="38" y="12" width="9" height="4" fill="#5a5b66"/></g>
+  <polygon points="58,64 88,68 78,120 44,116" fill="#7a4420"/><rect x="56" y="80" width="22" height="3" fill="#5a2e12"/><rect x="53" y="92" width="22" height="3" fill="#5a2e12"/><rect x="50" y="104" width="22" height="3" fill="#5a2e12"/>
+  <path d="M78 72 Q90 100 106 72" stroke="#33343c" stroke-width="5" fill="none"/>
+  <g id="lcTg" style="transform-origin:92px 72px"><polygon points="89,72 96,72 93,92 86,90" fill="#1c1c22"/></g>
+  <rect id="lcFlash" x="214" y="26" width="16" height="30" fill="#ffe08a" opacity="0"/>
+</svg><div class="tbar2"><i id="lcTrigBar"></i></div><div class="th" id="lcTrigHint">PRESS AND HOLD TO SQUEEZE</div></div>`; }
+function lcTrigger(onFire){
+  const box = el('lcTrig'); let prog = 0, hold = false, last = performance.now(), fired = false, notch = 0;
+  const down = e => { e.preventDefault(); hold = true; box.classList.add('hold'); }, up = () => { hold = false; box.classList.remove('hold'); };
+  box.addEventListener('pointerdown', down); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  const kd = e => { if (e.code === 'Space'){ e.preventDefault(); hold = true; box.classList.add('hold'); } }, ku = e => { if (e.code === 'Space') up(); };
+  addEventListener('keydown', kd); addEventListener('keyup', ku);
+  const done = () => { removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('keydown', kd); removeEventListener('keyup', ku); };
+  const f = now => {
+    if (!document.body.contains(box)){ done(); return; }
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    prog = Math.max(0, Math.min(1, prog + (hold ? dt / 1.4 : -dt / .7)));
+    const n = Math.floor(prog * 3); if (n > notch) lcSfx.tick(); notch = n;            // the cylinder clicks round as you squeeze
+    el('lcTg').style.transform = `rotate(${-prog * 28}deg)`; el('lcHam').style.transform = `rotate(${-prog * 42}deg)`;
+    el('lcFl1').setAttribute('y', 38 + (prog * 18) % 9); el('lcFl2').setAttribute('y', 47 + (prog * 18) % 9);
+    el('lcTrigBar').style.width = prog * 100 + '%'; box.style.setProperty('--shake', (prog * prog * 3).toFixed(2) + 'px');
+    if (prog > .55) el('lcTrigHint').textContent = 'KEEP GOING…';
+    if (prog >= 1 && !fired){ fired = true; done(); el('lcHam').style.transform = 'rotate(0deg)'; box.classList.add('fired'); el('lcTrigHint').textContent = ''; onFire && onFire(); return; }
+    LC.trigRaf = requestAnimationFrame(f);
+  };
+  LC.trigRaf = requestAnimationFrame(f);
+}
 function lcBang(on, click){ const b = el('lcBang'); if (!on && !click){ b.classList.remove('on'); return; } b.textContent = on ? 'BANG' : '*click*'; b.className = on ? 'on bang' : 'on click'; if (click) setTimeout(() => b.classList.remove('on'), 1100); }
 // dialogue box: typewriter text with blips; resolves when done (click skips)
 function lcSay(who, text, o = {}){
@@ -607,6 +671,7 @@ function lcRender(){
   }).join('') : '<div class="lcw empty">No answers yet this round.</div>');
   document.querySelectorAll('#lcTable .liar').forEach(b => b.onclick = () => { b.disabled = true; lcAct({ k: 'liar', wid: b.dataset.w }); });
   if (LC.picking && !lcMyTurn()){ LC.picking = false; lcModal(null); }
+  if (!lcMyTurn()) el('lcHint').classList.remove('on');
   const dock = el('lcDock'), cur = lcP(V.cur);
   if (lcMyTurn()){
     if (!el('lcIn')){ dock.innerHTML = `<div id="lcMsg" class="lcmsg">Your turn. ${esc(V.q)}: a real one, or make one up.</div>
