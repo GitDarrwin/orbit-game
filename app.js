@@ -71,10 +71,10 @@ function closestBlock(W, gotKeys, n = 10){
 }
 const ptsOf = s => Math.max(1, Math.round(s*s/100));
 const bestRank = gs => Math.min(...gs.map(g => g.rank || 1e9)) % 1e9 || 0;   // closest word's rank, 0 if none landed
-const TIER = s => s>=76 ? {ic:'fire',  em:'🌕', c:'#ff5a36', nm:'CORE'}
-               : s>=58 ? {ic:'pClose',em:'🌔', c:'#ffb627', nm:'CLOSE'}
-               : s>=39 ? {ic:'pWarm', em:'🌓', c:'#ffe066', nm:'WARM'}
-               :         {ic:'pFar',  em:'🌒', c:'#5ab0ff', nm:'FAR'};
+const TIER = s => s>=76 ? {ic:'fire',  em:'🔥', c:'#ff5a36', nm:'CORE'}
+               : s>=58 ? {ic:'pClose',em:'🟠', c:'#ffb627', nm:'CLOSE'}
+               : s>=39 ? {ic:'pWarm', em:'🟡', c:'#ffe066', nm:'WARM'}
+               :         {ic:'pFar',  em:'🔵', c:'#5ab0ff', nm:'FAR'};
 const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} } };
 const EPOCH = Date.UTC(2026,10,25);
 const dayNum = () => Math.floor((Date.now()-EPOCH)/864e5) + 1;

@@ -30,6 +30,9 @@ export function playingLine(names){
 const byDaily = (a, b) => b.daily.score - a.daily.score;
 const byMystery = (a, b) => (b.mystery.won - a.mystery.won) || (a.mystery.k - b.mystery.k);
 
+// score bar: 10 blocks, full at 400 pts (a strong daily; the max is 800)
+const bar = score => { const n = Math.max(0, Math.min(10, Math.round(score / 40))); return '▰'.repeat(n) + '▱'.repeat(10 - n); };
+
 // the one message per server per day, edited as more people finish
 export function dayMessage(day, players){
   const embeds = [];
@@ -37,15 +40,13 @@ export function dayMessage(day, players){
   if (d.length){
     const top = d[0].daily.score;
     embeds.push({ title: `🪐 ORBIT #${day}`, color: 0xffb627,
-      description: d.map(p => `${p.daily.score === top ? '👑' : '▫️'} <@${p.id}> · **${p.daily.score} pts**${p.daily.best ? ` · closest #${p.daily.best}` : ''}\n${p.daily.grid || ''}`).join('\n\n'),
-      footer: { text: '🌕 core   🌔 close   🌓 warm   🌒 far' } });
+      description: d.map(p => `${p.daily.score === top ? '👑' : '▫️'} <@${p.id}>\n\`${bar(p.daily.score)}\`  **${p.daily.score} pts**${p.daily.best ? ` · closest #${p.daily.best}` : ''}`).join('\n\n') });
   }
   const m = players.filter(p => p.mystery).sort(byMystery);
   if (m.length){
     const best = m[0].mystery;
     embeds.push({ title: `☀️ Mystery Sun #${day}`, color: 0xc79bff,
-      description: m.map(p => `${p.mystery.won && best.won && p.mystery.k === best.k ? '👑' : '▫️'} <@${p.id}> · **${p.mystery.won ? `solved in ${p.mystery.k}/6` : 'not solved'}**\n${p.mystery.grid || ''}`).join('\n\n'),
-      footer: { text: '☀️ found it   🌕🌔🌓🌒 how close each guess was   🧊 way off' } });
+      description: m.map(p => `${p.mystery.won && best.won && p.mystery.k === best.k ? '👑' : '▫️'} <@${p.id}> · **${p.mystery.won ? `solved in ${p.mystery.k}/6` : 'not solved'}**`).join('\n\n') });
   }
   const names = [...new Map(players.map(p => [p.id, p.name])).values()];
   return { content: `**${playingLine(names)}**`, embeds, components: playButton(), allowed_mentions: NO_PINGS };

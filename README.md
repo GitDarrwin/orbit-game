@@ -51,7 +51,7 @@ Setup:
 
 ### Results posts and streaks (like Wordle)
 
-When someone finishes the Daily or Mystery Sun inside Discord, the ORBIT bot posts one message per server per day ("Ana and Kasun were playing") with everyone's grid and score and a Play now! button, and edits it as more people finish. It posts in the channel ORBIT was launched from if that's a text channel; launches from voice channels post in #general (or the server's welcome channel, or the first text channel the bot can write in), and later posts stay in that channel. Every day at 00:05 UTC it posts yesterday's results and the group streak. Results are kept in Netlify Blobs.
+When someone finishes the Daily or Mystery Sun inside Discord, the ORBIT bot posts one message per server per day ("Ana and Kasun were playing") with a score bar for each player and a Play now! button, and edits it as more people finish. It posts in the channel ORBIT was launched from if that's a text channel; launches from voice channels post in #general (or the server's welcome channel, or the first text channel the bot can write in), and later posts stay in that channel. Every day at 00:05 UTC it posts yesterday's results and the group streak. Results are kept in Netlify Blobs.
 
 Setup:
 
