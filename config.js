@@ -8,5 +8,5 @@ window.ORBIT_CONFIG = {
   supabaseKey: 'sb_publishable_Q1gZN21wCirzdGCoO-64lw_IDxVN3XX',
   // Discord Activity: the Application ID from discord.com/developers (public, safe to commit).
   // The client SECRET never goes here: it lives in Netlify's environment variables.
-  discordClientId: ''
+  discordClientId: '1576583208005279835'
 };

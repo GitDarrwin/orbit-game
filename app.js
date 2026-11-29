@@ -366,12 +366,13 @@ function addPlanet(e, opts={}){
   const s = e.s, tr = TIER(s), col = opts.color || (opts.friend ? '#c79bff' : tr.c), seed = Math.random()*10, kind = Math.floor(Math.random()*3);
   const p = { e, s, c: col, r: orbitR(s), ang: opts.ang ?? Math.random()*Math.PI*2,
     pr: s>=76 ? 5.5 : s>=58 ? 4.5 : s>=39 ? 3.6 : 2.8, ringed: !!e.rank && e.rank <= 3 && !opts.ghost, ghost: !!opts.ghost, friend: !!opts.friend,
-    quiet: !!opts.quiet, state: opts.instant ? 'orbit' : 'fly', t0: performance.now(), fx: opts.from === 'edge' ? (Math.random() < .5 ? -8 : W + 8) : CX, fy: opts.from === 'edge' ? Math.random()*H*.6 : H + 8, bend: (Math.random()-.5)*90, x: CX, y: H, scale: 1, depth: 0,
+    quiet: !!opts.quiet, noPts: !!opts.noPts, state: opts.instant ? 'orbit' : 'fly', t0: performance.now(), fx: opts.from === 'edge' ? (Math.random() < .5 ? -8 : W + 8) : CX, fy: opts.from === 'edge' ? Math.random()*H*.6 : H + 8, bend: (Math.random()-.5)*90, x: CX, y: H, scale: 1, depth: 0,
     pal: [shade(col,.18), shade(col,.38), shade(col,.62), col, shade(col,1.3), shade(col,1.65)],
     tex: kind === 0 ? (nx,ny,nz,t) => Math.sin(ny*7 + seed)*.13                                                   // gas bands
        : kind === 1 ? (nx,ny,nz,t) => { const lon = Math.atan2(nx,nz) + t*.0006; return Math.sin(lon*3+seed)*Math.sin(ny*4+seed)*.16; } // rotating continents
        :              (nx,ny,nz,t) => { const lon = Math.atan2(nx,nz) + t*.0004; return (Math.sin(lon*6+seed)*Math.cos(ny*5) > .55 ? -.22 : 0); } };   // craters
   p.spd = (0.00026 + Math.random()*0.00008) * Math.sqrt(R / p.r) * (opts.ghost ? 0.7 : 1);
+  p.q = proj(p.ang, p.r);          // so a planet added mid-frame (e.g. a new clue) can be drawn straight away
   if (!opts.noLabel){
     const l = document.createElement('div'); l.className = 'lbl' + (p.ghost ? ' ghost' : '');
     l.textContent = opts.label || e.name.toUpperCase(); l.style.color = p.ghost && !p.friend ? '#8f88c9' : col; labels.appendChild(l); p.lbl = l;
@@ -384,7 +385,7 @@ function arrive(p){
   p.landT = performance.now(); lastLanded = p;
   burst(p.x, p.y, p.c, p.s>=76 ? 44 : 26, p.s>=76 ? .12 : .08);
   waves.push({x:p.x, y:p.y, t0:performance.now(), c:p.c, max: p.s>=76 ? 30 : 18});
-  floatText(p.x, p.y - p.pr*p.scale - 4, `+${ptsOf(p.s)}`, p.c);
+  if (!p.noPts) floatText(p.x, p.y - p.pr*p.scale - 4, `+${ptsOf(p.s)}`, p.c);
   sfx.land(p.s);
   sunBoost = p.s >= 85 ? 1 : .5;
   if (p.s >= 85) shakeT = 280;
@@ -421,25 +422,25 @@ addEventListener('deviceorientation', e => {
 /* =====================================================================
    Game
    ===================================================================== */
-const maxG = () => G && G.mode === 'party' ? 3 : 8;
+const maxG = () => G && G.mode === 'party' ? 3 : G && G.mode === 'mystery' ? 6 : 8;
 let G = null;
 const fb = $('#fb');
 
 function setFB(html, ok){ fb.innerHTML = html; fb.className = 'fb' + (ok ? ' ok' : ''); }
 function renderHUD(){
-  $('#hTitle').textContent = G ? (G.mode === 'daily' ? `ORBIT #${G.day}` : G.mode === 'challenge' ? 'ORBIT VS' : G.mode === 'party' ? 'PARTY' : 'ORBIT ∞') : 'ORBIT';
+  $('#hTitle').textContent = G ? (G.mode === 'daily' ? `ORBIT #${G.day}` : G.mode === 'mystery' ? `MYSTERY #${G.day}` : G.mode === 'challenge' ? 'ORBIT VS' : G.mode === 'party' ? 'PARTY' : 'ORBIT ∞') : 'ORBIT';
   const dots = $('#dots'); dots.innerHTML = '';
   for (let i=0;i<(G ? maxG() : 0);i++){ const d=document.createElement('div'); d.className='dot'; const g = G && G.guesses[i];
     if (g && (G.done || i < G.landed)){ d.classList.add('full'); d.innerHTML = `<img src="${ICONS[TIER(g.s).ic]}" alt="">`; if (i !== G.landed-1 || G.done) d.style.animation = 'none'; }
     else if (G && !G.done && i === G.guesses.length) d.classList.add('next');
     dots.appendChild(d); }
   const landed = G ? G.guesses.slice(0, G.done ? G.guesses.length : G.landed) : [];
-  const total = landed.reduce((a,g)=>a+ptsOf(g.s),0);
+  const total = G && G.mode === 'mystery' ? (G.score || 0) : landed.reduce((a,g)=>a+ptsOf(g.s),0);
   countUp($('#hScore'), total);
   const list = $('#glist');
   if (!landed.length){ list.innerHTML = '<div class="empty">Launch a word to begin…</div>'; return; }
   list.innerHTML = [...landed].sort((a,b)=>b.s-a.s).map(g => { const tr = TIER(g.s);
-    return `<div class="gi" style="${g.fresh?'':'animation:none'}"><span class="w" style="color:${tr.c}">${ic(tr.ic)} ${esc(cap(g.name))}</span><span class="rk">${rankTxt(g)}</span><span class="p" style="color:${tr.c}">${ptsOf(g.s)}</span><div class="bar"><i style="width:${g.s}%;background:${tr.c}"></i></div></div>`; }).join('');
+    return `<div class="gi" style="${g.fresh?'':'animation:none'}"><span class="w" style="color:${tr.c}">${ic(tr.ic)} ${esc(cap(g.name))}</span><span class="rk">${rankTxt(g)}</span><span class="p" style="color:${tr.c}">${G.mode === 'mystery' ? (g.hit ? ic('check') : '') : ptsOf(g.s)}</span><div class="bar"><i style="width:${g.s}%;background:${tr.c}"></i></div></div>`; }).join('');
   landed.forEach(g => g.fresh = false);
 }
 function countUp(el, to){ const from = +el.dataset.v || 0; el.dataset.v = to; const t0 = performance.now();
@@ -510,6 +511,7 @@ function nope(msg){ setFB(msg); sfx.err(); const r = $('#inrow'); r.classList.re
 function launch(){
   if (window.RACE_ON) return raceWord();
   if (!G || G.done || G.busy) return;
+  if (G.mode === 'mystery') return mysteryGuess();
   const i = $('#inp'), raw = i.value.trim();
   if (!raw) return;
   if (!/^[a-zA-ZÀ-ɏ][a-zA-ZÀ-ɏ '\-]{0,23}$/.test(raw)) return nope('Letters only, please!');
@@ -596,6 +598,7 @@ async function intro(){
     </div>
     ${ch ? `<button class="btn pink wide" id="bCh">${ic('swordsInk')}ACCEPT CHALLENGE</button>` : ''}
     <button class="btn wide" id="bDaily">${ic('play')}${done ? 'VIEW TODAY\'S ORBIT' : 'PLAY DAILY #'+n}</button>
+    <button class="btn wide mys" id="bMys">${ic('sun')}${store.get('orbit:m:'+n, null) ? 'MYSTERY SUN · SEE RESULT' : 'MYSTERY SUN #'+n}</button>
     <button class="btn alt wide" id="bUnl">${ic('inf')}UNLIMITED · CATEGORIES · RACE</button>
     <button class="btn pink wide" id="bParty">${ic('swordsInk')}PARTY · PLAY WITH FRIENDS</button>
     <div class="center mute small" style="margin-top:12px">Played ${st.played} · Streak ${st.streak} · Best ${st.best}<br>Next daily in <span id="cd">${untilMidnight()}</span></div>`);
@@ -603,6 +606,7 @@ async function intro(){
   if (ch) $('#bCh').onclick = () => start('challenge', ch.w, ch);
   $('#bDaily').onclick = () => done ? restoreDaily(n, done) : start('daily', dailyWord(n));
   $('#bUnl').onclick = picker;
+  $('#bMys').onclick = () => startMystery();
   $('#bParty').onclick = () => partyMenu();
   if (ROOM_LINK){ const c = ROOM_LINK; ROOM_LINK = null; partyMenu(c); }
 }
@@ -612,6 +616,115 @@ function unlimited(packId){
   do { w = pool[Math.floor(Math.random()*pool.length)]; } while (w === today && pool.length > 1);
   start('unlimited', w);
 }
+/* ---------------- Mystery Sun ----------------
+   A second daily: the core word is hidden. Clue words orbit it (closer clues orbit tighter).
+   You get 6 guesses; every wrong guess still lands at its real distance and reveals a closer clue. */
+const MYS_CLUE_RANKS = [300, 130, 55, 22, 9, 3], MYS_PTS = [100, 80, 60, 45, 30, 20];
+const MYS_SKIP = new Set('she her hers him his they them their theirs there here this that these those what when where which while whom whose with from into onto than then also just like some more most very much only over such even make made does done being been were would could should about your yours ours mine have having want wants thing things stuff really maybe everything everyone everybody something someone somebody anything anyone anybody nothing nobody whatever whenever wherever lots kind kinda sort once twice trying alright okay yeah gonna wanna amazing awesome wonderful great good nice cool pretty dich booty right meant especially actually basically probably usually going planned outside '.trim().split(/\s+/));
+function mysteryWord(n){ const L = DATA.days.length; let w = DATA.days[(n - 1 + 61) % L]; if (w === dailyWord(n)) w = DATA.days[(n + 61) % L]; return w; }
+function mysteryClues(W){
+  const ck = W.core, used = new Set(), out = [];
+  for (const target of MYS_CLUE_RANKS){
+    for (let i = Math.min(target, W.entries.length) - 1; i < W.entries.length; i++){
+      const e = W.entries[i]; if (!e || used.has(e.key) || e.key.length < (target >= 200 ? 5 : 4) || MYS_SKIP.has(e.name.toLowerCase())) continue;
+      if (e.key.slice(0, 4) === ck.slice(0, 4) || e.key.includes(ck) || ck.includes(e.key)) continue;     // no giveaways
+      if (out.some(o => o.key.slice(0, 4) === e.key.slice(0, 4))) continue;                              // no near-duplicate clues
+      used.add(e.key); out.push(e); break;
+    }
+  }
+  return out;
+}
+function mysteryHit(raw){
+  const n = norm(raw), ck = G.word.core, stem = ck.endsWith('e') && ck.length > 3 ? ck.slice(0, -1) : ck;
+  if (n === ck || n === norm(G.word.w + 's')) return true;
+  if (DATA.aliases[n] && norm(DATA.aliases[n]) === ck) return true;
+  return n.startsWith(stem) && n.length - stem.length <= 3 && n.length >= ck.length;      // plurals and simple forms count
+}
+async function startMystery(){
+  const n = dayNum(), saved = store.get('orbit:m:' + n, null);
+  await loveNote(); stopRace();
+  const core = mysteryWord(n); let word;
+  try { word = await loadWord(core); } catch(e){ toast('COULD NOT LOAD WORD'); return; }
+  clearScene();
+  G = { mode: 'mystery', day: n, wi: core, word, guesses: [], landed: 0, done: false, busy: false, score: 0, clues: mysteryClues(word), shown: 0 };
+  layout(); coreEl.style.fontSize = Math.round(coreFont() * 1.8) + 'px'; coreEl.textContent = '?';
+  renderHUD(); showDock(true); closeOv(); document.body.classList.add('ingame');
+  const prog = saved ? { gs: saved.gs } : store.get('orbit:mp:' + n, null);
+  const showClue = instant => { const c = G.clues[G.shown++]; if (c) addPlanet(c, { color: '#c79bff', quiet: true, noPts: true, instant, from: 'edge' }); };
+  showClue(false); setTimeout(() => G && G.mode === 'mystery' && G.shown < 2 && showClue(false), 450);
+  G.showClue = showClue;
+  if (prog && Array.isArray(prog.gs) && prog.gs.length){
+    G.shown = 0; clearScene(); showClue(true); showClue(true);
+    prog.gs.forEach(g => { G.guesses.push(g); if (g.rank || g.hit) addPlanet(g, { instant: true, noPts: true }); if (!g.hit) showClue(true); });
+    G.landed = G.guesses.length;
+    if (saved){ G.done = true; G.score = saved.score; if (saved.won) revealMystery(true); else coreEl.textContent = word.w.toUpperCase(); renderHUD(); showDock(false); return; }
+    renderHUD();
+  }
+  setFB(`${ic('sun')} Guess the hidden word. The clues orbit it: closer clues orbit tighter.`, true);
+  sfx.start(); setTimeout(() => { const i = $('#inp'); i && i.focus(); }, 60);
+}
+function revealMystery(quiet){
+  const w = G.word.w.toUpperCase(); coreEl.textContent = ''; coreEl.style.fontSize = coreFont() + 'px';
+  if (quiet){ coreEl.textContent = w; return; }
+  let i = 0; clearInterval(revealCore.t);
+  revealCore.t = setInterval(() => { coreEl.textContent = w.slice(0, ++i); tone(600 + i * 80, .04, 'square', .03); if (i >= w.length) clearInterval(revealCore.t); }, 70);
+  sunBoost = 1.6; shakeT = 300; burst(CX, CY, '#ffd23f', 110, .2); waves.push({ x: CX, y: CY, t0: performance.now(), c: '#ffd23f', max: R * 1.4 });
+}
+function mysteryGuess(){
+  const i = $('#inp'), raw = i.value.trim(); if (!raw) return;
+  if (!/^[a-zA-ZÀ-ɏ][a-zA-ZÀ-ɏ '\-]{0,23}$/.test(raw)) return nope('Letters only, please!');
+  const save = () => store.set('orbit:mp:' + G.day, { gs: G.guesses.map(g => ({ key: g.key, name: g.name, s: g.s, rank: g.rank, hit: !!g.hit, far: !!g.far })) });
+  if (mysteryHit(raw)){
+    const g = { key: G.word.core, name: G.word.w, s: 100, rank: 0, hit: true, fresh: true };
+    G.guesses.push(g); G.landed = G.guesses.length; i.value = '';
+    G.score = MYS_PTS[G.guesses.length - 1] || 10; G.done = true; save();
+    revealMystery(false); sfx.land(100); setFB(`${ic('ringed')} <b>${esc(G.word.w.toUpperCase())}</b>! Solved in ${G.guesses.length}/6.`, true);
+    renderHUD(); return setTimeout(() => mysteryEnd(true), 1500);
+  }
+  const e = find(G.word, raw);
+  if (!e) return nope(`Hmm, I don't know "${esc(raw)}". Try another word.`);
+  if (G.guesses.some(g => g.key === e.key)) return nope(`You already tried ${esc(cap(e.name))}!`);
+  if (G.clues.some(c => c.key === e.key)) return nope(`${esc(cap(e.name))} is a clue, not the answer!`);
+  const g = { key: e.key, name: e.name, s: e.far ? 4 : e.s, rank: e.far ? null : e.rank, far: !!e.far, fresh: true };
+  G.guesses.push(g); i.value = ''; save();
+  if (e.far){ comets.push({ x: CX, y: H + 2, vx: (Math.random() < .5 ? -1 : 1) * .12, vy: -.16, l: 1400 }); sfx.bounce();
+    G.landed = G.guesses.length; afterMiss(`${ic('pFar')} ${esc(cap(e.name))} is ice cold.`); }
+  else { G.busy = true; sfx.launch(); const p = addPlanet(e, { noPts: true });
+    p.onArrive = () => { G.busy = false; G.landed = G.guesses.length; const tr = TIER(e.s); afterMiss(`${ic(tr.ic)} ${esc(cap(e.name))}: not it, but ${tr.nm.toLowerCase()} (${rankTxt(e)}).`); }; }
+  renderHUD();
+}
+function afterMiss(msg){
+  renderHUD();
+  if (G.guesses.length >= 6){ G.done = true; G.score = 0;
+    store.set('orbit:m:' + G.day, { won: false, score: 0, gs: G.guesses.map(g => ({ key: g.key, name: g.name, s: g.s, rank: g.rank, hit: !!g.hit, far: !!g.far })) });
+    store.set('orbit:mp:' + G.day, null); coreEl.textContent = G.word.w.toUpperCase(); sfx.err();
+    setFB(`${msg} The sun was <b>${esc(G.word.w.toUpperCase())}</b>.`, true); showDock(false); return setTimeout(() => mysteryEnd(false), 1400); }
+  G.showClue(false);
+  setFB(`${msg} New clue in orbit! ${6 - G.guesses.length} guesses left.`, true);
+  const ii = $('#inp'); ii && ii.focus();
+}
+function mysteryEnd(won){
+  showDock(false);
+  const k = G.guesses.length, n = G.day;
+  if (won){ store.set('orbit:m:' + n, { won: true, score: G.score, gs: G.guesses.map(g => ({ key: g.key, name: g.name, s: g.s, rank: g.rank, hit: !!g.hit, far: !!g.far })) }); store.set('orbit:mp:' + n, null); }
+  const em = G.guesses.map(g => g.hit ? '☀️' : g.far ? '🧊' : TIER(g.s).em).join('');
+  openOv(`
+    <div class="logo"><h1 style="font-size:28px">MYSTERY SUN #${n}</h1><div class="sub">${won ? `SOLVED IN ${k}/6 · ${G.score} PTS` : 'THE SUN STAYED HIDDEN'}</div></div>
+    <div class="center" style="font-size:34px;margin:6px 0 12px;font-family:'Press Start 2P',monospace;color:var(--amber)">${esc(G.word.w.toUpperCase())}</div>
+    <div class="sec">THE CLUES</div>
+    <div class="miss">${G.clues.slice(0, G.shown).map(c => `<span class="chip" style="color:#c79bff">${esc(cap(c.name))} <span class="mute">${rankTxt(c)}</span></span>`).join('')}</div>
+    <div class="sec">THE 10 CLOSEST WORDS</div>
+    <div class="miss">${G.word.entries.slice(0, 10).map(e => `<span class="chip">${esc(cap(e.name))}</span>`).join('')}</div>
+    <div style="margin-top:16px">
+      <button class="btn wide" id="bMShare">${ic('share')}SHARE RESULT</button>
+      <button class="btn alt wide" id="bMHome">${ic('play')}BACK TO MENU</button>
+    </div>
+    <div class="center mute small" style="margin-top:8px">Next Mystery Sun in <span id="cd">${untilMidnight()}</span></div>`);
+  tickCD();
+  $('#bMShare').onclick = () => share(`ORBIT Mystery Sun #${n} ${won ? k : 'X'}/6\n${em}\n${baseURL()}`);
+  $('#bMHome').onclick = goHome;
+}
+
 function picker(){
   if (typeof init3D === 'function') init3D();
   const cur = store.get('orbit:pack', 'all');

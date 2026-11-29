@@ -5,6 +5,7 @@ A word game. There's a core word in the middle, you launch words at it, and the 
 Modes:
 
 - **Daily**: same word for everyone, 8 launches.
+- **Mystery Sun**: a second daily. The core word is hidden and clue words orbit it (closer clues orbit tighter). 6 guesses; each wrong guess lands at its real distance and reveals a closer clue.
 - **Unlimited**: pick a category (Everything, Anime, Movies & TV, Sports, Food, Gaming, Celebrities, Music, Animals, Travel), then play Orbit or Race against bots.
 - **Party**: up to 8 players with a room code. Each round is either Orbit (3 launches, highest score wins) or Race.
 - **Race**: type words close to the core word to boost your car. Closer words give bigger boosts.
