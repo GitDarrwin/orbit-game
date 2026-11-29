@@ -289,7 +289,7 @@ const lcHeadPos = seat => { const a = LC_SEAT_A[seat]; return new LC3.T.Vector3(
 // camera: 'table' (your view), {seat} (turn towards someone), {close: seat} (hard cut close-up), 'self' (you, accused)
 function lc3Cam(c){
   const T = LC3.T; LC3.camMode = c;
-  if (c === 'table' || !c){ const big = (LC3.n || 4) > 4; if (innerWidth < innerHeight){ LC3.camTP.set(0, big ? 2.6 : 2.35, big ? 3.75 : 3.55); LC3.camTL.set(0, .72, .05); } else if (big){ LC3.camTP.set(0, 1.55, 2.3); LC3.camTL.set(0, .86, -.25); } else { LC3.camTP.set(0, 1.32, 1.85); LC3.camTL.set(0, .92, -.3); } return; }
+  if (c === 'table' || !c){ const big = (LC3.n || 4) > 4; if (innerWidth < innerHeight){ LC3.camTP.set(0, big ? 2.45 : 2.15, big ? 3.4 : 3.0); LC3.camTL.set(0, .62, .1); } else if (big){ LC3.camTP.set(0, 1.55, 2.3); LC3.camTL.set(0, .86, -.25); } else { LC3.camTP.set(0, 1.32, 1.85); LC3.camTL.set(0, .92, -.3); } return; }
   if (c === 'keep'){ LC3.camTP.set(.35, 1.4, 1.6); LC3.camTL.set(.9, 1.35, -3.4); return; }
   if (c === 'self'){ LC3.camTP.set(0, 1.22, 1.62); LC3.camTL.set(0, .84, .2); return; }
   if (c.close !== undefined){

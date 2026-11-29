@@ -67,6 +67,10 @@ Until the app is verified by Discord, only you, your developer team and up to 50
 
 Discord blocks inline scripts and outside URLs inside Activities, so all the JavaScript lives in separate files and the libraries (Three.js, Supabase, fonts) are bundled in `vendor/`.
 
+## Home screen
+
+The site is installable (`manifest.webmanifest`): "Add to Home Screen" gives an ORBIT icon that opens full screen. Long-press it (Android) for shortcuts to Today's Daily, Mystery Sun and Last Call (`/?go=daily`, `/?go=mystery`, `/?go=lastcall`).
+
 ## Files
 
 ```

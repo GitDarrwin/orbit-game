@@ -616,6 +616,8 @@ async function intro(){
   $('#bParty').onclick = () => partyMenu();
   if (ROOM_LINK){ const c = ROOM_LINK; ROOM_LINK = null; partyMenu(c); }
   else if (typeof LC_LINK !== 'undefined' && LC_LINK){ const c = LC_LINK; LC_LINK = null; lastCall(c, () => partyMenu()); }
+  else if (GO_LINK){ const g = GO_LINK; GO_LINK = null; history.replaceState(null, '', location.pathname);   // home-screen shortcuts
+    if (g === 'daily') $('#bDaily').click(); else if (g === 'mystery') $('#bMys').click(); else if (g === 'lastcall') lastCall('', extrasMenu); }
 }
 // side games that aren't ORBIT itself
 function extrasMenu(){
@@ -1292,6 +1294,7 @@ function podium(st){
 buildIcons();
 const qs = new URLSearchParams(location.search);
 let CHALLENGE = qs.get('c') ? b64d(qs.get('c')) : null;
+let GO_LINK = ['daily', 'mystery', 'lastcall'].includes(qs.get('go')) ? qs.get('go') : null;
 let ROOM_LINK = /^[A-Za-z]{4}$/.test(qs.get('room') || '') ? qs.get('room').toUpperCase() : null;
 if (CHALLENGE && !(typeof CHALLENGE.w === 'string' && /^[a-z]{2,20}$/.test(CHALLENGE.w) && Array.isArray(CHALLENGE.g))) CHALLENGE = null;
 if (CHALLENGE) CHALLENGE.g = CHALLENGE.g.filter(k => typeof k === 'string').slice(0, 8);

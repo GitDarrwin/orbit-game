@@ -577,6 +577,7 @@ function lcEnsureDom(){
     <div id="lcTop"><button class="icon" id="lcBack" title="Leave the bar">◀</button>
       <div id="lcPrompt"></div><button class="icon" id="lcMute" title="Sound"></button></div>
     <div id="lcRoom"></div>
+    <div id="lcStrip"></div>
     <div id="lcPlates"></div><div id="lcFloats"></div>
     <div id="lcTable"></div>
     <div id="lcDlg"><span class="nm"></span><div class="tx"></div></div>
@@ -594,13 +595,17 @@ function lcEnsureDom(){
     el('lcLeaveY').onclick = lcExit; el('lcLeaveN').onclick = () => lcModal(null); };
   el('lcMute').onclick = () => { muted = !muted; store.set('orbit:mute', muted); lcMuteIcon(); };
   el('lcDlg').onclick = () => LC.skip && LC.skip();
+  el('lcStrip').onclick = e => { if (e.target.closest('.lgd')) el('lcLegend').classList.toggle('show'); };
+  el('lcLegend').onclick = () => el('lcLegend').classList.remove('show');
   lcMuteIcon();
 }
+const lcCompact = () => innerWidth < 700 || innerHeight < 500;
 function lcMuteIcon(){ const b = el('lcMute'); if (b) b.textContent = muted ? '✕' : '♪'; }
 function lcModal(html){ const m = el('lcModal'); if (!m) return; if (!html){ m.classList.remove('on'); return; } m.querySelector('.card').innerHTML = html; m.classList.add('on'); }
 function lcNope(msg){ lcSfx.err(); const s = el('lcMsg'); if (s){ s.textContent = msg; s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); } const i = el('lcIn'); if (i){ if (!i.value && LC.lastRaw) i.value = LC.lastRaw; i.select(); } }
 function lcToast(t, c){ const e = el('lcToast'); e.textContent = t; e.style.color = c || ''; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); }
-function lcFloat(id, txt, c){ const s = lcSeat(id), pos = s === 0 ? { x: 120, y: innerHeight - 150 } : lc3Screen(s, 1.75); if (!pos) return;
+function lcFloat(id, txt, c){ const s = lcSeat(id), chip = lcCompact() && el('lcc' + s), r = chip && chip.getBoundingClientRect();
+  const pos = r && r.width ? { x: r.left + r.width / 2, y: r.bottom + 14 } : s === 0 ? { x: 120, y: innerHeight - 150 } : lc3Screen(s, 1.75); if (!pos) return;
   const f = document.createElement('div'); f.className = 'lcfloat'; f.textContent = txt; f.style.color = c; f.style.left = pos.x + 'px'; f.style.top = pos.y + 'px'; el('lcFloats').appendChild(f); setTimeout(() => f.remove(), 1400); }
 function lcBurst(color){ const b = el('lcBurst'); b.innerHTML = `<div class="burst" style="--bc:${color}"><svg viewBox="0 0 400 220"><polygon points="20,110 70,85 40,40 110,62 125,10 175,52 215,8 240,55 300,20 300,70 380,55 335,105 392,140 320,150 345,205 270,170 230,215 200,168 140,212 130,165 60,190 85,140" /></svg><span>LIAR!</span></div>`;
   b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); el('lc').classList.add('shake'); setTimeout(() => el('lc').classList.remove('shake'), 500); setTimeout(() => b.classList.remove('on'), 1150); }
@@ -675,6 +680,9 @@ function lcRender(){
   el('lcPlates').innerHTML = V.players.map(p => { const s = lcSeat(p.id); return `<div class="lcp${p.id === V.cur ? ' cur' : ''}${p.alive ? '' : ' out'}${s === 0 ? ' me' : ''}" id="lcp${s}" style="--pc:${p.color}">
     <div class="pn">${esc(p.name)}${p.id === LC.me && p.name !== 'YOU' ? ' (YOU)' : ''}${p.alive ? '' : ' · OUT'}${p.gone ? ' · BOT' : ''}</div><div class="ps">${p.score} PTS ${lcRev(p.bullets)}</div>${p.caught ? `<div class="plie">LIED ${p.caught}×</div>` : ''}</div>`; }).join('');
   lcPlacePlates();
+  el('lcStrip').innerHTML = V.players.map(p => `<div class="chip${p.id === V.cur ? ' cur' : ''}${p.alive ? '' : ' out'}" id="lcc${lcSeat(p.id)}" style="--pc:${p.color}">
+      <b>${esc(p.id === LC.me ? 'YOU' : p.name.slice(0, 7))}</b><span>${p.score}</span>${lcRev(p.bullets)}${p.caught ? `<em>${p.caught}✗</em>` : ''}</div>`).join('')
+    + `<div class="chip lgd">${LC_TIERS.map(t => `<i style="background:${t.c}">${t.pts}</i>`).join('')}</div>`;
   const ws = V.words.slice().reverse();
   el('lcTable').innerHTML = (V.lastCall ? '<div class="lcl">LAST CALL ON OBJECTIONS</div>' : '') + (ws.length ? ws.map(w => {
     const t = LC_TIERS[w.tier], o = lcP(w.pid) || { name: '?', color: '#888', alive: false }, mine = w.pid === LC.me;
@@ -691,7 +699,7 @@ function lcRender(){
   if (!lcMyTurn()) el('lcHint').classList.remove('on');
   const dock = el('lcDock'), cur = lcP(V.cur);
   if (lcMyTurn()){
-    if (!el('lcIn')){ dock.innerHTML = `<div id="lcMsg" class="lcmsg">Your turn. ${esc(V.q)}: a real one, or make one up.</div>
+    if (!el('lcIn')){ dock.innerHTML = `<div id="lcMsg" class="lcmsg">${innerWidth < 700 ? 'Your turn. Real, or make one up.' : `Your turn. ${esc(V.q)}: a real one, or make one up.`}</div>
       <div class="row"><input id="lcIn" type="text" maxlength="30" placeholder="your answer…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="lcGo">SAY IT</button><button class="btn ghost" id="lcPassB" title="Pass and load a bullet">PASS</button></div><div class="tbar"><i id="lcTime"></i></div>`;
       el('lcIn').onkeydown = e => { if (e.key === 'Enter') lcSubmit(); }; el('lcGo').onclick = lcSubmit; el('lcPassB').onclick = lcPass; }
   } else dock.innerHTML = `<div class="lcmsg">${!me.alive ? "You're out. Watching the table." : V.busy ? 'Call-out in progress…' : cur ? `${esc(cur.name)} is thinking…` : V.lastCall ? 'Any objections? Call LIAR now or never.' : ''}</div>`;
