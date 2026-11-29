@@ -299,7 +299,7 @@ async function lcHFumble(p, why){
 
 // an unused, obscure but real answer: true, but it'll sound like a lie
 function lcHint(){ const H = LC.H, items = LC.cats[H.cat].items;
-  for (const t of [3, 2]){ const pool = items.filter((it, i) => it[1] === t && !H.used.has('i' + i)); if (pool.length) return pick(pool)[0]; }
+  for (const t of Math.random() < .5 ? [3, 2] : [2, 3]){ const pool = items.filter((it, i) => it[1] === t && !H.used.has('i' + i)); if (pool.length) return pick(pool)[0]; }
   return null; }
 
 /* ---------------- bots ---------------- */
@@ -543,6 +543,15 @@ function lcShowHint(name){
   h.innerHTML = `<div class="hk">PSST. THE BARKEEP SLIDES YOU A NAPKIN:</div><button class="hw" id="lcHintW">${esc(name.toUpperCase())}</button><div class="hs">It's real. Nobody will believe you.</div>`;
   h.classList.add('on'); el('lcHintW').onclick = () => { const i = el('lcIn'); if (i){ i.value = name; i.focus(); } h.classList.remove('on'); };
 }
+// "it's real": saved for review, so the lists keep getting better
+function lcReport(word){
+  const q = LC.V && LC.V.q, k = q + '|' + lcKey(word); LC.reported = LC.reported || new Set();
+  if (!q || LC.reported.has(k)) return lcToast('ALREADY REPORTED', '#9a93d6'); LC.reported.add(k);
+  fetch((window.IN_DISCORD ? '/.proxy' : '') + '/api/lc-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, word }) })
+    .then(r => r.ok ? lcToast('REPORTED · THANKS, WE\'LL CHECK IT', '#3ee6c4') : lcToast('COULD NOT REPORT', '#ff8fae'))
+    .catch(() => lcToast('COULD NOT REPORT', '#ff8fae'));
+  lcRender();
+}
 function lcPass(){ if (!lcMyTurn() || LC.picking) return; lcAct({ k: 'pass' }); }
 function lcPicker(raw){
   if (!lcMyTurn()) return;
@@ -551,7 +560,9 @@ function lcPicker(raw){
     <div class="lcbig">${esc(raw.toUpperCase())}</div>
     <div class="mute center" style="margin-bottom:10px">Bluff it. Which rarity will you claim?</div>
     ${LC_TIERS.map((t, i) => `<button class="btn wide lctb" data-t="${i}" style="--tc:${t.c}">${t.nm}<span>${t.pts} PT${t.pts > 1 ? 'S' : ''}</span></button>`).join('')}
-    <button class="btn ghost wide" id="lcTake">TAKE IT BACK</button>`);
+    <button class="btn ghost wide" id="lcTake">TAKE IT BACK</button>
+    <button class="lcrep" id="lcRepP">It's a real answer? Report it so we can add it</button>`);
+  el('lcRepP').onclick = () => { lcReport(raw); el('lcRepP').textContent = 'Reported. You can still bluff it.'; el('lcRepP').disabled = true; };
   document.querySelectorAll('.lctb').forEach(b => b.onclick = () => { LC.picking = false; lcModal(null); if (lcMyTurn()) lcAct({ k: 'claim', raw, tier: +b.dataset.t }); });
   el('lcTake').onclick = () => { LC.picking = false; lcModal(null); const i = el('lcIn'); if (i){ i.value = raw; i.focus(); i.select(); } };
 }
@@ -670,8 +681,11 @@ function lcRender(){
     const canCall = w.status === 'pending' && !mine && me.alive && !V.busy && !w.called && o.alive;
     const st = w.status === 'pending' ? (canCall ? `<button class="liar" data-w="${w.id}">LIAR!</button>` : `<span class="pend">${w.called ? 'CALLED' : '…'}</span>`)
       : w.status === 'locked' ? (w.gotAway ? `<span class="no">BLUFF +${t.pts}</span>` : `<span class="ok">+${t.pts}</span>`) : w.status === 'busted' ? '<span class="no">BLUFF</span>' : '<span class="pend">—</span>';
-    return `<div class="lcw ${w.status}${w.gotAway ? ' away' : ''}" style="--oc:${o.color}"><div class="who">${esc(o.name)}</div><div class="wd">${esc(w.name.toUpperCase())}</div><div class="tr" style="color:${t.c}">${t.nm}</div>${st}</div>`;
+    const rep = mine && (w.status === 'busted' || w.gotAway) && !(LC.reported && LC.reported.has(V.q + '|' + lcKey(w.name)))
+      ? `<button class="lcrep" data-r="${esc(w.name)}">It's real? Report</button>` : '';
+    return `<div class="lcw ${w.status}${w.gotAway ? ' away' : ''}" style="--oc:${o.color}"><div class="who">${esc(o.name)}</div><div class="wd">${esc(w.name.toUpperCase())}</div><div class="tr" style="color:${t.c}">${t.nm}</div>${st}${rep}</div>`;
   }).join('') : '<div class="lcw empty">No answers yet this round.</div>');
+  document.querySelectorAll('#lcTable .lcrep').forEach(b => b.onclick = () => lcReport(b.dataset.r));
   document.querySelectorAll('#lcTable .liar').forEach(b => b.onclick = () => { b.disabled = true; lcAct({ k: 'liar', wid: b.dataset.w }); });
   if (LC.picking && !lcMyTurn()){ LC.picking = false; lcModal(null); }
   if (!lcMyTurn()) el('lcHint').classList.remove('on');
