@@ -99,6 +99,66 @@ function applyBoost(c, b){
   }
 }
 
+/* ---------------- racing lines ----------------
+   Each car picks where to be on the road like a racer would: its own line, the inside of bends,
+   pulling out to overtake the car ahead and cutting back in, bots covering a car that's catching
+   them, and never overlapping a car alongside. Purely positional: it doesn't change anyone's speed. */
+const R_XMAX = 6.0;                                     // road half-width is 7.6, cars are ~2 wide
+const clampX = (v, a) => Math.max(-a, Math.min(a, v));
+function crowdAt(c, x){ let k = 0; RACE.cars.forEach(o => { if (o !== c && Math.abs(o.d - c.d) < 14 && Math.abs(o.x - x) < 2.4) k += 4; }); return k; }
+function steerCars(dt){
+  if (RACE.phase === 'count') return;
+  const s = dt / 1000, now = performance.now(), cars = RACE.cars;
+  const has3D = typeof R3 !== 'undefined' && R3.ok && typeof frameAt === 'function';
+  cars.forEach(c => {
+    const A = c.ai || (c.ai = { tx: c.x, vx: 0, mode: 'line', target: null, until: 0, pref: c.lane * .5, aggr: .5 + Math.random(), defend: 0, defX: 0 });
+    // racing line: own spot on the road, pulled towards the inside of the next bend
+    let line = A.pref;
+    if (has3D){ const f0 = frameAt(c.d + 6), f1 = frameAt(c.d + 50); const lat = (f1.x - f0.x) * f0.rx + (f1.z - f0.z) * f0.rz; line += clampX(lat * .3, 3.2); }
+    // who's in front of me, and how fast am I closing on them
+    let ahead = null, gap = 1e9;
+    cars.forEach(o => { if (o === c) return; const dd = o.d - c.d, look = 14 + Math.max(0, c.v - o.v) * 1.9;
+      if (dd > 0 && dd < look && Math.abs(o.x - c.x) < 2.3 && dd < gap){ gap = dd; ahead = o; } });
+    if (A.mode === 'pass' && (!A.target || c.d > A.target.d + 5 || c.d < A.target.d - 30 || now > A.until)){ A.mode = 'line'; A.target = null; }
+    if (A.mode === 'line' && ahead && c.v > ahead.v - .3){
+      const opts = [ahead.x - 2.75, ahead.x + 2.75].filter(x => Math.abs(x) <= R_XMAX)
+        .map(x => ({ x, cost: Math.abs(x - c.x) + Math.abs(x - line) * .3 + crowdAt(c, x) })).sort((a, b) => a.cost - b.cost);
+      if (opts.length){ A.mode = 'pass'; A.target = ahead; A.tx = opts[0].x; A.until = now + 7000; }
+    }
+    // drafting: tuck in behind a car not far ahead (then pull out when closing on it)
+    if (A.mode === 'line'){ let lead = null, lg = 1e9;
+      cars.forEach(o => { const dd = o.d - c.d; if (o !== c && dd > 6 && dd < 32 && Math.abs(o.x - c.x) < 4.5 && dd < lg){ lg = dd; lead = o; } });
+      A.tx = lead ? line + (lead.x - line) * .65 : line; }
+    let tgt = A.tx;
+    // bots being caught sometimes move across to cover the line, briefly
+    if (c !== RACE.me && !c.fin){
+      if (now > A.defend){ const chaser = cars.find(o => o !== c && o.d < c.d && c.d - o.d < 11 && o.v > c.v + 1.5 && o.ai && o.ai.mode === 'pass');
+        if (chaser && Math.random() < s * .5 * A.aggr){ A.defend = now + 1300; A.defX = chaser.ai.tx; } }
+      if (now < A.defend) tgt += (A.defX - tgt) * .55;
+    }
+    // never overlap a car alongside; and move over a little for a car coming up fast behind in the same spot
+    let tight = false;
+    cars.forEach(o => { if (o === c) return; const dd = o.d - c.d, dx = c.x - o.x, side = dx >= 0 ? 1 : -1;
+      if (Math.abs(dd) < 6 && Math.abs(dx) < 2.5){ tgt += (2.5 - Math.abs(dx)) * side * 1.6; tight = true; }
+      if (dd < 0 && dd > -12 && o.v > c.v + 4 && Math.abs(dx) < 2.2) tgt += side * 1.2; });
+    tgt = clampX(tgt, R_XMAX);
+    // steer smoothly: spring towards the target, faster when there's a car to get round
+    const urgent = ahead ? Math.max(0, c.v - ahead.v) : 0, vmax = tight ? 7 : 2.6 + Math.min(4.5, urgent * .18);
+    A.vx = clampX(A.vx + ((tgt - c.x) * (tight ? 5 : 2.4) - A.vx * (tight ? 3.4 : 2.6)) * s, vmax);
+    c.x = clampX(c.x + A.vx * s, R_XMAX + .4);
+  });
+  // last-moment swerve: if two cars would still overlap (a big boost right behind someone), both dodge apart fast
+  for (let i = 0; i < cars.length; i++) for (let j = i + 1; j < cars.length; j++){
+    const a = cars[i], b = cars[j], dd = Math.abs(a.d - b.d), dx = a.x - b.x;
+    if (dd < 4.8 && Math.abs(dx) < 2.3){
+      let side = dx >= 0 ? 1 : -1; if (Math.abs(a.x + side) > R_XMAX + .4 || Math.abs(b.x - side) > R_XMAX + .4) side = -side;
+      const need = (2.3 - Math.abs(dx)) * Math.min(1, s * 14) * .5;
+      a.x = clampX(a.x + side * need, R_XMAX + .4); b.x = clampX(b.x - side * need, R_XMAX + .4);
+      if (a.ai) a.ai.vx += side * need * 6; if (b.ai) b.ai.vx -= side * need * 6;
+    }
+  }
+}
+
 /* ---------------- simulation ---------------- */
 function stepCar(c, dt){
   const s = dt / 1000;
@@ -107,7 +167,6 @@ function stepCar(c, dt){
   c.v = target + (c.v - target) * Math.exp(-s / R_TAU);
   c.d += c.v * s;
   c.flame = Math.max(0, c.flame - s * 1.6);
-  c.x += (c.lane - c.x) * Math.min(1, s * 3);
   if (!c.fin && c.d >= R_LEN){
     c.fin = (performance.now() - RACE.goAt) / 1000;
     if (c === RACE.me) myFinish();
@@ -186,7 +245,7 @@ function raceFrame(t, dt){
     if (left <= 0){ RACE.phase = 'go'; $('#raceCount').innerHTML = '<span class="pop go">GO!</span>'; raGo(); setTimeout(() => { if (RACE.phase === 'go' && !RACE.me.fin) $('#raceCount').textContent = ''; }, 900);
       const i = $('#inp'); if (i){ i.disabled = false; i.focus(); } }
   }
-  for (let left = dt; left > 0; left -= 40){ const step = Math.min(40, left); RACE.cars.forEach(c => stepCar(c, step)); }   // sub-steps: same physics at any frame rate
+  for (let left = dt; left > 0; left -= 40){ const step = Math.min(40, left); RACE.cars.forEach(c => stepCar(c, step)); steerCars(step); }   // sub-steps: same physics at any frame rate
   dt = Math.min(dt, 50);
   raUpdate(me.fin !== null ? R_BASE : me.v, me.flame);
   if (!RACE.solo && RACE.phase === 'go' && !me.fin) sendPos(false);
