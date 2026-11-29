@@ -554,6 +554,7 @@ function finish(){
   if (G.mode === 'daily'){
     store.set('orbit:dp:'+G.day, null);
     store.set('orbit:d:'+G.day, {g:G.guesses.map(g=>g.key), gs:G.guesses.map(g=>({key:g.key,name:g.name,s:g.s,rank:g.rank})), total});
+    if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: G.day, score: total, grid: G.guesses.map(g => TIER(g.s).em).join('') });
     const st = store.get('orbit:stats', {played:0,streak:0,best:0,last:0});
     if (st.last !== G.day){ st.played++; st.streak = st.last === G.day-1 ? st.streak+1 : 1; st.last = G.day; st.best = Math.max(st.best,total); store.set('orbit:stats', st); }
   }
@@ -709,6 +710,7 @@ function mysteryEnd(won){
   const k = G.guesses.length, n = G.day;
   if (won){ store.set('orbit:m:' + n, { won: true, score: G.score, gs: G.guesses.map(g => ({ key: g.key, name: g.name, s: g.s, rank: g.rank, hit: !!g.hit, far: !!g.far })) }); store.set('orbit:mp:' + n, null); }
   const em = G.guesses.map(g => g.hit ? '☀️' : g.far ? '🧊' : TIER(g.s).em).join('');
+  if (!G.reported && window.DISCORD && DISCORD.report){ G.reported = true; DISCORD.report({ mode: 'mystery', day: n, won, k, grid: em }); }
   openOv(`
     <div class="logo"><h1 style="font-size:28px">MYSTERY SUN #${n}</h1><div class="sub">${won ? `SOLVED IN ${k}/6 · ${G.score} PTS` : 'THE SUN STAYED HIDDEN'}</div></div>
     <div class="center" style="font-size:34px;margin:6px 0 12px;font-family:'Press Start 2P',monospace;color:var(--amber)">${esc(G.word.w.toUpperCase())}</div>

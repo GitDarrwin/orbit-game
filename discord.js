@@ -72,10 +72,17 @@
     if (!res.ok) throw new Error('token exchange failed: ' + res.status);
     const { access_token } = await res.json();
     const auth = await sdk.commands.authenticate({ access_token });
-    D.user = auth.user;
+    D.user = auth.user; D.token = access_token; D.channelId = sdk.channelId; D.guildId = sdk.guildId;
     if (!store.get('orbit:name', '')){ const nm = (auth.user.global_name || auth.user.username || '').replace(/[^\w .-]/g, '').trim().slice(0, 12); if (nm) store.set('orbit:name', nm); }
     D.live = true; update();
     setInterval(update, 2000);
   }
+  // send a finished Daily / Mystery Sun to the channel's results post (needs the ORBIT bot in that server)
+  D.report = r => {
+    if (!D.live || !D.token || !D.channelId) return;
+    fetch('/.proxy/api/discord-result', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...r, access_token: D.token, channel_id: D.channelId, guild_id: D.guildId }) })
+      .then(x => x.json()).then(j => { if (!j.ok) console.warn('[orbit] results post:', j); }).catch(e => console.warn('[orbit] results post failed', e));
+  };
   init().catch(e => console.warn('[orbit] Discord setup failed; the game still works, just without status updates.', e));
 })();

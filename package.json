@@ -1,0 +1,8 @@
+{
+  "name": "orbit-game",
+  "private": true,
+  "description": "Static site; this file only exists so Netlify installs the package the Discord functions use.",
+  "dependencies": {
+    "@netlify/blobs": "^10.7.13"
+  }
+}

@@ -49,6 +49,19 @@ Setup:
 5. Installation: tick User Install and Guild Install.
 6. Rich Presence → Art Assets: upload `assets/orbit-icon-1024.png` with the name `orbit`.
 
+### Results posts and streaks (like Wordle)
+
+When someone finishes the Daily or Mystery Sun inside Discord, the ORBIT bot posts one message per channel per day ("Ana and Kasun were playing") with everyone's grid and score and a Play now! button, and edits it as more people finish. Every day at 00:05 UTC it posts yesterday's results and the group streak. Results are kept in Netlify Blobs.
+
+Setup:
+
+1. Discord portal → Bot → Reset Token. Add it to Netlify as `DISCORD_BOT_TOKEN` (mark it secret).
+2. Discord portal → General Information → copy the Public Key. Add it to Netlify as `DISCORD_PUBLIC_KEY`.
+3. Discord portal → Installation → Guild Install: add the `bot` scope with View Channels, Send Messages and Embed Links. Use the install link to add ORBIT to your server.
+4. Redeploy, then set General Information → Interactions Endpoint URL to `https://<your-site>/api/discord-interactions` (this makes the Play now! button work).
+
+Files: `netlify/functions/discord-result.mjs`, `discord-interactions.mjs`, `discord-recap.mjs`, shared code in `netlify/lib/orbit.mjs`.
+
 Until the app is verified by Discord, only you, your developer team and up to 50 App Testers can launch it.
 
 Discord blocks inline scripts and outside URLs inside Activities, so all the JavaScript lives in separate files and the libraries (Three.js, Supabase, fonts) are bundled in `vendor/`.
