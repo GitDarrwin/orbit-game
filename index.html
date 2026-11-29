@@ -241,6 +241,86 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
   .steps div,.banner{font-size:19px}
   .card{padding:16px}
 }
+
+/* LAST CALL */
+#lc{position:fixed;inset:0;z-index:30;display:none;background:#000;overflow:hidden;font-family:'VT323',monospace}
+#lc3d{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+#lcPlates.hide .lcp:not(.me){display:none}
+.steps .hl{font-style:normal;color:var(--amber)}
+#lc.dead #lc3d{filter:grayscale(1) brightness(.7)}
+#lc.shake{animation:lcshake .45s steps(6)}
+@keyframes lcshake{0%,100%{transform:none}20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,5px)}}
+#lcTop{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;z-index:3;pointer-events:none}
+#lcTop>*{pointer-events:auto}
+#lcPrompt{text-align:center;background:rgba(10,4,10,.82);padding:8px 18px 10px;box-shadow:0 -4px 0 0 #000,0 4px 0 0 #000,-4px 0 0 0 #000,4px 0 0 0 #000;border-top:3px solid #ff3d7f}
+#lcPrompt small{display:block;font-family:'Press Start 2P',monospace;font-size:8px;color:#d9a0b4;letter-spacing:1px}
+#lcPrompt b{display:block;font-family:'Press Start 2P',monospace;font-size:clamp(18px,3.4vw,30px);font-weight:normal;color:#ffe08a;margin-top:6px;text-shadow:2px 2px 0 #c2410c,4px 4px 0 #000}
+.lcp{position:absolute;transform:translate(-50%,-100%);z-index:2;background:rgba(8,4,12,.8);padding:6px 9px;font-family:'Press Start 2P',monospace;font-size:9px;color:var(--cream);box-shadow:0 0 0 2px #000;border-left:4px solid var(--pc);white-space:nowrap;pointer-events:none}
+.lcp .pn{color:var(--pc)} .lcp .ps{margin-top:5px;display:flex;align-items:center;gap:6px} .lcp .plie{margin-top:4px;color:#ff8fae}
+.lcp.cur{box-shadow:0 0 0 2px #000,0 0 0 4px var(--pc);animation:lcpulse 1s steps(2) infinite}
+@keyframes lcpulse{50%{box-shadow:0 0 0 2px #000,0 0 0 4px transparent}}
+.lcp.out{opacity:.45;filter:grayscale(1)}
+.lcp.me{left:12px!important;top:auto!important;bottom:112px;transform:none;font-size:9px}
+.rev{display:inline-flex;gap:2px}.rev i{width:7px;height:7px;background:#2a2340;box-shadow:inset 0 0 0 1px #000}.rev i.b{background:#ff3d5a}
+#lcTable{position:absolute;right:12px;top:110px;bottom:120px;width:min(290px,42vw);overflow-y:auto;z-index:2;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin}
+.lcw{background:rgba(8,4,12,.84);border-left:4px solid var(--oc);padding:6px 8px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"who st" "wd st" "tr st";column-gap:8px;box-shadow:0 0 0 2px #000}
+.lcw.empty{display:block;color:#8a80a8;border-left-color:#444}
+.lcw .who{grid-area:who;font-family:'Press Start 2P',monospace;font-size:7px;color:var(--oc)}
+.lcw .wd{grid-area:wd;font-size:24px;line-height:1.05;color:var(--cream);word-break:break-all}
+.lcw .tr{grid-area:tr;font-family:'Press Start 2P',monospace;font-size:7px}
+.lcw>button,.lcw>span{grid-area:st;align-self:center}
+.lcw.busted .wd{text-decoration:line-through;color:#8a80a8} .lcw.void{opacity:.4}
+.lcw .liar{font-family:'Press Start 2P',monospace;font-size:9px;background:#ff3d5a;color:#fff;border:0;padding:9px 8px;cursor:pointer;box-shadow:0 3px 0 #8a0f24,0 0 0 2px #000}
+.lcw .liar:hover{background:#ff6680} .lcw .liar:active{transform:translateY(2px);box-shadow:0 1px 0 #8a0f24,0 0 0 2px #000}
+.lcw .ok{font-family:'Press Start 2P',monospace;font-size:10px;color:#3ee6c4} .lcw .no{font-family:'Press Start 2P',monospace;font-size:8px;color:#ff3d5a} .lcw .pend{font-family:'Press Start 2P',monospace;font-size:7px;color:#8a80a8}
+.lcl{font-family:'Press Start 2P',monospace;font-size:8px;color:#ffe066;background:#3a0a16;padding:8px;text-align:center;animation:lcpulse 1s steps(2) infinite}
+#lcDlg{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);width:min(620px,92vw);z-index:4;background:#0a0612;border:3px solid #e8e0f0;box-shadow:0 0 0 3px #000,6px 6px 0 #000;padding:14px 16px 12px;display:none;cursor:pointer}
+#lcDlg.on{display:block}
+#lcDlg .nm{position:absolute;top:-14px;left:12px;font-family:'Press Start 2P',monospace;font-size:9px;color:#000;padding:5px 8px;box-shadow:0 0 0 2px #000}
+#lcDlg .tx{font-size:clamp(22px,3.2vw,28px);line-height:1.15;color:#fff;min-height:1.2em}
+#lcDock{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(620px,94vw);z-index:3;text-align:center}
+#lcDock .row{display:flex;gap:8px} #lcDock input{flex:1;font-family:'VT323',monospace;font-size:26px;padding:10px 12px;background:#0a0612;color:#fff;border:3px solid #e8e0f0;outline:none;min-width:0}
+#lcDock .btn{font-size:11px;padding:12px 16px;width:auto;margin:0}
+.lcmsg{font-size:22px;color:#e8dff5;text-shadow:2px 2px 0 #000;margin-bottom:8px;min-height:1.1em}.lcmsg.shake{animation:shake .3s;color:#ff8fae}
+.tbar{height:6px;background:#1c1430;margin-top:8px;box-shadow:0 0 0 2px #000}.tbar i{display:block;height:100%;width:100%;background:#ffb627;transition:width .1s linear}
+#lcBurst{position:absolute;inset:0;z-index:8;pointer-events:none;display:none;align-items:center;justify-content:center}
+#lcBurst.on{display:flex}
+#lcBurst .burst{position:relative;width:min(560px,90vw);animation:lcslam .45s cubic-bezier(.2,1.6,.4,1)}
+#lcBurst svg{width:100%;display:block;filter:drop-shadow(8px 8px 0 #000)} #lcBurst polygon{fill:var(--bc);stroke:#fff;stroke-width:8;stroke-linejoin:miter}
+#lcBurst span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;font-size:clamp(40px,10vw,78px);color:#fff;text-shadow:4px 4px 0 #000,-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000;transform:rotate(-6deg)}
+@keyframes lcslam{0%{transform:scale(3) rotate(10deg);opacity:0}60%{transform:scale(.92) rotate(-3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+#lcVerdict,#lcPull{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:6;text-align:center;display:none;pointer-events:none}
+#lcVerdict.on,#lcPull.on{display:block}
+#lcVerdict .vw,#lcPull .who{font-family:'Press Start 2P',monospace;font-size:clamp(14px,2.6vw,22px);color:#fff;text-shadow:3px 3px 0 #000}
+#lcVerdict .vs{font-size:28px;margin-top:10px;text-shadow:2px 2px 0 #000;color:#e8dff5}
+.stamp{display:inline-block;margin-top:14px;font-family:'Press Start 2P',monospace;font-size:clamp(22px,5vw,40px);padding:12px 16px;border:6px solid currentColor;transform:rotate(-8deg);animation:lcstamp .3s cubic-bezier(.2,1.8,.4,1);background:rgba(0,0,0,.6)}
+.stamp.ok{color:#3ee6c4}.stamp.no{color:#ff3d5a}
+@keyframes lcstamp{0%{transform:scale(2.4) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+#lcPull .odds{font-family:'Press Start 2P',monospace;font-size:clamp(30px,7vw,58px);color:#ff3d5a;margin-top:12px;text-shadow:4px 4px 0 #000}
+#lcPull .btn{pointer-events:auto;margin-top:18px;width:auto;font-size:12px}
+#lcBang{position:absolute;inset:0;z-index:7;display:none;align-items:center;justify-content:center;pointer-events:none;font-family:'Press Start 2P',monospace}
+#lcBang.on{display:flex} #lcBang.bang{font-size:clamp(60px,16vw,150px);color:#fff;text-shadow:6px 6px 0 #a3002a,12px 12px 0 #000;animation:lcslam .3s cubic-bezier(.2,1.6,.4,1)}
+#lcBang.click{font-size:clamp(28px,6vw,48px);color:#cfc8e8;text-shadow:3px 3px 0 #000;animation:lcstamp .3s}
+#lcToast{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);z-index:5;font-family:'Press Start 2P',monospace;font-size:10px;background:#0a0612;padding:10px 12px;box-shadow:0 0 0 3px #000;opacity:0;pointer-events:none;white-space:nowrap}
+#lcToast.on{animation:lctoast 2.2s steps(12)}
+@keyframes lctoast{0%{opacity:0;transform:translate(-50%,10px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.lcfloat{position:absolute;z-index:5;transform:translate(-50%,-50%);font-family:'Press Start 2P',monospace;font-size:16px;text-shadow:3px 3px 0 #000;animation:flo 1.3s steps(12) forwards;pointer-events:none}
+#lcModal{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
+#lcModal.on{display:flex} #lcModal .card{width:min(440px,92vw);max-height:90vh;overflow:auto}
+.lcbig{font-family:'Press Start 2P',monospace;font-size:clamp(18px,4vw,28px);text-align:center;margin:8px 0 10px;color:var(--amber);word-break:break-all}
+.lctb{display:flex!important;justify-content:space-between;align-items:center;background:var(--tc)!important;color:#1a0610!important}
+.lctb span{font-size:9px;opacity:.75}
+.lctiers{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:10px 0 14px;font-family:'Press Start 2P',monospace;font-size:8px}
+.lcrank{margin:12px 0}.lcrank div{display:flex;justify-content:space-between;font-family:'Press Start 2P',monospace;font-size:9px;padding:6px 0;border-bottom:2px dashed #2a2350}
+.btn.lcb{background:#ff3d5a;color:#fff;box-shadow:0 4px 0 #8a0f24,0 0 0 3px var(--ink)}
+.btn .new{font-size:7px;background:#ffe066;color:#1a0610;padding:3px 4px;margin-left:8px;vertical-align:2px}
+@media (max-width:700px){
+  #lcTable{left:8px;right:8px;width:auto;top:auto;bottom:118px;height:auto;max-height:28vh;flex-direction:column}
+  .lcp.me{bottom:auto!important;top:84px!important}
+  #lcDlg{bottom:auto;top:96px}
+  #lcToast{bottom:auto;top:200px}
+  .lcw .wd{font-size:20px}
+}
 </style>
 </head>
 <body>
@@ -276,11 +356,14 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=11"></script>
-<script src="app.js?v=11"></script>
-<script src="raceaudio.js?v=11"></script>
-<script src="race3d.js?v=11"></script>
-<script src="race.js?v=11"></script>
-<script src="discord.js?v=11"></script>
+<script src="config.js?v=12"></script>
+<script src="app.js?v=12"></script>
+<script src="raceaudio.js?v=12"></script>
+<script src="race3d.js?v=12"></script>
+<script src="race.js?v=12"></script>
+<script src="lastcallaudio.js?v=12"></script>
+<script src="lastcall3d.js?v=12"></script>
+<script src="lastcall.js?v=12"></script>
+<script src="discord.js?v=12"></script>
 </body>
 </html>

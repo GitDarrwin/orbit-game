@@ -9,6 +9,7 @@ Modes:
 - **Unlimited**: pick a category (Everything, Anime, Movies & TV, Sports, Food, Gaming, Celebrities, Music, Animals, Travel), then play Orbit or Race against bots.
 - **Party**: up to 8 players with a room code. Each round is either Orbit (3 launches, highest score wins) or Race.
 - **Race**: type words close to the core word to boost your car. Closer words give bigger boosts.
+- **Last Call**: a bluffing game at a PS1-style bar, against 3 bots. Say words that go with the barkeep's word; real words are rated by how unobvious they are (House Wine 1, Top Shelf 2, Vintage 4, Private Reserve 8). Made-up words let you claim any rarity. Anyone can call LIAR before your next turn, and whoever is wrong pulls the revolver's trigger. 1 bullet in 6 to start; off-topic words, timeouts and surviving a pull each add one.
 
 Plain HTML/JS, no build step. Libraries are bundled in `vendor/`.
 
@@ -75,8 +76,11 @@ discord.js          Discord Activity support
 race.js             race logic, bots, 2D fallback
 race3d.js           3D race renderer
 raceaudio.js        race music and sound (synthesised, no audio files)
+lastcall.js         Last Call rules, bots and UI
+lastcall3d.js       Last Call bar scene (three.js, PS1 style)
+lastcallaudio.js    Last Call jazz and sound effects
 config.js           Supabase keys
-data/               word data used by the game
+data/               word data used by the game (zipf.txt: word frequency for Last Call, built by tools/build_zipf.py)
 tools/              scripts and sources that build data/
 ```
 

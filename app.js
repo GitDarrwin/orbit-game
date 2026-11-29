@@ -601,6 +601,7 @@ async function intro(){
     ${ch ? `<button class="btn pink wide" id="bCh">${ic('swordsInk')}ACCEPT CHALLENGE</button>` : ''}
     <button class="btn wide" id="bDaily">${ic('play')}${done ? 'VIEW TODAY\'S ORBIT' : 'PLAY DAILY #'+n}</button>
     <button class="btn wide mys" id="bMys">${ic('sun')}${store.get('orbit:m:'+n, null) ? 'MYSTERY SUN · SEE RESULT' : 'MYSTERY SUN #'+n}</button>
+    <button class="btn wide lcb" id="bLC">${ic('swordsInk')}LAST CALL · BLUFF BAR<span class="new">NEW</span></button>
     <button class="btn alt wide" id="bUnl">${ic('inf')}UNLIMITED · CATEGORIES · RACE</button>
     <button class="btn pink wide" id="bParty">${ic('swordsInk')}PARTY · PLAY WITH FRIENDS</button>
     <div class="center mute small" style="margin-top:12px">Played ${st.played} · Streak ${st.streak} · Best ${st.best}<br>Next daily in <span id="cd">${untilMidnight()}</span></div>
@@ -611,6 +612,7 @@ async function intro(){
   $('#bDaily').onclick = () => done ? restoreDaily(n, done) : start('daily', dailyWord(n));
   $('#bUnl').onclick = picker;
   $('#bMys').onclick = () => startMystery();
+  $('#bLC').onclick = () => lastCall();
   $('#bParty').onclick = () => partyMenu();
   if (ROOM_LINK){ const c = ROOM_LINK; ROOM_LINK = null; partyMenu(c); }
 }

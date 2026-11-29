@@ -20,6 +20,8 @@
 
   // what the player is doing right now, as Discord status lines
   function describe(){
+    if (typeof LC !== 'undefined' && LC.on && LC.players.length){ const me = LC.players[0];
+      return { mode: 'lastcall', details: 'Last Call · bluffing at the bar', state: me.alive ? `Round ${Math.min(LC.round, 3)}/3 · ${me.score} pts` : 'Out of the game · watching' }; }
     if (typeof Party !== 'undefined' && Party.st){
       const st = Party.st, n = st.players.filter(p => !p.gone).length;
       const party = { id: 'orbit-' + st.code, size: [Math.max(1, n), 8] };
