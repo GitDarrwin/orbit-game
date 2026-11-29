@@ -1,0 +1,7 @@
+# Discord's in-app browser holds on to old files; make it check for new ones every time.
+/
+  Cache-Control: no-cache
+/*.html
+  Cache-Control: no-cache
+/*.js
+  Cache-Control: no-cache
