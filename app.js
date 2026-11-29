@@ -505,7 +505,7 @@ function showDock(on){
   if (on){
     row.innerHTML = `<input type="text" id="inp" placeholder="type a word…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24" enterkeyhint="go"><button class="btn" id="bLaunch">${ic('rocket')}LAUNCH</button>`;
     const i = $('#inp'); i.onkeydown = e => { if (e.key === 'Enter') launch(); else if (e.key.length === 1) sfx.key(); }; $('#bLaunch').onclick = launch;
-  } else { row.innerHTML = `<button class="btn wide" id="bRes" style="margin:0 0 8px">${ic('starInk')}SEE RESULTS</button>`; $('#bRes').onclick = results; }
+  } else { row.innerHTML = `<button class="btn wide" id="bRes" style="margin:0 0 8px">${ic('starInk')}SEE RESULTS</button>`; $('#bRes').onclick = () => G && G.mode === 'mystery' ? mysteryCard() : results(); }
 }
 function nope(msg){ setFB(msg); sfx.err(); const r = $('#inrow'); r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); const i=$('#inp'); i && i.select(); }
 
@@ -663,7 +663,7 @@ async function startMystery(){
     G.landed = G.guesses.length;
     if (saved){ G.done = true; G.score = saved.score; if (saved.won) revealMystery(true); else coreEl.textContent = word.w.toUpperCase(); renderHUD(); showDock(false);
       if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'mystery', day: n, won: !!saved.won, k: saved.gs.length, grid: saved.gs.map(g => g.hit ? '☀️' : g.far ? '🧊' : TIER(g.s).em).join('') });
-      return; }
+      setTimeout(() => G && G.mode === 'mystery' && mysteryCard(), 600); return; }
     renderHUD();
   }
   setFB(`${ic('sun')} Guess the hidden word. The clues orbit it: closer clues orbit tighter.`, true);
@@ -715,6 +715,11 @@ function mysteryEnd(won){
   if (won){ store.set('orbit:m:' + n, { won: true, score: G.score, gs: G.guesses.map(g => ({ key: g.key, name: g.name, s: g.s, rank: g.rank, hit: !!g.hit, far: !!g.far })) }); store.set('orbit:mp:' + n, null); }
   const em = G.guesses.map(g => g.hit ? '☀️' : g.far ? '🧊' : TIER(g.s).em).join('');
   if (!G.reported && window.DISCORD && DISCORD.report){ G.reported = true; DISCORD.report({ mode: 'mystery', day: n, won, k, grid: em }); }
+  mysteryCard(won);
+}
+// the Mystery Sun results card (also what SEE RESULTS opens after a Mystery Sun)
+function mysteryCard(won = G.guesses.some(g => g.hit)){
+  const k = G.guesses.length, n = G.day, em = G.guesses.map(g => g.hit ? '☀️' : g.far ? '🧊' : TIER(g.s).em).join('');
   openOv(`
     <div class="logo"><h1 style="font-size:28px">MYSTERY SUN #${n}</h1><div class="sub">${won ? `SOLVED IN ${k}/6 · ${G.score} PTS` : 'THE SUN STAYED HIDDEN'}</div></div>
     <div class="center" style="font-size:34px;margin:6px 0 12px;font-family:'Press Start 2P',monospace;color:var(--amber)">${esc(G.word.w.toUpperCase())}</div>
