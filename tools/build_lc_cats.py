@@ -69,6 +69,10 @@ for q in order:
         it = [names[0], 0, keys, len(items), names, src == first[q]]
         items.append(it); seen.update(keys)
         for k in keys + soft: owner.setdefault(k, it)
+        if PERSONISH.search(q):
+            for n in names:
+                toks = n.split()
+                if len(toks) >= 2 and len(key(toks[-1])) >= 4: owner.setdefault(key(toks[-1]), it)
     # how well known: the main name, or a longer alternate name if that's more common
     for it in items:
         it[1] = max([zipf_frequency(it[0], 'en')] + [min(zipf_frequency(n, 'en'), 4.2) - .3 for n in it[4][1:] if len(key(n)) >= 4])

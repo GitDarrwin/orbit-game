@@ -304,8 +304,11 @@ function lcHint(){ const H = LC.H, items = LC.cats[H.cat].items;
 
 /* ---------------- bots ---------------- */
 // what a regular knows is decided once per answer, so they're consistent
-function lcKnows(b, i){ const H = LC.H, k = b.id + ':' + H.cat + ':' + i; if (!H.know.has(k)){ const t = LC.cats[H.cat].items[i][1], s = b.skill;
-  H.know.set(k, Math.random() < [.97, .72 + s * .2, .35 + s * .4, .1 + s * .35][t]); } return H.know.get(k); }
+// with huge lists, a regular only knows a handful of the obscure answers, so they still run dry and bluff
+function lcKnows(b, i){ const H = LC.H, k = b.id + ':' + H.cat + ':' + i; if (!H.know.has(k)){ const c = LC.cats[H.cat], t = c.items[i][1], s = b.skill;
+  if (!c.tierN){ c.tierN = [0, 0, 0, 0]; c.items.forEach(it => c.tierN[it[1]]++); }
+  const cap = [99, 40, 18 + s * 12, 6 + s * 10][t] / c.tierN[t];
+  H.know.set(k, Math.random() < Math.min([.97, .72 + s * .2, .35 + s * .4, .1 + s * .35][t], cap)); } return H.know.get(k); }
 async function lcBotPlay(p){
   const H = LC.H, items = LC.cats[H.cat].items;
   const known = items.map((it, i) => i).filter(i => !H.used.has('i' + i) && lcKnows(p, i));
