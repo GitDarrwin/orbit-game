@@ -601,9 +601,9 @@ async function intro(){
     ${ch ? `<button class="btn pink wide" id="bCh">${ic('swordsInk')}ACCEPT CHALLENGE</button>` : ''}
     <button class="btn wide" id="bDaily">${ic('play')}${done ? 'VIEW TODAY\'S ORBIT' : 'PLAY DAILY #'+n}</button>
     <button class="btn wide mys" id="bMys">${ic('sun')}${store.get('orbit:m:'+n, null) ? 'MYSTERY SUN · SEE RESULT' : 'MYSTERY SUN #'+n}</button>
-    <button class="btn wide lcb" id="bLC">${ic('swordsInk')}LAST CALL · BLUFF BAR<span class="new">NEW</span></button>
     <button class="btn alt wide" id="bUnl">${ic('inf')}UNLIMITED · CATEGORIES · RACE</button>
     <button class="btn pink wide" id="bParty">${ic('swordsInk')}PARTY · PLAY WITH FRIENDS</button>
+    <button class="btn ghost wide" id="bExtras">EXTRAS<span class="new">NEW</span></button>
     <div class="center mute small" style="margin-top:12px">Played ${st.played} · Streak ${st.streak} · Best ${st.best}<br>Next daily in <span id="cd">${untilMidnight()}</span></div>
     ${window.IN_DISCORD ? `<div class="center small" id="dcLine" style="margin-top:10px;color:var(--teal)">${window.DISCORD && DISCORD.line ? esc(DISCORD.line()) : 'Signing in to Discord…'}</div>` : ''}
     <div class="center mute small" style="margin-top:8px"><a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a></div>`);
@@ -612,10 +612,18 @@ async function intro(){
   $('#bDaily').onclick = () => done ? restoreDaily(n, done) : start('daily', dailyWord(n));
   $('#bUnl').onclick = picker;
   $('#bMys').onclick = () => startMystery();
-  $('#bLC').onclick = () => lastCall();
+  $('#bExtras').onclick = extrasMenu;
   $('#bParty').onclick = () => partyMenu();
   if (ROOM_LINK){ const c = ROOM_LINK; ROOM_LINK = null; partyMenu(c); }
-  else if (typeof LC_LINK !== 'undefined' && LC_LINK){ const c = LC_LINK; LC_LINK = null; lastCall(c); }
+  else if (typeof LC_LINK !== 'undefined' && LC_LINK){ const c = LC_LINK; LC_LINK = null; lastCall(c, () => partyMenu()); }
+}
+// side games that aren't ORBIT itself
+function extrasMenu(){
+  openOv(`<div class="logo"><h1 style="font-size:34px">EXTRAS</h1><div class="sub">SIDE GAMES</div></div>
+    <button class="btn wide lcb" id="xLC">LAST CALL · BLUFF BAR<span class="new">NEW</span></button>
+    <div class="center mute small" style="margin:-4px 0 12px">A bluffing trivia game at a PS1 bar. Solo or up to 6 friends.</div>
+    <button class="btn ghost wide" id="xBack">◀ BACK</button>`);
+  $('#xLC').onclick = () => lastCall('', extrasMenu); $('#xBack').onclick = intro;
 }
 function unlimited(packId){
   packId = packId || store.get('orbit:pack', 'all');
@@ -901,11 +909,14 @@ function partyMenu(prefill){
       <button class="btn alt" id="pJoin">${ic('play')}JOIN</button>
     </div>
     <div class="fb" id="pErr" style="margin-top:8px"></div>
+    <div class="sec" style="margin-top:14px">OR PLAY</div>
+    <button class="btn wide lcb" id="pLC">LAST CALL · BLUFF BAR<span class="new">NEW</span></button>
     <button class="btn ghost wide" id="pBack">◀ BACK</button>`);
   const getName = () => { const n = $('#pName').value.trim().slice(0, 12); if (!n){ $('#pErr').textContent = 'Enter your name first!'; $('#pName').focus(); return null; } store.set('orbit:name', n); return n; };
   $('#pCreate').onclick = () => { const n = getName(); if (n) loveNote().then(() => createRoom(n)); };
   $('#pJoin').onclick = () => { const n = getName(); if (!n) return; const c = $('#pCode').value.trim().toUpperCase(); if (!/^[A-Z]{4}$/.test(c)){ $('#pErr').textContent = 'Room codes are 4 letters.'; return; } loveNote().then(() => joinRoom(n, c)); };
   $('#pCode').onkeydown = e => { if (e.key === 'Enter') $('#pJoin').click(); };
+  $('#pLC').onclick = () => lastCall('', () => partyMenu());
   $('#pBack').onclick = intro;
   if (prefill) $('#pName').focus();
 }

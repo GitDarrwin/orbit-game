@@ -68,8 +68,8 @@ function lcSeat(id){ const ps = LC.V.players, i = ps.findIndex(p => p.id === id)
 /* =====================================================================
    MENU + LOBBY
    ===================================================================== */
-function lastCall(prefill){
-  lcEnsureDom();
+function lastCall(prefill, back){
+  lcEnsureDom(); if (back) LC.back = back;
   const name = store.get('orbit:name', '');
   openOv(`<div class="logo"><h1 style="font-size:30px">LAST CALL</h1><div class="sub">A BLUFFING TRIVIA GAME · UP TO 6</div></div>
     <div class="steps">
@@ -86,7 +86,7 @@ function lastCall(prefill){
     <div class="inrow" style="margin-top:8px"><input type="text" id="lcCode" placeholder="CODE" maxlength="4" value="${esc(prefill || '')}" style="text-transform:uppercase;letter-spacing:6px;text-align:center;font-size:28px" autocapitalize="characters"><button class="btn" id="lcJoin">JOIN</button></div>` : ''}
     <button class="btn ghost wide" id="lcBackM">◀ BACK</button>`);
   const nm = () => { const v = el('lcName').value.trim().slice(0, 12); if (v) store.set('orbit:name', v); return (v || 'YOU').toUpperCase(); };
-  el('lcBackM').onclick = intro;
+  el('lcBackM').onclick = () => (LC.back || intro)();
   el('lcSolo').onclick = async () => { const n = nm(); if (!(await lcPrep(el('lcSolo')))) return; lcHostStart([{ id: 'me', name: n, bot: false }], 4, null); };
   if (PARTY_OK){
     el('lcCreate').onclick = () => lcCreateRoom(nm());
