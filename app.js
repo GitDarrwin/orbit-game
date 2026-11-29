@@ -659,7 +659,9 @@ async function startMystery(){
     G.shown = 0; clearScene(); showClue(true); showClue(true);
     prog.gs.forEach(g => { G.guesses.push(g); if (g.rank || g.hit) addPlanet(g, { instant: true, noPts: true }); if (!g.hit) showClue(true); });
     G.landed = G.guesses.length;
-    if (saved){ G.done = true; G.score = saved.score; if (saved.won) revealMystery(true); else coreEl.textContent = word.w.toUpperCase(); renderHUD(); showDock(false); return; }
+    if (saved){ G.done = true; G.score = saved.score; if (saved.won) revealMystery(true); else coreEl.textContent = word.w.toUpperCase(); renderHUD(); showDock(false);
+      if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'mystery', day: n, won: !!saved.won, k: saved.gs.length, grid: saved.gs.map(g => g.hit ? '☀️' : g.far ? '🧊' : TIER(g.s).em).join('') });
+      return; }
     renderHUD();
   }
   setFB(`${ic('sun')} Guess the hidden word. The clues orbit it: closer clues orbit tighter.`, true);
@@ -755,6 +757,8 @@ async function restoreDaily(n, saved){
   G.landed = G.guesses.length;
   const got = new Set(saved.g); G.word.entries.slice(0,10).filter(e=>!got.has(e.key)).slice(0,5).forEach(e => addPlanet(e,{ghost:true,instant:true}));
   renderHUD(); showDock(false); setFB(''); results();
+  // inside Discord: make sure today's result is in the channel's post (the server ignores repeats)
+  if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: n, score: saved.total ?? G.guesses.reduce((a, g) => a + ptsOf(g.s), 0), grid: G.guesses.map(g => TIER(g.s).em).join('') });
 }
 
 function results(){
