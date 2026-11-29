@@ -1,0 +1,703 @@
+# New Last Call categories: closed, knowable lists that start arguments at the table.
+
+Q Name a Harry Potter spell
+expelliarmus, wingardium leviosa, avada kedavra, expecto patronum, lumos, nox, alohomora, accio, crucio, imperio, stupefy, obliviate,
+petrificus totalus, riddikulus, sectumsempra, protego, reparo, incendio, aguamenti, episkey, levicorpus, liberacorpus, morsmordre, sonorus,
+quietus, silencio, confundo, rictusempra, tarantallegra, finite incantatem/finite, impedimenta, reducto, diffindo, engorgio, reducio, scourgify,
+tergeo, evanesco, serpensortia, densaugeo, furnunculus, locomotor mortis, langlock, muffliato, legilimens, obscuro, oppugno, orchideous,
+portus, prior incantato, priori incantatem, rennervate/ennervate, fidelius, homenum revelio, imperturbable?, piertotum locomotor, salvio hexia,
+protego totalum, repello muggletum, cave inimicum, deprimo, descendo, duro, expulso, fiendfyre?, geminio, glisseo, colloportus, deletrius,
+anapneo, aparecium, avis, brackium emendo, cantis?, cistem aperio, confringo, defodio, deletrius?, depulso, dissendium, enervate?, entomorphis?,
+erecto, everte statum, ferula, flagrate, flipendo, fumos, glacius, herbivicus, homorphus?, immobulus, impervius, incarcerous, lacarnum inflamari,
+locomotor, meteolojinx recanto, mobiliarbus, mobilicorpus, nebulus?, oculus reparo, orbis?, pack, periculum, point me, quietus?, relashio,
+rictusempra?, slugulus erecto?, specialis revelio, spongify, steleus?, surgito, ventus, vera verto, vipera evanesca, vulnera sanentur, anteoculatia,
+arresto momentum, ascendio, bombarda, bombarda maxima, capacious extremis, carpe retractum, defodio?, epoximise, expecto?, mimblewimble, oscausi,
+peskipiksi pesternomi, protean charm?, redactum skullus, tentaclifors?, waddiwasi, lumos maxima, lumos solem, nox?, ennervate?
+
+Q Name a wine grape
+cabernet sauvignon, merlot, pinot noir, chardonnay, sauvignon blanc, syrah/shiraz, riesling, malbec, zinfandel/primitivo, pinot grigio/pinot gris,
+grenache/garnacha, tempranillo, sangiovese, nebbiolo, chenin blanc, gewurztraminer, viognier, cabernet franc, moscato/muscat, semillon,
+petit verdot, carmenere, mourvedre/monastrell, barbera, gamay, pinotage, albarino, gruner veltliner, prosecco/glera, verdejo, torrontes,
+touriga nacional, carignan, cinsault, petite sirah, dolcetto, montepulciano, aglianico, nero d'avola, corvina, lambrusco, trebbiano, vermentino,
+garganega, fiano, greco, falanghina, arneis, cortese, primitivo?, negroamaro, sagrantino, lagrein, schiava, teroldego, marzemino, refosco,
+friulano, ribolla gialla, picolit, pinot blanc/pinot bianco, muller-thurgau, silvaner, scheurebe, kerner, dornfelder, spatburgunder, blaufrankisch/lemberger,
+zweigelt, st laurent, furmint, harslevelu, kadarka, feteasca, xinomavro, agiorgitiko, assyrtiko, moschofilero, saperavi, rkatsiteli, plavac mali,
+mencia, godello, bobal, macabeo/viura, parellada, xarel-lo, palomino, pedro ximenez, airen, graciano, baga, castelao, alvarinho?, arinto, encruzado,
+loureiro, trincadeira, alicante bouschet, tannat, petit manseng, gros manseng, colombard, ugni blanc, melon de bourgogne/muscadet, aligote,
+marsanne, roussanne, picpoul, clairette, bourboulenc, rolle?, mauzac, len de l'el, negrette, fer servadou, duras, savagnin, poulsard, trousseau,
+jacquere, mondeuse, chasselas, petite arvine, humagne, cornalin, amigne, norton, concord, catawba, vidal, seyval blanc, chambourcin, marquette,
+frontenac, baco noir, marechal foch, muscadine, scuppernong, kyoho?, koshu, muscat bailey a, bonarda, criolla, pais, mission, cereza
+
+Q Name a chess opening
+sicilian defence/sicilian, ruy lopez/spanish opening, queen's gambit, king's gambit, french defence/french, caro-kann, italian game/giuoco piano,
+king's indian defence/king's indian, nimzo-indian, english opening/english, london system/london, scandinavian defence/scandinavian, pirc defence/pirc,
+dutch defence/dutch, slav defence/slav, semi-slav, grunfeld, benoni, modern benoni, benko gambit, catalan, queen's indian, bogo-indian, alekhine's defence/alekhine,
+modern defence, petrov's defence/petroff/russian game, philidor defence/philidor, scotch game/scotch, vienna game, four knights, two knights defence,
+evans gambit, fried liver attack/fried liver, danish gambit, budapest gambit, albin countergambit, blackmar-diemer gambit, smith-morra gambit,
+wing gambit?, stonewall attack, colle system, torre attack, trompowsky, bird's opening/bird, larsen's opening, reti opening/reti, polish opening/sokolsky,
+grob, nimzowitsch defence, owen's defence, st george defence, hippopotamus defence, najdorf, dragon/sicilian dragon, scheveningen, sveshnikov,
+taimanov, kan?, accelerated dragon, alapin, rossolimo, closed sicilian, grand prix attack, marshall attack, berlin defence/berlin wall, exchange variation?,
+schliemann/jaenisch gambit, open spanish, breyer, chigorin, zaitsev, winawer, tarrasch, rubinstein?, advance variation?, poisoned pawn?, botvinnik?,
+meran, chebanenko, tarrasch defence, ragozin, vienna?, cambridge springs, orthodox defence, lasker defence, tartakower, queen's gambit accepted,
+queen's gambit declined, chigorin defence, latvian gambit, elephant gambit, ponziani, bishop's opening, center game, englund gambit, halloween gambit,
+stafford gambit, jobava london, veresov, richter-rauzer, sozin, velimirovic, yugoslav attack, english attack, maroczy bind, hedgehog, fianchetto?,
+king's indian attack, symmetrical english, reversed sicilian, mikenas, hyperaccelerated dragon?, lolli?, traxler/wilkes-barre, muzio gambit,
+cochrane gambit, kieseritzky, falkbeer countergambit, nimzo-larsen, durkin, ware, amar?, clemenz?, barnes?, sodium attack?
+
+Q Name a famous rapper
+eminem, drake, kanye west/kanye/ye, jay-z/jay z, kendrick lamar/kendrick, nicki minaj, tupac/2pac, the notorious b.i.g./biggie/notorious big,
+snoop dogg, lil wayne, 50 cent, nas, j. cole/j cole, travis scott, cardi b, post malone, lil nas x, doja cat, megan thee stallion, future,
+21 savage, lil uzi vert, a$ap rocky/asap rocky, tyler the creator/tyler, childish gambino, ice cube, dr. dre/dr dre, missy elliott, lauryn hill,
+busta rhymes, ludacris, t.i./ti, nelly, pitbull, wiz khalifa, mac miller, juice wrld, xxxtentacion, pop smoke, polo g, lil baby, gunna, young thug,
+dababy, roddy ricch, jack harlow, logic, chance the rapper, big sean, meek mill, rick ross, 2 chainz, kodak black, nba youngboy, lil durk,
+playboi carti, trippie redd, lil pump, 6ix9ine, lil yachty, migos, offset, quavo, takeoff, metro boomin?, ice-t/ice t, ll cool j, rakim, krs-one,
+run-dmc, method man, ghostface killah, raekwon, rza, gza, ol' dirty bastard/odb, wu-tang clan?, mf doom, q-tip, common, mos def/yasiin bey, talib kweli,
+andre 3000, big boi, outkast?, dmx, ja rule, fat joe, eve, lil kim, foxy brown, queen latifah, salt-n-pepa?, mc hammer, vanilla ice, coolio,
+warren g, nate dogg, too short, e-40, mac dre, the game, young jeezy/jeezy, gucci mane, plies, rich homie quan, fetty wap, desiigner, a boogie wit da hoodie,
+lil tecca, ski mask the slump god, denzel curry, joey bada$$, earl sweatshirt, vince staples, freddie gibbs, schoolboy q, ab-soul, isaiah rashad,
+jid, smino, saba, noname, rapsody, little simz, stormzy, dave, skepta, aitch, central cee, headie one, j hus, kano, wiley, dizzee rascal, giggs,
+krept and konan?, chip, bugzy malone, ice spice, glorilla, latto, flo milli, saweetie, coi leray, sexyy red, lil tjay, fivio foreign, kay flock,
+yeat, ken carson, destroy lonely, lil peep, $uicideboy$/suicideboys, bones, kid cudi, b.o.b, flo rida, macklemore, iggy azalea, tyga, chief keef,
+lil reese?, king von, fbg duck?, g herbo, lil mosey, blueface, nle choppa, rod wave, moneybagg yo, est gee, key glock, young dolph, pooh shiesty,
+baby keem, don toliver, lil keed?, divine, emiway bantai, raftaar, badshah, honey singh/yo yo honey singh, mc stan, krsna, seedhe maut?, dino james,
+naezy, ikka, king, bohemia, hanumankind, sidhu moose wala?, bella shmurda?, olamide, burna boy?, black sheriff, sarkodie, nasty c, cassper nyovest,
+aka, booba, nekfeu, jul, pnl, ninho, orelsan, capital bra, apache 207, sfera ebbasta, bad bunny?, anuel aa, daddy yankee?, residente, duki, paulo londra,
+rm?, suga?, j-hope?, bobby?, jessi?, epik high?, zico, jay park, loco?, dok2?
+
+Q Name a League of Legends champion
+aatrox, ahri, akali, akshan, alistar, amumu, anivia, annie, aphelios, ashe, aurelion sol, azir, bard, bel'veth, blitzcrank, brand, braum, briar,
+caitlyn, camille, cassiopeia, cho'gath, corki, darius, diana, dr. mundo/mundo, draven, ekko, elise, evelynn, ezreal, fiddlesticks, fiora, fizz,
+galio, gangplank, garen, gnar, gragas, graves, gwen, hecarim, heimerdinger, hwei, illaoi, irelia, ivern, janna, jarvan iv/jarvan, jax, jayce, jhin,
+jinx, k'sante, kai'sa, kalista, karma, karthus, kassadin, katarina, kayle, kayn, kennen, kha'zix, kindred, kled, kog'maw, leblanc, lee sin, leona,
+lillia, lissandra, lucian, lulu, lux, malphite, malzahar, maokai, master yi, milio, miss fortune, mordekaiser, morgana, naafiri, nami, nasus,
+nautilus, neeko, nidalee, nilah, nocturne, nunu, olaf, orianna, ornn, pantheon, poppy, pyke, qiyana, quinn, rakan, rammus, rek'sai, rell,
+renata glasc, renekton, rengar, riven, rumble, ryze, samira, sejuani, senna, seraphine, sett, shaco, shen, shyvana, singed, sion, sivir, skarner,
+smolder, sona, soraka, swain, sylas, syndra, tahm kench, taliyah, talon, taric, teemo, thresh, tristana, trundle, tryndamere, twisted fate, twitch,
+udyr, urgot, varus, vayne, veigar, vel'koz, vex, vi, viego, viktor, vladimir, volibear, warwick, wukong, xayah, xerath, xin zhao, yasuo, yone,
+yorick, yuumi, zac, zed, zeri, ziggs, zilean, zoe, zyra, aurora, ambessa, mel, yunara?
+
+Q Name a Mario character
+mario, luigi, princess peach/peach, bowser, toad, yoshi, wario, waluigi, donkey kong, diddy kong, princess daisy/daisy, rosalina, bowser jr,
+koopa troopa, goomba, shy guy, boo, king boo, toadette, birdo, kamek, dry bones, lakitu, hammer bro, bullet bill, chain chomp, piranha plant,
+blooper, cheep cheep, thwomp, wiggler, pokey, bob-omb, buzzy beetle, spiny, monty mole, magikoopa, koopalings?, larry koopa, morton koopa, wendy o koopa,
+iggy koopa, roy koopa, lemmy koopa, ludwig von koopa, pauline, cranky kong, dixie kong, funky kong, candy kong, king k rool, captain toad,
+toadsworth, professor e gadd/e gadd, petey piranha, king bob-omb, kammy koopa, lubba, luma, polari?, nabbit, cappy, tiara?, broodals?,
+pianta, noki, dry bowser, fawful, cackletta, dimentio, count bleck, tippi, kersti, olivia, bowsette?, metal mario, baby mario, baby luigi,
+baby peach, baby daisy, baby rosalina, nabbit?, poochy, kooper, goombario, bombette, parakarry, lady bow, watt, sushie, lakilester, vivian,
+koops, goombella, flurrie, bobbery, ms mowz, prince peasley, popple, tatanga, wart, foreman spike, spike, stanley?, geno, mallow, smithy,
+captain syrup, kalimari?, toady, mouser, tryclyde, fryguy, clawgrip, birdo?, gooigi, bowser's minion?, chargin' chuck, banzai bill, fuzzy, ninji,
+urchin, unagi, porcupuffer, bramball, sledge bro, boomerang bro, fire bro, dry bones?, peepa, larry?, kamek?
+
+Q Name a famous detective
+sherlock holmes/sherlock, hercule poirot/poirot, miss marple/marple, columbo, batman?, nancy drew, the hardy boys/hardy boys, inspector clouseau/clouseau,
+philip marlowe/marlowe, sam spade, inspector gadget, scooby-doo?, detective conan/conan edogawa/conan, l?, l lawliet, kogoro mori?, jessica fletcher,
+lieutenant columbo?, adrian monk/monk, shawn spencer, benoit blanc, dick tracy, dirty harry/harry callahan, inspector morse/morse, lewis, endeavour?,
+jules maigret/maigret, father brown, lord peter wimsey, ellery queen, nero wolfe, archie goodwin, perry mason?, kinsey millhone, v i warshawski,
+kurt wallander/wallander, harry hole, lisbeth salander?, mikael blomkvist, cormoran strike/strike, jackson brodie, john luther/luther,
+dci barnaby/barnaby, jane tennison, vera stanhope/vera, jack frost?, inspector rebus/rebus, dalziel, pascoe, alex cross, jack reacher?,
+harry bosch/bosch, lincoln rhyme, kay scarpetta, temperance brennan/bones, rust cohle, marty hart, sonny crockett?, ace ventura, frank drebin,
+eddie valiant, basil of baker street/basil, encyclopedia brown, the famous five?, the secret seven?, byomkesh bakshi/byomkesh, feluda,
+karamchand, tenali?, judge dee, inspector chen?, detective pikachu, phoenix wright?, miles edgeworth?, l'?, near, mello, light yagami?,
+shinichi kudo, hajime kindaichi/kindaichi, sherlock hound?, gil grissom/grissom, horatio caine, olivia benson, elliot stabler, lennie briscoe,
+jimmy mcnulty/mcnulty, bunk moreland, kima greggs, sarah lund, saga noren, carrie wells?, jane rizzoli?, patrick jane, richard castle/castle,
+kate beckett/beckett, jake peralta/peralta, rosa diaz?, amy santiago?, terry jeffords?, raymond holt?, veronica mars, the doctor?, sam tyler?
+
+Q Name a philosopher
+socrates, plato, aristotle, confucius, laozi/lao tzu, buddha?, kant/immanuel kant, nietzsche/friedrich nietzsche, descartes, john locke/locke,
+thomas hobbes/hobbes, rousseau, voltaire, karl marx/marx, hegel, kierkegaard, sartre/jean-paul sartre, simone de beauvoir/de beauvoir, camus/albert camus,
+david hume/hume, spinoza, leibniz, schopenhauer, wittgenstein, bertrand russell/russell, john stuart mill/mill, jeremy bentham/bentham,
+machiavelli, thomas aquinas/aquinas, augustine/saint augustine, epicurus, diogenes, zeno, heraclitus, parmenides, pythagoras?, thales?, democritus?,
+seneca, marcus aurelius?, epictetus, cicero, plotinus, boethius, averroes/ibn rushd, avicenna?, al-farabi, al-ghazali, maimonides, anselm,
+william of ockham/ockham, erasmus, montaigne, francis bacon?, pascal?, berkeley/george berkeley, adam smith, edmund burke, mary wollstonecraft,
+thomas paine, fichte, schelling, feuerbach, engels, comte, herbert spencer, william james, john dewey, charles peirce, husserl, heidegger,
+merleau-ponty, levinas, derrida, foucault, deleuze, baudrillard, lyotard, barthes, althusser, lacan?, habermas, adorno, horkheimer, marcuse,
+walter benjamin, hannah arendt/arendt, simone weil, ayn rand, karl popper/popper, thomas kuhn/kuhn, quine, rawls/john rawls, robert nozick/nozick,
+peter singer/singer, noam chomsky?, daniel dennett/dennett, john searle, saul kripke/kripke, david lewis, martha nussbaum, judith butler, slavoj zizek/zizek,
+alain de botton?, chanakya/kautilya, adi shankara/shankaracharya, ramanuja, madhva, nagarjuna, mahavira, patanjali, vivekananda?, aurobindo,
+jiddu krishnamurti/krishnamurti, osho?, mozi, mencius, zhuangzi, xunzi, han feizi, dogen, nishida, rumi?, ibn khaldun, mulla sadra, frantz fanon/fanon,
+w e b du bois/du bois, cornel west, alasdair macintyre, charles taylor, bernard williams, philippa foot, elizabeth anscombe, iris murdoch, g e moore,
+gottlob frege/frege, alfred north whitehead, henri bergson/bergson, gilbert ryle, a j ayer, rudolf carnap, moritz schlick, ernst mach
+
+Q Name a US president
+george washington/washington, john adams, thomas jefferson/jefferson, james madison/madison, james monroe/monroe, john quincy adams, andrew jackson/jackson,
+martin van buren/van buren, william henry harrison, john tyler/tyler, james k polk/polk, zachary taylor, millard fillmore/fillmore, franklin pierce/pierce,
+james buchanan/buchanan, abraham lincoln/lincoln, andrew johnson, ulysses s grant/grant, rutherford b hayes/hayes, james garfield/garfield,
+chester arthur/arthur, grover cleveland/cleveland, benjamin harrison, william mckinley/mckinley, theodore roosevelt/teddy roosevelt,
+william howard taft/taft, woodrow wilson/wilson, warren harding/harding, calvin coolidge/coolidge, herbert hoover/hoover, franklin d roosevelt/fdr/franklin roosevelt,
+harry truman/truman, dwight eisenhower/eisenhower/ike, john f kennedy/jfk/kennedy, lyndon b johnson/lbj, richard nixon/nixon, gerald ford,
+jimmy carter/carter, ronald reagan/reagan, george h w bush, bill clinton/clinton, george w bush, barack obama/obama, donald trump/trump, joe biden/biden
+
+Q Name a British monarch
+william the conqueror/william i, william ii, henry i, stephen, henry ii, richard i/richard the lionheart, john/king john, henry iii, edward i,
+edward ii, edward iii, richard ii, henry iv, henry v, henry vi, edward iv, edward v, richard iii, henry vii, henry viii, edward vi, lady jane grey,
+mary i/bloody mary, elizabeth i, james i, charles i, charles ii, james ii, william iii/william of orange, mary ii, anne/queen anne, george i, george ii,
+george iii, george iv, william iv, victoria/queen victoria, edward vii, george v, edward viii, george vi, elizabeth ii/queen elizabeth, charles iii,
+alfred the great/alfred, athelstan, edgar, aethelred/ethelred the unready, edmund ironside, canute/cnut, harold harefoot, harthacnut, edward the confessor,
+harold ii/harold godwinson, macbeth?, robert the bruce?, mary queen of scots?, empress matilda/matilda
+
+Q Name a famous ship
+titanic, lusitania, mayflower, santa maria, bismarck, hms victory, mary rose, cutty sark, endurance, beagle/hms beagle, bounty/hms bounty,
+golden hind, nina, pinta, queen mary, queen elizabeth 2/qe2, britannic, olympic, carpathia, californian?, uss constitution/old ironsides, uss arizona,
+uss missouri, uss enterprise, yamato, musashi, hood/hms hood, prince of wales?, dreadnought/hms dreadnought, vasa, mary celeste, flying dutchman,
+black pearl, queen anne's revenge, jolly roger?, nautilus, argo, pequod, hispaniola, nostromo?, millennium falcon?, edmund fitzgerald, exxon valdez,
+costa concordia, andrea doria, wilhelm gustloff, empress of ireland, kon-tiki, ra ii?, calypso, rainbow warrior, amistad, endeavour/hms endeavour,
+resolution, discovery, erebus, terror, fram, terra nova, nimrod, victoria?, trinidad, adventure galley, whydah, la belle, batavia, mary rose?,
+hms warrior, monitor/uss monitor, merrimack/css virginia, hunley, potemkin, aurora, graf spee, tirpitz, scharnhorst, lexington, yorktown, hornet,
+indianapolis, nimitz, gerald r ford, ark royal, invincible, belgrano/general belgrano, sea shadow?, symphony of the seas, wonder of the seas,
+icon of the seas, oasis of the seas, harmony of the seas, queen mary 2, normandie, rex, savannah, great eastern, great britain/ss great britain,
+great western, sirius, turbinia, thermopylae, half moon, golden hinde?, santa ana?, adventure?, black prince?, african queen, minnow, orca,
+andrea gail, the love boat?, sea venture, white ship, la reale?, hermione, kronan, mars, gripsholm?
+
+Q Name a K-pop group or idol
+bts, blackpink, twice, exo, stray kids, seventeen, red velvet, nct, nct 127, nct dream, wayv, itzy, aespa, newjeans, ive, le sserafim, txt/tomorrow x together,
+enhypen, ateez, (g)i-dle/gidle/i-dle, mamamoo, got7, monsta x, shinee, super junior, bigbang, 2ne1, girls' generation/snsd, wonder girls,
+kara, t-ara, apink, sistar, miss a, f(x)/fx, after school, 4minute, b2st/highlight, infinite, btob, vixx, block b, winner, ikon, treasure, the boyz,
+sf9, pentagon, astro, oh my girl, gfriend, lovelyz, wjsn/cosmic girls, weki meki, fromis_9/fromis 9, everglow, loona, dreamcatcher, stayc, kep1er,
+nmixx, kiss of life, babymonster, illit, riize, zerobaseone/zb1, boynextdoor, tws, xikers, p1harmony, cravity, cix, oneus, onewe, ab6ix, wanna one,
+iz*one/izone, i.o.i/ioi, h.o.t/hot, sechs kies, shinhwa, g.o.d/god, s.e.s/ses, fin.k.l/finkl, tvxq/dbsk, ss501, 2pm, 2am, mblaq, u-kiss, teen top,
+b.a.p/bap, nu'est/nuest, day6, the rose, xdinary heroes, n.flying, cnblue, ftisland, jungkook, jimin, v/taehyung, rm/namjoon, jin, suga, j-hope,
+lisa, jennie, rose/rosé, jisoo, iu, taeyeon, g-dragon, taeyang, psy, rain, boa, sunmi, hyuna, chungha, jessi, zico, jay park, dean, crush, heize,
+baekhyun, kai, chanyeol, d.o., sehun, chen, xiumin, suho, lay, taemin, key, minho, onew, jonghyun, mark lee, jaehyun, taeyong, haechan, renjun,
+jeno, jaemin, chenle, jisung, felix, hyunjin, bang chan, han, lee know, changbin, seungmin, i.n, mingyu, wonwoo, jeonghan, joshua, hoshi, woozi,
+dk, seungkwan, vernon, dino, the8, jun, s.coups, karina, winter, giselle, ningning, hanni, minji, danielle, haerin, hyein, wonyoung, yujin,
+gaeul, rei, liz, leeseo, sakura, chaewon, yunjin, kazuha, eunchae, nayeon, jeongyeon, momo, sana, jihyo, mina, dahyun, chaeyoung, tzuyu, yeji,
+lia, ryujin, chaeryeong, yuna, soyeon, miyeon, minnie, yuqi, shuhua, irene, seulgi, wendy, joy, yeri, solar, moonbyul, wheein, hwasa
+
+Q Name a Simpsons character
+homer simpson/homer, marge simpson/marge, bart simpson/bart, lisa simpson/lisa, maggie simpson/maggie, ned flanders/flanders, mr burns/montgomery burns,
+smithers/waylon smithers, moe/moe szyslak, barney gumble/barney, apu, krusty the clown/krusty, sideshow bob, sideshow mel, milhouse, nelson muntz/nelson,
+ralph wiggum/ralph, chief wiggum/clancy wiggum, principal skinner/skinner, edna krabappel/mrs krabappel, groundskeeper willie/willie, otto, lenny,
+carl, patty, selma, grampa simpson/abe simpson/grampa, mona simpson, comic book guy, professor frink/frink, dr hibbert, dr nick, troy mcclure,
+lionel hutz, reverend lovejoy/lovejoy, helen lovejoy, maude flanders, rod flanders, todd flanders, mayor quimby/quimby, kent brockman, bumblebee man,
+duffman, hans moleman, cletus, disco stu, fat tony, snake, jimbo, kearney, dolph, martin prince/martin, sherri, terri, database?, uter, wendell,
+lewis, janey, allison taylor, lunchlady doris, superintendent chalmers/chalmers, mrs hoover, dewey largo, ms hoover?, mr largo, jasper, old jewish man,
+crazy cat lady, gil, artie ziff, rainier wolfcastle, scratchy, itchy, poochie, santa's little helper, snowball ii/snowball, blinky, mr teeny,
+kang, kodos, lurleen lumpkin, luann van houten, kirk van houten, manjula, herman, frank grimes/grimey, hank scorpio, jebediah springfield,
+drederick tatum, brandine, legs, louie, johnny tightlips, arnie pye, sanjay, jacqueline bouvier, akira, roger meyers jr, bleeding gums murphy,
+sarah wiggum, agnes skinner, lindsey naegle, gary chalmers?, cookie kwan, judge snyder, blue-haired lawyer, plopper/spider pig, stampy, mr plow?
+
+Q Name a Lord of the Rings or Hobbit character
+frodo baggins/frodo, samwise gamgee/sam/samwise, gandalf, aragorn/strider, legolas, gimli, boromir, merry/meriadoc brandybuck, pippin/peregrin took,
+gollum/smeagol, sauron, saruman, bilbo baggins/bilbo, elrond, galadriel, arwen, eowyn, eomer, theoden, faramir, denethor, grima wormtongue/wormtongue,
+treebeard, tom bombadil, goldberry, celeborn, haldir, glorfindel, thranduil, tauriel, bard/bard the bowman, smaug, thorin oakenshield/thorin, balin,
+dwalin, fili, kili, dori, nori, ori, oin, gloin, bifur, bofur, bombur, radagast, beorn, azog, bolg, the great goblin?, gwaihir, shadowfax,
+bill the pony, rosie cotton, lobelia sackville-baggins, farmer maggot, barliman butterbur, the witch-king/witch-king of angmar, khamul?, mouth of sauron,
+gothmog, lurtz, ugluk, grishnakh, shagrat, gorbag, shelob, balrog/durin's bane, ents?, quickbeam, isildur, elendil, anarion, gil-galad, celebrimbor,
+durin, dain ironfoot, thrain, thror, deagol, hama, gamling, erkenbrand, imrahil, beregond, bergil, ioreth, ghan-buri-ghan, elladan, elrohir, halbarad,
+fatty bolger/fredegar bolger, ted sandyman, lotho, gaffer gamgee, morgoth/melkor, ungoliant, luthien, beren, feanor, fingolfin, turin turambar, hurin,
+earendil, elwing, tuor, idril, glaurung, ancalagon, finrod, maedhros, thingol, melian, galadriel?, celebrian, annatar?, adar?, halbrand, nori brandyfoot
+
+Q Name a Game of Thrones character
+jon snow, daenerys targaryen/daenerys/dany, tyrion lannister/tyrion, cersei lannister/cersei, jaime lannister/jaime, arya stark/arya, sansa stark/sansa,
+ned stark/eddard stark/ned, catelyn stark/catelyn, robb stark/robb, bran stark/bran, rickon stark/rickon, joffrey baratheon/joffrey, tommen baratheon/tommen,
+myrcella baratheon, robert baratheon, stannis baratheon/stannis, renly baratheon/renly, tywin lannister/tywin, the hound/sandor clegane, the mountain/gregor clegane,
+petyr baelish/littlefinger, varys, brienne of tarth/brienne, samwell tarly/sam tarly, gilly, jorah mormont/jorah, theon greyjoy/theon, yara greyjoy/asha greyjoy,
+euron greyjoy, balon greyjoy, ramsay bolton/ramsay snow, roose bolton, melisandre, davos seaworth/davos, missandei, grey worm, daario naharis, khal drogo/drogo,
+viserys targaryen/viserys, bronn, podrick payne/pod, tormund giantsbane/tormund, ygritte, mance rayder, the night king, hodor, osha, jojen reed, meera reed,
+lyanna mormont, lyanna stark, rhaegar targaryen, aerys targaryen/the mad king, oberyn martell/oberyn, ellaria sand, doran martell, olenna tyrell, margaery tyrell,
+loras tyrell, high sparrow, septa unella, qyburn, beric dondarrion, thoros of myr, gendry, hot pie, jaqen h'ghar, the waif, shae, ros, talisa, walder frey,
+lysa arryn, robin arryn, edmure tully, blackfish/brynden tully, maester aemon, maester luwin, grand maester pycelle/pycelle, alliser thorne, janos slynt,
+eddison tollett/dolorous edd, benjen stark, the three-eyed raven, craster, karl tanner?, ser barristan selmy/barristan, illyrio, xaro xhoan daxos,
+pyat pree, kraznys, hizdahr zo loraq, ghost, nymeria, summer, shaggydog, grey wind, lady, drogon, rhaegal, viserion, rhaenyra targaryen, alicent hightower,
+daemon targaryen, viserys i, aegon ii, aemond targaryen, otto hightower, corlys velaryon, rhaenys targaryen, criston cole, larys strong, aegon the conqueror,
+dunk/duncan the tall, egg/aegon v
+
+Q Name a Naruto character
+naruto uzumaki/naruto, sasuke uchiha/sasuke, sakura haruno/sakura, kakashi hatake/kakashi, itachi uchiha/itachi, madara uchiha/madara, obito uchiha/obito,
+hinata hyuga/hinata, neji hyuga/neji, rock lee, might guy/guy sensei, gaara, shikamaru nara/shikamaru, choji akimichi/choji, ino yamanaka/ino, kiba inuzuka/kiba,
+akamaru, shino aburame/shino, tenten, jiraiya, tsunade, orochimaru, kabuto, pain/nagato, konan, yahiko, kisame, deidara, sasori, hidan, kakuzu, zetsu,
+tobi, minato namikaze/minato, kushina uzumaki/kushina, hiruzen sarutobi/third hokage, hashirama senju/hashirama, tobirama senju/tobirama, danzo,
+iruka, asuma, kurenai, yamato, sai, kankuro, temari, killer bee, a/raikage, onoki, mei terumi, mifune, kurama/nine-tails, shukaku, matatabi, isobu,
+son goku?, kokuo, saiken, chomei, gyuki, zabuza, haku, kimimaro, tayuya, sakon, jirobo, kidomaru, karin, suigetsu, jugo, kaguya otsutsuki/kaguya,
+hagoromo/sage of six paths, indra, asura, shisui uchiha/shisui, fugaku uchiha, mikoto uchiha, izuna uchiha, boruto uzumaki/boruto, sarada uchiha/sarada,
+mitsuki, kawaki, himawari uzumaki/himawari, konohamaru, moegi, udon, ebisu, anko, ibiki, genma, hayate, kabuto?, guren, yugito, utakata, roshi, han,
+fu, yagura, darui, c?, omoi, karui, samui, chiyo, ebizo, baki, shizune, tonton, gamabunta, gamakichi, manda, katsuyu, enma, pakkun, fukasaku, shima
+
+Q Name a One Piece character
+monkey d luffy/luffy, roronoa zoro/zoro, nami, usopp, sanji, tony tony chopper/chopper, nico robin/robin, franky, brook, jinbe, portgas d ace/ace, sabo,
+shanks, whitebeard/edward newgate, blackbeard/marshall d teach, gol d roger/gold roger/roger, monkey d garp/garp, monkey d dragon/dragon, trafalgar law/law,
+eustass kid/kid, boa hancock/hancock, dracule mihawk/mihawk, crocodile, doflamingo/donquixote doflamingo, kaido, big mom/charlotte linlin, akainu/sakazuki,
+aokiji/kuzan, kizaru/borsalino, fujitora, ryokugyu, sengoku, smoker, tashigi, koby, helmeppo, buggy, alvida, kuro, don krieg, arlong, wapol, mr 1?,
+mr 3, enel, rob lucci/lucci, kaku, kalifa, spandam, gecko moria/moria, perona, absalom, bartholomew kuma/kuma, rayleigh/silvers rayleigh, shakky,
+hody jones, vander decken?, caesar clown, vergo, monet, trebol, diamante, pica, sugar, rebecca, kyros, cavendish, bartolomeo, bellamy, sabo?,
+katakuri/charlotte katakuri, pudding, smoothie, cracker, perospero, oven, king, queen, jack, yamato, kozuki oden/oden, momonosuke, kinemon, kikunojo,
+kanjuro, raizo, denjiro, kawamatsu, hyogoro, orochi, hiyori, vivi/nefertari vivi, carue, igaram, pell, chaka, kohza, cobra, dalton, dr kureha, laboon,
+crocus, kaya, merry, zeff, patty?, gin, hachi/hatchan, camie, pappag, duval, iceburg, paulie, tom, kokoro, chimney, gonbe, lola?, hogback, ryuma,
+marco, jozu, vista, thatch, izo, curiel, oars, squardo, ivankov, inazuma, mr 2/bon clay, mr 1, miss all sunday?, magellan, hannyabal, sadi, shiryu,
+van augur, jesus burgess, laffitte, catarina devon, avalo pizarro, kuzan?, shirahoshi, neptune, fukaboshi, vegapunk, s-snake?, saturn, imu, stussy,
+lilith, edison, atlas, york, pythagoras?, bonney/jewelry bonney, killer, hawkins, drake/x drake, apoo, urouge, capone bege, coby?, garling?, loki, uta
+
+Q Name a Dragon Ball character
+goku/son goku/kakarot, vegeta, gohan, goten, trunks, piccolo, krillin, bulma, chi-chi, yamcha, tien/tien shinhan, chiaotzu, master roshi/roshi,
+frieza, cell, majin buu/buu, kid buu, super buu, beerus, whis, android 17, android 18, android 16, android 19, android 20/dr gero, raditz, nappa,
+bardock, king vegeta, broly, cooler, janemba, hit, jiren, zamasu, goku black, zeno, grand priest, vados, champa, cabba, caulifla, kale, frost, toppo,
+dyspo, gine, pan, marron, videl, mr satan/hercule, majin buu?, dabura, babidi, bibidi, supreme kai, kibito, elder kai/old kai, king kai, kami,
+mr popo, korin, yajirobe, launch, oolong, puar, turtle, shenron, porunga, uub, gotenks, vegito, gogeta, ginyu, recoome, burter, jeice, guldo,
+zarbon, dodoria, appule, cui, nail, dende, guru, garlic jr, turles, lord slug, bojack, hirudegarn, baby, super 17, omega shenron, syn shenron,
+general blue, commander red, dr wheelo, tao pai pai, mercenary tao?, arale?, nam, ranfan, bacterian, pilaf, mai, shu, upa, bora, fortuneteller baba/baba,
+grandpa gohan, king piccolo, tambourine, cymbal, drum, giran, goz, mez, granolah, gas, elec, moro, cheelai, lemo, gamma 1, gamma 2, dr hedo, magenta,
+cell max, beerus?, glorio, gomah, supreme kai of time/chronoa, towa, mira, fu
+
+Q Name a Minecraft mob
+creeper, zombie, skeleton, spider, enderman, ender dragon, wither, wither skeleton, blaze, ghast, slime, magma cube, witch, villager, iron golem,
+snow golem, pig, cow, sheep, chicken, horse, donkey, mule, llama, wolf, cat, ocelot, parrot, rabbit, fox, bee, panda, polar bear, turtle, dolphin,
+squid, glow squid, axolotl, goat, frog, tadpole, allay, warden, sniffer, camel, armadillo, breeze, bogged, creaking, drowned, husk, stray, phantom,
+guardian, elder guardian, shulker, endermite, silverfish, cave spider, vex, evoker, vindicator, pillager, ravager, illusioner, piglin, piglin brute,
+zombified piglin/zombie pigman, hoglin, zoglin, strider, mooshroom, salmon, cod, pufferfish, tropical fish, bat, trader llama, wandering trader,
+skeleton horse, zombie horse, zombie villager, chicken jockey, spider jockey, killer bunny, herobrine?, happy ghast
+
+Q Name a breakfast cereal
+cheerios, corn flakes/cornflakes, frosted flakes/frosties, froot loops, lucky charms, cap'n crunch/captain crunch, rice krispies, cocoa puffs, coco pops,
+weetabix, shreddies, special k, cinnamon toast crunch, honey nut cheerios, raisin bran, shredded wheat, grape-nuts, chex, trix, kix, golden grahams,
+apple jacks, corn pops, fruity pebbles, cocoa pebbles, reese's puffs, count chocula, wheaties, honey smacks/sugar smacks, crunchy nut, alpen, bran flakes,
+all-bran, fruit 'n fibre, krave, cookie crisp, cracklin' oat bran, life cereal/life, honey bunches of oats, frosted mini-wheats/mini-wheats, oreo o's,
+lion cereal, nesquik cereal, chocapic, golden nuggets, honey loops, ricicles, sugar puffs/honey monster puffs, cinnamon grahams, curiously cinnamon,
+crispix, basic 4, kashi, product 19, total, smart start, mueslix, waffle crisp, boo berry, franken berry, crunch berries, corn chex, rice chex,
+honeycomb, golden crisp, berry berry kix, puffins, fiber one, raisin nut bran?, oat clusters?, quaker oatmeal squares, peanut butter crunch,
+fruit loops?, krave?, nutri-grain?, just right, sultana bran, coco pops?, choco krispies, start, optivita, readybrek, ready brek, frosted shreddies,
+cheerio?, uncle tobys?, milo cereal, nestle fitness, kellogg's chocos/chocos, muesli?, granola?, porridge oats?
+
+Q Name a chocolate bar or candy
+snickers, mars bar/mars, twix, kitkat/kit kat, milky way, bounty, m&m's/m&ms, skittles, reese's/reese's peanut butter cups, hershey's, toblerone,
+cadbury dairy milk/dairy milk, galaxy, kinder bueno, kinder surprise, ferrero rocher, lindt, milka, aero, crunchie, flake, wispa, double decker,
+twirl, boost, picnic, lion bar, yorkie, maltesers, smarties, rolo, munchies, starburst, haribo, jelly babies, wine gums, fruit pastilles, fruit gums,
+sour patch kids, swedish fish, gummy bears, jolly rancher, nerds, airheads, laffy taffy, now and later, warheads, pez, tootsie roll, tootsie pop,
+dum dums, chupa chups, werther's original, life savers, mentos, tic tac, altoids, polo, trolli, twizzlers, red vines, nerds rope, ring pop,
+push pop, baby ruth, butterfinger, 3 musketeers, almond joy, mounds, payday, oh henry, heath bar/heath, skor, whatchamacallit, zero bar, mr goodbar,
+krackel, 100 grand, crunch bar/nestle crunch, kinder joy, kinder chocolate, toffee crisp, caramac, fry's turkish delight, fry's chocolate cream,
+curly wurly, freddo, caramel, chomp, fudge, dairy milk silk, perk, five star, munch, bar one, milkybar, celebrations, heroes, quality street,
+roses, after eight, terry's chocolate orange, revels, minstrels, buttons, mini eggs, creme egg, mallow, wagon wheel, tunnock's teacake, tim tam,
+cherry ripe, crunchie?, violet crumble, picnic?, caramello, freddo frog, pocky, hi-chew, meiji, black thunder, choco pie, kopiko, white rabbit,
+ricola, halls, strepsils?, eclairs, poppins, kismi, pulse, mango bite, kopiko?, alpenliebe, melody, center fresh, chewits, refreshers, love hearts,
+parma violets, flying saucers, drumstick, black jack, fruit salad, sherbet lemons, rhubarb and custard, humbugs, toffee, fudge?, nougat, marshmallow,
+licorice/liquorice, candy corn, peeps, jelly beans, jawbreaker, gobstopper, candy cane, lollipop?, cotton candy?, rock candy, nerds?, bit-o-honey,
+mary jane, sugar daddy, charleston chew, abba-zaba, big hunk, look!, idaho spud, goo goo cluster, valomilk, chick-o-stick, zagnut, chunky, sky bar
+
+Q Name a soft drink
+coca-cola/coke, pepsi, sprite, fanta, 7up/seven up, dr pepper, mountain dew, root beer, ginger ale, canada dry, schweppes, tonic water, irn-bru,
+tango, lilt, vimto, ribena, lucozade, red bull, monster, rockstar, prime, gatorade, powerade, a&w, mug root beer, barq's, sunkist, crush, mirinda,
+limca, thums up, maaza, frooti, slice, appy fizz, mountain dew?, sting, 7up?, sierra mist/starry, fresca, tab, diet coke, coke zero, pepsi max,
+cherry coke, vanilla coke, surge, mello yello, big red, faygo, shasta, jarritos, inca kola, guarana antarctica/guarana, kuat?, ramune, calpis,
+pocari sweat, c.c. lemon, oronamin c, mitsuya cider, yakult?, ayran?, kvass, tarkhun, almdudler, fritz-kola, club-mate, sinalco, orangina,
+san pellegrino, oasis, ting, kola champagne, champagne cola, pepsi blue?, crystal pepsi, jolt cola, ski, cheerwine, moxie, vernors, blue sky,
+olipop, poppi, zevia, bubly, la croix, perrier, spindrift, tropicana?, minute maid?, capri sun, sunny d, kool-aid, tang, ovaltine?, milo?, nescafe?,
+elephant house cream soda/cream soda, elephant house ginger beer/ginger beer, necto, portello, ezee?, kik cola, bitter lemon, dandelion and burdock,
+cream soda?, birch beer, sarsaparilla, sarsi, royal tru, cobra?, hamoud boualem, kickapoo joy juice, big cola, kola real, postobon, manzana lift,
+sidral mundet, peñafiel?, squirt, ting?, kombucha?, celsius, bang, reign, c4?, ghost, alani nu, nos, full throttle, amp
+
+Q Name a fast food chain
+mcdonald's/mcdonalds, burger king, kfc/kentucky fried chicken, subway, wendy's, taco bell, pizza hut, domino's, starbucks, dunkin'/dunkin donuts/dunkin,
+chick-fil-a, popeyes, five guys, in-n-out/in n out, shake shack, chipotle, panda express, arby's, sonic, jack in the box, carl's jr, hardee's,
+whataburger, white castle, culver's, dairy queen, little caesars, papa john's, papa murphy's, jersey mike's, jimmy john's, firehouse subs,
+quiznos, panera bread/panera, tim hortons, krispy kreme, baskin-robbins, cold stone, wingstop, buffalo wild wings, raising cane's/canes, zaxby's,
+bojangles, church's chicken, el pollo loco, del taco, qdoba, moe's, wienerschnitzel, nathan's, a&w restaurants?, long john silver's, captain d's,
+checkers, rally's, krystal, steak 'n shake, freddy's, smashburger, fatburger, johnny rockets, red robin?, denny's?, ihop?, waffle house?, cracker barrel?,
+greggs, pret a manger/pret, nando's, wimpy, leon, itsu, wasabi, yo! sushi, chopstix, german doner kebab, chicken cottage, morley's, dixy chicken,
+jollibee, mang inasal, chowking, max's?, mos burger, yoshinoya, sukiya, matsuya, coco ichibanya, lotteria, ministop?, tasty?, haidilao?,
+wagamama?, vapiano?, quick, telepizza, pans & company, vips, pollo campero, pollo tropical, bob's, habib's, giraffas, spoleto, max burgers,
+hesburger, harvey's, a&w canada, mary brown's, swiss chalet, mr sub, booster juice, chicken licken, steers, wimpy?, galito's, nando?, burger singh,
+haldiram's, wow momo, goli vada pav, jumboking, faasos, behrouz?, cafe coffee day, chaayos, barista?, burger fuel, hell pizza, oporto, red rooster,
+hungry jack's, guzman y gomez, zambrero, chatime, gong cha, coco?, kung fu tea, tiger sugar, sharetea, mixue, luckin coffee, cotti coffee?, dicos,
+texas chicken, al baik, kudu, herfy, shawarmer, operation falafel, crispy cream?, perera and sons?, cargills?, java lounge?, raja bojun?, pilawoos
+
+Q Name a language
+english, spanish, mandarin/chinese, hindi, arabic, french, portuguese, russian, bengali/bangla, japanese, german, korean, italian, turkish, urdu,
+punjabi, tamil, telugu, marathi, gujarati, kannada, malayalam, sinhala/sinhalese, nepali, vietnamese, thai, indonesian, malay, tagalog/filipino,
+persian/farsi, pashto, dari, kurdish, hebrew, greek, polish, ukrainian, dutch, swedish, norwegian, danish, finnish, icelandic, hungarian, czech,
+slovak, romanian, bulgarian, serbian, croatian, bosnian, slovenian, macedonian, albanian, lithuanian, latvian, estonian, georgian, armenian,
+azerbaijani/azeri, kazakh, uzbek, turkmen, kyrgyz, tajik, mongolian, tibetan, burmese, khmer, lao, javanese, sundanese, cebuano, ilocano, hmong,
+cantonese, hokkien, hakka, shanghainese/wu, swahili, amharic, oromo, somali, yoruba, igbo, hausa, zulu, xhosa, afrikaans, sesotho, setswana,
+shona, kinyarwanda, kirundi, lingala, wolof, fula/fulani, twi, ewe, malagasy, tigrinya, berber/amazigh, welsh, irish/gaelic, scottish gaelic, breton,
+cornish, manx, basque, catalan, galician, occitan, corsican, sardinian, luxembourgish, frisian, faroese, maltese, romansh, yiddish, latin,
+ancient greek, sanskrit, pali, aramaic, coptic, esperanto, klingon?, quechua, aymara, guarani, nahuatl, maya/yucatec maya, navajo, cherokee,
+cree, ojibwe, inuktitut, lakota, hawaiian, maori, samoan, tongan, fijian, tahitian, chamorro, tok pisin, bislama, papiamento, haitian creole,
+assamese, odia/oriya, konkani, kashmiri, sindhi, maithili, bhojpuri, santali, dogri, manipuri/meitei, bodo, tulu, dhivehi, balochi, uyghur,
+tatar, bashkir, chuvash, chechen, avar, ossetian, abkhaz, sorbian, rusyn, belarusian, kashubian, ladino, romani, vepsian?, sami, greenlandic,
+ainu, ryukyuan, okinawan, zhuang, yi, dzongkha, sorani?, kurmanji, hindustani?, sign language?, american sign language/asl, british sign language/bsl
+
+Q Name a river
+nile, amazon, yangtze, mississippi, ganges/ganga, thames, danube, rhine, seine, volga, mekong, congo, niger, zambezi, indus, euphrates, tigris,
+jordan, colorado, missouri, ohio, hudson, rio grande, st lawrence, mackenzie, yukon, columbia, potomac, delaware?, tennessee, arkansas, red river,
+snake, sacramento, orinoco, parana, uruguay?, sao francisco, magdalena, ob, yenisei, lena, amur, irtysh, dnieper, don, dniester, vistula, oder,
+elbe, weser, main, moselle, loire, rhone, garonne, dordogne, po, tiber, arno, ebro, tagus/tejo, douro, guadalquivir, shannon, severn, trent, mersey,
+tyne, clyde, tay, avon, liffey, brahmaputra, yamuna, godavari, krishna, kaveri/cauvery, narmada, tapti, mahanadi, sutlej, chenab, jhelum, ravi,
+beas, teesta, mahaweli, kelani, kalu, walawe, irrawaddy/ayeyarwady, salween, chao phraya, red river?, pearl river, yellow river/huang he, han,
+murray, darling, murrumbidgee, waikato, whanganui?, limpopo, orange, okavango, senegal, gambia, volta, ubangi, kasai, blue nile, white nile, atbara,
+ural, kama, oka, neva, northern dvina, pechora, kolyma, indigirka, syr darya, amu darya, helmand, kabul, karun, kura, aras, araxes?, styx?, lethe?,
+acheron?, rubicon, jordan?, nile?, hooghly, damodar, sabarmati, mahi, periyar, pamba?, tungabhadra, bhima, ghaghara, gandak, kosi, son, chambal,
+betwa, ken, sharda, ramganga, gomti, alaknanda, bhagirathi, mandakini, zanskar, shyok, nubra?, hunza, gilgit, swat, kunar, logar?, harirud, murghab,
+rhone?, rio negro, madeira, tocantins, xingu, tapajos, purus, jurua, japura, putumayo, ucayali, maranon, napo, essequibo, maroni, atrato, cauca, bio-bio,
+fraser, nelson, churchill, saskatchewan, peace, athabasca, ottawa, saguenay, platte, kansas, illinois, wabash, cumberland, alabama?, chattahoochee,
+savannah, james, susquehanna, connecticut, merrimack, kennebec, penobscot, gila, pecos, brazos, trinity, sabine, rio bravo?
+
+Q Name a mountain
+mount everest/everest, k2, kangchenjunga, lhotse, makalu, cho oyu, dhaulagiri, manaslu, nanga parbat, annapurna, gasherbrum, broad peak, shishapangma,
+mont blanc, matterhorn, eiger, jungfrau, monch, kilimanjaro, mount kenya, mount fuji/fuji, denali/mount mckinley, aconcagua, mount elbrus/elbrus,
+vinson/mount vinson, puncak jaya/carstensz pyramid, mount kosciuszko/kosciuszko, ben nevis, snowdon/yr wyddfa, scafell pike, mount olympus/olympus,
+mount sinai, mount ararat/ararat, mount etna/etna, vesuvius, stromboli, mount rainier/rainier, mount st helens/st helens, mount hood, mount shasta,
+mount whitney, pikes peak, longs peak, mount rushmore, half dome, el capitan, grand teton, mount washington, mount mitchell, chimborazo, cotopaxi,
+huascaran, illimani, ojos del salado, fitz roy, cerro torre, mount cook/aoraki, ruapehu, taranaki, mauna kea, mauna loa, kilauea, mount kinabalu,
+mount apo, mount mayon, krakatoa, tambora, merapi, bromo, rinjani, semeru, mount pinatubo, nanda devi, kamet, trisul, kedarnath, chomolhari,
+gangkhar puensum, mount kailash/kailash, ama dablam, pumori, nuptse, siula grande, alpamayo, monte rosa, dufourspitze, grossglockner, zugspitze,
+triglav, musala, rila?, olympus mons?, mount ruwenzori/rwenzori, mount stanley, mount meru, mount elgon, ras dashen, toubkal, table mountain,
+drakensberg?, thabana ntlenyana, mount cameroon, pico de orizaba/citlaltepetl, popocatepetl, iztaccihuatl, pico duarte, blue mountain peak, mount logan,
+mount robson, mount assiniboine, mount saint elias, mount erebus, mount kirkpatrick, adam's peak/sri pada, pidurutalagala, knuckles?, kirigalpotta,
+totapola, haputale?, sigiriya?, ella rock?, hanuman tibba?, anamudi, doddabetta, mount abu/guru shikhar, saramati, dhaulagiri?, mount tai/tai shan,
+huangshan, emei shan, hua shan, wudang?, songshan?, mount halla/hallasan, jirisan, seoraksan, baekdu/paektu, mount aso, mount tate, ben macdui,
+carrauntoohil, slieve donard, galdhopiggen, kebnekaise, hvannadalshnukur, mount teide/teide, mulhacen, aneto, monte perdido, pic du midi, mont ventoux,
+puy de dome, monte cinto, gran sasso, monte viso, marmolada, ortler, piz bernina, finsteraarhorn, weisshorn, dom, grandes jorasses, aiguille du midi,
+annapurna south?, machapuchare, langtang lirung?, ganesh himal?, nun kun, saltoro kangri, rakaposhi, tirich mir, noshaq, ismoil somoni peak/peak communism,
+lenin peak, khan tengri, jengish chokusu/victory peak, belukha, klyuchevskaya sopka, kazbek, ushba, shkhara, mount damavand/damavand, mount hermon
+
+Q Name a desert
+sahara, gobi, kalahari, namib, atacama, mojave, sonoran, chihuahuan, great basin, arabian desert, rub' al khali/empty quarter, syrian desert,
+thar/great indian desert, taklamakan, karakum, kyzylkum, dasht-e kavir, dasht-e lut, great victoria desert, great sandy desert, gibson desert,
+simpson desert, tanami, strzelecki?, sturt stony desert, little sandy desert, patagonian desert, monte desert?, sechura, la guajira, antarctic desert/antarctica,
+arctic desert/arctic, negev, sinai, judean desert, nubian desert, libyan desert, western desert, eastern desert, danakil, chalbi, ogaden, ténéré/tenere,
+grand erg oriental, grand erg occidental, tanezrouft, kavir?, registan, thal, cholistan, kharan, ladakh cold desert?, spiti?, ordos, badain jaran,
+tengger, kumtag, mu us, colorado desert, black rock desert, red desert, painted desert, great salt lake desert, yuha?, owyhee, alvord, tabernas,
+bardenas reales, accona, deliblato sands, oleshky sands, ryn sands, lençóis maranhenses/lencois maranhenses, jalapao, white sands, death valley?
+
+Q Name a famous musical
+hamilton, cats, les miserables/les mis, the phantom of the opera/phantom of the opera, wicked, the lion king?, chicago, grease, rent, hair, cabaret,
+oklahoma, west side story, the sound of music, my fair lady, mamma mia, evita, jesus christ superstar, joseph and the amazing technicolor dreamcoat/joseph,
+miss saigon, a chorus line, annie, oliver, fiddler on the roof, guys and dolls, south pacific, the king and i, carousel, the music man, hello dolly,
+mary poppins, matilda, dear evan hansen, book of mormon, avenue q, hairspray, legally blonde, mean girls, heathers, be more chill, six, hadestown,
+come from away, waitress, kinky boots, the producers, spamalot, little shop of horrors, rocky horror show/rocky horror, sweeney todd, into the woods,
+company, sunday in the park with george, follies, a little night music, gypsy, funny girl, kiss me kate, anything goes, 42nd street, singin' in the rain,
+the wizard of oz?, the wiz, dreamgirls, the color purple, in the heights, spring awakening, next to normal, fun home, once, newsies, aladdin?, frozen?,
+beauty and the beast?, the little mermaid?, moulin rouge, beetlejuice, school of rock, billy elliot, sister act, the bodyguard, jersey boys, tina,
+mj the musical, ain't too proud, & juliet, back to the future, starlight express, sunset boulevard, aspects of love, the woman in white?, blood brothers,
+we will rock you, priscilla queen of the desert, everybody's talking about jamie, the great gatsby?, suffs, the outsiders, maybe happy ending,
+shucked, kimberly akimbo, a strange loop, natasha pierre and the great comet, bat out of hell, chess, war paint, pippin, godspell, man of la mancha,
+camelot, brigadoon, show boat, porgy and bess, west side?, assassins, passion, merrily we roll along, the last five years, tick tick boom, bare,
+lizzie, ride the cyclone, epic the musical?, starkid?, a very potter musical
+
+Q Name a martial art
+karate, judo, taekwondo, kung fu, jiu-jitsu/jujutsu, brazilian jiu-jitsu/bjj, muay thai, boxing, kickboxing, krav maga, aikido, capoeira, wrestling,
+sambo, wing chun, tai chi, kendo, kenjutsu, iaido, kyudo, sumo, hapkido, tang soo do, kalaripayattu, silat/pencak silat, eskrima/arnis/kali, savate,
+jeet kune do, systema, mma/mixed martial arts, lethwei, bokator, pradal serey, sanda/sanshou, shaolin kung fu, hung gar, choy li fut, baguazhang,
+xingyiquan, bajiquan, jeet?, ninjutsu, shorinji kempo, kempo, kyokushin, shotokan, goju-ryu, wado-ryu, shito-ryu, uechi-ryu, isshin-ryu, okinawan karate,
+glima, catch wrestling, lucha libre, pankration, bartitsu, combat sambo, shuai jiao, ssireum, taekkyon, kuk sool won, gatka, silambam, mallakhamb?,
+kushti, pehlwani, angampora, varma kalai, thang-ta, musti yuddha, vovinam, kuntao, bando, banshay, naban, krabi krabong, dambe, laamb, nguni stick fighting,
+zulu stick fighting?, kapu kuialua, bakom?, defendo, kajukenbo, shootfighting, vale tudo, luta livre, jogo do pau, canne de combat, la canne?,
+hema/historical european martial arts, fencing?, kobudo, bojutsu, sojutsu, naginatajutsu, battodo, aikijutsu, daito-ryu, yoseikan, hwa rang do
+
+Q Name a cut of meat
+sirloin, ribeye, t-bone, porterhouse, filet mignon/fillet, tenderloin, brisket, chuck, flank, skirt, hanger, flat iron, tri-tip, rump, round,
+top round, bottom round, eye of round, short rib, prime rib, rib roast, tomahawk, strip steak/new york strip, striploin, picanha, oxtail, shank,
+osso buco, cheek, tongue, tail?, chateaubriand, denver steak, bavette, onglet, sirloin tip, tri tip?, coulotte, culotte?, spider steak, oyster blade,
+blade steak, chuck eye, petite tender/teres major, ranch steak, london broil, pastrami?, corned beef?, pork belly, pork shoulder/boston butt, pork loin,
+pork chop, spare ribs, baby back ribs, st louis ribs, ham, gammon, hock, trotters, jowl, pork tenderloin, leg of lamb, lamb shank, rack of lamb,
+lamb chop, lamb neck, lamb shoulder, saddle, breast, chicken breast, chicken thigh, drumstick, wing, wingette?, oyster?, giblets, liver, kidney,
+heart, sweetbreads, tripe, marrow, bone marrow, neck, back strap, ribs?, short loin, sirloin cap, secreto, presa, pluma, lagarto?, matambre,
+vacio, entrana, tira de asado, bife de chorizo, cuadril, colita de cuadril, maminha, fraldinha, cupim, alcatra, contra file, file mignon?
+
+Q Name a type of tea
+green tea, black tea, oolong, white tea, earl grey, english breakfast, chai/masala chai, matcha, jasmine tea, chamomile, peppermint, rooibos,
+darjeeling, assam, ceylon tea/ceylon, lapsang souchong, pu-erh/pu'er, sencha, gyokuro, genmaicha, hojicha, bancha, kukicha, longjing/dragon well,
+tieguanyin, da hong pao, keemun, yunnan/dian hong, lady grey, irish breakfast, russian caravan, prince of wales?, gunpowder tea, silver needle,
+white peony/bai mu dan, shou mei, nilgiri, kenyan tea, hibiscus tea, yerba mate/mate, lemon balm?, rosehip, ginger tea, lemongrass tea, tulsi tea,
+butterfly pea tea, barley tea/mugicha, bubble tea/boba, thai tea, teh tarik, kashmiri chai/noon chai, kahwa, butter tea/po cha, sweet tea, iced tea,
+milk tea, hong kong milk tea, sun moon lake?, oriental beauty, jin xuan/milk oolong, ali shan, dong ding, phoenix dan cong, bi luo chun, huangshan maofeng,
+lu an gua pian, junshan yinzhen, yellow tea, kombucha?, chrysanthemum tea, osmanthus, rose tea, lavender tea, dandelion tea, nettle tea,
+fennel tea, licorice tea, echinacea tea, valerian tea, honeybush, guayusa, yaupon, turmeric latte/golden milk?, uva, dimbula, nuwara eliya, kandy?,
+ruhuna, sabaragamuwa?, udapussellawa, high grown?, orange pekoe, pekoe?, bop?, dust tea?, ctc?, silver tips, golden tips
+
+Q Name a coffee drink
+espresso, americano, latte, cappuccino, flat white, mocha, macchiato, cortado, ristretto, lungo, doppio, affogato, irish coffee, frappuccino,
+frappe, cold brew, iced coffee, nitro cold brew, cafe au lait, cafe con leche, cafe bombon, cafe cubano/cuban coffee, cafecito, cortadito,
+turkish coffee, greek coffee, vietnamese coffee/ca phe sua da, egg coffee, dalgona coffee/dalgona, piccolo, gibraltar, red eye, black eye, long black,
+short black, breve, cafe de olla, carajillo, galao, bica, marocchino, caffe corretto/corretto, caffe shakerato/shakerato, mazagran, einspanner,
+melange, pharisaer, kaffee verkehrt, wiener melange?, filter coffee, drip coffee, pour-over, french press, aeropress?, moka?, percolator?,
+instant coffee, south indian filter coffee/filter kaapi, kopi, kopi luwak, kopi tubruk, yuenyeung, bulletproof coffee, mushroom coffee?, pumpkin spice latte,
+caramel macchiato, white mocha, chai latte?, dirty chai, cafe miel, cafe touba, qahwa/arabic coffee, kahve?, espresso tonic, espresso martini?, cafe frappe?
+
+Q Name a Star Wars planet
+tatooine, hoth, endor, naboo, coruscant, alderaan, dagobah, bespin, mustafar, kamino, geonosis, kashyyyk, jakku, starkiller base?, scarif, jedha,
+yavin 4/yavin iv, mandalore, lothal, felucia, utapau, mygeeto, cato neimoidia, saleucami, kessel, corellia, dathomir, ryloth, mon cala, dantooine,
+ilum, crait, ahch-to, exegol, kijimi, pasaana, ajan kloss, d'qar, takodana, canto bight/cantonica, nevarro, sorgan, trask, tython, morak, peridea,
+seatos?, malachor, mortis, ord mantell, rodia, umbara, christophsis, onderon, lah'mu, eadu, wobani, ferrix, aldhani, narkina 5, niamos, mimban,
+vandor, savareen, numidian prime, batuu, bogano, zeffo, dathomir?, kuat, fondor, sullust, bothawui, tholoth?, malastare, toydaria, nal hutta,
+nar shaddaa, ord ibanna?, rattatak, moraband/korriban, lehon?, taris, manaan, telos, nathema, abafar, bracca, jakku?, lothal?, koboh, jedha?
+
+Q Name a bird of prey
+eagle?, bald eagle, golden eagle, harpy eagle, philippine eagle, steller's sea eagle, white-tailed eagle, martial eagle, crowned eagle, tawny eagle,
+bonelli's eagle, booted eagle, short-toed eagle, crested serpent eagle, black eagle, verreaux's eagle, wedge-tailed eagle, bateleur, african fish eagle,
+peregrine falcon, gyrfalcon, saker falcon, lanner falcon, prairie falcon, merlin, hobby, kestrel, red-footed falcon, amur falcon, aplomado falcon,
+laughing falcon, caracara, red-tailed hawk, cooper's hawk, sharp-shinned hawk, goshawk, sparrowhawk, harris's hawk, ferruginous hawk, rough-legged buzzard,
+common buzzard, honey buzzard, red kite, black kite, brahminy kite, snail kite, swallow-tailed kite, white-tailed kite, osprey, secretary bird,
+marsh harrier, hen harrier, montagu's harrier, pallid harrier, condor, andean condor, california condor, turkey vulture, black vulture, king vulture,
+griffon vulture, lappet-faced vulture, egyptian vulture, bearded vulture/lammergeier, cinereous vulture, white-backed vulture, palm-nut vulture,
+hooded vulture, barn owl, snowy owl, great horned owl, eurasian eagle-owl/eagle owl, tawny owl, little owl, burrowing owl, barred owl, long-eared owl,
+short-eared owl, elf owl, scops owl, screech owl, great grey owl, ural owl, spotted owl, boreal owl, pygmy owl, fish owl, blakiston's fish owl, brown fish owl
+
+Q Name a Bond film
+dr no, from russia with love, goldfinger, thunderball, you only live twice, on her majesty's secret service, diamonds are forever, live and let die,
+the man with the golden gun, the spy who loved me, moonraker, for your eyes only, octopussy, a view to a kill, the living daylights, licence to kill,
+goldeneye, tomorrow never dies, the world is not enough, die another day, casino royale, quantum of solace, skyfall, spectre, no time to die, never say never again
+
+Q Name a primate
+chimpanzee, gorilla, orangutan, bonobo, human?, gibbon, siamang, baboon, mandrill, drill, macaque, rhesus macaque, japanese macaque/snow monkey,
+barbary macaque, proboscis monkey, howler monkey, spider monkey, capuchin, squirrel monkey, marmoset, tamarin, golden lion tamarin, cotton-top tamarin,
+emperor tamarin, titi monkey, saki, uakari, woolly monkey, owl monkey/night monkey, colobus, langur, hanuman langur, purple-faced langur, snub-nosed monkey,
+golden snub-nosed monkey, douc, gelada, vervet monkey, green monkey, mona monkey, de brazza's monkey, patas monkey, mangabey, talapoin, guenon,
+lemur, ring-tailed lemur, aye-aye, sifaka, indri, mouse lemur, dwarf lemur, bamboo lemur, ruffed lemur, sportive lemur, loris, slow loris,
+slender loris, potto, galago/bushbaby, tarsier, lion-tailed macaque, toque macaque, bornean orangutan, sumatran orangutan, tapanuli orangutan,
+mountain gorilla, western lowland gorilla, eastern lowland gorilla, cross river gorilla, hoolock gibbon, crested gibbon, muriqui
+
+Q Name a horse breed
+arabian, thoroughbred, quarter horse, mustang, appaloosa, clydesdale, shire, friesian, andalusian, lipizzaner, percheron, belgian draft/belgian,
+morgan, tennessee walking horse, paint horse, pinto, palomino?, shetland pony/shetland, welsh pony, connemara, icelandic horse, fjord horse/norwegian fjord,
+haflinger, hanoverian, trakehner, oldenburg, holsteiner, dutch warmblood, akhal-teke, marwari, kathiawari, przewalski's horse, mongolian horse,
+standardbred, saddlebred/american saddlebred, missouri fox trotter, paso fino, peruvian paso, criollo, mangalarga marchador, lusitano, camargue,
+ardennes, breton, comtois, boulonnais, suffolk punch, cleveland bay, irish draught, gypsy vanner/gypsy cob, cob, hackney, exmoor pony, dartmoor pony,
+new forest pony, highland pony, fell pony, dales pony, eriskay pony, falabella, miniature horse, american cream draft, rocky mountain horse, spanish mustang,
+brumby, waler, australian stock horse, kladruber, knabstrupper, frederiksborg, noriker, murgese, maremmano, sorraia, barb, nokota, banker horse,
+chincoteague pony, sable island horse, kiger mustang, bashkir curly, karabakh, kabardin, don horse, orlov trotter, budyonny, yakutian horse,
+jeju horse, misaki?, hokkaido pony, kiso, spiti horse, zanskari, manipuri pony, bhutia, sumba?, sandalwood pony, timor pony, java pony?
+
+Q Name a snake
+python, cobra, king cobra, rattlesnake, anaconda, boa constrictor/boa, black mamba, green mamba, viper, adder, copperhead, cottonmouth/water moccasin,
+coral snake, garter snake, corn snake, king snake, milk snake, rat snake, gopher snake, bull snake, hognose snake, sea snake, taipan, inland taipan,
+coastal taipan, brown snake/eastern brown snake, tiger snake, death adder, krait, banded krait, russell's viper, saw-scaled viper, gaboon viper,
+puff adder, horned viper, bushmaster, fer-de-lance, eyelash viper, pit viper, habu, mamushi, boomslang, twig snake/vine snake, tree snake, green tree python,
+ball python/royal python, reticulated python, burmese python, rock python, blood python, carpet python, woma python, children's python, emerald tree boa,
+rainbow boa, rosy boa, rubber boa, sand boa, kenyan sand boa, dumeril's boa, rinkhals, spitting cobra, monocled cobra, cape cobra, egyptian cobra,
+indian cobra/spectacled cobra, mulga snake/king brown, red-bellied black snake, sidewinder, mojave rattlesnake, diamondback, timber rattlesnake, massasauga,
+pygmy rattlesnake, blind snake, worm snake, ringneck snake, racer, whipsnake, coachwhip, indigo snake, kingsnake?, mud snake, rainbow snake,
+water snake, grass snake, smooth snake, aesculapian snake, dice snake, keelback, wolf snake, cat snake, bronzeback, flying snake, file snake,
+wart snake, sunbeam snake, pipe snake, shieldtail, bamboo pit viper, hump-nosed viper, green pit viper, malabar pit viper, cantil, jararaca,
+lancehead, golden lancehead, hundred-pacer, temple viper, horned adder, berg adder, asp, nose-horned viper, meadow viper, sand viper, mangrove snake,
+paradise tree snake, rough green snake, smooth green snake, brown tree snake, ratsnake?, trinket snake, keelback?, olive sea snake, yellow-bellied sea snake
+
+Q Name a famous footballer
+lionel messi/messi, cristiano ronaldo/ronaldo/cr7, pele, diego maradona/maradona, zinedine zidane/zidane, ronaldinho, ronaldo nazario/r9, neymar,
+kylian mbappe/mbappe, erling haaland/haaland, mohamed salah/salah, kevin de bruyne/de bruyne, harry kane/kane, robert lewandowski/lewandowski,
+luka modric/modric, karim benzema/benzema, vinicius junior/vinicius/vini jr, jude bellingham/bellingham, lamine yamal/yamal, pedri, gavi, rodri,
+virgil van dijk/van dijk, thierry henry/henry, david beckham/beckham, wayne rooney/rooney, steven gerrard/gerrard, frank lampard/lampard, paul scholes/scholes,
+ryan giggs/giggs, eric cantona/cantona, alan shearer/shearer, gary lineker/lineker, bobby charlton, george best, bobby moore, johan cruyff/cruyff,
+franz beckenbauer/beckenbauer, gerd muller, lothar matthaus, paolo maldini/maldini, franco baresi/baresi, andrea pirlo/pirlo, francesco totti/totti,
+alessandro del piero/del piero, roberto baggio/baggio, gianluigi buffon/buffon, fabio cannavaro/cannavaro, kaka, rivaldo, romario, cafu, roberto carlos,
+xavi, andres iniesta/iniesta, iker casillas/casillas, sergio ramos/ramos, carles puyol/puyol, gerard pique/pique, sergio busquets/busquets, fernando torres/torres,
+david villa, raul, luis suarez/suarez, edinson cavani/cavani, diego forlan/forlan, zlatan ibrahimovic/zlatan, didier drogba/drogba, samuel eto'o/eto'o,
+george weah/weah, yaya toure, sadio mane/mane, riyad mahrez/mahrez, achraf hakimi/hakimi, son heung-min/son, park ji-sung, hidetoshi nakata,
+keisuke honda, mesut ozil/ozil, thomas muller, manuel neuer/neuer, toni kroos/kroos, philipp lahm/lahm, bastian schweinsteiger/schweinsteiger,
+miroslav klose/klose, michael ballack/ballack, arjen robben/robben, robin van persie/van persie, wesley sneijder/sneijder, marco van basten/van basten,
+ruud gullit/gullit, frank rijkaard/rijkaard, dennis bergkamp/bergkamp, patrick kluivert, clarence seedorf, edwin van der sar, eden hazard/hazard,
+romelu lukaku/lukaku, thibaut courtois/courtois, antoine griezmann/griezmann, paul pogba/pogba, n'golo kante/kante, michel platini/platini,
+just fontaine, raymond kopa, eusebio, luis figo/figo, bernardo silva, bruno fernandes, joao felix, rafael leao, ruben dias, angel di maria/di maria,
+gabriel batistuta/batistuta, hernan crespo, javier zanetti/zanetti, juan roman riquelme/riquelme, carlos tevez/tevez, sergio aguero/aguero,
+lautaro martinez/lautaro, julian alvarez, emiliano martinez/dibu, enzo fernandez, alexis mac allister, rodrigo de paul, paulo dybala/dybala, james rodriguez,
+radamel falcao/falcao, carlos valderrama/valderrama, rene higuita/higuita, alexis sanchez, arturo vidal, hugo sanchez, rafael marquez, chicharito/javier hernandez,
+landon donovan, christian pulisic/pulisic, tim howard, clint dempsey, alphonso davies/davies, bukayo saka/saka, phil foden/foden, declan rice/rice,
+marcus rashford/rashford, raheem sterling/sterling, jack grealish/grealish, cole palmer/palmer, trent alexander-arnold/trent, martin odegaard/odegaard,
+gabriel jesus, gabriel martinelli, william saliba/saliba, florian wirtz/wirtz, jamal musiala/musiala, kai havertz/havertz, leroy sane/sane,
+victor osimhen/osimhen, khvicha kvaratskhelia/kvaratskhelia, dusan vlahovic/vlahovic, rafael van der vaart?, nemanja vidic/vidic, rio ferdinand,
+john terry/terry, ashley cole, petr cech/cech, peter schmeichel/schmeichel, oliver kahn/kahn, lev yashin/yashin, dino zoff/zoff, gordon banks,
+ferenc puskas/puskas, alfredo di stefano/di stefano, sunil chhetri/chhetri, bhaichung bhutia, ali daei, omar abdulrahman?, sami al-jaber, mohamed aboutrika,
+jay-jay okocha/okocha, nwankwo kanu/kanu, michael essien/essien, abedi pele, roger milla, jj okocha?, victor wanyama?, pierre-emerick aubameyang/aubameyang
+
+Q Name a famous cricketer
+sachin tendulkar/sachin/tendulkar, virat kohli/kohli, ms dhoni/dhoni, rohit sharma/rohit, sourav ganguly/ganguly, rahul dravid/dravid, kapil dev,
+sunil gavaskar/gavaskar, anil kumble/kumble, virender sehwag/sehwag, yuvraj singh/yuvraj, harbhajan singh/harbhajan, zaheer khan, jasprit bumrah/bumrah,
+ravindra jadeja/jadeja, ravichandran ashwin/ashwin, hardik pandya/hardik, shubman gill/gill, rishabh pant/pant, kl rahul, suryakumar yadav/sky,
+mohammed shami/shami, vvs laxman/laxman, gautam gambhir/gambhir, sanath jayasuriya/jayasuriya, kumar sangakkara/sangakkara, mahela jayawardene/jayawardene,
+muttiah muralitharan/murali/muralitharan, lasith malinga/malinga, arjuna ranatunga/ranatunga, aravinda de silva, chaminda vaas/vaas, tillakaratne dilshan/dilshan,
+angelo mathews/mathews, rangana herath/herath, marvan atapattu, upul tharanga, dinesh chandimal/chandimal, kusal mendis, pathum nissanka, wanindu hasaranga/hasaranga,
+dasun shanaka/shanaka, kusal perera, ajantha mendis, nuwan kulasekara, thisara perera, dimuth karunaratne/karunaratne, charith asalanka/asalanka,
+matheesha pathirana/pathirana, maheesh theekshana/theekshana, don bradman/bradman, shane warne/warne, ricky ponting/ponting, glenn mcgrath/mcgrath,
+adam gilchrist/gilchrist, steve waugh, mark waugh, matthew hayden/hayden, michael clarke, steve smith/smith, david warner/warner, pat cummins/cummins,
+mitchell starc/starc, josh hazlewood/hazlewood, nathan lyon/lyon, glenn maxwell/maxwell, travis head/head, marnus labuschagne/labuschagne, brett lee,
+dennis lillee/lillee, allan border/border, ian botham/botham, joe root/root, ben stokes/stokes, james anderson/jimmy anderson, stuart broad/broad,
+alastair cook/cook, kevin pietersen/pietersen, andrew flintoff/flintoff, jos buttler/buttler, jonny bairstow/bairstow, jofra archer/archer, graham gooch,
+geoffrey boycott/boycott, wg grace/grace, brian lara/lara, viv richards/richards, chris gayle/gayle, sir garfield sobers/sobers, curtly ambrose/ambrose,
+courtney walsh/walsh, malcolm marshall, michael holding, clive lloyd, kieron pollard/pollard, dwayne bravo/bravo, andre russell/russell, sunil narine/narine,
+shivnarine chanderpaul/chanderpaul, imran khan, wasim akram/wasim, waqar younis/waqar, shoaib akhtar/shoaib, javed miandad/miandad, inzamam-ul-haq/inzamam,
+shahid afridi/afridi, younis khan, misbah-ul-haq/misbah, babar azam/babar, shaheen afridi/shaheen, mohammad rizwan/rizwan, saqlain mushtaq, abdul qadir,
+jacques kallis/kallis, ab de villiers/ab de villiers/abd, dale steyn/steyn, hashim amla/amla, graeme smith, shaun pollock, allan donald, faf du plessis/faf,
+quinton de kock/de kock, kagiso rabada/rabada, jonty rhodes, makhaya ntini, richard hadlee/hadlee, martin crowe, brendon mccullum/mccullum, kane williamson/williamson,
+ross taylor, daniel vettori/vettori, trent boult/boult, tim southee/southee, rachin ravindra, shakib al hasan/shakib, tamim iqbal, mushfiqur rahim,
+mashrafe mortaza, rashid khan, mohammad nabi, andy flower, heath streak, kevin o'brien?, sikandar raza
+
+Q Name an NBA player
+michael jordan/jordan, lebron james/lebron, kobe bryant/kobe, stephen curry/steph curry/curry, kevin durant/durant, shaquille o'neal/shaq, magic johnson,
+larry bird/bird, kareem abdul-jabbar/kareem, wilt chamberlain/wilt, bill russell, tim duncan/duncan, hakeem olajuwon/hakeem, kevin garnett/kg,
+dirk nowitzki/dirk, giannis antetokounmpo/giannis, nikola jokic/jokic, luka doncic/luka/doncic, joel embiid/embiid, kawhi leonard/kawhi,
+james harden/harden, russell westbrook/westbrook, chris paul/cp3, dwyane wade/wade, allen iverson/iverson, vince carter, tracy mcgrady/t-mac,
+paul pierce, ray allen, reggie miller, scottie pippen/pippen, dennis rodman/rodman, charles barkley/barkley, karl malone, john stockton/stockton,
+patrick ewing/ewing, david robinson, isiah thomas, julius erving/dr j, moses malone, jerry west, oscar robertson, elgin baylor, pete maravich,
+yao ming/yao, dikembe mutombo/mutombo, steve nash/nash, jason kidd/kidd, gary payton, alonzo mourning, carmelo anthony/melo, pau gasol/gasol,
+manu ginobili/ginobili, tony parker, kyrie irving/kyrie, damian lillard/dame, anthony davis/ad, jimmy butler, devin booker/booker, jayson tatum/tatum,
+jaylen brown, ja morant/ja, zion williamson/zion, trae young/trae, donovan mitchell, shai gilgeous-alexander/sga, anthony edwards/ant, victor wembanyama/wemby,
+paolo banchero, chet holmgren, tyrese haliburton/haliburton, jalen brunson/brunson, bam adebayo, klay thompson/klay, draymond green/draymond, andre iguodala,
+blake griffin, derrick rose/d rose, kevin love, paul george/pg, kemba walker, demar derozan, kyle lowry, vince?, ben simmons, karl-anthony towns/kat,
+rudy gobert/gobert, lamelo ball/lamelo, lonzo ball/lonzo, bronny james/bronny, de'aaron fox, domantas sabonis, cade cunningham, scoot henderson,
+jaren jackson jr, desmond bane, kristaps porzingis/porzingis, jrue holiday, khris middleton, brook lopez, rajon rondo, dwight howard, chris bosh,
+amar'e stoudemire, grant hill, penny hardaway, chris webber, shawn kemp, dominique wilkins, clyde drexler, kevin mchale, robert parish, bob cousy,
+george mikan, nate archibald?, earl monroe, walt frazier, bill walton, artis gilmore?, rick barry, john havlicek, sam jones?, jerry lucas?, dave cowens
+
+Q Name an F1 driver
+lewis hamilton/hamilton, max verstappen/verstappen, michael schumacher/schumacher, ayrton senna/senna, alain prost/prost, sebastian vettel/vettel,
+fernando alonso/alonso, niki lauda/lauda, juan manuel fangio/fangio, jackie stewart, jim clark, nigel mansell/mansell, nelson piquet/piquet,
+kimi raikkonen/raikkonen/kimi, mika hakkinen/hakkinen, damon hill, graham hill, jenson button/button, nico rosberg/rosberg, keke rosberg,
+charles leclerc/leclerc, lando norris/norris, carlos sainz/sainz, george russell/russell, oscar piastri/piastri, sergio perez/perez/checo,
+daniel ricciardo/ricciardo, valtteri bottas/bottas, pierre gasly/gasly, esteban ocon/ocon, lance stroll/stroll, alex albon/albon, yuki tsunoda/tsunoda,
+kevin magnussen/magnussen, nico hulkenberg/hulkenberg, zhou guanyu/zhou, logan sargeant, oliver bearman/bearman, kimi antonelli/antonelli,
+franco colapinto/colapinto, isack hadjar/hadjar, gabriel bortoleto/bortoleto, liam lawson/lawson, jack doohan, mark webber/webber, rubens barrichello/barrichello,
+felipe massa/massa, david coulthard/coulthard, eddie irvine, jacques villeneuve, gilles villeneuve, mario andretti/andretti, emerson fittipaldi/fittipaldi,
+jochen rindt/rindt, james hunt, jody scheckter, alan jones, gerhard berger, jean alesi, riccardo patrese, ralf schumacher, juan pablo montoya/montoya,
+heinz-harald frentzen, giancarlo fisichella/fisichella, jarno trulli, nick heidfeld, robert kubica/kubica, heikki kovalainen, kamui kobayashi, romain grosjean/grosjean,
+pastor maldonado/maldonado, felipe nasr, marcus ericsson, stoffel vandoorne, brendon hartley, nikita mazepin, mick schumacher, nyck de vries, antonio giovinazzi,
+daniil kvyat/kvyat, jean-eric vergne, sebastien buemi, narain karthikeyan, karun chandhok, alberto ascari, stirling moss, jack brabham, denny hulme,
+john surtees, phil hill, mike hawthorn, bruce mclaren, jacky ickx, ronnie peterson, clay regazzoni, carlos reutemann, didier pironi, rene arnoux,
+michele alboreto, thierry boutsen, mika salo, olivier panis, johnny herbert, martin brundle, roberto moreno, ukyo katayama, takuma sato, aguri suzuki
+
+Q Name a Greek letter
+alpha, beta, gamma, delta, epsilon, zeta, eta, theta, iota, kappa, lambda, mu, nu, xi, omicron, pi, rho, sigma, tau, upsilon, phi, chi, psi, omega,
+digamma, koppa, sampi, stigma, san, heta
+
+Q Name a muscle in the human body
+biceps/bicep, triceps/tricep, quadriceps/quads, hamstrings/hamstring, glutes/gluteus maximus, deltoid/delts, pectorals/pecs/pectoralis major, abdominals/abs,
+calf/gastrocnemius, soleus, trapezius/traps, latissimus dorsi/lats, rhomboids, obliques, rectus abdominis, transverse abdominis, erector spinae,
+hip flexors, iliopsoas, psoas, iliacus, sartorius, gracilis, adductor longus, adductor magnus, adductors, abductors, tensor fasciae latae, gluteus medius,
+gluteus minimus, piriformis, rectus femoris, vastus lateralis, vastus medialis, vastus intermedius, biceps femoris, semitendinosus, semimembranosus,
+tibialis anterior, peroneus longus/fibularis longus, plantaris, popliteus, diaphragm, intercostals, serratus anterior, pectoralis minor, teres major,
+teres minor, infraspinatus, supraspinatus, subscapularis, rotator cuff, levator scapulae, sternocleidomastoid, scalenes, platysma, masseter, temporalis,
+orbicularis oculi, orbicularis oris, buccinator, frontalis, zygomaticus, risorius, depressor anguli oris, mentalis, brachialis, brachioradialis,
+coracobrachialis, anconeus, pronator teres, supinator, flexor carpi radialis, extensor carpi ulnaris, palmaris longus, thenar, hypothenar, lumbricals,
+interossei, quadratus lumborum, multifidus, pelvic floor, levator ani, cremaster, heart/cardiac muscle?, tongue?, stapedius, tensor tympani, extraocular muscles,
+superior rectus, inferior oblique, procerus, nasalis, corrugator supercilii, digastric, mylohyoid, geniohyoid, omohyoid, sternohyoid, sternothyroid,
+thyrohyoid, longus colli, splenius capitis, semispinalis, suboccipital, extensor digitorum, flexor digitorum, extensor hallucis longus, flexor hallucis longus,
+abductor hallucis, quadratus plantae, tibialis posterior, peroneus brevis, achilles?
+
+Q Name a famous inventor
+thomas edison/edison, nikola tesla/tesla, alexander graham bell/graham bell, the wright brothers/wright brothers/orville wright/wilbur wright, benjamin franklin/franklin,
+james watt/watt, johannes gutenberg/gutenberg, leonardo da vinci/da vinci, archimedes, guglielmo marconi/marconi, henry ford/ford, karl benz/benz,
+gottlieb daimler/daimler, rudolf diesel/diesel, samuel morse/morse, eli whitney, george stephenson/stephenson, richard trevithick, isambard kingdom brunel/brunel,
+john logie baird/baird, philo farnsworth/farnsworth, tim berners-lee/berners-lee, steve jobs/jobs, steve wozniak/wozniak, bill gates?, alfred nobel/nobel,
+louis braille/braille, charles goodyear/goodyear, elisha otis/otis, george westinghouse/westinghouse, hedy lamarr, grace hopper, ada lovelace?, charles babbage/babbage,
+alan turing?, joseph-marie jacquard/jacquard, john harrison, james hargreaves, richard arkwright, edmund cartwright, samuel crompton, george eastman/eastman,
+louis daguerre/daguerre, the lumiere brothers/lumiere brothers, levi strauss, king gillette, whitcomb judson, gideon sundback, percy spencer, willis carrier/carrier,
+clarence birdseye/birdseye, james dyson/dyson, elon musk?, dean kamen, shuji nakamura, masaru ibuka?, akio morita, nils bohlin, garrett morgan,
+george washington carver?, madam cj walker, mary anderson, josephine cochrane, stephanie kwolek, margaret knight, bette nesmith graham, ruth wakefield,
+lonnie johnson, frank whittle, igor sikorsky/sikorsky, wernher von braun?, robert goddard?, chester carlson, jack kilby, robert noyce, gordon moore,
+douglas engelbart, martin cooper, vint cerf, ray tomlinson, james naismith, cai lun, zhang heng?, bi sheng, al-jazari, ibn firnas, hero of alexandria,
+blaise pascal?, galileo?, christiaan huygens?, evangelista torricelli?, daniel gabriel fahrenheit?, anders celsius?, alessandro volta?, michael faraday?,
+humphry davy, joseph swan, william sturgeon, werner von siemens/siemens, carl von linde, nikolaus otto, wilhelm maybach, ferdinand porsche, enzo ferrari?,
+soichiro honda, kiichiro toyoda, sakichi toyoda, ole kirk christiansen, ruth handler, ralph baer, nolan bushnell, gunpei yokoi, shigeru miyamoto?,
+jagadish chandra bose?, shiv shankar? , narinder singh kapany, ajay bhatt, satyendra?, vinod dham, sam pitroda
+
+Q Name a mythical creature
+dragon, unicorn, phoenix, griffin/gryphon, mermaid, centaur, minotaur, pegasus, hydra, cyclops, medusa, gorgon, siren, harpy, sphinx, chimera,
+kraken, leviathan, basilisk, cockatrice, manticore, werewolf, vampire, zombie?, ghoul, banshee, leprechaun, fairy, pixie, elf, dwarf, gnome, goblin,
+troll, ogre, giant, yeti, bigfoot/sasquatch, loch ness monster/nessie, chupacabra, mothman, jersey devil, wendigo, thunderbird, kitsune, tengu, kappa,
+oni, tanuki, kirin/qilin, nue, yokai, baku, jorogumo, rokurokubi, kodama, naga, garuda, makara, yali, rakshasa, vetala, airavata, kamadhenu,
+nandi?, hanuman?, simurgh, roc, djinn/genie, ifrit, ghul?, buraq, lamassu, bunyip, drop bear?, taniwha, menehune, nuckelavee, kelpie, selkie,
+each-uisge, wyvern, salamander, hippogriff, hippocampus, cerberus, typhon, echidna, ladon, scylla, charybdis, satyr, faun, nymph, dryad, naiad,
+nereid, oread, valkyrie, fenrir, jormungandr, sleipnir, ratatoskr, nidhogg, draugr, huldra, nokken/nix, tomte/nisse, krampus, golem, dybbuk,
+lilith?, succubus, incubus, imp, gargoyle, grim reaper?, headless horseman, will-o'-the-wisp, boggart, brownie, redcap, black shuck, barghest,
+wyrm, lindworm, tarasque, baba yaga, koschei, firebird, rusalka, domovoi, leshy, kikimora, bannik, alkonost, gamayun, sirin, zmey, vodyanoy,
+aswang, tikbalang, manananggal, kapre, duwende, penanggalan, pontianak, toyol, garuda?, barong, rangda, leak, bakunawa, jiangshi, nian, huli jing,
+pixiu, fenghuang, longma, bai ze, yaoguai?, haetae, gumiho, bulgae, dokkaebi, cadejo, la llorona, el silbon, nahual, quetzalcoatl?, ahuizotl,
+tokoloshe, mokele-mbembe, impundulu, grootslang, adze, mami wata, anansi?, yara-ma-yha-who, mngwa?, ammit?, bennu, serpopard, mafdet?, kolli?,
+yakka?, mohini, riri yakka, kalu kumara, gara yaka, naga raksha, kinnara, kinnari, gandharva, apsara, yaksha, yakshini, pishacha, bhoot/bhut, chudail,
+brahmarakshas, sheshnag/shesha, vasuki, kaliya, makara?
+
+Q Name a famous author
+william shakespeare/shakespeare, jane austen/austen, charles dickens/dickens, mark twain/twain, ernest hemingway/hemingway, j k rowling/rowling,
+stephen king, agatha christie/christie, leo tolstoy/tolstoy, fyodor dostoevsky/dostoevsky, george orwell/orwell, j r r tolkien/tolkien, c s lewis,
+virginia woolf/woolf, f scott fitzgerald/fitzgerald, harper lee, john steinbeck/steinbeck, william faulkner/faulkner, toni morrison/morrison,
+maya angelou/angelou, edgar allan poe/poe, oscar wilde/wilde, james joyce/joyce, franz kafka/kafka, gabriel garcia marquez/garcia marquez/marquez,
+jorge luis borges/borges, haruki murakami/murakami, victor hugo/hugo, alexandre dumas/dumas, jules verne/verne, gustave flaubert/flaubert, marcel proust/proust,
+miguel de cervantes/cervantes, dante alighieri/dante, homer, virgil, geoffrey chaucer/chaucer, john milton/milton, mary shelley, percy shelley, lord byron/byron,
+john keats/keats, william wordsworth/wordsworth, emily bronte, charlotte bronte, anne bronte, the brontes?, george eliot, thomas hardy, h g wells,
+aldous huxley/huxley, ray bradbury/bradbury, isaac asimov/asimov, arthur c clarke, philip k dick, frank herbert, ursula k le guin/le guin, terry pratchett/pratchett,
+neil gaiman/gaiman, douglas adams, roald dahl/dahl, dr seuss/seuss, enid blyton/blyton, beatrix potter, lewis carroll, a a milne/milne, rudyard kipling/kipling,
+arthur conan doyle/conan doyle, robert louis stevenson, bram stoker/stoker, h p lovecraft/lovecraft, mary wollstonecraft?, sylvia plath/plath, emily dickinson/dickinson,
+walt whitman/whitman, robert frost, langston hughes, james baldwin/baldwin, ralph ellison, zora neale hurston, kurt vonnegut/vonnegut, j d salinger/salinger,
+jack kerouac/kerouac, allen ginsberg, cormac mccarthy/mccarthy, philip roth, john updike, don delillo, thomas pynchon/pynchon, david foster wallace,
+margaret atwood/atwood, alice munro, salman rushdie/rushdie, arundhati roy, r k narayan, rabindranath tagore/tagore, vikram seth, chetan bhagat,
+ruskin bond, khushwant singh, amitav ghosh, jhumpa lahiri, michael ondaatje/ondaatje, shyam selvadurai, romesh gunesekera, martin wickramasinghe,
+chinua achebe/achebe, wole soyinka, chimamanda ngozi adichie/adichie, ngugi wa thiong'o, naguib mahfouz, orhan pamuk/pamuk, paulo coelho/coelho,
+isabel allende/allende, mario vargas llosa, pablo neruda/neruda, octavio paz, julio cortazar, roberto bolano, umberto eco/eco, italo calvino/calvino,
+primo levi, elena ferrante, thomas mann, hermann hesse/hesse, gunter grass, goethe, friedrich schiller, anton chekhov/chekhov, ivan turgenev, nikolai gogol/gogol,
+alexander pushkin/pushkin, mikhail bulgakov/bulgakov, vladimir nabokov/nabokov, aleksandr solzhenitsyn, boris pasternak, albert camus?, jean-paul sartre?,
+simone de beauvoir?, samuel beckett/beckett, w b yeats/yeats, seamus heaney, kazuo ishiguro/ishiguro, ian mcewan, julian barnes, zadie smith, hilary mantel,
+j m coetzee, nadine gordimer, yukio mishima/mishima, yasunari kawabata, kenzaburo oe, banana yoshimoto, lu xun, mo yan, liu cixin, khaled hosseini/hosseini,
+dan brown, john grisham/grisham, james patterson, danielle steel, nora roberts, suzanne collins, stephenie meyer, rick riordan/riordan, john green,
+george r r martin/grrm, brandon sanderson/sanderson, patrick rothfuss, robert jordan, terry goodkind, christopher paolini, philip pullman/pullman,
+lemony snicket, jeff kinney, r l stine, judy blume, colleen hoover, sally rooney, taylor jenkins reid, rupi kaur, mitch albom, malcolm gladwell?, yuval noah harari?
+
+Q Name a famous landmark
+eiffel tower, statue of liberty, great wall of china/great wall, taj mahal, colosseum, pyramids of giza/great pyramid, machu picchu, christ the redeemer,
+big ben, stonehenge, sydney opera house, leaning tower of pisa/tower of pisa, burj khalifa, petra, angkor wat, golden gate bridge, mount rushmore?,
+empire state building, times square, central park, white house, tower bridge, tower of london, buckingham palace, london eye, notre dame,
+arc de triomphe, louvre, sagrada familia, alhambra, acropolis, parthenon, kremlin, red square, st basil's cathedral, neuschwanstein castle/neuschwanstein,
+brandenburg gate, trevi fountain, st peter's basilica, sistine chapel, pantheon, mont saint-michel, versailles/palace of versailles, chichen itza, teotihuacan,
+easter island/moai, niagara falls, grand canyon, victoria falls, iguazu falls, table mountain?, uluru/ayers rock, great barrier reef, forbidden city,
+terracotta army, potala palace, mount fuji?, fushimi inari, golden pavilion/kinkaku-ji, tokyo tower, tokyo skytree, petronas towers, marina bay sands,
+gardens by the bay, merlion, borobudur, prambanan, shwedagon pagoda, bagan, ha long bay, sigiriya, temple of the tooth/sri dalada maligawa, galle fort,
+adam's peak?, dambulla cave temple, ruwanwelisaya, lotus tower, nine arch bridge, gateway of india, india gate, qutub minar, red fort, hawa mahal,
+golden temple, charminar, mysore palace, victoria memorial, lotus temple, konark sun temple, hampi, ajanta caves, ellora caves, khajuraho,
+meenakshi temple, statue of unity, burj al arab, sheikh zayed mosque, hagia sophia, blue mosque, cappadocia, pamukkale, ephesus, western wall,
+dome of the rock, kaaba?, abu simbel, valley of the kings, karnak, luxor temple, great sphinx/sphinx, hollywood sign, space needle, gateway arch,
+willis tower, cn tower, chateau frontenac, alcatraz, lincoln memorial, washington monument, capitol building, brooklyn bridge, flatiron building,
+chrysler building, one world trade center, las vegas strip, golden temple?, atomium, manneken pis, little mermaid, guggenheim bilbao, cristo rei,
+belem tower, rock of gibraltar, edinburgh castle, giant's causeway, cliffs of moher, blarney castle, matterhorn?, charles bridge, schonbrunn palace,
+hallstatt, plitvice lakes, dubrovnik walls, meteora, santorini?, delphi, olympia, knossos, mount athos?, st sophia cathedral?, peterhof, hermitage museum,
+motherland calls, christ of the abyss?, moai?, nazca lines, sacsayhuaman, tikal, palenque, el castillo?, angel falls, galapagos?, salar de uyuni
+
+Q Name a famous painting
+mona lisa, the starry night/starry night, the last supper, the scream, girl with a pearl earring, the birth of venus, guernica, the persistence of memory,
+the night watch, american gothic, the kiss, sunflowers, water lilies, the great wave off kanagawa/the great wave, creation of adam/the creation of adam,
+las meninas, the garden of earthly delights, impression sunrise, nighthawks, the son of man, the arnolfini portrait, liberty leading the people,
+the raft of the medusa, a sunday afternoon on the island of la grande jatte, the school of athens, the third of may 1808, saturn devouring his son,
+the hay wain, the fighting temeraire, wanderer above the sea of fog, the swing, olympia, luncheon on the grass, bal du moulin de la galette,
+the card players, café terrace at night, bedroom in arles, the potato eaters, irises, wheatfield with crows, self-portrait with bandaged ear,
+the old guitarist, les demoiselles d'avignon, composition with red blue and yellow, no 5 1948, campbell's soup cans, marilyn diptych, whaam,
+the treachery of images/ceci n'est pas une pipe, the elephants?, the two fridas, self-portrait with thorn necklace and hummingbird, whistler's mother,
+christina's world, the gross clinic, napoleon crossing the alps, the death of marat, oath of the horatii, the sleeping gypsy, the dance, the snail,
+the blue rider?, yellow red blue?, black square, the sistine madonna, primavera, the annunciation, lady with an ermine, salvator mundi, the ambassadors,
+the return of the prodigal son, the anatomy lesson of dr nicolaes tulp, the milkmaid, view of delft, the lacemaker, the tower of babel, hunters in the snow,
+the harvesters, ophelia, the lady of shalott, flaming june, the light of the world, the blue boy, the laughing cavalier, the umbrellas, dance at bougival,
+the absinthe drinker, the dance class, the starry night over the rhone, the night cafe, the harvest?, the boyhood of raleigh?, ravi varma's shakuntala?
+
+Q Name something in the solar system that isn't a planet or moon
+the sun/sun, asteroid belt, kuiper belt, oort cloud, halley's comet, hale-bopp, comet?, vesta, pallas, juno, hygiea, psyche, eros, ida, gaspra,
+mathilde, itokawa, ryugu, bennu, didymos, dimorphos, apophis, chicxulub?, 'oumuamua/oumuamua, borisov, shoemaker-levy 9, swift-tuttle, tempel 1,
+churyumov-gerasimenko/67p, wild 2, encke, neowise, arrokoth, heliosphere, heliopause, termination shock, solar wind, zodiacal light, great red spot,
+saturn's rings/rings of saturn, cassini division, van allen belts, trojans, hildas, centaurs, chiron, pholus, voyager 1, voyager 2, pioneer 10,
+pioneer 11, new horizons, international space station/iss, hubble?, james webb?, sedna?, makemake?, quaoar?, lagrange points
+
+Q Name a sushi or sashimi topping
+salmon/sake, tuna/maguro, yellowtail/hamachi, eel/unagi, sea urchin/uni, salmon roe/ikura, flying fish roe/tobiko, smelt roe/masago, octopus/tako,
+squid/ika, shrimp/ebi, sweet shrimp/amaebi, scallop/hotate, mackerel/saba, horse mackerel/aji, sea bream/tai, fatty tuna/toro/otoro, chutoro,
+crab/kani, imitation crab/kanikama, tamago/egg omelette, cucumber/kappa, avocado, fluke/hirame, flounder, halibut/engawa, sardine/iwashi,
+gizzard shad/kohada, bonito/katsuo, amberjack/kanpachi, striped jack/shima aji, arctic char, surf clam/hokkigai, ark shell/akagai, abalone/awabi,
+geoduck/mirugai, conger eel/anago, sea bass/suzuki, red snapper, mantis shrimp/shako, cod roe/tarako/mentaiko, herring roe/kazunoko, natto, inari,
+shiitake, pickled radish/oshinko/takuan, ume?, spam?, wagyu, foie gras?, botan ebi, spot prawn, king salmon, sockeye?, golden eye snapper/kinmedai,
+barracuda/kamasu, blackthroat seaperch/nodoguro, needlefish/sayori, firefly squid/hotaru ika, whitebait/shirasu, cuttlefish/sumi ika, sea squirt/hoya,
+monkfish liver/ankimo, cod milt/shirako, sea cucumber/namako, oyster/kaki, tuna belly?, seared salmon/aburi salmon, dragon roll?, california roll?,
+spicy tuna, rainbow roll?, philadelphia roll?
+
+Q Name a famous video game
+minecraft, tetris, super mario bros, the legend of zelda/zelda, pac-man/pacman, fortnite, grand theft auto v/gta v/gta 5, gta san andreas, call of duty,
+pokemon red?, the sims, world of warcraft/wow, league of legends, dota 2, counter-strike/cs go/cs2, valorant, overwatch, apex legends, pubg, roblox,
+among us, fall guys, rocket league, the witcher 3, elden ring, dark souls, bloodborne, sekiro, skyrim/the elder scrolls v skyrim, oblivion, morrowind,
+fallout 3, fallout new vegas, fallout 4, red dead redemption, red dead redemption 2, the last of us, uncharted, god of war, horizon zero dawn, ghost of tsushima,
+spider-man?, halo, gears of war, forza horizon, starfield, mass effect, dragon age, baldur's gate 3, cyberpunk 2077, bioshock, portal, portal 2,
+half-life, half-life 2, left 4 dead, team fortress 2, doom, quake, wolfenstein, metal gear solid, final fantasy vii, final fantasy x, kingdom hearts,
+persona 5, dragon quest, chrono trigger, street fighter, mortal kombat, tekken, super smash bros, mario kart, animal crossing, splatoon, kirby,
+donkey kong, metroid, star fox, fire emblem, xenoblade chronicles, sonic the hedgehog, crash bandicoot, spyro, rayman, prince of persia, assassin's creed,
+far cry, rainbow six siege, the division, ghost recon, tom clancy?, battlefield, need for speed, fifa/ea fc, madden, nba 2k, gran turismo, burnout,
+angry birds, candy crush, clash of clans, clash royale, subway surfers, temple run, fruit ninja, flappy bird, plants vs zombies, cut the rope,
+genshin impact, honkai star rail, free fire, mobile legends, pokemon go, brawl stars, hollow knight, celeste, undertale, stardew valley, terraria,
+hades, dead cells, cuphead, limbo, inside, journey, shadow of the colossus, ico, okami, resident evil, silent hill, dead space, outlast, five nights at freddy's/fnaf,
+amnesia, alan wake, control, max payne, bully, l a noire, mafia, saints row, just cause, watch dogs, sleeping dogs, yakuza/like a dragon, death stranding,
+it takes two, a way out, untitled goose game, goat simulator, euro truck simulator, microsoft flight simulator, cities skylines, simcity, civilization,
+age of empires, starcraft, warcraft iii, command and conquer, total war, xcom, diablo, path of exile, runescape, maplestory, guild wars, final fantasy xiv,
+destiny, destiny 2, warframe, sea of thieves, no man's sky, subnautica, the forest, rust, dayz, ark survival evolved, valheim, palworld, lethal company,
+phasmophobia, helldivers 2, black myth wukong, astro bot, balatro, vampire survivors, slay the spire, factorio, satisfactory, rimworld, kerbal space program,
+geometry dash, osu, beat saber, guitar hero, rock band, just dance, dance dance revolution, wii sports, wii fit, duck hunt, galaga, space invaders, asteroids, pong,
+frogger, donkey kong country, banjo-kazooie, goldeneye 007, perfect dark, conker's bad fur day, earthbound, mother 3, golden sun, advance wars, pikmin
