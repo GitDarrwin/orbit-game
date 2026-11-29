@@ -51,13 +51,11 @@
   ]
  },
  "sports": {
-  "name": "Sports & Cricket",
+  "name": "Sports",
   "cores": [
    "cricket",
    "wicket",
-   "bowler",
    "batsman",
-   "umpire",
    "stadium",
    "referee",
    "trophy",
@@ -70,7 +68,11 @@
    "champion",
    "basketball",
    "football",
-   "swimming"
+   "swimming",
+   "golf",
+   "wrestling",
+   "racing",
+   "volleyball"
   ]
  },
  "food": {
@@ -117,6 +119,98 @@
    "castle",
    "treasure",
    "monster"
+  ]
+ },
+ "celebs": {
+  "name": "Celebrities",
+  "cores": [
+   "celebrity",
+   "rapper",
+   "popstar",
+   "influencer",
+   "youtuber",
+   "streamer",
+   "billionaire",
+   "supermodel",
+   "comedian",
+   "royalty",
+   "princess",
+   "footballer",
+   "athlete",
+   "actress",
+   "paparazzi",
+   "scandal",
+   "oscar",
+   "chef"
+  ]
+ },
+ "music": {
+  "name": "Music",
+  "cores": [
+   "singer",
+   "band",
+   "concert",
+   "guitar",
+   "piano",
+   "drummer",
+   "rap",
+   "rock",
+   "jazz",
+   "kpop",
+   "album",
+   "dj",
+   "lyrics",
+   "karaoke",
+   "violin",
+   "orchestra",
+   "headphones",
+   "opera"
+  ]
+ },
+ "animals": {
+  "name": "Animals",
+  "cores": [
+   "dog",
+   "cat",
+   "horse",
+   "fish",
+   "shark",
+   "bird",
+   "tiger",
+   "elephant",
+   "lion",
+   "monkey",
+   "bee",
+   "butterfly",
+   "spider",
+   "snake",
+   "wolf",
+   "bear",
+   "cow",
+   "chicken"
+  ]
+ },
+ "travel": {
+  "name": "Travel",
+  "cores": [
+   "airport",
+   "beach",
+   "island",
+   "mountain",
+   "hotel",
+   "city",
+   "desert",
+   "jungle",
+   "volcano",
+   "river",
+   "bridge",
+   "train",
+   "ship",
+   "temple",
+   "museum",
+   "festival",
+   "market",
+   "tower"
   ]
  }
 }

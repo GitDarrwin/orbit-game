@@ -59,6 +59,11 @@ def edits1(w):
     inserts = [a + c + b for a, b in splits for c in letters]
     return set(deletes + transposes + replaces + inserts)
 
+SLUR_PARTS = ("nigg", "fagg",    # never allow any word containing these, whatever the spelling
+              "fuck", "shit", "cunt", "bitch", "whore", "slut", "asshole", "dickhead", "jackass", "dumbass", "retard", "whiteboy", "douch")
+# core words too rare for the main word list: use their own vector, or the mean of related words
+PROXIES = {"kpop": ["korean", "pop", "idol"], "youtuber": ["youtube", "vlogger", "vlog"]}
+
 BANDS = {"core": (1, 10), "close": (11, 60), "warm": (61, 400)}   # rank bands that match the score tiers
 
 def apply_themes(core, top, theme, blocked):
@@ -126,7 +131,7 @@ def main():
     words, zipf = [], {}
     for key in vec.keys():
         w = nlp.vocab.strings[key]
-        if not ALPHA.fullmatch(w) or w in blocked or normalise(w) in blocked: continue
+        if not ALPHA.fullmatch(w) or w in blocked or normalise(w) in blocked or any(b in w for b in SLUR_PARTS) or re.search(r'(.)\1\1|(..)\2\2', w): continue
         z = zipf_frequency(w, "en")
         indict = w in dictionary
         if not (indict or z >= MIN_ZIPF_NICHE): continue
@@ -161,9 +166,17 @@ def main():
 
     ok_cores = []
     for core in cores:
-        if core not in index:
-            print(f"  ! skipping '{core}': no vector"); continue
-        sims = M @ M[index[core]]
+        if core in index:
+            q = M[index[core]]
+        else:
+            if nlp.vocab.has_vector(core):
+                q = nlp.vocab.get_vector(core).astype(np.float32)
+            elif core in PROXIES and any(p in index for p in PROXIES[core]):
+                q = np.mean([M[index[p]] for p in PROXIES[core] if p in index], axis=0)
+            else:
+                print(f"  ! skipping '{core}': no vector"); continue
+            q = q / (np.linalg.norm(q) or 1)
+        sims = M @ q
         order = np.argsort(-sims)
         ck = normalise(core)
         groups, ranked = {}, []

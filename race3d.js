@@ -527,8 +527,20 @@ function render3D(t, dt){
   RACE.cars.forEach(c => {
     const m = R3.cars.get(c.id); if (!m) return;
     const f = frameAt(c.d);
-    m.car.position.set(f.x + f.rx * c.x, f.y, f.z + f.rz * c.x);
-    m.car.rotation.set(Math.atan(f.slope) * .9, -f.h, 0, 'YXZ');
+    // a bit of life: each car weaves gently inside its lane, steers into turns, rolls in corners,
+    // lifts its nose when it boosts, dips when it slows, and bobs on its suspension. It never leaves its lane.
+    const L = m.life || (m.life = { p1: Math.random() * 6.28, p2: Math.random() * 6.28, p3: Math.random() * 6.28, sway: 0, pv: c.v, acc: 0, pitch: 0, roll: 0 });
+    const tm = t / 1000, live = Math.min(1, c.v / 18);
+    const swayT = (Math.sin(tm * .55 + L.p1) * .26 + Math.sin(tm * 1.35 + L.p2) * .08) * live;
+    const dSway = (swayT - L.sway) / Math.max(s, .001); L.sway = swayT;
+    const turn = frameAt(c.d + 9).h - frameAt(c.d - 3).h;                       // how hard the road bends here
+    L.acc += ((c.v - L.pv) / Math.max(s, .001) - L.acc) * Math.min(1, s * 5); L.pv = c.v;
+    L.pitch += (Math.max(-.07, Math.min(.06, -L.acc * .0032)) - L.pitch) * Math.min(1, s * 6);   // nose up on a boost, dips when slowing
+    L.roll += (Math.max(-.07, Math.min(.07, turn * c.v * .02 + dSway * .02)) - L.roll) * Math.min(1, s * 5);
+    const bob = (Math.sin(tm * 9 + L.p3) * .012 + Math.sin(tm * 23 + L.p1) * .005) * live + (c.flame > .3 ? (Math.random() - .5) * .02 : 0);
+    const lx = c.x + L.sway;
+    m.car.position.set(f.x + f.rx * lx, f.y + bob, f.z + f.rz * lx);
+    m.car.rotation.set(Math.atan(f.slope) * .9 + L.pitch, -f.h - turn * .35 - dSway * .08, L.roll, 'YXZ');
     m.wheels.forEach(w => w.rotation.z -= c.v * s / .38);
     const fl = c.flame;
     m.flames.forEach(fm => { fm.visible = fl > .04; fm.scale.set(.35 + fl * (c.nitro ? .55 : .4) * (.75 + Math.random() * .5), .7 + fl * .35, .7 + fl * .35); });

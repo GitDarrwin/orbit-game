@@ -5,7 +5,7 @@ A word game. There's a core word in the middle, you launch words at it, and the 
 Modes:
 
 - **Daily**: same word for everyone, 8 launches.
-- **Unlimited**: pick a category (Everything, Anime, Movies & TV, Sports & Cricket, Food, Gaming), then play Orbit or Race against bots.
+- **Unlimited**: pick a category (Everything, Anime, Movies & TV, Sports, Food, Gaming, Celebrities, Music, Animals, Travel), then play Orbit or Race against bots.
 - **Party**: up to 8 players with a room code. Each round is either Orbit (3 launches, highest score wins) or Race.
 - **Race**: type words close to the core word to boost your car. Closer words give bigger boosts.
 
