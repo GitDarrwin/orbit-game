@@ -73,9 +73,15 @@ function homeFrame(t){
     px(X, Y, s.b > .85 ? (tw > .55 ? '#fff3b0' : '#a9a2d8') : tw > .7 ? '#7d76b8' : '#3d3770');
     if (s.b > .97 && tw > .85){ x.fillStyle = '#5c5590'; x.fillRect(Math.round(X) - 1, Math.round(Y), 3, 1); x.fillRect(Math.round(X), Math.round(Y) - 1, 1, 3); } });
   // a shooting star every few seconds
-  if (!HOME.shoot && !HOME.calm && sec > HOME.nextShoot){ HOME.shoot = { x: lw * (.45 + Math.random() * .5), y: lh * Math.random() * .25, t: sec }; HOME.nextShoot = sec + 4 + Math.random() * 6; }
-  if (HOME.shoot){ const k = (sec - HOME.shoot.t) / .9; if (k > 1) HOME.shoot = null; else for (let i = 0; i < 10; i++){ const f = k * 40 - i * 1.6; if (f < 0) continue;
-    px(HOME.shoot.x - f, HOME.shoot.y + f * .45, i < 2 ? '#fff3b0' : i < 5 ? '#ffd23f' : '#5c5590'); } }
+  // a shooting star every few seconds: it enters from the top edge, streaks across, and fades out (never just blinks off)
+  if (!HOME.shoot && !HOME.calm && sec > HOME.nextShoot){ HOME.shoot = { x: lw * (.35 + Math.random() * .6), y: -2, t: sec, dur: 1.6 + Math.random() * .8, dist: lh * (.45 + Math.random() * .3) }; HOME.nextShoot = sec + 4 + Math.random() * 6; }
+  if (HOME.shoot){ const S = HOME.shoot, k = (sec - S.t) / S.dur;
+    if (k >= 1) HOME.shoot = null;
+    else { const ease = 1 - Math.pow(1 - k, 2), head = ease * S.dist, fade = k < .65 ? 1 : 1 - (k - .65) / .35;
+      x.globalAlpha = Math.max(0, fade);
+      for (let i = 0; i < 16; i++){ const f = head - i * 1.4; if (f < 0) continue;
+        px(S.x - f * 1.2, S.y + f * .55, i < 2 ? '#ffffff' : i < 5 ? '#fff3b0' : i < 9 ? '#ffd23f' : '#5c5590'); }
+      x.globalAlpha = 1; } }
   const calm = HOME.calm ?? (HOME.calm = matchMedia('(prefers-reduced-motion: reduce)').matches);
   const pos = P.map(p => { const a = p.a + sec * p.sp * (calm ? .2 : 1); return { p, x: cx + Math.cos(a) * p.ring[0], y: cy + Math.sin(a) * p.ring[1], back: Math.sin(a) < 0 }; });
   const draw = q => {
