@@ -64,14 +64,14 @@ export function dayMessage(day, players, guild){
   if (d.length){
     const top = d[0].daily.score;
     embeds.push({ title: `🪐 ORBIT #${day}`, color: 0xffb627,
-      description: d.map(p => `${p.daily.score === top ? '👑' : '▫️'} <@${p.id}> · **${p.daily.score} pts**${p.daily.best ? ` · closest #${p.daily.best}` : ''}`).join('\n'),
+      description: d.map(p => `${p.daily.score === top ? '👑' : '▫️'} <@${p.id}> · **${p.daily.score} pts**${p.daily.best === 1 ? ' · 🌕 **Blue Moon!**' : p.daily.best ? ` · closest #${p.daily.best}` : ''}`).join('\n'),
       ...(guild ? { image: { url: cardURL(day, guild, 'daily', players) } } : {}) });
   }
   const m = players.filter(p => p.mystery).sort(byMystery);
   if (m.length){
     const best = m[0].mystery;
     embeds.push({ title: `☀️ Mystery Sun #${day}`, color: 0xc79bff,
-      description: m.map(p => `${p.mystery.won && best.won && p.mystery.k === best.k ? '👑' : '▫️'} <@${p.id}> · **${p.mystery.won ? `solved in ${p.mystery.k}/6` : 'not solved'}**`).join('\n'),
+      description: m.map(p => `${p.mystery.won && best.won && p.mystery.k === best.k ? '👑' : '▫️'} <@${p.id}> · **${p.mystery.won ? `solved in ${p.mystery.k}/6` : 'not solved'}**${p.mystery.won && p.mystery.k === 1 ? ' · 🌕 **Blue Moon!**' : ''}`).join('\n'),
       ...(guild ? { image: { url: cardURL(day, guild, 'mystery', players) } } : {}) });
   }
   const names = [...new Map(players.map(p => [p.id, p.name])).values()];

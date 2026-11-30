@@ -69,10 +69,10 @@ class Pix {
   }
 }
 
-const TIER = { core: '#ff5a36', close: '#ffb627', warm: '#ffe066', far: '#5ab0ff', sun: '#ffd23f', ice: '#5ab0ff' };
+const TIER = { moon: '#9fd4ff', core: '#ff5a36', close: '#ffb627', warm: '#ffe066', far: '#5ab0ff', sun: '#ffd23f', ice: '#5ab0ff' };
 const EMOJI = { '🔥': 'core', '🌕': 'core', '🟠': 'close', '🌔': 'close', '🟡': 'warm', '🌓': 'warm', '🔵': 'far', '🌒': 'far', '☀': 'sun', '🧊': 'ice' };
 const gridTiers = g => [...String(g || '').replace(/️/g, '')].map(ch => EMOJI[ch]).filter(Boolean);
-const rankTier = r => !r ? 'far' : r <= 10 ? 'core' : r <= 60 ? 'close' : r <= 400 ? 'warm' : 'far';
+const rankTier = r => !r ? 'far' : r === 1 ? 'moon' : r <= 10 ? 'core' : r <= 60 ? 'close' : r <= 400 ? 'warm' : 'far';
 
 // profile picture: fetched, box-filtered down to d x d, cut into a circle
 async function avatar(url, d){
@@ -126,12 +126,13 @@ function miniOrbit(P, cx, cy, R, guesses, seed){
   const rnd = rng(seed), placed = [{ x: cx, y: cy, r: 6 }];
   guesses.slice().sort((a, b) => (a.rank || 9e9) - (b.rank || 9e9)).forEach(g => {
     const tier = g.tier, far = tier === 'far' && !g.rank;
-    const f = g.rank ? Math.log(g.rank) / Math.log(5000) : { core: .25, close: .45, warm: .66, far: .95 }[tier];
-    const dist = 8 + f * (R - 8) + (far ? 1 : 0), size = { core: 3.2, close: 2.7, warm: 2.2, far: 1.7 }[tier];
+    const f = g.rank ? Math.max(.08, Math.log(g.rank) / Math.log(5000)) : { core: .25, close: .45, warm: .66, far: .95 }[tier];
+    const dist = 8 + f * (R - 8) + (far ? 1 : 0), size = { moon: 3.6, core: 3.2, close: 2.7, warm: 2.2, far: 1.7 }[tier];
     let best = null;
     for (let t = 0; t < 30; t++){ const a = rnd() * Math.PI * 2, d2 = dist + (rnd() - .5) * 3, x = cx + Math.cos(a) * d2, y = cy + Math.sin(a) * d2;
       const gap = Math.min(...placed.map(p => Math.hypot(p.x - x, p.y - y) - p.r - size)); if (!best || gap > best.gap) best = { x, y, gap }; if (gap > 1) break; }
     placed.push({ x: best.x, y: best.y, r: size });
+    if (tier === 'moon') P.glow(best.x, best.y, 8, hex('#5ab0ff'), .6);
     P.sphere(best.x, best.y, size, hex(TIER[tier]));
   });
 }
@@ -157,6 +158,8 @@ export async function renderCard(mode, day, players){
     panel(P, x, y, TW, TH, border);
     if (win) crown(P, cx, y + 2);
     drawAvatar(P, avs[i], x + (TW - 28) / 2, y + 8, 28, hex(win ? '#ffd23f' : '#5c4f99'), p.name);
+    if (mode === 'daily' ? p.daily.best === 1 : p.mystery.won && p.mystery.k === 1){       // Blue Moon badge
+      P.glow(x + TW - 11, y + 11, 10, hex('#5ab0ff'), .7); P.sphere(x + TW - 11, y + 11, 5, hex('#9fd4ff')); }
     if (mode === 'daily'){
       const d = p.daily, tiers = gridTiers(d.grid), ranks = Array.isArray(d.ranks) ? d.ranks : [];
       const gs = (ranks.length ? ranks.map((r, k) => ({ rank: r || 0, tier: r ? rankTier(r) : 'far' })) : tiers.map(t => ({ rank: 0, tier: t })));

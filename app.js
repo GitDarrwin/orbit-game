@@ -525,6 +525,64 @@ function showDock(on){
 }
 function nope(msg){ setFB(msg); sfx.err(); const r = $('#inrow'); r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); const i=$('#inp'); i && i.select(); }
 
+/* ---------------- BLUE MOON: the #1 word (or Mystery Sun on the first guess) ---------------- */
+const BM_ICON = () => ICONS.bmoon || (ICONS.bmoon = sphereIcon('#9fd4ff'));
+// the big moon for the Blue Moon moment: 26px dithered sphere with craters
+function bigMoon(){
+  if (ICONS.bigMoon) return ICONS.bigMoon;
+  const N = 26, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), r = 12.2, m = (N - 1) / 2;
+  const pal = ['#1d3b8a', '#3a6fd0', '#5ab0ff', '#9fd4ff', '#d9ecff', '#ffffff'];
+  const craters = [[-4, -3, 3.2], [4, 3, 2.4], [-2, 6, 1.8], [5, -5, 1.6], [-7, 2, 1.4]];
+  for (let y = 0; y < N; y++) for (let i = 0; i < N; i++){
+    const nx = (i - m) / r, ny = (y - m) / r, d = nx * nx + ny * ny; if (d > 1) continue;
+    const nz = Math.sqrt(1 - d); let b = .25 + .85 * Math.max(0, -.5 * nx - .55 * ny + .67 * nz);
+    for (const [cx, cy, cr] of craters){ const cd = Math.hypot(i - m - cx, y - m - cy); if (cd < cr) b -= .22 * (1 - cd / cr) + (cd < cr * .6 ? .06 : 0); else if (cd < cr + 1) b += .08; }
+    x.fillStyle = pal[Math.max(0, Math.min(5, Math.floor(b * 5.99 + bayer(i, y) * .9)))]; x.fillRect(i, y, 1, 1);
+  }
+  return (ICONS.bigMoon = c.toDataURL());
+}
+function blueMoon(sub){
+  store.set('orbit:bm', (store.get('orbit:bm', 0) || 0) + 1);
+  let el = document.getElementById('bmoon'); if (!el){ el = document.createElement('div'); el.id = 'bmoon'; document.body.appendChild(el); }
+  el.innerHTML = `<div class="bm"><img src="${bigMoon()}" alt=""><b>BLUE MOON</b><span>${esc(sub)}</span></div>`;
+  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  el.onclick = () => el.classList.remove('on'); clearTimeout(blueMoon.t); blueMoon.t = setTimeout(() => el.classList.remove('on'), 3200);
+  // a soft rising chime, and the sky lights up blue
+  [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .5, 'triangle', .05, 0, i * .09));
+  tone(262, 1.2, 'sine', .04, 0, .1);
+  sunBoost = 1.5; burst(CX, CY, '#9fd4ff', 90, .16); burst(CX, CY, '#ffffff', 30, .1); waves.push({ x: CX, y: CY, t0: performance.now(), c: '#9fd4ff', max: R * 1.6 });
+}
+// device id shared with the play counter
+function deviceId(){ let id = null; try { id = localStorage.getItem('orbit:sid'); if (!id){ id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()) + Date.now()).replace(/[^a-z0-9]/g, '').slice(0, 20); localStorage.setItem('orbit:sid', id); } } catch (e) {} return id || 'anon' + Math.floor(Math.random() * 1e9); }
+// how many of today's players found these words. post=true records this finish (only the first counts)
+async function rarity(day, keys, post){
+  const url = (window.IN_DISCORD ? '/.proxy' : '') + '/api/found';
+  try {
+    const r = post ? await fetch(url, { method: 'POST', body: JSON.stringify({ day, id: deviceId(), keys }) })
+                   : await fetch(`${url}?day=${day}&keys=${keys.join(',')}`);
+    return r.ok ? await r.json() : null;
+  } catch (e) { return null; }
+}
+const RARE_MIN = 10;                                  // below this many players a percentage means nothing, so none is shown
+const pct = (n, of) => { const v = n / of * 100; return v < 1 ? '<1%' : Math.round(v) + '%'; };
+// the brag line: your rarest good find (top 60 words only, so a bad guess nobody else made doesn't count)
+function rareFind(guesses, R){
+  if (!R || R.players < RARE_MIN) return null;
+  const good = guesses.filter(g => g.rank && g.rank <= 60 && R.found[g.key] != null).sort((a, b) => R.found[a.key] - R.found[b.key] || a.rank - b.rank);
+  return good.length ? { g: good[0], p: pct(R.found[good[0].key], R.players), n: R.players } : null;
+}
+function fillRarity(R){
+  const box = document.getElementById('rarity'); if (!box || !G) return;
+  G.rarity = R;
+  if (!R || R.players < RARE_MIN){ box.innerHTML = R ? `<div class="center mute small">You're one of today's first ${R.players} players. Rarity shows from ${RARE_MIN} players.</div>` : ''; return; }
+  const best = rareFind(G.guesses, R);
+  const bm = R.found && G.word.entries[0] && R.found[G.word.entries[0].key] != null ? R.found[G.word.entries[0].key] : null;
+  box.innerHTML = `<div class="sec">HOW RARE · ${R.players.toLocaleString()} PLAYERS TODAY</div>
+    ${best ? `<div class="rare">Only <b>${best.p}</b> of players found <b>${esc(best.g.name.toUpperCase())}</b></div>` : ''}
+    <div class="miss">${G.guesses.filter(g => g.rank && R.found[g.key] != null).sort((a, b) => R.found[a.key] - R.found[b.key]).map(g =>
+      `<span class="chip" style="color:${TIER(g.s).c}">${esc(cap(g.name))} <span class="mute">${pct(R.found[g.key], R.players)}</span></span>`).join('')}</div>`;
+}
+
 function launch(){
   if (window.RACE_ON) return raceWord();
   if (!G || G.done || G.busy) return;
@@ -558,6 +616,7 @@ function launch(){
     G.busy = false; G.landed++; renderHUD();
     const tr = TIER(e.s);
     setFB(`${ic(tr.ic)} ${esc(cap(e.name))}: ${tr.nm} · ${rankTxt(e)} closest${e.rank && e.rank<=3?' '+ic('ringed'):''}`, true);
+    if (e.rank === 1) blueMoon(`${cap(e.name)} is the #1 closest word`);
     if (G.guesses.length >= maxG()) finish();
     else { const ii = $('#inp'); ii && ii.focus(); }
   };
@@ -574,6 +633,8 @@ function finish(){
     if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: G.day, score: total, best: bestRank(G.guesses), grid: G.guesses.map(g => TIER(g.s).em).join(''), ranks: G.guesses.map(g => g.rank || 0) });
     const st = store.get('orbit:stats', {played:0,streak:0,best:0,last:0});
     if (st.last !== G.day){ st.played++; st.streak = st.last === G.day-1 ? st.streak+1 : 1; st.last = G.day; st.best = Math.max(st.best,total); store.set('orbit:stats', st); }
+
+    G.rarityP = rarity(G.day, G.guesses.filter(g => g.rank).map(g => g.key), true);
   }
   setTimeout(() => {
     const got = new Set(G.guesses.map(g=>g.key));
@@ -620,7 +681,7 @@ async function intro(){
     <button class="btn alt wide" id="bUnl">${ic('inf')}UNLIMITED · CATEGORIES · RACE</button>
     <button class="btn pink wide" id="bParty">${ic('swordsInk')}PARTY · PLAY WITH FRIENDS</button>
     <button class="btn ghost wide" id="bExtras">EXTRAS<span class="new">NEW</span></button>
-    <div class="center mute small" style="margin-top:12px">Played ${st.played} · Streak ${st.streak} · Best ${st.best}<br>Next daily in <span id="cd">${untilMidnight()}</span></div>
+    <div class="center mute small" style="margin-top:12px">Played ${st.played} · Streak ${st.streak} · Best ${st.best}${store.get('orbit:bm', 0) ? ` · <img class="pi" src="${BM_ICON()}" alt="" style="height:.9em;vertical-align:-1px"> ${store.get('orbit:bm', 0)} Blue Moon${store.get('orbit:bm', 0) > 1 ? 's' : ''}` : ''}<br>Next daily in <span id="cd">${untilMidnight()}</span></div>
     ${window.IN_DISCORD ? `<div class="center small" id="dcLine" style="margin-top:10px;color:var(--teal)">${window.DISCORD && DISCORD.line ? esc(DISCORD.line()) : 'Signing in to Discord…'}</div>` : ''}
     <div class="center mute small" style="margin-top:8px"><a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a></div>`);
   tickCD();
@@ -715,6 +776,7 @@ function mysteryGuess(){
     G.guesses.push(g); G.landed = G.guesses.length; i.value = '';
     G.score = MYS_PTS[G.guesses.length - 1] || 10; G.done = true; save();
     revealMystery(false); sfx.land(100); setFB(`${ic('ringed')} <b>${esc(G.word.w.toUpperCase())}</b>! Solved in ${G.guesses.length}/6.`, true);
+    if (G.guesses.length === 1) setTimeout(() => blueMoon('Solved on the first guess'), 700);
     renderHUD(); return setTimeout(() => mysteryEnd(true), 1500);
   }
   const e = find(G.word, raw);
@@ -827,7 +889,9 @@ function results(){
     <div class="center" style="font-family:'Press Start 2P',monospace;font-size:20px;color:#ffd23f;margin:6px 0;text-shadow:1px 1px 0 #e5631a,2px 2px 0 #c2410c,4px 4px 0 var(--ink)">${ic('sun','style="height:22px;vertical-align:-4px;margin-right:8px"')}${esc(G.word.w.toUpperCase())}</div>
     <div class="big">${total}<small> / ${max}</small></div>
     <div class="grid">${G.guesses.map((g,i) => ic(TIER(g.s).ic, `style="animation-delay:${.15+i*.09}s"`)).join('')}</div>
+    ${G.guesses.some(g => g.rank === 1) ? `<div class="bmline"><img class="pi" src="${BM_ICON()}" alt="">BLUE MOON · YOU FOUND THE #1 WORD</div>` : ''}
     ${vs}
+    ${G.mode === 'daily' ? '<div id="rarity"><div class="center mute small">Checking how rare your words were…</div></div>' : ''}
     <div class="sec">THE 10 CLOSEST WORDS</div>
     <div class="miss">${top.map(e => `<span class="chip ${got.has(e.key)?'got':''}">${got.has(e.key)?ic('check'):''}${esc(cap(e.name))}</span>`).join('')}</div>
     <div style="margin-top:16px">
@@ -842,6 +906,7 @@ function results(){
     </div>
     ${G.mode==='daily' ? `<div class="center mute small" style="margin-top:8px">Next daily in <span id="cd">${untilMidnight()}</span></div>` : ''}`);
   tickCD();
+  if (G.mode === 'daily'){ const g0 = G; (G.rarityP || (G.rarityP = rarity(G.day, G.guesses.filter(g => g.rank).map(g => g.key), false))).then(R => G === g0 && fillRarity(R)); }
   const grid = G.guesses.map(g => TIER(g.s).em).join('');   // real emoji in share text so it works in any chat
   $('#bShare').onclick = () => typeof shareOrbitCard === 'function' ? shareOrbitCard() : share(`${label} 🪐 ${total}/${max}\n${grid}\n${baseURL()}`);
   $('#bChal').onclick = () => { $('#chalBox').style.display = 'block'; $('#nm').focus(); };

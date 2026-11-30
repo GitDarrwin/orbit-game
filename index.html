@@ -445,6 +445,18 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
   #lcDlg{width:min(520px,60vw);left:40%}
   .lcw .wd{font-size:18px} .lcw{padding:4px 7px} .lcw .liar{padding:7px 8px}
 }
+/* Blue Moon */
+#bmoon{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;pointer-events:auto;background:radial-gradient(circle at 50% 45%,rgba(120,180,255,.28),rgba(4,5,26,.72) 60%)}
+#bmoon.on{display:flex;animation:bmfade 3.2s steps(24) forwards}
+#bmoon .bm{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+#bmoon img{width:min(40vw,182px);height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 18px #9fd4ff) drop-shadow(0 0 40px #5ab0ff);animation:bmrise 1s steps(10) both}
+#bmoon b{font-family:'Press Start 2P',monospace;font-weight:normal;font-size:clamp(22px,6vw,44px);color:#d9ecff;text-shadow:3px 3px 0 #1d3b8a,0 0 18px #5ab0ff;animation:bmrise 1s .15s steps(10) both}
+#bmoon span{font-size:24px;color:#e8dff5;text-shadow:2px 2px 0 #000;animation:bmrise 1s .3s steps(10) both}
+@keyframes bmrise{from{opacity:0;transform:translateY(30px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes bmfade{0%,82%{opacity:1}100%{opacity:0}}
+.bmline{margin:10px auto 0;text-align:center;font-family:'Press Start 2P',monospace;font-size:10px;color:#d9ecff;text-shadow:0 0 10px #5ab0ff}
+.bmline .pi{height:14px;vertical-align:-3px;margin-right:8px}
+.rare{text-align:center;margin:4px 0 8px;font-size:24px}.rare b{color:var(--amber)}
 /* share card sheet */
 #shareOv{position:fixed;inset:0;z-index:80;background:rgba(3,2,14,.86);display:none;align-items:center;justify-content:center;padding:12px;overflow-y:auto}
 #shareOv.on{display:flex}
@@ -487,15 +499,15 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=26"></script>
-<script src="app.js?v=26"></script>
-<script src="raceaudio.js?v=26"></script>
-<script src="race3d.js?v=26"></script>
-<script src="race.js?v=26"></script>
-<script src="lastcallaudio.js?v=26"></script>
-<script src="lastcall3d.js?v=26"></script>
-<script src="lastcall.js?v=26"></script>
-<script src="share.js?v=26"></script>
-<script src="discord.js?v=26"></script>
+<script src="config.js?v=27"></script>
+<script src="app.js?v=27"></script>
+<script src="raceaudio.js?v=27"></script>
+<script src="race3d.js?v=27"></script>
+<script src="race.js?v=27"></script>
+<script src="lastcallaudio.js?v=27"></script>
+<script src="lastcall3d.js?v=27"></script>
+<script src="lastcall.js?v=27"></script>
+<script src="share.js?v=27"></script>
+<script src="discord.js?v=27"></script>
 </body>
 </html>

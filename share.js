@@ -61,6 +61,7 @@ function scOrbit(x, o, cx, cy, R){
   scGlow(x, cx, cy, 52, '#ff8c1a', o.solved ? .75 : .5); scGlow(x, cx, cy, 34, '#ffd23f', .45);
   if (o.solved){ x.fillStyle = '#ffd23f'; for (let k = 0; k < 16; k++){ const a = k / 16 * Math.PI * 2; for (let d = 25; d < (k % 2 ? 40 : 48); d++) if (d % 2) x.fillRect(Math.round(cx + Math.cos(a) * d), Math.round(cy + Math.sin(a) * d), 1, 1); } }
   scSphere(x, cx, cy, 21, '#ffd23f', { sun: true });
+  if (o.blueMoon){ const mx = cx + 38, my = cy - 38; scGlow(x, mx, my, 26, '#5ab0ff', .55); scSphere(x, mx, my, 11, '#9fd4ff'); }
   const rnd = scRand(o.seed + 7), placed = [];
   if (o.sun && o.sun.length > 2) placed.push({ x: cx, y: cy + 33, r: 14 }, { x: cx - 18, y: cy + 33, r: 8 }, { x: cx + 18, y: cy + 33, r: 8 });   // keep the word's label clear
   const items = o.planets.slice().sort((a, b) => b.s - a.s);
@@ -98,6 +99,9 @@ function scCylinder(x, o, cx, cy){
 
 const FIRE_ICON = { p: { r: '#c2410c', o: '#ff5a36', y: '#ffd23f', w: '#fff3b0' }, g: [
   "...r....", "..ro..r.", "..roo.r.", ".rooorr.", ".roooor.", "rooyyoor", "royyyyor", "roywwyor", ".royyor.", "..rrrr.."] };
+function scMoon(g, cx, cy, S){                       // small dithered blue moon, drawn at full size
+  for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++){ const d = x * x + y * y; if (d > 18) continue;
+    g.fillStyle = d > 12 ? '#5ab0ff' : (x + y < -2 ? '#ffffff' : (x + y) % 3 === 0 && d > 4 ? '#9fd4ff' : '#d9ecff'); g.fillRect((cx + x) * S, (cy + y) * S, S, S); } }
 function scPix(g, d, X, Y, S){ d.g.forEach((row, y) => [...row].forEach((ch, i) => { if (ch !== '.'){ g.fillStyle = d.p[ch]; g.fillRect((X + i) * S, (Y + y) * S, S, S); } })); }
 async function scRender(o){
   try { await document.fonts.load('32px "Press Start 2P"'); } catch (e) {}
@@ -137,15 +141,21 @@ async function scRender(o){
   if (o.bigSub){ g.font = `${bigPx * S}px ${F}`; const bw = g.measureText(o.big).width / S; g.font = `${8 * S}px ${F}`; const sw = g.measureText(o.bigSub).width / S;
     const left = C - (bw + 6 + sw) / 2; text(o.big, left, 322, bigPx, '#ffd23f', '#c2410c', 'left'); text(o.bigSub, left + bw + 6, 322, 8, '#b9b2e6', '#05041a', 'left'); }
   else text(o.big, C, 322, bigPx, o.bigColor || '#ffd23f', '#c2410c');
-  if (o.line) text(o.line, C, 360, fit(o.line, 8, 240), '#e8dff5');
-  if (o.line2){ g.font = `${8 * S}px ${F}`; const w2 = g.measureText(o.line2).width / S, fire = o.fire ? 14 : 0;
-    if (fire) scPix(g, FIRE_ICON, C - (w2 + fire) / 2, 368, S);
-    text(o.line2, C + fire / 2, 376, 8, o.line2Color || '#ff8c4a'); }
+  // up to three lines under the score; a line can carry a pixel icon (fire for streaks, moon for a Blue Moon)
+  const lines = o.lines || [o.line && { t: o.line, c: '#e8dff5' }, o.line2 && { t: o.line2, c: o.line2Color || '#ff8c4a', icon: o.fire ? 'fire' : null }].filter(Boolean);
+  lines.slice(0, 3).forEach((l, n) => {
+    const Y = 362 + n * 14, px = fit(l.t, 8, l.icon ? 226 : 240), ic = l.icon ? 14 : 0;
+    g.font = `${px * S}px ${F}`; const w = g.measureText(l.t).width / S;
+    if (l.icon === 'fire') scPix(g, FIRE_ICON, C - (w + ic) / 2, Y - 8, S);
+    if (l.icon === 'moon') scMoon(g, C - (w + ic) / 2 + 4, Y - 4, S);
+    text(l.t, C + ic / 2, Y, px, l.c || '#e8dff5');
+  });
   // call to action
   const cta = o.cta || 'CAN YOU BEAT ME?'; g.font = `${8 * S}px ${F}`; const bw2 = Math.min(SC.W - 30, g.measureText(cta).width / S + 24);
-  g.fillStyle = '#ff5a8a'; g.fillRect((C - bw2 / 2) * S, 386 * S, bw2 * S, 24 * S); g.fillStyle = '#05041a'; g.fillRect((C - bw2 / 2 + 2) * S, 388 * S, (bw2 - 4) * S, 20 * S);
-  text(cta, C, 402, 8, '#ff8fae');
-  text(SC.URL, C, 426, 8, '#3ee6c4');
+  const cy0 = 362 + Math.min(3, lines.length) * 14 - 4;
+  g.fillStyle = '#ff5a8a'; g.fillRect((C - bw2 / 2) * S, cy0 * S, bw2 * S, 22 * S); g.fillStyle = '#05041a'; g.fillRect((C - bw2 / 2 + 2) * S, (cy0 + 2) * S, (bw2 - 4) * S, 18 * S);
+  text(cta, C, cy0 + 15, 8, '#ff8fae');
+  text(SC.URL, C, cy0 + 38, 8, '#3ee6c4');
   return out;
 }
 
@@ -181,18 +191,22 @@ function scStreak(){ const st = typeof store !== 'undefined' ? store.get('orbit:
 function shareOrbitCard(){
   const total = G.guesses.reduce((a, g) => a + ptsOf(g.s), 0), max = maxG() * 100, daily = G.mode === 'daily', ranks = G.guesses.filter(g => g.rank).map(g => g.rank);
   const best = ranks.length ? Math.min(...ranks) : null, cores = G.guesses.filter(g => g.s >= 76).length, streak = daily ? scStreak() : 0;
+  const bm = best === 1, rare = daily && typeof rareFind === 'function' ? rareFind(G.guesses, G.rarity) : null;
   const grid = G.guesses.map(g => TIER(g.s).em).join('');
   const label = daily ? `ORBIT #${G.day}` : 'ORBIT';
+  const lines = [];
+  if (bm) lines.push({ t: 'BLUE MOON · THE #1 WORD', c: '#d9ecff', icon: 'moon' });
+  else lines.push({ t: best ? `CLOSEST WORD #${best}${cores ? ` · ${cores} CORE HIT${cores > 1 ? 'S' : ''}` : ''}` : 'ALL FAR OUT', c: '#e8dff5' });
+  if (rare) lines.push({ t: `ONLY ${rare.p} FOUND MY RAREST WORD`, c: '#3ee6c4' });   // never names the word: no spoilers
+  if (streak) lines.push({ t: `${streak} DAY STREAK`, c: '#ff8c4a', icon: 'fire' });
   shareCard({
-    seed: (G.day || 1) * 7 + total, file: daily ? 'daily-' + G.day : 'orbit',
+    seed: (G.day || 1) * 7 + total, file: daily ? 'daily-' + G.day : 'orbit', blueMoon: bm,
     tag: daily ? `DAILY #${G.day}` : G.mode === 'challenge' ? 'CHALLENGE' : 'PRACTICE',
     sun: daily ? '?' : G.word.w.toUpperCase(),
-    planets: G.guesses.map(g => ({ s: g.s, rank: g.rank, far: !g.rank, ringed: g.rank && g.rank <= 3 })),
-    row: G.guesses.map(g => SC_TIER(g.s)),
-    big: String(total), bigSub: '/ ' + max,
-    line: best ? `CLOSEST WORD #${best}${cores ? ` · ${cores} CORE HIT${cores > 1 ? 'S' : ''}` : ''}` : 'ALL FAR OUT',
-    line2: streak ? `${streak} DAY STREAK` : '', fire: !!streak,
-    text: `${label} 🪐 ${total}/${max}${streak ? ` · 🔥${streak}` : ''}\n${grid}\nCan you beat me? https://${SC.URL}`,
+    planets: G.guesses.map(g => ({ s: g.s, rank: g.rank, far: !g.rank, ringed: g.rank && g.rank <= 3 && g.rank > 1 })).filter(p => p.rank !== 1),
+    row: G.guesses.map(g => g.rank === 1 ? '#9fd4ff' : SC_TIER(g.s)),
+    big: String(total), bigSub: '/ ' + max, lines,
+    text: `${label} 🪐 ${total}/${max}${bm ? ' · 🌕 BLUE MOON' : ''}${streak ? ` · 🔥${streak}` : ''}\n${grid}${rare ? `\nOnly ${rare.p} of players found my rarest word` : ''}\nCan you beat me? https://${SC.URL}`,
   });
 }
 function shareMysteryCard(won){
@@ -201,10 +215,11 @@ function shareMysteryCard(won){
     seed: G.day * 13 + k, file: 'mystery-' + G.day, tag: `MYSTERY SUN #${G.day}`, tagColor: '#ffd23f', solved: won, sun: '?',
     planets: [...G.clues.slice(0, G.shown).map(c => ({ s: c.s, rank: c.rank, color: '#c79bff' })), ...G.guesses.filter(g => !g.hit).map(g => ({ s: g.far ? 0 : g.s, rank: g.rank, far: g.far }))],
     row: G.guesses.map(g => g.hit ? '#ffd23f' : g.far ? '#5ab0ff' : SC_TIER(g.s)),
-    big: won ? `SOLVED ${k}/6` : 'X/6', bigColor: won ? '#ffd23f' : '#ff8fae',
-    line: won ? `${G.score} PTS · ${k === 1 ? 'FIRST TRY!' : k <= 2 ? 'BIG BRAIN' : k <= 4 ? 'NICE' : 'CLUTCH'}` : 'THE SUN STAYED HIDDEN',
+    big: won ? `SOLVED ${k}/6` : 'X/6', bigColor: won ? '#ffd23f' : '#ff8fae', blueMoon: won && k === 1,
+    lines: won && k === 1 ? [{ t: 'BLUE MOON · FIRST GUESS', c: '#d9ecff', icon: 'moon' }, { t: `${G.score} PTS`, c: '#e8dff5' }]
+         : [{ t: won ? `${G.score} PTS · ${k <= 2 ? 'BIG BRAIN' : k <= 4 ? 'NICE' : 'CLUTCH'}` : 'THE SUN STAYED HIDDEN', c: '#e8dff5' }],
     cta: won ? 'CAN YOU FIND IT FASTER?' : 'CAN YOU FIND IT?',
-    text: `ORBIT Mystery Sun #${G.day} ${won ? k : 'X'}/6\n${em}\nCan you find it? https://${SC.URL}`,
+    text: `ORBIT Mystery Sun #${G.day} ${won ? k : 'X'}/6${won && k === 1 ? ' · 🌕 BLUE MOON' : ''}\n${em}\nCan you find it? https://${SC.URL}`,
   });
 }
 function shareRaceCard(place, cars, words, fin){
