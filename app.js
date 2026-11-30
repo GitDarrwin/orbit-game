@@ -700,7 +700,7 @@ function goHome(){
 const ov = $('#ov'), card = $('#card');
 // every overlay screen gets a small back arrow in its corner (except the main menu: pass back=false).
 // It does what that screen's own back/leave/menu button does, or goes to the menu.
-const OV_BACK = '#xBack,#pkBack,#pBack,#lcBackM,#lcLeaveL,#pLeave,#bMHome,#rHome,#bOk';
+const OV_BACK = '#xBack,#pkBack,#pBack,#lcBackM,#lcLeaveL,#pLeave,#bMHome,#bRHome,#rHome,#bOk';
 function openOv(html, back){
   if (typeof hideHome === 'function') hideHome();
   card.innerHTML = html; card.style.transform = ''; ov.classList.add('on'); card.scrollTop = 0;
@@ -972,10 +972,11 @@ function results(){
     </div>
     <div class="tabp" data-p="m">
       <button class="btn alt wide" id="bUnl2">${ic('inf')}PLAY UNLIMITED</button>
-      <button class="btn ghost wide" id="bView">${ic('ringed')}VIEW MY ORBIT</button>
       ${daily ? `<div class="center mute small" style="margin-top:10px">Next daily in <span id="cd">${untilMidnight()}</span></div>` : ''}
       ${rateLine()}
-    </div>`);
+    </div>
+    <button class="btn ghost wide" id="bView" style="margin-top:14px">${ic('ringed')}VIEW MY ORBIT</button>
+    <button class="btn alt wide" id="bRHome">${ic('play')}BACK TO MENU</button>`);
   wireTabs();
   tickCD();
   if (G.mode === 'daily'){ const g0 = G; (G.rarityP || (G.rarityP = rarity(G.day, G.guesses.filter(g => g.rank).map(g => g.key), true, G.guesses.reduce((a, g) => a + ptsOf(g.s), 0)))).then(R => G === g0 && fillRarity(R)); }
@@ -989,6 +990,7 @@ function results(){
   };
   $('#bUnl2').onclick = () => unlimited();
   $('#bView').onclick = closeOv;
+  $('#bRHome').onclick = goHome;
 }
 async function share(text, forceCopy){
   try { if (!forceCopy && navigator.share && matchMedia('(pointer:coarse)').matches){ await navigator.share({text}); return; } } catch(e){}
