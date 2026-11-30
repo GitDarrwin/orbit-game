@@ -763,7 +763,7 @@ function mysteryCard(won = G.guesses.some(g => g.hit)){
     </div>
     <div class="center mute small" style="margin-top:8px">Next Mystery Sun in <span id="cd">${untilMidnight()}</span></div>`);
   tickCD();
-  $('#bMShare').onclick = () => share(`ORBIT Mystery Sun #${n} ${won ? k : 'X'}/6\n${em}\n${baseURL()}`);
+  $('#bMShare').onclick = () => typeof shareMysteryCard === 'function' ? shareMysteryCard(won) : share(`ORBIT Mystery Sun #${n} ${won ? k : 'X'}/6\n${em}\n${baseURL()}`);
   $('#bMHome').onclick = goHome;
   $('#bMView').onclick = () => { closeOv(); showDock(false); setFB(`${ic('ringed')} Your Mystery Sun orbit. Tap <b>TOP 10</b> to drop the closest words in too.`, true); };
 }
@@ -842,7 +842,7 @@ function results(){
     ${G.mode==='daily' ? `<div class="center mute small" style="margin-top:8px">Next daily in <span id="cd">${untilMidnight()}</span></div>` : ''}`);
   tickCD();
   const grid = G.guesses.map(g => TIER(g.s).em).join('');   // real emoji in share text so it works in any chat
-  $('#bShare').onclick = () => share(`${label} 🪐 ${total}/${max}\n${grid}\n${baseURL()}`);
+  $('#bShare').onclick = () => typeof shareOrbitCard === 'function' ? shareOrbitCard() : share(`${label} 🪐 ${total}/${max}\n${grid}\n${baseURL()}`);
   $('#bChal').onclick = () => { $('#chalBox').style.display = 'block'; $('#nm').focus(); };
   $('#bCopyCh').onclick = () => {
     const name = $('#nm').value.trim().slice(0,14); store.set('orbit:name', name);

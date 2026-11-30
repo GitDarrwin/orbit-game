@@ -241,7 +241,7 @@ function soloEnd(){
       <button class="btn ghost wide" id="rHome">HOME</button>`);
     const myPlace = order.indexOf(RACE.me) + 1;
     $('#rAgain').onclick = () => startSoloRace(RACE.soloPack);
-    $('#rShare').onclick = () => share(`ORBIT RACE 🏎️ ${PLACE(myPlace)} place on "${RACE.word.w.toUpperCase()}"${RACE.me.fin !== null ? ' in ' + RACE.me.fin.toFixed(1) + 's' : ''} with ${words.length} words ${words.slice(0, 5).map(g => TIER(g.s).em).join('')}\n${baseURL()}`);
+    $('#rShare').onclick = () => typeof shareRaceCard === 'function' ? shareRaceCard(myPlace, order.length, words, RACE.me.fin) : share(`ORBIT RACE 🏎️ ${PLACE(myPlace)} place on "${RACE.word.w.toUpperCase()}"${RACE.me.fin !== null ? ' in ' + RACE.me.fin.toFixed(1) + 's' : ''} with ${words.length} words ${words.slice(0, 5).map(g => TIER(g.s).em).join('')}\n${baseURL()}`);
     $('#rHome').onclick = goHome;
   }, 1400);
 }

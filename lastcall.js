@@ -522,8 +522,10 @@ function lcEndScreen(ev){
     <div class="lcrank">${ev.ranked.map((id, i) => { const p = P(id); return `<div style="color:${p.color}${p.alive ? '' : ';opacity:.5'}"><span>${i + 1}. ${esc(p.name)}${p.alive ? '' : ' · OUT'}</span><span>${p.score} PTS${p.caught ? ` · LIED ${p.caught}×` : ''}</span></div>`; }).join('')}</div>
     <div class="mute center" id="lcReady" style="margin:6px 0 10px"></div>
     <button class="btn wide pink" id="lcAgain">${LC.isHost ? 'ANOTHER ROUND' : "I'M IN FOR ANOTHER ROUND"}</button>
+    <button class="btn alt wide" id="lcShare">SHARE MY NIGHT</button>
     <button class="btn ghost wide" id="lcMenu">${LC.isHost && LC.net ? 'CLOSE THE ROOM' : 'BACK TO MENU'}</button>`);
   LC.endShown = true; lcReadyLine();
+  el('lcShare').onclick = () => typeof shareLastCallCard === 'function' && shareLastCallCard(ev);
   el('lcAgain').onclick = () => {
     if (!LC.isHost){ lcAct({ k: 'again' }); el('lcAgain').disabled = true; el('lcAgain').textContent = 'WAITING FOR THE HOST…'; return; }
     const H = LC.H, humans = H.players.filter(p => !p.id.startsWith('bot-') && !p.gone).map(p => ({ id: p.id, name: p.name, bot: false }));

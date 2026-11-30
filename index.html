@@ -7,6 +7,18 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content="A daily word game in space. Launch words at the sun: the closer in meaning, the tighter they orbit. Daily puzzle, Mystery Sun, races and Last Call.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORBIT">
+<meta property="og:title" content="ORBIT: guess what's closest to the core">
+<meta property="og:description" content="A daily word game in space. Can you beat my score?">
+<meta property="og:url" content="https://orbittesty.netlify.app/">
+<meta property="og:image" content="https://orbittesty.netlify.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ORBIT: a pixel sun with planets in orbit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orbittesty.netlify.app/assets/og.jpg">
 <meta name="theme-color" content="#05041a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -125,7 +137,7 @@ input[type=text]::placeholder{color:#544c98}
 .banner b{color:#c79bff}
 .banner .pi{height:20px}
 .namein{width:100%;font-size:24px !important;margin:8px 0 4px}
-.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:9;font-family:'Press Start 2P',monospace;font-size:10px;background:var(--teal);color:var(--ink);padding:12px 14px;box-shadow:var(--notch);display:none}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:90;font-family:'Press Start 2P',monospace;font-size:10px;background:var(--teal);color:var(--ink);padding:12px 14px;box-shadow:var(--notch);display:none}
 kbd{font-family:'Press Start 2P',monospace;font-size:8px;background:var(--panel2);padding:3px 5px}
 #bBack{position:fixed;top:10px;left:12px;z-index:4;display:none}
 body.ingame #bBack{display:flex}
@@ -401,6 +413,12 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
   #lcDlg{width:min(520px,60vw);left:40%}
   .lcw .wd{font-size:18px} .lcw{padding:4px 7px} .lcw .liar{padding:7px 8px}
 }
+/* share card sheet */
+#shareOv{position:fixed;inset:0;z-index:80;background:rgba(3,2,14,.86);display:none;align-items:center;justify-content:center;padding:12px;overflow-y:auto}
+#shareOv.on{display:flex}
+#shareOv .shc{width:min(360px,92vw);display:flex;flex-direction:column;gap:8px;margin:auto}
+#shareOv img{align-self:center;height:min(62vh,640px);width:auto;max-width:100%;object-fit:contain;box-shadow:0 0 0 3px #000,0 0 0 5px #ffd23f,0 12px 40px rgba(0,0,0,.6);background:#05041a;-webkit-touch-callout:default}
+#shareOv .btn{margin:0}
 </style>
 </head>
 <body>
@@ -436,14 +454,15 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=22"></script>
-<script src="app.js?v=22"></script>
-<script src="raceaudio.js?v=22"></script>
-<script src="race3d.js?v=22"></script>
-<script src="race.js?v=22"></script>
-<script src="lastcallaudio.js?v=22"></script>
-<script src="lastcall3d.js?v=22"></script>
-<script src="lastcall.js?v=22"></script>
-<script src="discord.js?v=22"></script>
+<script src="config.js?v=23"></script>
+<script src="app.js?v=23"></script>
+<script src="raceaudio.js?v=23"></script>
+<script src="race3d.js?v=23"></script>
+<script src="race.js?v=23"></script>
+<script src="lastcallaudio.js?v=23"></script>
+<script src="lastcall3d.js?v=23"></script>
+<script src="lastcall.js?v=23"></script>
+<script src="share.js?v=23"></script>
+<script src="discord.js?v=23"></script>
 </body>
 </html>
