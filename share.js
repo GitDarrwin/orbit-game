@@ -197,7 +197,9 @@ function shareOrbitCard(){
   const lines = [];
   if (bm) lines.push({ t: 'BLUE MOON · THE #1 WORD', c: '#d9ecff', icon: 'moon' });
   else lines.push({ t: best ? `CLOSEST WORD #${best}${cores ? ` · ${cores} CORE HIT${cores > 1 ? 'S' : ''}` : ''}` : 'ALL FAR OUT', c: '#e8dff5' });
-  if (rare) lines.push({ t: `ONLY ${rare.p} FOUND MY RAREST WORD`, c: '#3ee6c4' });   // never names the word: no spoilers
+  const beat = daily && typeof beatPct === 'function' ? beatPct(G.rarity) : null;
+  if (beat != null) lines.push({ t: `BEAT ${beat}% OF TODAY'S PLAYERS`, c: '#3ee6c4' });
+  if (rare && (beat == null || !streak)) lines.push({ t: `ONLY ${rare.p} FOUND MY RAREST WORD`, c: beat != null ? '#9fd4ff' : '#3ee6c4' });   // never names the word: no spoilers
   if (streak) lines.push({ t: `${streak} DAY STREAK`, c: '#ff8c4a', icon: 'fire' });
   shareCard({
     seed: (G.day || 1) * 7 + total, file: daily ? 'daily-' + G.day : 'orbit', blueMoon: bm,
@@ -206,7 +208,7 @@ function shareOrbitCard(){
     planets: G.guesses.map(g => ({ s: g.s, rank: g.rank, far: !g.rank, ringed: g.rank && g.rank <= 3 && g.rank > 1 })).filter(p => p.rank !== 1),
     row: G.guesses.map(g => g.rank === 1 ? '#9fd4ff' : SC_TIER(g.s)),
     big: String(total), bigSub: '/ ' + max, lines,
-    text: `${label} 🪐 ${total}/${max}${bm ? ' · 🌕 BLUE MOON' : ''}${streak ? ` · 🔥${streak}` : ''}\n${grid}${rare ? `\nOnly ${rare.p} of players found my rarest word` : ''}\nCan you beat me? https://${SC.URL}`,
+    text: `${label} 🪐 ${total}/${max}${bm ? ' · 🌕 BLUE MOON' : ''}${streak ? ` · 🔥${streak}` : ''}\n${grid}${beat != null ? `\nBeat ${beat}% of today's players` : ''}${rare ? `\nOnly ${rare.p} of players found my rarest word` : ''}\nCan you beat me? https://${SC.URL}`,
   });
 }
 function shareMysteryCard(won){

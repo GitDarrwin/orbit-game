@@ -527,6 +527,7 @@ function nope(msg){ setFB(msg); sfx.err(); const r = $('#inrow'); r.classList.re
 
 /* ---------------- BLUE MOON: the #1 word (or Mystery Sun on the first guess) ---------------- */
 const BM_ICON = () => ICONS.bmoon || (ICONS.bmoon = sphereIcon('#9fd4ff'));
+Object.defineProperty(ICONS, 'bmoonIc', { get: () => BM_ICON(), configurable: true });
 // the big moon for the Blue Moon moment: 26px dithered sphere with craters
 function bigMoon(){
   if (ICONS.bigMoon) return ICONS.bigMoon;
@@ -555,11 +556,11 @@ function blueMoon(sub){
 // device id shared with the play counter
 function deviceId(){ let id = null; try { id = localStorage.getItem('orbit:sid'); if (!id){ id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()) + Date.now()).replace(/[^a-z0-9]/g, '').slice(0, 20); localStorage.setItem('orbit:sid', id); } } catch (e) {} return id || 'anon' + Math.floor(Math.random() * 1e9); }
 // how many of today's players found these words. post=true records this finish (only the first counts)
-async function rarity(day, keys, post){
+async function rarity(day, keys, post, score){
   const url = (window.IN_DISCORD ? '/.proxy' : '') + '/api/found';
   try {
-    const r = post ? await fetch(url, { method: 'POST', body: JSON.stringify({ day, id: deviceId(), keys }) })
-                   : await fetch(`${url}?day=${day}&keys=${keys.join(',')}`);
+    const r = post ? await fetch(url, { method: 'POST', body: JSON.stringify({ day, id: deviceId(), keys, score }) })
+                   : await fetch(`${url}?day=${day}&keys=${keys.join(',')}${score != null ? '&score=' + score : ''}`);
     return r.ok ? await r.json() : null;
   } catch (e) { return null; }
 }
@@ -571,13 +572,28 @@ function rareFind(guesses, R){
   const good = guesses.filter(g => g.rank && g.rank <= 60 && R.found[g.key] != null).sort((a, b) => R.found[a.key] - R.found[b.key] || a.rank - b.rank);
   return good.length ? { g: good[0], p: pct(R.found[good[0].key], R.players), n: R.players } : null;
 }
+// share of today's other players you outscored (null until there are enough of them)
+const beatPct = R => R && R.of >= RARE_MIN - 1 && R.beat != null ? Math.round(R.beat / R.of * 100) : null;
+// the per-launch breakdown on the results screen
+function breakdown(){
+  const gs = G.guesses.map((g, i) => ({ ...g, n: i + 1, pts: ptsOf(g.s) })), ranked = gs.filter(g => g.rank);
+  const avg = ranked.length ? Math.round(ranked.reduce((a, g) => a + g.rank, 0) / ranked.length) : null;
+  const best = ranked.slice().sort((a, b) => a.rank - b.rank)[0], worst = gs.slice().sort((a, b) => a.pts - b.pts)[0];
+  const top = G.word.entries[0], gotTop = top && G.guesses.some(g => g.key === top.key);
+  return `<div class="sec">YOUR LAUNCHES</div>
+    <div class="bd">${gs.slice().sort((a, b) => (a.rank || 9e9) - (b.rank || 9e9)).map(g => `<div><span class="w" style="color:${TIER(g.s).c}">${ic(g.rank === 1 ? 'bmoonIc' : TIER(g.s).ic)}${esc(cap(g.name))}</span><span class="mute">${rankTxt(g)}</span><b>${g.pts}</b></div>`).join('')}</div>
+    <div class="bdsum">${avg ? `<span>Average rank <b>#${avg.toLocaleString()}</b></span>` : ''}${best ? `<span>Best <b>${esc(cap(best.name))}</b></span>` : ''}${worst && worst !== best ? `<span>Weakest <b>${esc(cap(worst.name))}</b></span>` : ''}</div>
+    ${top && !gotTop ? `<div class="center mute small" style="margin-top:6px">The #1 word was <b style="color:#d9ecff">${esc(top.name.toUpperCase())}</b></div>` : ''}`;
+}
 function fillRarity(R){
   const box = document.getElementById('rarity'); if (!box || !G) return;
   G.rarity = R;
   if (!R || R.players < RARE_MIN){ box.innerHTML = R && R.players ? `<div class="center mute small">You're one of today's first ${R.players} player${R.players === 1 ? '' : 's'}. Rarity shows from ${RARE_MIN} players.</div>` : ''; return; }
   const best = rareFind(G.guesses, R);
   const bm = R.found && G.word.entries[0] && R.found[G.word.entries[0].key] != null ? R.found[G.word.entries[0].key] : null;
-  box.innerHTML = `<div class="sec">HOW RARE · ${R.players.toLocaleString()} PLAYERS TODAY</div>
+  const beat = beatPct(R);
+  box.innerHTML = `<div class="sec">HOW YOU DID · ${R.players.toLocaleString()} PLAYERS TODAY</div>
+    ${beat != null ? `<div class="rare">You beat <b>${beat}%</b> of today's players</div>` : ''}
     ${best ? `<div class="rare">Only <b>${best.p}</b> of players found <b>${esc(best.g.name.toUpperCase())}</b></div>` : ''}
     <div class="miss">${G.guesses.filter(g => g.rank && R.found[g.key] != null).sort((a, b) => R.found[a.key] - R.found[b.key]).map(g =>
       `<span class="chip" style="color:${TIER(g.s).c}">${esc(cap(g.name))} <span class="mute">${pct(R.found[g.key], R.players)}</span></span>`).join('')}</div>`;
@@ -634,7 +650,7 @@ function finish(){
     const st = store.get('orbit:stats', {played:0,streak:0,best:0,last:0});
     if (st.last !== G.day){ st.played++; st.streak = st.last === G.day-1 ? st.streak+1 : 1; st.last = G.day; st.best = Math.max(st.best,total); store.set('orbit:stats', st); }
 
-    G.rarityP = rarity(G.day, G.guesses.filter(g => g.rank).map(g => g.key), true);
+    G.rarityP = rarity(G.day, G.guesses.filter(g => g.rank).map(g => g.key), true, total);
   }
   setTimeout(() => {
     const got = new Set(G.guesses.map(g=>g.key));
@@ -899,7 +915,8 @@ function results(){
     <div class="grid">${G.guesses.map((g,i) => ic(TIER(g.s).ic, `style="animation-delay:${.15+i*.09}s"`)).join('')}</div>
     ${G.guesses.some(g => g.rank === 1) ? `<div class="bmline"><img class="pi" src="${BM_ICON()}" alt="">BLUE MOON · YOU FOUND THE #1 WORD</div>` : ''}
     ${vs}
-    ${G.mode === 'daily' ? '<div id="rarity"><div class="center mute small">Checking how rare your words were…</div></div>' : ''}
+    ${G.mode === 'daily' ? '<div id="rarity"><div class="center mute small">Checking how you did against everyone…</div></div>' : ''}
+    ${breakdown()}
     <div class="sec">THE 10 CLOSEST WORDS</div>
     <div class="miss">${top.map(e => `<span class="chip ${got.has(e.key)?'got':''}">${got.has(e.key)?ic('check'):''}${esc(cap(e.name))}</span>`).join('')}</div>
     <div style="margin-top:16px">
@@ -914,7 +931,7 @@ function results(){
     </div>
     ${G.mode==='daily' ? `<div class="center mute small" style="margin-top:8px">Next daily in <span id="cd">${untilMidnight()}</span></div>` : ''}`);
   tickCD();
-  if (G.mode === 'daily'){ const g0 = G; (G.rarityP || (G.rarityP = rarity(G.day, G.guesses.filter(g => g.rank).map(g => g.key), true))).then(R => G === g0 && fillRarity(R)); }
+  if (G.mode === 'daily'){ const g0 = G; (G.rarityP || (G.rarityP = rarity(G.day, G.guesses.filter(g => g.rank).map(g => g.key), true, G.guesses.reduce((a, g) => a + ptsOf(g.s), 0)))).then(R => G === g0 && fillRarity(R)); }
   const grid = G.guesses.map(g => TIER(g.s).em).join('');   // real emoji in share text so it works in any chat
   $('#bShare').onclick = () => typeof shareOrbitCard === 'function' ? shareOrbitCard() : share(`${label} 🪐 ${total}/${max}\n${grid}\n${baseURL()}`);
   $('#bChal').onclick = () => { $('#chalBox').style.display = 'block'; $('#nm').focus(); };
@@ -938,6 +955,7 @@ function help(){
       <div>${ic('sun')}<span>Each round has one <b style="color:var(--amber)">core word</b>, shown on the sun.</span></div>
       <div>${ic('rocket')}<span>Type a word and press <kbd>ENTER</kbd> to launch it. You get <b>8 launches</b>.</span></div>
       <div>${ic('pClose')}<span>Every word is ranked by closeness in meaning, from #1 to #5,000. Closer words orbit tighter and score far more. Words too far away (or made up) drift off and <b>don't use a launch</b>.</span></div>
+      <div>${ic('star')}<span><b>How is closeness measured?</b> By how words are used: words that turn up in the same kinds of sentences across millions of pages sit close together (<i>coffee</i> and <i>tea</i>), then the top words are hand-checked so they're the ones people would actually say. Every rank is fixed: same word, same rank, for everyone.</span></div>
       <div>${ic('ringed')}<span>The 3 closest words of all get a ringed planet.</span></div>
     </div>
     <div class="miss" style="justify-content:center;margin:6px 0 12px">

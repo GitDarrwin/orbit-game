@@ -454,6 +454,12 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
   #lcDlg{width:min(520px,60vw);left:40%}
   .lcw .wd{font-size:18px} .lcw{padding:4px 7px} .lcw .liar{padding:7px 8px}
 }
+/* results breakdown */
+.bd{display:flex;flex-direction:column;gap:2px;margin:4px 0}
+.bd>div{display:grid;grid-template-columns:1fr auto 44px;gap:10px;align-items:center;background:rgba(255,255,255,.035);padding:3px 8px}
+.bd .w{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bd .pi{height:14px}
+.bd b{text-align:right;color:var(--amber);font-weight:normal}
+.bdsum{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:6px;font-size:20px;color:#b9b2e6}.bdsum b{color:var(--cream);font-weight:normal}
 /* back arrow in the corner of overlay screens */
 .card{position:relative}
 .ovback{position:absolute;left:10px;top:10px;z-index:2;width:34px;height:34px;padding:0;border:0;cursor:pointer;background:#221a52;color:var(--cream);font-size:14px;line-height:34px;text-align:center;box-shadow:0 0 0 2px var(--ink),0 3px 0 2px var(--ink);font-family:'Press Start 2P',monospace}
@@ -513,15 +519,15 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=31"></script>
-<script src="app.js?v=31"></script>
-<script src="raceaudio.js?v=31"></script>
-<script src="race3d.js?v=31"></script>
-<script src="race.js?v=31"></script>
-<script src="lastcallaudio.js?v=31"></script>
-<script src="lastcall3d.js?v=31"></script>
-<script src="lastcall.js?v=31"></script>
-<script src="share.js?v=31"></script>
-<script src="discord.js?v=31"></script>
+<script src="config.js?v=32"></script>
+<script src="app.js?v=32"></script>
+<script src="raceaudio.js?v=32"></script>
+<script src="race3d.js?v=32"></script>
+<script src="race.js?v=32"></script>
+<script src="lastcallaudio.js?v=32"></script>
+<script src="lastcall3d.js?v=32"></script>
+<script src="lastcall.js?v=32"></script>
+<script src="share.js?v=32"></script>
+<script src="discord.js?v=32"></script>
 </body>
 </html>
