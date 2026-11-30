@@ -592,26 +592,38 @@ const rateLine = () => window.IN_DISCORD || store.get('orbit:rated', false) ? ''
   `<div class="center small" style="margin-top:10px"><a class="rate" href="${RATE_URL}" target="_blank" rel="noopener" onclick="store.set('orbit:rated', true)">★ Enjoying ORBIT? Rate it on Dle Hunt</a></div>`;
 // share of today's other players you outscored (null until there are enough of them)
 const beatPct = R => R && R.of >= RARE_MIN - 1 && R.beat != null ? Math.round(R.beat / R.of * 100) : null;
-// the per-launch breakdown on the results screen
-function breakdown(){
-  const gs = G.guesses.map((g, i) => ({ ...g, n: i + 1, pts: ptsOf(g.s) })), ranked = gs.filter(g => g.rank);
+// the per-launch breakdown on the results screen: the list (WORDS tab) and the summary (STATS tab)
+function launchList(){
+  const gs = G.guesses.map(g => ({ ...g, pts: ptsOf(g.s) })).sort((a, b) => (a.rank || 9e9) - (b.rank || 9e9));
+  return `<div class="bd">${gs.map(g => `<div><span class="w" style="color:${g.rank === 1 ? '#d9ecff' : TIER(g.s).c}">${ic(g.rank === 1 ? 'bmoonIc' : TIER(g.s).ic)}${esc(cap(g.name))}</span><span class="mute">${rankTxt(g)}</span><b>${g.pts}</b></div>`).join('')}</div>`;
+}
+function launchStats(){
+  const gs = G.guesses.map(g => ({ ...g, pts: ptsOf(g.s) })), ranked = gs.filter(g => g.rank);
   const avg = ranked.length ? Math.round(ranked.reduce((a, g) => a + g.rank, 0) / ranked.length) : null;
   const best = ranked.slice().sort((a, b) => a.rank - b.rank)[0], worst = gs.slice().sort((a, b) => a.pts - b.pts)[0];
   const top = G.word.entries[0], gotTop = top && G.guesses.some(g => g.key === top.key);
-  return `<div class="sec">YOUR LAUNCHES</div>
-    <div class="bd">${gs.slice().sort((a, b) => (a.rank || 9e9) - (b.rank || 9e9)).map(g => `<div><span class="w" style="color:${TIER(g.s).c}">${ic(g.rank === 1 ? 'bmoonIc' : TIER(g.s).ic)}${esc(cap(g.name))}</span><span class="mute">${rankTxt(g)}</span><b>${g.pts}</b></div>`).join('')}</div>
-    <div class="bdsum">${avg ? `<span>Average rank <b>#${avg.toLocaleString()}</b></span>` : ''}${best ? `<span>Best <b>${esc(cap(best.name))}</b></span>` : ''}${worst && worst !== best ? `<span>Weakest <b>${esc(cap(worst.name))}</b></span>` : ''}</div>
+  return `<div class="bdsum">${avg ? `<span>Average rank <b>#${avg.toLocaleString()}</b></span>` : ''}${best ? `<span>Best <b>${esc(cap(best.name))}</b></span>` : ''}${worst && worst !== best ? `<span>Weakest <b>${esc(cap(worst.name))}</b></span>` : ''}</div>
     ${top && !gotTop ? `<div class="center mute small" style="margin-top:6px">The #1 word was <b style="color:#d9ecff">${esc(top.name.toUpperCase())}</b></div>` : ''}`;
 }
+// tabs inside an overlay card: <div class="tabs"><button data-t=x>…</button></div> + <div class="tabp" data-p=x>…</div>
+function wireTabs(){
+  card.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+    card.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+    card.querySelectorAll('.tabp').forEach(p => p.classList.toggle('on', p.dataset.p === b.dataset.t));
+    sfx && tone(520, .04, 'square', .025);
+  });
+}
 function fillRarity(R){
-  const box = document.getElementById('rarity'); if (!box || !G) return;
+  const head = document.getElementById('rhead'), box = document.getElementById('rarity'); if (!G) return;
   G.rarity = R;
-  if (!R || R.players < RARE_MIN){ box.innerHTML = R && R.players ? `<div class="center mute small">Rarity stats unlock at ${RARE_MIN} players · ${R.players} so far today</div>` : ''; return; }
-  const best = rareFind(G.guesses, R);
-  const bm = R.found && G.word.entries[0] && R.found[G.word.entries[0].key] != null ? R.found[G.word.entries[0].key] : null;
-  const beat = beatPct(R);
-  box.innerHTML = `<div class="sec">HOW YOU DID · ${R.players.toLocaleString()} PLAYERS TODAY</div>
-    ${beat != null ? `<div class="rare">You beat <b>${beat}%</b> of today's players</div>` : ''}
+  if (!R || R.players < RARE_MIN){
+    if (head) head.innerHTML = R && R.players ? `<span class="mute">Rarity stats unlock at ${RARE_MIN} players · ${R.players} so far today</span>` : '';
+    if (box) box.innerHTML = '';
+    return;
+  }
+  const beat = beatPct(R), best = rareFind(G.guesses, R);
+  if (head) head.innerHTML = beat != null ? `You beat <b>${beat}%</b> of today's players` : best ? `Only <b>${best.p}</b> of players found <b>${esc(best.g.name.toUpperCase())}</b>` : '';
+  if (box) box.innerHTML = `<div class="sec">HOW RARE · ${R.players.toLocaleString()} PLAYERS TODAY</div>
     ${best ? `<div class="rare">Only <b>${best.p}</b> of players found <b>${esc(best.g.name.toUpperCase())}</b></div>` : ''}
     <div class="miss">${G.guesses.filter(g => g.rank && R.found[g.key] != null).sort((a, b) => R.found[a.key] - R.found[b.key]).map(g =>
       `<span class="chip" style="color:${TIER(g.s).c}">${esc(cap(g.name))} <span class="mute">${pct(R.found[g.key], R.players)}</span></span>`).join('')}</div>`;
@@ -926,35 +938,46 @@ function results(){
       <div class="verdict" style="color:${win?'var(--teal)':tie?'var(--amber)':'var(--pink)'}">${win?ic('trophy')+'YOU WIN!':tie?ic('star')+'TIE!':ic('skull')+'THEY WIN'}</div>
       <div class="sec">THEIR WORDS</div><div class="miss">${ch.g.map(k => { const e=G.word.byKey.get(k) || (DATA.vocab.has(k) ? {key:k,name:k,s:FAR_S} : null); return e ? `<span class="chip ${got.has(e.key)?'got':''}" style="color:#c79bff">${ic('pFriend')}${esc(cap(e.name))} ${ptsOf(e.s)}</span>` : ''; }).join('')}</div>`;
   }
+  const daily = G.mode === 'daily';
   openOv(`
-    <div class="center"><span class="tag">${G.mode==='daily'?'DAILY #'+G.day+' COMPLETE':G.mode==='challenge'?'CHALLENGE COMPLETE':'RUN COMPLETE'}</span></div>
-    <div class="center mute small" style="margin-top:12px">CORE WORD</div>
-    <div class="center" style="font-family:'Press Start 2P',monospace;font-size:20px;color:#ffd23f;margin:6px 0;text-shadow:1px 1px 0 #e5631a,2px 2px 0 #c2410c,4px 4px 0 var(--ink)">${ic('sun','style="height:22px;vertical-align:-4px;margin-right:8px"')}${esc(G.word.w.toUpperCase())}</div>
+    <div class="center"><span class="tag">${daily?'DAILY #'+G.day+' COMPLETE':G.mode==='challenge'?'CHALLENGE COMPLETE':'RUN COMPLETE'}</span></div>
+    <div class="center rsword">${ic('sun','style="height:20px;vertical-align:-4px;margin-right:8px"')}${esc(G.word.w.toUpperCase())}</div>
     <div class="big">${total}<small> / ${max}</small></div>
-    <div class="grid">${G.guesses.map((g,i) => ic(TIER(g.s).ic, `style="animation-delay:${.15+i*.09}s"`)).join('')}</div>
+    <div class="grid">${G.guesses.map((g,i) => ic(g.rank === 1 ? 'bmoonIc' : TIER(g.s).ic, `style="animation-delay:${.15+i*.09}s"`)).join('')}</div>
     ${G.guesses.some(g => g.rank === 1) ? `<div class="bmline"><img class="pi" src="${BM_ICON()}" alt="">BLUE MOON · YOU FOUND THE #1 WORD</div>` : ''}
-    ${vs}
-    ${G.mode === 'daily' ? '<div id="rarity"><div class="center mute small">Checking how you did against everyone…</div></div>' : ''}
-    ${breakdown()}
-    <div class="sec">THE 10 CLOSEST WORDS</div>
-    <div class="miss">${top.map(e => `<span class="chip ${got.has(e.key)?'got':''}">${got.has(e.key)?ic('check'):''}${esc(cap(e.name))}</span>`).join('')}</div>
-    <div style="margin-top:16px">
-      <button class="btn wide" id="bShare">${ic('share')}SHARE RESULT</button>
-      <button class="btn pink wide" id="bChal">${ic('swordsInk')}CHALLENGE A FRIEND</button>
-      <div id="chalBox" style="display:none">
-        <input type="text" class="namein" id="nm" placeholder="your name" maxlength="14" value="${esc(store.get('orbit:name',''))}">
-        <button class="btn pink wide" id="bCopyCh">COPY CHALLENGE LINK</button>
-      </div>
+    ${daily ? '<div id="rhead" class="rhead"><span class="mute">Checking how you did against everyone…</span></div>' : ''}
+    ${ch ? vs.split('<div class="sec">THEIR WORDS</div>')[0] : ''}
+    <div class="rbtns">
+      <button class="btn" id="bShare">${ic('share')}SHARE</button>
+      <button class="btn pink" id="bChal">${ic('swordsInk')}CHALLENGE</button>
+    </div>
+    <div id="chalBox" style="display:none">
+      <input type="text" class="namein" id="nm" placeholder="your name" maxlength="14" value="${esc(store.get('orbit:name',''))}">
+      <button class="btn pink wide" id="bCopyCh">COPY CHALLENGE LINK</button>
+    </div>
+    <div class="tabs"><button data-t="w" class="on">WORDS</button><button data-t="s">STATS</button><button data-t="m">MORE</button></div>
+    <div class="tabp on" data-p="w">
+      <div class="sec">YOUR LAUNCHES</div>${launchList()}
+      <div class="sec">THE 10 CLOSEST WORDS</div>
+      <div class="miss">${top.map(e => `<span class="chip ${got.has(e.key)?'got':''}">${got.has(e.key)?ic('check'):''}${esc(cap(e.name))}</span>`).join('')}</div>
+    </div>
+    <div class="tabp" data-p="s">
+      ${daily ? '<div id="rarity"></div>' : ''}
+      <div class="sec">YOUR ROUND</div>${launchStats()}
+      ${ch ? '<div class="sec">THEIR WORDS</div>' + vs.split('<div class="sec">THEIR WORDS</div>')[1] : ''}
+    </div>
+    <div class="tabp" data-p="m">
       <button class="btn alt wide" id="bUnl2">${ic('inf')}PLAY UNLIMITED</button>
       <button class="btn ghost wide" id="bView">${ic('ringed')}VIEW MY ORBIT</button>
-    </div>
-    ${G.mode==='daily' ? `<div class="center mute small" style="margin-top:8px">Next daily in <span id="cd">${untilMidnight()}</span></div>` : ''}
-    ${rateLine()}`);
+      ${daily ? `<div class="center mute small" style="margin-top:10px">Next daily in <span id="cd">${untilMidnight()}</span></div>` : ''}
+      ${rateLine()}
+    </div>`);
+  wireTabs();
   tickCD();
   if (G.mode === 'daily'){ const g0 = G; (G.rarityP || (G.rarityP = rarity(G.day, G.guesses.filter(g => g.rank).map(g => g.key), true, G.guesses.reduce((a, g) => a + ptsOf(g.s), 0)))).then(R => G === g0 && fillRarity(R)); }
   const grid = G.guesses.map(g => TIER(g.s).em).join('');   // real emoji in share text so it works in any chat
   $('#bShare').onclick = () => typeof shareOrbitCard === 'function' ? shareOrbitCard() : share(`${label} 🪐 ${total}/${max}\n${grid}\n${baseURL()}`);
-  $('#bChal').onclick = () => { $('#chalBox').style.display = 'block'; $('#nm').focus(); };
+  $('#bChal').onclick = () => { const b = $('#chalBox'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; if (b.style.display === 'block') $('#nm').focus(); };
   $('#bCopyCh').onclick = () => {
     const name = $('#nm').value.trim().slice(0,14); store.set('orbit:name', name);
     const url = baseURL() + '?c=' + b64e({n:name, w:G.wi, g:G.guesses.map(g=>g.key), t:total});

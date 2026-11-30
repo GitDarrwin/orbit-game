@@ -456,6 +456,30 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 }
 .lbl.moonlbl{text-shadow:0 0 6px #5ab0ff,2px 2px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink)}
 .rate{color:var(--amber);text-decoration:none;border-bottom:1px dashed rgba(255,210,63,.5)}.rate:hover{color:#fff3b0}
+/* polish: buttons shimmer on hover and squash on press, screens warp in, the menu breathes */
+.btn{position:relative}
+.btn::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 48%,rgba(255,255,255,.12) 54%,transparent 66%) no-repeat;background-size:260% 100%;background-position:130% 0;opacity:0}
+@media (hover:hover){ .btn:not(:disabled):hover::after{opacity:1;animation:shimmer .7s steps(8) 1} }
+@keyframes shimmer{from{background-position:130% 0}to{background-position:-40% 0}}
+.btn:not(:disabled):active{transform:translateY(4px) scale(.985)}
+@media (prefers-reduced-motion:no-preference){
+  #card.warp{animation:warpin .32s steps(6) both}
+  @keyframes warpin{0%{opacity:0;transform:scale(.9) translateY(14px);filter:brightness(1.8) saturate(.4)}60%{opacity:1;filter:brightness(1.15)}100%{transform:none;filter:none}}
+  .logo h1{animation:bob 3.2s steps(8) infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  #bDaily{animation:glowp 2.4s steps(10) infinite}
+  @keyframes glowp{0%,100%{filter:none}50%{filter:brightness(1.12) drop-shadow(0 0 10px rgba(255,210,63,.55))}}
+}
+/* results: headline, button row, tabs */
+.rsword{font-family:'Press Start 2P',monospace;font-size:18px;color:#ffd23f;margin:12px 0 0;text-shadow:1px 1px 0 #e5631a,2px 2px 0 #c2410c,4px 4px 0 var(--ink)}
+.rhead{text-align:center;font-size:24px;margin:6px 0 2px;min-height:1.2em}.rhead b{color:var(--amber);font-weight:normal}.rhead .mute{font-size:19px}
+.rbtns{display:flex;gap:10px;margin:14px 4px 0}.rbtns .btn{flex:1;margin:0;padding:13px 8px}
+.tabs{display:flex;margin:16px 0 0;box-shadow:0 0 0 2px var(--ink);background:#14113a}
+.tabs button{flex:1;border:0;background:none;color:#8a80a8;font-family:'Press Start 2P',monospace;font-size:9px;letter-spacing:1px;padding:11px 4px;cursor:pointer;position:relative}
+.tabs button.on{color:var(--cream);background:#221e55}
+.tabs button.on::after{content:'';position:absolute;left:18%;right:18%;bottom:0;height:3px;background:var(--amber)}
+.tabp{display:none;padding-top:2px}.tabp.on{display:block;animation:tabin .25s steps(5)}
+@keyframes tabin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* results breakdown */
 .bd{display:flex;flex-direction:column;gap:2px;margin:4px 0}
 .bd>div{display:grid;grid-template-columns:1fr auto 44px;gap:10px;align-items:center;background:rgba(255,255,255,.035);padding:3px 8px}
@@ -521,15 +545,16 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=36"></script>
-<script src="app.js?v=36"></script>
-<script src="raceaudio.js?v=36"></script>
-<script src="race3d.js?v=36"></script>
-<script src="race.js?v=36"></script>
-<script src="lastcallaudio.js?v=36"></script>
-<script src="lastcall3d.js?v=36"></script>
-<script src="lastcall.js?v=36"></script>
-<script src="share.js?v=36"></script>
-<script src="discord.js?v=36"></script>
+<script src="config.js?v=37"></script>
+<script src="app.js?v=37"></script>
+<script src="raceaudio.js?v=37"></script>
+<script src="race3d.js?v=37"></script>
+<script src="race.js?v=37"></script>
+<script src="lastcallaudio.js?v=37"></script>
+<script src="lastcall3d.js?v=37"></script>
+<script src="lastcall.js?v=37"></script>
+<script src="share.js?v=37"></script>
+<script src="polish.js?v=37"></script>
+<script src="discord.js?v=37"></script>
 </body>
 </html>
