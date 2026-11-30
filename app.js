@@ -574,7 +574,7 @@ function rareFind(guesses, R){
 function fillRarity(R){
   const box = document.getElementById('rarity'); if (!box || !G) return;
   G.rarity = R;
-  if (!R || R.players < RARE_MIN){ box.innerHTML = R ? `<div class="center mute small">You're one of today's first ${R.players} players. Rarity shows from ${RARE_MIN} players.</div>` : ''; return; }
+  if (!R || R.players < RARE_MIN){ box.innerHTML = R && R.players ? `<div class="center mute small">You're one of today's first ${R.players} player${R.players === 1 ? '' : 's'}. Rarity shows from ${RARE_MIN} players.</div>` : ''; return; }
   const best = rareFind(G.guesses, R);
   const bm = R.found && G.word.entries[0] && R.found[G.word.entries[0].key] != null ? R.found[G.word.entries[0].key] : null;
   box.innerHTML = `<div class="sec">HOW RARE · ${R.players.toLocaleString()} PLAYERS TODAY</div>
@@ -652,7 +652,16 @@ function goHome(){
 }
 /* ---------------- overlay screens ---------------- */
 const ov = $('#ov'), card = $('#card');
-function openOv(html){ card.innerHTML = html; card.style.transform = ''; ov.classList.add('on'); card.scrollTop = 0; }
+// every overlay screen gets a small back arrow in its corner (except the main menu: pass back=false).
+// It does what that screen's own back/leave/menu button does, or goes to the menu.
+const OV_BACK = '#xBack,#pkBack,#pBack,#lcBackM,#lcLeaveL,#pLeave,#bMHome,#rHome,#bOk';
+function openOv(html, back){
+  card.innerHTML = html; card.style.transform = ''; ov.classList.add('on'); card.scrollTop = 0;
+  if (back === false || card.querySelector('#bDaily') || /Couldn't load the word data/.test(html)) return;   // main menu / load error: nowhere to go back to
+  const b = document.createElement('button'); b.className = 'ovback'; b.title = 'Back'; b.setAttribute('aria-label', 'Back'); b.textContent = '◀';
+  b.onclick = () => { if (typeof back === 'function') return back(); const own = card.querySelector(OV_BACK); if (own) return own.click(); (G || window.RACE_ON) ? goHome() : intro(); };
+  card.prepend(b);
+}
 function closeOv(){ ov.classList.remove('on'); }
 card.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = card.getBoundingClientRect();
   const x = (e.clientX-r.left)/r.width - .5, y = (e.clientY-r.top)/r.height - .5;
@@ -663,7 +672,7 @@ function tickCD(){ clearInterval(cdTimer); cdTimer = setInterval(() => { const c
 
 async function intro(){
   if (window.RACE_ON) stopRace();
-  if (!DATA.days){ openOv(`<div class="logo"><h1>ORBIT</h1><div class="sub">LOADING STAR CHARTS…</div></div>`);
+  if (!DATA.days){ openOv(`<div class="logo"><h1>ORBIT</h1><div class="sub">LOADING STAR CHARTS…</div></div>`, false);
     if (await BOOT === 'fail'){ openOv(`<div class="logo"><h1>ORBIT</h1></div><p class="center">Couldn't load the word data.<br><span class="mute small">If you opened index.html straight from your computer, run it from a web server instead (see README).</span></p>`); return; } }
   const n = dayNum(), done = store.get('orbit:d:'+n, null), st = store.get('orbit:stats', {played:0,streak:0,best:0});
   const ch = CHALLENGE;
@@ -905,7 +914,7 @@ function results(){
     </div>
     ${G.mode==='daily' ? `<div class="center mute small" style="margin-top:8px">Next daily in <span id="cd">${untilMidnight()}</span></div>` : ''}`);
   tickCD();
-  if (G.mode === 'daily'){ const g0 = G; (G.rarityP || (G.rarityP = rarity(G.day, G.guesses.filter(g => g.rank).map(g => g.key), false))).then(R => G === g0 && fillRarity(R)); }
+  if (G.mode === 'daily'){ const g0 = G; (G.rarityP || (G.rarityP = rarity(G.day, G.guesses.filter(g => g.rank).map(g => g.key), true))).then(R => G === g0 && fillRarity(R)); }
   const grid = G.guesses.map(g => TIER(g.s).em).join('');   // real emoji in share text so it works in any chat
   $('#bShare').onclick = () => typeof shareOrbitCard === 'function' ? shareOrbitCard() : share(`${label} 🪐 ${total}/${max}\n${grid}\n${baseURL()}`);
   $('#bChal').onclick = () => { $('#chalBox').style.display = 'block'; $('#nm').focus(); };

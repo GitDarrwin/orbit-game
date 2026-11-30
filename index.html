@@ -454,6 +454,10 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
   #lcDlg{width:min(520px,60vw);left:40%}
   .lcw .wd{font-size:18px} .lcw{padding:4px 7px} .lcw .liar{padding:7px 8px}
 }
+/* back arrow in the corner of overlay screens */
+.card{position:relative}
+.ovback{position:absolute;left:10px;top:10px;z-index:2;width:34px;height:34px;padding:0;border:0;cursor:pointer;background:#221a52;color:var(--cream);font-size:14px;line-height:34px;text-align:center;box-shadow:0 0 0 2px var(--ink),0 3px 0 2px var(--ink);font-family:'Press Start 2P',monospace}
+.ovback:hover{background:#2f2570}.ovback:active{transform:translateY(2px)}
 /* Blue Moon */
 #bmoon{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;pointer-events:auto;background:radial-gradient(circle at 50% 45%,rgba(120,180,255,.28),rgba(4,5,26,.72) 60%)}
 #bmoon.on{display:flex;animation:bmfade 3.2s steps(24) forwards}
@@ -509,15 +513,15 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=30"></script>
-<script src="app.js?v=30"></script>
-<script src="raceaudio.js?v=30"></script>
-<script src="race3d.js?v=30"></script>
-<script src="race.js?v=30"></script>
-<script src="lastcallaudio.js?v=30"></script>
-<script src="lastcall3d.js?v=30"></script>
-<script src="lastcall.js?v=30"></script>
-<script src="share.js?v=30"></script>
-<script src="discord.js?v=30"></script>
+<script src="config.js?v=31"></script>
+<script src="app.js?v=31"></script>
+<script src="raceaudio.js?v=31"></script>
+<script src="race3d.js?v=31"></script>
+<script src="race.js?v=31"></script>
+<script src="lastcallaudio.js?v=31"></script>
+<script src="lastcall3d.js?v=31"></script>
+<script src="lastcall.js?v=31"></script>
+<script src="share.js?v=31"></script>
+<script src="discord.js?v=31"></script>
 </body>
 </html>
