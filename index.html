@@ -456,6 +456,32 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 }
 .lbl.moonlbl{text-shadow:0 0 6px #5ab0ff,2px 2px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink)}
 .rate{color:var(--amber);text-decoration:none;border-bottom:1px dashed rgba(255,210,63,.5)}.rate:hover{color:#fff3b0}
+/* home (wide screens): the menu is a solar system */
+#home{position:fixed;inset:0;z-index:4;display:none;background:#05041a;overflow:hidden}
+body.home #home{display:block}
+#homeCv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.hglow{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,190,70,.3),rgba(255,140,30,0) 70%);pointer-events:none;animation:hpulse 4s steps(10) infinite}
+@keyframes hpulse{0%,100%{opacity:.6}50%{opacity:1}}
+.hsun{position:absolute;transform:translate(-50%,-50%);font-family:'Press Start 2P',monospace;color:#3a1200;text-shadow:1px 1px 0 rgba(255,243,176,.8);white-space:nowrap;pointer-events:none}
+.hword{position:absolute;left:40px;top:32px;font-family:'Press Start 2P',monospace;font-size:24px;letter-spacing:3px;color:#ffd23f;text-shadow:2px 2px 0 #c2410c,4px 4px 0 #05041a}
+.htop{position:absolute;right:28px;top:22px;display:flex;gap:12px;align-items:center}
+.hpill{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;background:#120c2a;box-shadow:0 0 0 2px #2c2660;font-family:'Press Start 2P',monospace;font-size:11px;color:#ff8c4a}
+.hpill.moon{color:#9fd4ff}.hpill img{height:20px;image-rendering:pixelated}
+.hplanet{position:absolute;left:0;top:0;margin-left:-90px;width:180px;padding-top:0;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;will-change:transform}
+.hplanet::before{content:'';width:var(--pw,60px);height:var(--ph,60px)}
+.hplanet b{font-family:'Press Start 2P',monospace;font-weight:normal;font-size:11px;color:var(--c);display:flex;align-items:center;gap:8px;text-shadow:2px 2px 0 #05041a}
+.hplanet span{font-size:20px;color:#8a80a8;text-shadow:2px 2px 0 #05041a}
+.hplanet:hover b{color:#fff3b0}.hplanet:hover span{color:#cfc8e8}
+.hnew{font-style:normal;padding:3px 5px;background:#ff5a8a;font-size:8px;color:#05041a;text-shadow:none}
+.hcenter{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.hday{font-family:'Press Start 2P',monospace;font-size:14px;letter-spacing:2px;color:#e8dff5}
+.hbtns{display:flex;gap:16px}.hbtns .btn{margin:0;font-size:15px;padding:18px 48px}
+.hbtns .btn.hghost{background:#120c2a;color:#3ee6c4;box-shadow:0 0 0 2px #3ee6c4;font-size:13px;padding:18px 28px}
+.hline{font-size:21px;color:#8a80a8}
+.hch{font-size:22px;color:#e8dff5}
+.hnav{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:34px;font-size:20px}
+.hnav a{color:#8a80a8;text-decoration:none}.hnav a:hover{color:#fff3b0}#dcLine{color:var(--teal)}
+.streakpill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:#120c2a;box-shadow:0 0 0 2px #2c2660;font-family:'Press Start 2P',monospace;font-size:10px;color:#ff8c4a}.streakpill .pi{height:16px}
 /* polish: buttons shimmer on hover and squash on press, screens warp in, the menu breathes */
 .btn{position:relative}
 .btn::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 48%,rgba(255,255,255,.12) 54%,transparent 66%) no-repeat;background-size:260% 100%;background-position:130% 0;opacity:0}
@@ -545,16 +571,17 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=38"></script>
-<script src="app.js?v=38"></script>
-<script src="raceaudio.js?v=38"></script>
-<script src="race3d.js?v=38"></script>
-<script src="race.js?v=38"></script>
-<script src="lastcallaudio.js?v=38"></script>
-<script src="lastcall3d.js?v=38"></script>
-<script src="lastcall.js?v=38"></script>
-<script src="share.js?v=38"></script>
-<script src="polish.js?v=38"></script>
-<script src="discord.js?v=38"></script>
+<script src="config.js?v=39"></script>
+<script src="app.js?v=39"></script>
+<script src="raceaudio.js?v=39"></script>
+<script src="race3d.js?v=39"></script>
+<script src="race.js?v=39"></script>
+<script src="lastcallaudio.js?v=39"></script>
+<script src="lastcall3d.js?v=39"></script>
+<script src="lastcall.js?v=39"></script>
+<script src="share.js?v=39"></script>
+<script src="home.js?v=39"></script>
+<script src="polish.js?v=39"></script>
+<script src="discord.js?v=39"></script>
 </body>
 </html>

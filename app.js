@@ -702,13 +702,14 @@ const ov = $('#ov'), card = $('#card');
 // It does what that screen's own back/leave/menu button does, or goes to the menu.
 const OV_BACK = '#xBack,#pkBack,#pBack,#lcBackM,#lcLeaveL,#pLeave,#bMHome,#rHome,#bOk';
 function openOv(html, back){
+  if (typeof hideHome === 'function') hideHome();
   card.innerHTML = html; card.style.transform = ''; ov.classList.add('on'); card.scrollTop = 0;
   if (back === false || card.querySelector('#bDaily') || /Couldn't load the word data/.test(html)) return;   // main menu / load error: nowhere to go back to
   const b = document.createElement('button'); b.className = 'ovback'; b.title = 'Back'; b.setAttribute('aria-label', 'Back'); b.textContent = '◀';
   b.onclick = () => { if (typeof back === 'function') return back(); const own = card.querySelector(OV_BACK); if (own) return own.click(); (G || window.RACE_ON) ? goHome() : intro(); };
   card.prepend(b);
 }
-function closeOv(){ ov.classList.remove('on'); }
+function closeOv(){ ov.classList.remove('on'); if (typeof hideHome === 'function') hideHome(); }
 card.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = card.getBoundingClientRect();
   const x = (e.clientX-r.left)/r.width - .5, y = (e.clientY-r.top)/r.height - .5;
   card.style.transition = 'transform .12s'; card.style.transform = `rotateY(${x*9}deg) rotateX(${-y*9}deg)`; });
@@ -722,8 +723,10 @@ async function intro(){
     if (await BOOT === 'fail'){ openOv(`<div class="logo"><h1>ORBIT</h1></div><p class="center">Couldn't load the word data.<br><span class="mute small">If you opened index.html straight from your computer, run it from a web server instead (see README).</span></p>`); return; } }
   const n = dayNum(), done = store.get('orbit:d:'+n, null), st = store.get('orbit:stats', {played:0,streak:0,best:0});
   const ch = CHALLENGE;
-  openOv(`
+  const streakNow = st.streak && (st.last === n || st.last === n - 1) ? st.streak : 0;
+  if (!(typeof homeIntro === 'function' && homeIntro({ n, done, st, ch }))) openOv(`
     <div class="logo"><h1>ORBIT</h1><div class="sub">GUESS WHAT'S CLOSEST TO THE CORE</div></div>
+    ${streakNow ? `<div class="center" style="margin:-4px 0 10px"><span class="streakpill">${ic('fire')}${streakNow} DAY STREAK</span></div>` : ''}
     ${ch ? `<div class="banner">${ic('swords')} <b>${esc(ch.n||'A friend')}</b> challenged you!<br><span class="mute">They scored <b style="color:var(--amber)">${ch.t}</b>. Same core word. Can you beat it?</span></div>` : ''}
     <div class="steps">
       <div>${ic('sun')}<span>A word sits at the <b style="color:var(--amber)">core</b>.</span></div>
@@ -740,16 +743,17 @@ async function intro(){
     ${window.IN_DISCORD ? `<div class="center small" id="dcLine" style="margin-top:10px;color:var(--teal)">${window.DISCORD && DISCORD.line ? esc(DISCORD.line()) : 'Signing in to Discord…'}</div>` : ''}
     <div class="center mute small" style="margin-top:8px"><a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a></div>`);
   tickCD();
-  if (ch) $('#bCh').onclick = () => start('challenge', ch.w, ch);
-  $('#bDaily').onclick = () => done ? restoreDaily(n, done) : start('daily', dailyWord(n));
-  $('#bUnl').onclick = picker;
-  $('#bMys').onclick = () => startMystery();
-  $('#bExtras').onclick = extrasMenu;
-  $('#bParty').onclick = () => partyMenu();
+  const on = (id, fn) => { const b = $('#' + id); if (b) b.onclick = fn; };
+  if (ch) on('bCh', () => start('challenge', ch.w, ch));
+  on('bDaily', () => done ? restoreDaily(n, done) : start('daily', dailyWord(n)));
+  on('bUnl', picker);
+  on('bMys', () => startMystery());
+  on('bExtras', extrasMenu);
+  on('bParty', () => partyMenu());
   if (ROOM_LINK){ const c = ROOM_LINK; ROOM_LINK = null; partyMenu(c); }
   else if (typeof LC_LINK !== 'undefined' && LC_LINK){ const c = LC_LINK; LC_LINK = null; lastCall(c, () => partyMenu()); }
   else if (GO_LINK){ const g = GO_LINK; GO_LINK = null; history.replaceState(null, '', location.pathname);   // home-screen shortcuts
-    if (g === 'daily') $('#bDaily').click(); else if (g === 'mystery') $('#bMys').click(); else if (g === 'lastcall') lastCall('', extrasMenu); }
+    if (g === 'daily') $('#bDaily').click(); else if (g === 'mystery') startMystery(); else if (g === 'lastcall') lastCall('', intro); }
 }
 // side games that aren't ORBIT itself
 function extrasMenu(){
