@@ -33,7 +33,9 @@ function homeLayout(){
   const L = HOME.L, lw = Math.ceil(innerWidth / L), lh = Math.ceil(innerHeight / L), cv = document.getElementById('homeCv');
   cv.width = lw; cv.height = lh;
   const sr = Math.max(16, Math.min(30, Math.min(lw, lh * 1.6) * .065)), cx = lw / 2, cy = lh * .42;
-  const rin = [sr * 3.8, sr * 1.08], rout = [sr * 5.5, sr * 1.75];
+  // on shorter screens the sun shrinks but the labels don't, so stretch the outer ring sideways into the spare width
+  const rox = Math.max(sr * 5.5, Math.min(lw * .39, sr * 7.5));
+  const rin = [sr * 3.8, sr * 1.08], rout = [rox, sr * 1.75];
   // the background, once: deep space, sparse stars, the two orbit rings, the sun's glow
   const bg = document.createElement('canvas'); bg.width = lw; bg.height = lh; const g = bg.getContext('2d');
   const img = g.createImageData(lw, lh), A = scHex('#0b0826'), B2 = scHex('#04031a');
@@ -46,10 +48,11 @@ function homeLayout(){
   scGlow(g, cx, cy, sr * 2.2, '#7a2a08', .45); scGlow(g, cx, cy, sr * 1.55, '#ff8c1a', .45);
   const sun = document.createElement('canvas'); sun.width = sun.height = Math.ceil(sr * 2 + 4); scSphere(sun.getContext('2d'), sr + 2, sr + 2, sr, '#ffd23f', { sun: true });
   const P = [
-    { k: 'mystery', ring: rout, a: 192 * Math.PI / 180, sp: .034, r: sr * .38 },
-    { k: 'race', ring: rin, a: -28 * Math.PI / 180, sp: .052, r: sr * .3 },
-    { k: 'party', ring: rin, a: 152 * Math.PI / 180, sp: .052, r: sr * .32 },
-    { k: 'lastcall', ring: rout, a: 16 * Math.PI / 180, sp: .034, r: sr * .3 }];
+    // each planet glides back and forth in its own stretch of its ring (amp degrees either side), so labels never collide
+    { k: 'mystery', ring: rout, a: 192, amp: 15, sp: .45, ph: 0, r: sr * .38 },
+    { k: 'race', ring: rin, a: -30, amp: 14, sp: .38, ph: 1.7, r: sr * .3 },
+    { k: 'party', ring: rin, a: 152, amp: 12, sp: .52, ph: 3.1, r: sr * .32 },
+    { k: 'lastcall', ring: rout, a: 15, amp: 13, sp: .41, ph: 4.4, r: sr * .3 }];
   const moons = [['#ffd23f', .28, 4, 1.1], ['#c79bff', .3, 5.2, -.8], ['#ff5a36', .24, 4.6, 1.6]].map(([c, f, d, sp]) => {
     const r = Math.max(1.4, sr * .32 * f), cv = document.createElement('canvas'); cv.width = cv.height = Math.ceil(r * 2 + 3); scSphere(cv.getContext('2d'), r + 1.5, r + 1.5, r, c); return { cv, d: sr * .32 + d, sp, a: R() * 6 }; });
   P.forEach(p => { p.spr = homeSprite(p.k, p.r); const el = document.getElementById('hp-' + p.k);
@@ -60,6 +63,7 @@ function homeLayout(){
   s.style.fontSize = Math.round(word === '?' ? Math.min(44, sr * L * .5) : Math.min(28, d / (word.length * 1.05))) + 'px';
   const gl = document.getElementById('hGlow'); gl.style.left = cx * L + 'px'; gl.style.top = cy * L + 'px'; gl.style.width = gl.style.height = sr * L * 4.6 + 'px';
   document.getElementById('hCenter').style.top = (cy + rout[1] + 10) * L + 'px';
+  document.getElementById('home').classList.toggle('hsmall', innerWidth < 1180);
 }
 function homeFrame(t){
   if (!HOME.on) return;
@@ -83,7 +87,7 @@ function homeFrame(t){
         px(S.x - f * 1.2, S.y + f * .55, i < 2 ? '#ffffff' : i < 5 ? '#fff3b0' : i < 9 ? '#ffd23f' : '#5c5590'); }
       x.globalAlpha = 1; } }
   const calm = HOME.calm ?? (HOME.calm = matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const pos = P.map(p => { const a = p.a + sec * p.sp * (calm ? .2 : 1); return { p, x: cx + Math.cos(a) * p.ring[0], y: cy + Math.sin(a) * p.ring[1], back: Math.sin(a) < 0 }; });
+  const pos = P.map(p => { const a = (p.a + p.amp * Math.sin(sec * p.sp * (calm ? .25 : 1) + p.ph)) * Math.PI / 180; return { p, x: cx + Math.cos(a) * p.ring[0], y: cy + Math.sin(a) * p.ring[1], back: Math.sin(a) < 0 }; });
   const draw = q => {
     if (q.p.k === HOME.hover){ const r = q.p.r + 4 + Math.sin(sec * 6) * .8; for (let i = 0; i < 28; i += 2){ const a = i / 28 * 6.28 + sec; px(q.x + Math.cos(a) * r, q.y + Math.sin(a) * r, '#fff3b0'); } }
     x.drawImage(q.p.spr, Math.round(q.x - q.p.spr.width / 2), Math.round(q.y - q.p.spr.height / 2));
