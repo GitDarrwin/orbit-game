@@ -638,6 +638,7 @@ function makeBoat(color, style){
   const glassM = new T.MeshPhysicalMaterial({ color: 0x05060f, metalness: .9, roughness: .05, clearcoat: 1, transparent: true, opacity: .88 });
   const red = new T.MeshBasicMaterial({ color: new T.Color(5, .22, .28) }), green = new T.MeshBasicMaterial({ color: new T.Color(.2, 4, .6) });
   const white = new T.MeshBasicMaterial({ color: new T.Color(3.2, 3.2, 3.6) }), neon = new T.MeshBasicMaterial({ color: col.clone().multiplyScalar(2.8) });
+  const trim = new T.MeshBasicMaterial({ color: col.clone().multiplyScalar(1.15) });   // long gunwale lines: softer, or the bloom washes the whole start grid out
   const add = (geo, mat, x, y, z, rx, ry, rz) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, rz || 0); model.add(m); return m; };
   const finM = new T.MeshPhysicalMaterial({ color: col, metalness: .45, roughness: .28, clearcoat: 1, side: T.DoubleSide });
   const fin = (len, hgt) => new T.ShapeGeometry(new T.Shape([[0, 0], [len, 0], [len * .3, hgt], [-len * .25, hgt]].map(([a, b]) => new T.Vector2(-a, b))));   // swept-back fin, leading edge forward
@@ -656,7 +657,7 @@ function makeBoat(color, style){
     sg.rotateY(Math.PI / 2); add(sg, carbon, dEnd, 0, 0); }                                            // front face of the bridge deck between the hulls
   // gunwale neon + nav lights (red port / green starboard) + white bow light + red stern lights
   sp.hulls.forEach(zc => [-1, 1].forEach(sd => { if (sp.hulls.length > 1 && Math.sign(zc) !== sd) return;
-    add(new T.BoxGeometry(3.6, .03, .03), neon, -.5, sheer(-.5) - .07, zc + sd * (wid(-.5) * 1.01 + .012)); }));
+    add(new T.BoxGeometry(3.6, .022, .022), trim, -.5, sheer(-.5) - .07, zc + sd * (wid(-.5) * 1.01 + .012)); }));
   [-1, 1].forEach(sd => add(new T.BoxGeometry(.12, .07, .05), sd < 0 ? red : green, 1.1, sheer(1.1) + .02, sd * (outer + wid(1.1) * .95)));
   add(new T.BoxGeometry(.08, .06, .08), white, x1 - .25, sheer(x1 - .25) + .06, sp.hulls.length > 1 ? 0 : 0);
   sp.hulls.forEach(zc => add(new T.BoxGeometry(.03, .06, .5), red, x0 - .01, sheer(x0) - .12, zc));
@@ -698,9 +699,9 @@ function makeBoat(color, style){
     const f = add(tailG, flameMat, x0 - .3, .2, 0, 0, 0, -.3); f.visible = false; f.scale.y = 1.3; flames.push(f);
   }
   // underglow on the water, a red stern reflection, and the wake (a separate object so it stays flat on the water)
-  const light = new T.PointLight(col, 4, 9, 1.6); light.position.set(0, 1.4, 0); boat.add(light);
+  const light = new T.PointLight(col, 2, 7, 1.6); light.position.set(0, .15, 0); boat.add(light);   // low, by the waterline: lights the hull sides, not the deck (a lit deck blooms out the whole grid)
   const glowG = new T.PlaneGeometry(4.2, 7.2); glowG.rotateX(-Math.PI / 2);
-  const glow = new T.Mesh(glowG, new T.MeshBasicMaterial({ map: R3.glowTex, color: col.clone().multiplyScalar(.75), transparent: true, blending: T.AdditiveBlending, depthWrite: false })); boat.add(glow);
+  const glow = new T.Mesh(glowG, new T.MeshBasicMaterial({ map: R3.glowTex, color: col.clone().multiplyScalar(.4), transparent: true, blending: T.AdditiveBlending, depthWrite: false })); boat.add(glow);
   const reflG = new T.PlaneGeometry(1.6, 6); reflG.rotateX(-Math.PI / 2);
   const refl = new T.Mesh(reflG, new T.MeshBasicMaterial({ map: R3.glowTex, color: new T.Color(.9, .05, .08), transparent: true, blending: T.AdditiveBlending, depthWrite: false })); refl.position.z = 4.6; boat.add(refl);
   const wG = new T.PlaneGeometry(9, 24); wG.rotateX(-Math.PI / 2); wG.translate(0, 0, 12);
@@ -708,6 +709,30 @@ function makeBoat(color, style){
   return { car: boat, boat: true, wheels: [], flames, flameMat, light, glow, refl, wake, holders: [], fx: { boostT: -1e9, col: '#ffffff' } };
 }
 
+// tyre smoke (cars) / white water mist (boats) at the start: soft sprites that billow, drift and fade
+function r3Puff(x, y, z, vx, vy, vz, size, col, life){
+  const T = R3.T; if (!R3.puffs){ R3.puffs = Array.from({ length: 70 }, () => { const sp = new T.Sprite(new T.SpriteMaterial({ map: R3.glowTex, transparent: true, depthWrite: false, opacity: 0 }));
+    sp.visible = false; R3.scene.add(sp); return { sp, life: 0 }; }); R3.puffI = 0; }
+  const q = R3.puffs[R3.puffI = (R3.puffI + 1) % R3.puffs.length];
+  q.sp.position.set(x, y, z); q.v = [vx, vy, vz]; q.size = size; q.life = q.max = life; q.sp.material.color.set(col); q.sp.visible = true;
+}
+function r3Puffs(s){ (R3.puffs || []).forEach(q => { if (q.life <= 0) return; q.life -= s; if (q.life <= 0){ q.sp.visible = false; return; }
+  const k = 1 - q.life / q.max; q.sp.position.x += q.v[0] * s; q.sp.position.y += q.v[1] * s; q.sp.position.z += q.v[2] * s; q.v[0] *= .96; q.v[2] *= .96;
+  q.sp.scale.setScalar(q.size * (.6 + k * 1.8)); q.sp.material.opacity = (k < .15 ? k / .15 : 1 - (k - .15) / .85) * .55; }); }
+function r3LaunchPuffs(m, f, launch, boat){
+  const p = m.car.position;
+  [-1, 1].forEach(sd => { if (Math.random() > launch * .9) return;
+    if (boat){
+      const x = p.x - f.fx * 2.7 + f.rx * sd * .7, z = p.z - f.fz * 2.7 + f.rz * sd * .7;
+      r3Puff(x, .3, z, -f.fx * 3 + f.rx * sd * 1.5, 1 + Math.random(), -f.fz * 3 + f.rz * sd * 1.5, 2.2 + Math.random(), 0xd8f0ff, 1 + Math.random() * .5);
+      for (let k = 0; k < 3; k++) sparkEmit(x, .2, z, -f.fx * (2 + Math.random() * 5) + f.rx * sd * Math.random() * 3, 2.5 + Math.random() * 4.5, -f.fz * (2 + Math.random() * 5) + f.rz * sd * Math.random() * 3, 1.3, 1.6, 2, .5 + Math.random() * .4);
+    } else {
+      const x = p.x - f.fx * 1.42 + f.rx * sd * .9, z = p.z - f.fz * 1.42 + f.rz * sd * .9;
+      r3Puff(x, p.y + .35, z, -f.fx * 2 + f.rx * sd * 1.2, .5 + Math.random() * .6, -f.fz * 2 + f.rz * sd * 1.2, 1.6 + Math.random() * .8, 0x9c96b4, 1.1 + Math.random() * .6);
+      if (Math.random() < .5) sparkEmit(x, p.y + .1, z, -f.fx * 4 + (Math.random() - .5) * 2, .4 + Math.random(), -f.fz * 4 + (Math.random() - .5) * 2, 2.4, 1.5, .6, .25 + Math.random() * .2);
+    }
+  });
+}
 function newStreak(L, z){
   let a; do { a = Math.random() * 6.283; } while (a > 4.2 && a < 5.2);          // not straight below the camera, where your car is
   L.a = a; L.r = 2.2 + Math.random() * 3.4; L.z = z; L.w = .03 + Math.random() * .06; L.len = .6 + Math.random() * .9;
@@ -718,7 +743,7 @@ function newStreak(L, z){
 async function setupRace3D(){
   const T = R3.T, scene = R3.scene;
   // road or water: same route, different world (the sea course is flat)
-  R3.flatOn = !!RACE.sea; R3.roadW.visible = !RACE.sea; R3.seaW.visible = !!RACE.sea;
+  R3.flatOn = !!RACE.sea; R3.roadW.visible = !RACE.sea; R3.seaW.visible = !!RACE.sea; R3.bloom.threshold = RACE.sea ? .92 : .82;
   R3.cars.forEach(c => { scene.remove(c.car); c.wake && scene.remove(c.wake); }); R3.cars.clear();
   RACE.cars.forEach((c, i) => { const m = RACE.sea ? makeBoat(c.color, c.style) : makeCar(c.color, c.style); scene.add(m.car); m.wake && scene.add(m.wake); R3.cars.set(c.id, m); });
   // sign texture: the core word in neon
@@ -732,7 +757,7 @@ async function setupRace3D(){
   g.font = `${fs}px "Press Start 2P", monospace`; g.shadowColor = '#ff2f8f'; g.shadowBlur = 34; g.fillStyle = '#fff0f8'; g.fillText(word, w / 2, h / 2 + 30);
   R3.signTex.needsUpdate = true;
   r3Reset(); drawBoards();
-  R3.camPos = null; R3.fovKick = 0;
+  R3.camPos = null; R3.fovKick = 0; R3.goT = 0; (R3.puffs || []).forEach(q => { q.life = 0; q.sp.visible = false; });
   R3.active = true; document.body.classList.add('racing3d');
   R3.resize();
 }
@@ -747,6 +772,9 @@ function stop3D(){
 function render3D(t, dt){
   const T = R3.T, cam = R3.camera, me = RACE.me, s = dt / 1000;
   // cars
+  // launch: the moment the lights go green every car squats and lurches, wheels spin up in tyre smoke (boats: bow up, spray)
+  if (RACE.phase !== 'count' && !R3.goT) { R3.goT = t; RACE.shake = Math.max(RACE.shake || 0, 260); }
+  const lk = R3.goT ? (t - R3.goT) / 1000 : -1, launch = lk < 0 || lk > 1.6 ? 0 : lk < .12 ? lk / .12 : Math.exp(-(lk - .12) * 2.6);
   RACE.cars.forEach(c => {
     const m = R3.cars.get(c.id); if (!m) return;
     const f = frameAt(VD(c));
@@ -766,7 +794,8 @@ function render3D(t, dt){
       const plane = Math.min(1, c.v / 30), swell = Math.sin(tm * 2.1 + L.p1) * .07 + Math.sin(tm * 3.7 + L.p3) * .04;
       const skip = c.flame > .3 ? Math.abs(Math.sin(tm * 9 + L.p1)) * .09 : 0;
       m.car.position.set(f.x + f.rx * c.x, -.36 + plane * .2 + swell * (1 - plane * .5) + skip, f.z + f.rz * c.x);
-      m.car.rotation.set(.015 + plane * .075 - L.pitch * 1.6 + Math.sin(tm * 1.7 + L.p3) * .025, -f.h - turn * .35 + R3.steerSign * steer, -L.roll * 1.5 + Math.sin(tm * 1.3 + L.p1) * .03, 'YXZ');
+      if (launch) m.car.position.y -= launch * .12 * (lk < .12 ? 1 : 0) - launch * .05;        // stern digs in, then she lifts
+      m.car.rotation.set(.015 + plane * .075 + launch * .17 - L.pitch * 1.6 + Math.sin(tm * 1.7 + L.p3) * .025, -f.h - turn * .35 + R3.steerSign * steer, -L.roll * 1.5 + Math.sin(tm * 1.3 + L.p1) * .03, 'YXZ');
       const y0 = .07 - m.car.position.y; m.glow.position.y = y0; m.refl.position.y = y0;          // keep the glow on the water, not under it
       const w = m.wake, run = c.v > 2 && RACE.phase !== 'count';
       w.position.set(m.car.position.x - f.fx * 2.6, .04, m.car.position.z - f.fz * 2.6); w.rotation.y = m.car.rotation.y;
@@ -774,9 +803,11 @@ function render3D(t, dt){
       w.scale.set(.8 + Math.min(.5, c.v / 90), 1, .35 + Math.min(1.1, c.v / 40) + (c.flame > .3 ? .3 : 0));
     } else {
     m.car.position.set(f.x + f.rx * c.x, f.y + bob, f.z + f.rz * c.x);
-    m.car.rotation.set(Math.atan(f.slope) * .9 + L.pitch, -f.h - turn * .35 + R3.steerSign * steer, L.roll, 'YXZ');
+    m.car.rotation.set(Math.atan(f.slope) * .9 + L.pitch + launch * .075, -f.h - turn * .35 + R3.steerSign * steer, L.roll + (launch ? (Math.random() - .5) * .025 * launch : 0), 'YXZ');
+    if (launch){ m.car.position.y += launch * .03; m.car.position.x += (Math.random() - .5) * .05 * launch; m.car.position.z += (Math.random() - .5) * .05 * launch; }   // squat + shudder
     }
-    m.wheels.forEach(w => w.rotation.z -= c.v * s / .38);
+    m.wheels.forEach(w => w.rotation.z -= (c.v + launch * 40) * s / .38);                 // wheelspin off the line
+    if (launch > .08 && Math.abs(VD(c) - VD(me)) < 80) r3LaunchPuffs(m, f, launch, !!m.boat);
     const fl = c.flame;
     m.flames.forEach(fm => { fm.visible = fl > .04; fm.scale.set(.35 + fl * (c.nitro ? .55 : .4) * (.75 + Math.random() * .5), .7 + fl * .35, .7 + fl * .35); });
     if (fl > .04){ if (m.boat) m.flameMat.color.setRGB(c.nitro ? .9 : 1.3, c.nitro ? 1.2 : 1.5, c.nitro ? 2.6 : 1.8);      // rooster tail of spray
@@ -818,7 +849,8 @@ function render3D(t, dt){
   U.uBlur.value += ((blurOK ? Math.min(.04, vk / 1100) + (nit ? Math.min(.03, .025 * me.flame) : 0) : 0) - U.uBlur.value) * Math.min(1, s * 6);
   U.uTintAmt.value += ((nit ? Math.min(.16, .14 * me.flame) : 0) - U.uTintAmt.value) * Math.min(1, s * 8);
   U.uCA.value = .0008 + Math.min(.0022, sp / 25000) + R3.fovKick * .00012;
-  R3.bloom.strength = .6 + (me.nitro ? me.flame * .18 : 0);
+  R3.bloom.strength = (RACE.sea ? .36 : .6) + (me.nitro ? me.flame * .18 : 0);           // calmer bloom on the water: neon + spray already glow
+  r3Puffs(s);
   renderFX(t, s, me, cam);
   R3.composer.render(s);
   // name tags
