@@ -6630,5 +6630,1852 @@
    "ears",
    "pods"
   ]
+ },
+ "anime": {
+  "core": [
+   "manga",
+   "cartoon",
+   "japan",
+   "otaku",
+   "cosplay",
+   "animation",
+   "naruto",
+   "studio ghibli",
+   "one piece",
+   "dragon ball"
+  ],
+  "close": [
+   "demon slayer",
+   "attack on titan",
+   "pokemon",
+   "sailor moon",
+   "crunchyroll",
+   "waifu",
+   "kawaii",
+   "shonen",
+   "chibi",
+   "sensei",
+   "ninja",
+   "tokyo",
+   "japanese",
+   "comic"
+  ],
+  "warm": [
+   "tv show",
+   "cartoon network",
+   "netflix",
+   "series",
+   "episode",
+   "fan",
+   "art",
+   "drawing",
+   "hero",
+   "villain",
+   "power",
+   "sword",
+   "ramen"
+  ]
+ },
+ "cosplay": {
+  "core": [
+   "costume",
+   "anime",
+   "convention",
+   "comic con",
+   "wig",
+   "dress up",
+   "cosplayer",
+   "otaku",
+   "manga",
+   "roleplay"
+  ],
+  "close": [
+   "outfit",
+   "props",
+   "makeup",
+   "fan",
+   "fandom",
+   "character",
+   "halloween",
+   "mask",
+   "armor",
+   "photoshoot",
+   "superhero",
+   "uniform"
+  ],
+  "warm": [
+   "party",
+   "costume party",
+   "fun",
+   "event",
+   "crowd",
+   "creative",
+   "design",
+   "sew",
+   "cartoon",
+   "photo"
+  ]
+ },
+ "sensei": {
+  "core": [
+   "teacher",
+   "master",
+   "mentor",
+   "karate",
+   "dojo",
+   "martial arts",
+   "ninja",
+   "samurai",
+   "student",
+   "judo"
+  ],
+  "close": [
+   "kakashi",
+   "kung fu",
+   "training",
+   "japan",
+   "japanese",
+   "tutor",
+   "coach",
+   "guru",
+   "wise",
+   "lesson",
+   "black belt",
+   "apprentice"
+  ],
+  "warm": [
+   "school",
+   "class",
+   "respect",
+   "old man",
+   "kid",
+   "learn",
+   "sword",
+   "fight",
+   "anime",
+   "path"
+  ]
+ },
+ "kimono": {
+  "core": [
+   "japan",
+   "japanese",
+   "robe",
+   "geisha",
+   "sari",
+   "dress",
+   "silk",
+   "yukata",
+   "gown",
+   "obi"
+  ],
+  "close": [
+   "samurai",
+   "tea ceremony",
+   "kyoto",
+   "sakura",
+   "cherry blossom",
+   "fan",
+   "sandals",
+   "fabric",
+   "pattern",
+   "festival",
+   "outfit",
+   "tradition"
+  ],
+  "warm": [
+   "culture",
+   "clothes",
+   "fashion",
+   "beautiful",
+   "wear",
+   "traditional",
+   "colorful",
+   "red",
+   "wedding",
+   "temple"
+  ]
+ },
+ "shogun": {
+  "core": [
+   "samurai",
+   "emperor",
+   "japan",
+   "warlord",
+   "daimyo",
+   "ninja",
+   "feudal",
+   "katana",
+   "castle",
+   "ruler"
+  ],
+  "close": [
+   "edo",
+   "tokugawa",
+   "kyoto",
+   "armor",
+   "sword",
+   "clan",
+   "lord",
+   "general",
+   "honor",
+   "empire",
+   "battle",
+   "ronin"
+  ],
+  "warm": [
+   "king",
+   "power",
+   "history",
+   "war",
+   "army",
+   "japanese",
+   "leader",
+   "ancient",
+   "palace"
+  ]
+ },
+ "dojo": {
+  "core": [
+   "karate",
+   "martial arts",
+   "sensei",
+   "judo",
+   "kung fu",
+   "taekwondo",
+   "ninja",
+   "training",
+   "gym",
+   "dojos"
+  ],
+  "close": [
+   "black belt",
+   "kick",
+   "punch",
+   "master",
+   "student",
+   "samurai",
+   "jiu jitsu",
+   "sparring",
+   "temple",
+   "mat",
+   "discipline",
+   "aikido"
+  ],
+  "warm": [
+   "fight",
+   "class",
+   "japan",
+   "practice",
+   "strong",
+   "school",
+   "team",
+   "skill",
+   "fitness",
+   "sweat"
+  ]
+ },
+ "director": {
+  "core": [
+   "filmmaker",
+   "film",
+   "movie",
+   "producer",
+   "cinema",
+   "screenplay",
+   "actor",
+   "hollywood",
+   "studio",
+   "scene"
+  ],
+  "close": [
+   "spielberg",
+   "christopher nolan",
+   "tarantino",
+   "scorsese",
+   "camera",
+   "script",
+   "editor",
+   "cast",
+   "crew",
+   "oscar",
+   "premiere",
+   "documentary"
+  ],
+  "warm": [
+   "boss",
+   "manager",
+   "ceo",
+   "chair",
+   "story",
+   "vision",
+   "art",
+   "actress",
+   "set",
+   "cut",
+   "action"
+  ]
+ },
+ "blockbuster": {
+  "core": [
+   "movie",
+   "film",
+   "box office",
+   "hollywood",
+   "hit",
+   "sequel",
+   "franchise",
+   "cinema",
+   "summer",
+   "marvel"
+  ],
+  "close": [
+   "avengers",
+   "star wars",
+   "jurassic park",
+   "avatar",
+   "titanic",
+   "popcorn",
+   "premiere",
+   "trailer",
+   "studio",
+   "superhero",
+   "action",
+   "budget"
+  ],
+  "warm": [
+   "big",
+   "famous",
+   "success",
+   "money",
+   "ticket",
+   "theater",
+   "crowd",
+   "record",
+   "epic",
+   "video store"
+  ]
+ },
+ "gangster": {
+  "core": [
+   "mafia",
+   "mobster",
+   "gang",
+   "godfather",
+   "criminal",
+   "thug",
+   "crime",
+   "mob",
+   "hitman",
+   "outlaw"
+  ],
+  "close": [
+   "scarface",
+   "goodfellas",
+   "al capone",
+   "peaky blinders",
+   "gun",
+   "bandit",
+   "robber",
+   "boss",
+   "cartel",
+   "villain",
+   "heist",
+   "prison"
+  ],
+  "warm": [
+   "money",
+   "police",
+   "violence",
+   "street",
+   "cigar",
+   "suit",
+   "tough",
+   "rap",
+   "city",
+   "bad guy",
+   "dangerous"
+  ]
+ },
+ "musical": {
+  "core": [
+   "broadway",
+   "song",
+   "theatre",
+   "dance",
+   "singing",
+   "opera",
+   "hamilton",
+   "music",
+   "stage",
+   "play"
+  ],
+  "close": [
+   "les miserables",
+   "grease",
+   "la la land",
+   "mamma mia",
+   "phantom",
+   "wicked",
+   "the lion king",
+   "chorus",
+   "singer",
+   "dancer",
+   "show",
+   "performance"
+  ],
+  "warm": [
+   "movie",
+   "film",
+   "star",
+   "fun",
+   "audience",
+   "ticket",
+   "actor",
+   "voice",
+   "lyrics",
+   "piano",
+   "happy"
+  ]
+ },
+ "documentary": {
+  "core": [
+   "film",
+   "documentaries",
+   "movie",
+   "nature",
+   "netflix",
+   "history",
+   "filmmaker",
+   "interview",
+   "biography",
+   "docuseries"
+  ],
+  "close": [
+   "david attenborough",
+   "national geographic",
+   "discovery",
+   "planet earth",
+   "true crime",
+   "series",
+   "report",
+   "journalism",
+   "footage",
+   "narrator",
+   "tv"
+  ],
+  "warm": [
+   "real",
+   "truth",
+   "story",
+   "learn",
+   "science",
+   "animal",
+   "war",
+   "life",
+   "people",
+   "watch",
+   "education"
+  ]
+ },
+ "netflix": {
+  "core": [
+   "streaming",
+   "hulu",
+   "disney",
+   "amazon prime",
+   "hbo",
+   "youtube",
+   "tv",
+   "series",
+   "binge",
+   "movie"
+  ],
+  "close": [
+   "stranger things",
+   "squid game",
+   "show",
+   "episode",
+   "subscription",
+   "remote",
+   "couch",
+   "popcorn",
+   "film",
+   "documentary",
+   "sitcom",
+   "spotify"
+  ],
+  "warm": [
+   "watch",
+   "chill",
+   "night",
+   "weekend",
+   "friends",
+   "family",
+   "home",
+   "account",
+   "password",
+   "screen",
+   "tv show"
+  ]
+ },
+ "goalkeeper": {
+  "core": [
+   "goalie",
+   "keeper",
+   "striker",
+   "defender",
+   "soccer",
+   "goal",
+   "football",
+   "save",
+   "penalty",
+   "midfielder"
+  ],
+  "close": [
+   "gloves",
+   "net",
+   "crossbar",
+   "post",
+   "team",
+   "coach",
+   "referee",
+   "kick",
+   "ball",
+   "header",
+   "world cup",
+   "captain"
+  ],
+  "warm": [
+   "sport",
+   "game",
+   "play",
+   "player",
+   "catch",
+   "jump",
+   "dive",
+   "field",
+   "match",
+   "hero"
+  ]
+ },
+ "penalty": {
+  "core": [
+   "foul",
+   "penalty kick",
+   "goal",
+   "referee",
+   "red card",
+   "yellow card",
+   "free kick",
+   "goalkeeper",
+   "offside",
+   "shootout"
+  ],
+  "close": [
+   "var",
+   "whistle",
+   "striker",
+   "soccer",
+   "football",
+   "kick",
+   "save",
+   "miss",
+   "fine",
+   "punish",
+   "punishment",
+   "rule"
+  ],
+  "warm": [
+   "match",
+   "team",
+   "game",
+   "foul play",
+   "judge",
+   "law",
+   "crime",
+   "sport",
+   "final",
+   "pressure"
+  ]
+ },
+ "skateboard": {
+  "core": [
+   "skate",
+   "skateboarding",
+   "skater",
+   "scooter",
+   "skatepark",
+   "ollie",
+   "surfboard",
+   "bmx",
+   "snowboard",
+   "rollerblade"
+  ],
+  "close": [
+   "ramp",
+   "trick",
+   "kickflip",
+   "deck",
+   "wheels",
+   "helmet",
+   "bike",
+   "surfing",
+   "tony hawk",
+   "street",
+   "halfpipe",
+   "board"
+  ],
+  "warm": [
+   "sport",
+   "cool",
+   "fall",
+   "park",
+   "kid",
+   "ride",
+   "roll",
+   "extreme",
+   "teen",
+   "jump"
+  ]
+ },
+ "surfing": {
+  "core": [
+   "surf",
+   "surfer",
+   "surfboard",
+   "wave",
+   "waves",
+   "beach",
+   "ocean",
+   "bodyboarding",
+   "skateboarding",
+   "swimming"
+  ],
+  "close": [
+   "sea",
+   "tide",
+   "sand",
+   "wetsuit",
+   "hawaii",
+   "arugam bay",
+   "kitesurfing",
+   "sailing",
+   "snowboarding",
+   "diving",
+   "coast",
+   "shore"
+  ],
+  "warm": [
+   "summer",
+   "sun",
+   "water",
+   "sport",
+   "island",
+   "wind",
+   "board",
+   "ride",
+   "fun",
+   "tropical"
+  ]
+ },
+ "karate": {
+  "core": [
+   "judo",
+   "kung fu",
+   "taekwondo",
+   "martial arts",
+   "kickboxing",
+   "boxing",
+   "jujitsu",
+   "dojo",
+   "sensei",
+   "wrestling"
+  ],
+  "close": [
+   "black belt",
+   "kick",
+   "punch",
+   "karate kid",
+   "bruce lee",
+   "ninja",
+   "mma",
+   "aikido",
+   "kata",
+   "fighter",
+   "self defense",
+   "chop"
+  ],
+  "warm": [
+   "sport",
+   "fight",
+   "japan",
+   "train",
+   "strong",
+   "discipline",
+   "uniform",
+   "belt",
+   "competition",
+   "champion"
+  ]
+ },
+ "badminton": {
+  "core": [
+   "tennis",
+   "shuttlecock",
+   "racket",
+   "volleyball",
+   "table tennis",
+   "squash",
+   "ping pong",
+   "cricket",
+   "basketball",
+   "sport"
+  ],
+  "close": [
+   "net",
+   "court",
+   "smash",
+   "serve",
+   "olympic",
+   "player",
+   "doubles",
+   "singles",
+   "match",
+   "game",
+   "rally",
+   "birdie"
+  ],
+  "warm": [
+   "play",
+   "gym",
+   "team",
+   "school",
+   "fun",
+   "win",
+   "point",
+   "ball",
+   "fitness"
+  ]
+ },
+ "dumpling": {
+  "core": [
+   "dumplings",
+   "noodle",
+   "wonton",
+   "momo",
+   "dim sum",
+   "bun",
+   "gyoza",
+   "ravioli",
+   "pierogi",
+   "ramen"
+  ],
+  "close": [
+   "soup",
+   "rice",
+   "sushi",
+   "spring roll",
+   "steam",
+   "pork",
+   "chicken",
+   "shrimp",
+   "sauce",
+   "chinese",
+   "soy sauce",
+   "chopsticks"
+  ],
+  "warm": [
+   "food",
+   "lunch",
+   "dinner",
+   "restaurant",
+   "cook",
+   "cute",
+   "kitchen",
+   "flour",
+   "dough",
+   "eat"
+  ]
+ },
+ "taco": {
+  "core": [
+   "burrito",
+   "nacho",
+   "tortilla",
+   "quesadilla",
+   "enchilada",
+   "salsa",
+   "guacamole",
+   "mexican",
+   "chili",
+   "fajita"
+  ],
+  "close": [
+   "sandwich",
+   "burger",
+   "pizza",
+   "hot dog",
+   "beef",
+   "chicken",
+   "cheese",
+   "lettuce",
+   "avocado",
+   "beans",
+   "tuesday",
+   "lime",
+   "spicy"
+  ],
+  "warm": [
+   "food",
+   "dinner",
+   "lunch",
+   "street food",
+   "mexico",
+   "restaurant",
+   "truck",
+   "party",
+   "eat",
+   "sauce"
+  ]
+ },
+ "salad": {
+  "core": [
+   "lettuce",
+   "vegetable",
+   "tomato",
+   "cucumber",
+   "dressing",
+   "spinach",
+   "coleslaw",
+   "sandwich",
+   "soup",
+   "kale"
+  ],
+  "close": [
+   "olive oil",
+   "vinegar",
+   "cabbage",
+   "carrot",
+   "onion",
+   "avocado",
+   "cheese",
+   "caesar",
+   "greek",
+   "crouton",
+   "bowl",
+   "fruit salad"
+  ],
+  "warm": [
+   "healthy",
+   "diet",
+   "green",
+   "fresh",
+   "lunch",
+   "side",
+   "fork",
+   "leaves",
+   "plate",
+   "vegan"
+  ]
+ },
+ "steak": {
+  "core": [
+   "beef",
+   "sirloin",
+   "ribeye",
+   "meat",
+   "filet",
+   "burger",
+   "pork",
+   "chop",
+   "grill",
+   "roast"
+  ],
+  "close": [
+   "barbecue",
+   "chicken",
+   "lamb",
+   "potato",
+   "fries",
+   "salad",
+   "sauce",
+   "pepper",
+   "butter",
+   "medium rare",
+   "knife",
+   "restaurant"
+  ],
+  "warm": [
+   "dinner",
+   "food",
+   "cow",
+   "cook",
+   "fire",
+   "eat",
+   "wine",
+   "chef",
+   "red",
+   "hot",
+   "juicy"
+  ]
+ },
+ "waffle": {
+  "core": [
+   "pancake",
+   "crepe",
+   "syrup",
+   "toast",
+   "muffin",
+   "breakfast",
+   "biscuit",
+   "cone",
+   "cookie",
+   "croissant"
+  ],
+  "close": [
+   "butter",
+   "maple",
+   "honey",
+   "cream",
+   "strawberry",
+   "chocolate",
+   "ice cream",
+   "belgian",
+   "egg",
+   "bacon",
+   "brunch",
+   "sugar"
+  ],
+  "warm": [
+   "morning",
+   "sweet",
+   "dessert",
+   "food",
+   "cafe",
+   "squares",
+   "crispy",
+   "plate",
+   "fruit",
+   "treat"
+  ]
+ },
+ "smoothie": {
+  "core": [
+   "milkshake",
+   "juice",
+   "shake",
+   "yogurt",
+   "lemonade",
+   "banana",
+   "strawberry",
+   "fruit",
+   "protein",
+   "drink"
+  ],
+  "close": [
+   "mango",
+   "berry",
+   "blueberry",
+   "pineapple",
+   "spinach",
+   "kale",
+   "honey",
+   "milk",
+   "ice",
+   "blender",
+   "straw",
+   "coffee"
+  ],
+  "warm": [
+   "healthy",
+   "breakfast",
+   "gym",
+   "cup",
+   "fresh",
+   "summer",
+   "sweet",
+   "cold",
+   "diet",
+   "green"
+  ]
+ },
+ "mario": {
+  "core": [
+   "luigi",
+   "nintendo",
+   "princess peach",
+   "bowser",
+   "zelda",
+   "sonic",
+   "pokemon",
+   "mushroom",
+   "yoshi",
+   "donkey kong"
+  ],
+  "close": [
+   "super mario",
+   "mario kart",
+   "kirby",
+   "link",
+   "wario",
+   "plumber",
+   "pipe",
+   "star",
+   "coin",
+   "game",
+   "arcade",
+   "video game"
+  ],
+  "warm": [
+   "game boy",
+   "switch",
+   "console",
+   "play",
+   "fun",
+   "jump",
+   "run",
+   "kart",
+   "italian",
+   "red",
+   "hat"
+  ]
+ },
+ "zelda": {
+  "core": [
+   "link",
+   "nintendo",
+   "mario",
+   "hyrule",
+   "ganon",
+   "triforce",
+   "princess",
+   "pokemon",
+   "legend of zelda",
+   "sword"
+  ],
+  "close": [
+   "breath of the wild",
+   "tears of the kingdom",
+   "master sword",
+   "shield",
+   "adventure",
+   "quest",
+   "dungeon",
+   "kirby",
+   "metroid",
+   "switch",
+   "elf",
+   "ocarina"
+  ],
+  "warm": [
+   "game",
+   "video game",
+   "console",
+   "play",
+   "princess peach",
+   "castle",
+   "hero",
+   "epic",
+   "story",
+   "world"
+  ]
+ },
+ "roblox": {
+  "core": [
+   "minecraft",
+   "game",
+   "gaming",
+   "lego",
+   "avatar",
+   "multiplayer",
+   "online",
+   "sandbox",
+   "gamer",
+   "platform"
+  ],
+  "close": [
+   "fortnite",
+   "adopt me",
+   "obby",
+   "robux",
+   "kid",
+   "friends",
+   "server",
+   "build",
+   "world",
+   "youtube",
+   "pixel",
+   "simulator"
+  ],
+  "warm": [
+   "fun",
+   "play",
+   "phone",
+   "app",
+   "money",
+   "chat",
+   "child",
+   "school",
+   "computer",
+   "internet"
+  ]
+ },
+ "controller": {
+  "core": [
+   "joystick",
+   "gamepad",
+   "console",
+   "playstation",
+   "xbox",
+   "keyboard",
+   "mouse",
+   "remote",
+   "buttons",
+   "nintendo"
+  ],
+  "close": [
+   "game",
+   "gaming",
+   "gamer",
+   "controllers",
+   "trigger",
+   "wireless",
+   "charger",
+   "battery",
+   "cable",
+   "switch",
+   "arcade",
+   "joycon"
+  ],
+  "warm": [
+   "play",
+   "hand",
+   "tv",
+   "screen",
+   "press",
+   "video game",
+   "fun",
+   "vibration",
+   "button",
+   "device"
+  ]
+ },
+ "boss": {
+  "core": [
+   "villain",
+   "final boss",
+   "monster",
+   "level",
+   "enemy",
+   "game",
+   "dungeon",
+   "dragon",
+   "raid",
+   "battle"
+  ],
+  "close": [
+   "bowser",
+   "ganon",
+   "health bar",
+   "quest",
+   "loot",
+   "hero",
+   "defeat",
+   "fight",
+   "epic",
+   "phase",
+   "attack",
+   "mini boss"
+  ],
+  "warm": [
+   "manager",
+   "leader",
+   "chief",
+   "owner",
+   "strong",
+   "hard",
+   "difficult",
+   "win",
+   "end"
+  ]
+ },
+ "console": {
+  "core": [
+   "playstation",
+   "xbox",
+   "nintendo",
+   "switch",
+   "controller",
+   "gaming",
+   "video game",
+   "wii",
+   "sega",
+   "pc"
+  ],
+  "close": [
+   "game",
+   "games",
+   "joystick",
+   "gamer",
+   "tv",
+   "screen",
+   "sony",
+   "microsoft",
+   "steam deck",
+   "handheld",
+   "arcade",
+   "cartridge"
+  ],
+  "warm": [
+   "play",
+   "fun",
+   "buy",
+   "new",
+   "expensive",
+   "home",
+   "living room",
+   "power",
+   "device",
+   "box"
+  ]
+ },
+ "fame": {
+  "core": [
+   "famous",
+   "celebrity",
+   "star",
+   "stardom",
+   "popularity",
+   "glory",
+   "fortune",
+   "spotlight",
+   "success",
+   "fans"
+  ],
+  "close": [
+   "hollywood",
+   "red carpet",
+   "money",
+   "rich",
+   "paparazzi",
+   "autograph",
+   "award",
+   "hit",
+   "legend",
+   "icon",
+   "influence",
+   "reputation"
+  ],
+  "warm": [
+   "life",
+   "power",
+   "career",
+   "dream",
+   "talent",
+   "crowd",
+   "media",
+   "attention",
+   "name",
+   "wealth"
+  ]
+ },
+ "autograph": {
+  "core": [
+   "signature",
+   "signed",
+   "fan",
+   "celebrity",
+   "sign",
+   "poster",
+   "memorabilia",
+   "photo",
+   "autographed",
+   "star"
+  ],
+  "close": [
+   "pen",
+   "book",
+   "album",
+   "collector",
+   "ticket",
+   "meet and greet",
+   "footballer",
+   "actor",
+   "singer",
+   "famous",
+   "crowd",
+   "queue"
+  ],
+  "warm": [
+   "paper",
+   "name",
+   "gift",
+   "special",
+   "idol",
+   "hero",
+   "rare",
+   "collection",
+   "card",
+   "frame"
+  ]
+ },
+ "tabloid": {
+  "core": [
+   "newspaper",
+   "gossip",
+   "magazine",
+   "paparazzi",
+   "scandal",
+   "headline",
+   "press",
+   "celebrity",
+   "journalist",
+   "rumour"
+  ],
+  "close": [
+   "daily mail",
+   "the sun",
+   "sleaze",
+   "story",
+   "exclusive",
+   "cover",
+   "front page",
+   "media",
+   "news",
+   "photo",
+   "reporter",
+   "drama"
+  ],
+  "warm": [
+   "tv",
+   "star",
+   "fame",
+   "famous",
+   "secret",
+   "fake",
+   "divorce",
+   "affair",
+   "money",
+   "truth"
+  ]
+ },
+ "limousine": {
+  "core": [
+   "limo",
+   "car",
+   "chauffeur",
+   "sedan",
+   "cadillac",
+   "luxury",
+   "driver",
+   "taxi",
+   "mercedes",
+   "bentley"
+  ],
+  "close": [
+   "prom",
+   "wedding",
+   "red carpet",
+   "vip",
+   "celebrity",
+   "rich",
+   "mansion",
+   "private jet",
+   "champagne",
+   "suit",
+   "party",
+   "airport"
+  ],
+  "warm": [
+   "ride",
+   "long",
+   "black",
+   "white",
+   "expensive",
+   "night",
+   "fancy",
+   "star",
+   "famous",
+   "city"
+  ]
+ },
+ "gossip": {
+  "core": [
+   "rumour",
+   "rumor",
+   "tabloid",
+   "scandal",
+   "chatter",
+   "gossip girl",
+   "celebrity",
+   "drama",
+   "secret",
+   "story"
+  ],
+  "close": [
+   "news",
+   "magazine",
+   "paparazzi",
+   "whisper",
+   "friend",
+   "talk",
+   "lies",
+   "cheating",
+   "affair",
+   "divorce",
+   "tea",
+   "spill"
+  ],
+  "warm": [
+   "people",
+   "school",
+   "office",
+   "girl",
+   "social media",
+   "fame",
+   "famous",
+   "phone",
+   "juicy",
+   "truth"
+  ]
+ },
+ "bodyguard": {
+  "core": [
+   "security",
+   "guard",
+   "protection",
+   "escort",
+   "bouncer",
+   "police",
+   "agent",
+   "secret service",
+   "protector",
+   "soldier"
+  ],
+  "close": [
+   "celebrity",
+   "vip",
+   "president",
+   "gun",
+   "sunglasses",
+   "suit",
+   "earpiece",
+   "crowd",
+   "fans",
+   "whitney houston",
+   "kevin costner",
+   "limo"
+  ],
+  "warm": [
+   "strong",
+   "big",
+   "safe",
+   "tough",
+   "job",
+   "star",
+   "famous",
+   "danger",
+   "protect",
+   "hero"
+  ]
+ },
+ "microphone": {
+  "core": [
+   "mic",
+   "speaker",
+   "headphones",
+   "amplifier",
+   "guitar",
+   "singer",
+   "karaoke",
+   "recording",
+   "stage",
+   "studio"
+  ],
+  "close": [
+   "podcast",
+   "radio",
+   "speech",
+   "voice",
+   "sing",
+   "rap",
+   "concert",
+   "vocal",
+   "sound",
+   "drum",
+   "dj",
+   "stand"
+  ],
+  "warm": [
+   "music",
+   "loud",
+   "show",
+   "live",
+   "audio",
+   "talk",
+   "announce",
+   "song",
+   "band",
+   "record"
+  ]
+ },
+ "playlist": {
+  "core": [
+   "spotify",
+   "song",
+   "songs",
+   "music",
+   "album",
+   "mixtape",
+   "playlists",
+   "shuffle",
+   "soundtrack",
+   "tracks"
+  ],
+  "close": [
+   "itunes",
+   "apple music",
+   "youtube",
+   "radio",
+   "headphones",
+   "earbuds",
+   "dj",
+   "artist",
+   "singer",
+   "genre",
+   "chill",
+   "workout"
+  ],
+  "warm": [
+   "party",
+   "mood",
+   "fav",
+   "list",
+   "new",
+   "mix",
+   "road trip",
+   "gym",
+   "phone",
+   "sad",
+   "happy"
+  ]
+ },
+ "symphony": {
+  "core": [
+   "orchestra",
+   "concerto",
+   "philharmonic",
+   "sonata",
+   "overture",
+   "opera",
+   "beethoven",
+   "mozart",
+   "composer",
+   "music"
+  ],
+  "close": [
+   "violin",
+   "cello",
+   "piano",
+   "conductor",
+   "classical",
+   "choir",
+   "ballet",
+   "chamber music",
+   "melody",
+   "harmony",
+   "concert",
+   "quartet"
+  ],
+  "warm": [
+   "music hall",
+   "art",
+   "beautiful",
+   "epic",
+   "sound",
+   "stage",
+   "audience",
+   "night",
+   "theatre",
+   "tune"
+  ]
+ },
+ "saxophone": {
+  "core": [
+   "sax",
+   "trumpet",
+   "clarinet",
+   "trombone",
+   "jazz",
+   "flute",
+   "guitar",
+   "piano",
+   "bass",
+   "saxophonist"
+  ],
+  "close": [
+   "drums",
+   "band",
+   "horn",
+   "tuba",
+   "oboe",
+   "blues",
+   "swing",
+   "solo",
+   "reed",
+   "brass",
+   "music",
+   "jazz club"
+  ],
+  "warm": [
+   "play",
+   "song",
+   "sound",
+   "cool",
+   "smooth",
+   "night",
+   "bar",
+   "cafe",
+   "concert",
+   "gold"
+  ]
+ },
+ "choir": {
+  "core": [
+   "chorus",
+   "singing",
+   "hymn",
+   "church",
+   "gospel",
+   "singers",
+   "choral",
+   "choirs",
+   "orchestra",
+   "chant"
+  ],
+  "close": [
+   "soprano",
+   "alto",
+   "tenor",
+   "carol",
+   "harmony",
+   "conductor",
+   "music",
+   "song",
+   "band",
+   "voice",
+   "school",
+   "christmas"
+  ],
+  "warm": [
+   "sing",
+   "group",
+   "together",
+   "stage",
+   "concert",
+   "sunday",
+   "holy",
+   "beautiful",
+   "voices"
+  ]
+ },
+ "trumpet": {
+  "core": [
+   "trombone",
+   "saxophone",
+   "horn",
+   "tuba",
+   "clarinet",
+   "flute",
+   "bugle",
+   "cornet",
+   "brass",
+   "jazz"
+  ],
+  "close": [
+   "drum",
+   "guitar",
+   "piano",
+   "band",
+   "orchestra",
+   "fanfare",
+   "music",
+   "trumpeter",
+   "louis armstrong",
+   "mariachi",
+   "blow",
+   "solo"
+  ],
+  "warm": [
+   "loud",
+   "sound",
+   "gold",
+   "metal",
+   "play",
+   "song",
+   "parade",
+   "school band",
+   "concert",
+   "march"
+  ]
+ },
+ "passport": {
+  "core": [
+   "visa",
+   "travel",
+   "airport",
+   "customs",
+   "immigration",
+   "ticket",
+   "luggage",
+   "citizenship",
+   "border",
+   "id"
+  ],
+  "close": [
+   "boarding pass",
+   "flight",
+   "suitcase",
+   "stamp",
+   "embassy",
+   "tourist",
+   "trip",
+   "holiday",
+   "country",
+   "abroad",
+   "document",
+   "photo"
+  ],
+  "warm": [
+   "official",
+   "government",
+   "vacation",
+   "adventure",
+   "journey",
+   "lost",
+   "world",
+   "plane",
+   "nation"
+  ]
+ },
+ "suitcase": {
+  "core": [
+   "luggage",
+   "baggage",
+   "bag",
+   "backpack",
+   "briefcase",
+   "trunk",
+   "travel",
+   "purse",
+   "carry on",
+   "duffel"
+  ],
+  "close": [
+   "airport",
+   "trip",
+   "holiday",
+   "vacation",
+   "packing",
+   "clothes",
+   "hotel",
+   "passport",
+   "flight",
+   "wheels",
+   "zipper",
+   "lock"
+  ],
+  "warm": [
+   "journey",
+   "heavy",
+   "tourist",
+   "case",
+   "move",
+   "box",
+   "beach",
+   "plane"
+  ]
+ },
+ "cruise": {
+  "core": [
+   "ship",
+   "voyage",
+   "boat",
+   "yacht",
+   "ferry",
+   "sailing",
+   "caribbean",
+   "travel",
+   "vacation",
+   "cruise ship"
+  ],
+  "close": [
+   "ocean",
+   "sea",
+   "port",
+   "deck",
+   "island",
+   "holiday",
+   "tourist",
+   "resort",
+   "buffet",
+   "pool",
+   "captain",
+   "titanic"
+  ],
+  "warm": [
+   "trip",
+   "beach",
+   "sun",
+   "relax",
+   "luxury",
+   "couple",
+   "family",
+   "adventure",
+   "water",
+   "summer"
+  ]
+ },
+ "safari": {
+  "core": [
+   "africa",
+   "kenya",
+   "wildlife",
+   "lion",
+   "elephant",
+   "zebra",
+   "giraffe",
+   "tanzania",
+   "jeep",
+   "game reserve"
+  ],
+  "close": [
+   "rhino",
+   "cheetah",
+   "hippo",
+   "leopard",
+   "savanna",
+   "serengeti",
+   "tent",
+   "guide",
+   "camera",
+   "hunting",
+   "yala",
+   "binoculars"
+  ],
+  "warm": [
+   "jungle",
+   "adventure",
+   "nature",
+   "trip",
+   "tour",
+   "animal",
+   "tourist",
+   "wild",
+   "sunset",
+   "desert",
+   "holiday"
+  ]
  }
 }

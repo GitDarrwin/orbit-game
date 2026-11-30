@@ -1,6 +1,18 @@
 {
  "_about": "Lighter themed layer for the daily words: pop culture, second meanings and local context the vectors miss. Same format as themes_packs.json.",
  "ocean": {
+  "core": [
+   "sea",
+   "water",
+   "wave",
+   "waves",
+   "fish",
+   "whale",
+   "beach",
+   "shark",
+   "coral",
+   "tide"
+  ],
   "close": [
    "moana",
    "nemo",
@@ -12,12 +24,8 @@
    "pacific",
    "atlantic",
    "indian ocean",
-   "waves",
-   "tide",
    "coral reef",
-   "whale",
    "dolphin",
-   "shark",
    "sailor"
   ],
   "warm": [
@@ -30,7 +38,6 @@
    "pirate",
    "ship",
    "submarine",
-   "beach",
    "surf",
    "island",
    "billie eilish",
@@ -38,21 +45,29 @@
   ]
  },
  "fire": {
-  "close": [
+  "core": [
    "flame",
+   "smoke",
+   "heat",
+   "burn",
+   "ash",
+   "blaze",
+   "fireplace",
+   "firefighter",
+   "campfire",
+   "lava"
+  ],
+  "close": [
    "fire nation",
    "zuko",
    "charizard",
    "phoenix",
    "dragon",
-   "firefighter",
    "fire truck",
    "fire alarm",
    "fire extinguisher",
-   "campfire",
    "bonfire",
    "wildfire",
-   "lava",
    "volcano",
    "lit",
    "torch",
@@ -61,12 +76,8 @@
   ],
   "warm": [
    "hot",
-   "burn",
-   "smoke",
-   "ash",
    "red",
    "orange",
-   "heat",
    "inferno",
    "hell",
    "demon",
@@ -80,22 +91,28 @@
   ]
  },
  "winter": {
-  "close": [
+  "core": [
    "snow",
+   "cold",
+   "ice",
+   "christmas",
+   "december",
+   "frost",
+   "scarf",
+   "snowman",
+   "blizzard",
+   "freezing"
+  ],
+  "close": [
    "frozen",
    "elsa",
    "olaf",
-   "christmas",
    "santa",
    "winter is coming",
    "game of thrones",
    "jon snow",
    "white walkers",
-   "december",
    "january",
-   "cold",
-   "ice",
-   "snowman",
    "skiing",
    "sledding",
    "fireplace",
@@ -104,15 +121,12 @@
   "warm": [
    "jacket",
    "coat",
-   "scarf",
    "gloves",
    "boots",
    "hibernate",
    "bear",
    "penguin",
    "polar",
-   "frost",
-   "blizzard",
    "storm",
    "holiday",
    "new year",
@@ -122,18 +136,22 @@
   ]
  },
  "music": {
-  "close": [
+  "core": [
    "song",
+   "sing",
    "melody",
+   "guitar",
+   "piano",
+   "band",
+   "concert",
    "rhythm",
+   "singer",
+   "lyrics"
+  ],
+  "close": [
    "beat",
    "spotify",
    "playlist",
-   "concert",
-   "band",
-   "singer",
-   "guitar",
-   "piano",
    "drums",
    "headphones",
    "album",
@@ -153,7 +171,6 @@
    "radio",
    "dj",
    "festival",
-   "lyrics",
    "musician",
    "orchestra",
    "violin",
@@ -170,21 +187,26 @@
   ]
  },
  "forest": {
-  "close": [
+  "core": [
+   "tree",
    "trees",
    "woods",
    "jungle",
+   "leaves",
+   "deer",
+   "bear",
+   "pine",
+   "hiking",
+   "wildlife"
+  ],
+  "close": [
    "rainforest",
    "sinharaja",
    "amazon",
    "forrest gump",
-   "deer",
-   "bear",
    "wolf",
    "owl",
    "camping",
-   "hiking",
-   "leaves",
    "moss",
    "mushroom",
    "enchanted forest",
@@ -196,7 +218,6 @@
    "green",
    "nature",
    "wild",
-   "wildlife",
    "tarzan",
    "jungle book",
    "elf",
@@ -212,16 +233,21 @@
   ]
  },
  "night": {
-  "close": [
+  "core": [
    "dark",
    "moon",
    "stars",
-   "midnight",
    "sleep",
+   "midnight",
+   "evening",
+   "darkness",
    "bedtime",
+   "owl",
+   "nighttime"
+  ],
+  "close": [
    "nightmare",
    "dream",
-   "owl",
    "bat",
    "batman",
    "night owl",
@@ -232,9 +258,7 @@
    "stranger things"
   ],
   "warm": [
-   "evening",
    "late",
-   "darkness",
    "black",
    "candle",
    "lamp",
@@ -252,11 +276,19 @@
   ]
  },
  "city": {
-  "close": [
-   "urban",
-   "downtown",
+  "core": [
+   "town",
+   "building",
    "skyscraper",
-   "skyline",
+   "street",
+   "traffic",
+   "downtown",
+   "urban",
+   "taxi",
+   "metropolis",
+   "skyline"
+  ],
+  "close": [
    "colombo",
    "new york",
    "london",
@@ -264,16 +296,12 @@
    "tokyo",
    "dubai",
    "singapore",
-   "traffic",
    "metro",
    "subway",
-   "street",
    "buildings",
-   "gotham",
-   "metropolis"
+   "gotham"
   ],
   "warm": [
-   "town",
    "village",
    "capital",
    "mayor",
@@ -283,7 +311,6 @@
    "neon",
    "apartment",
    "bus",
-   "taxi",
    "tuk tuk",
    "noise",
    "pollution",
@@ -293,13 +320,19 @@
   ]
  },
  "dog": {
-  "close": [
+  "core": [
    "puppy",
+   "cat",
    "bark",
-   "woof",
    "pet",
    "bone",
    "leash",
+   "walk",
+   "fetch",
+   "paw",
+   "woof"
+  ],
+  "close": [
    "golden retriever",
    "labrador",
    "husky",
@@ -317,11 +350,7 @@
    "best friend"
   ],
   "warm": [
-   "cat",
-   "walk",
-   "fetch",
    "tail",
-   "paw",
    "collar",
    "kennel",
    "vet",
@@ -337,16 +366,20 @@
   ]
  },
  "rain": {
-  "close": [
+  "core": [
    "umbrella",
+   "water",
+   "cloud",
    "storm",
-   "thunder",
-   "lightning",
-   "monsoon",
+   "wet",
    "drizzle",
    "puddle",
+   "thunder",
    "raincoat",
-   "wet",
+   "monsoon"
+  ],
+  "close": [
+   "lightning",
    "clouds",
    "flood",
    "rainbow",
@@ -376,18 +409,22 @@
   ]
  },
  "birthday": {
-  "close": [
+  "core": [
    "cake",
-   "candles",
    "party",
-   "presents",
+   "candles",
    "gift",
+   "presents",
+   "balloon",
+   "celebration",
+   "wish",
+   "age",
+   "card"
+  ],
+  "close": [
    "balloons",
    "happy birthday",
    "celebrate",
-   "wish",
-   "card",
-   "age",
    "older",
    "anniversary",
    "surprise party",
@@ -416,16 +453,20 @@
   ]
  },
  "school": {
-  "close": [
+  "core": [
    "teacher",
    "student",
+   "class",
    "classroom",
    "homework",
    "exam",
-   "class",
-   "principal",
-   "uniform",
    "lesson",
+   "desk",
+   "pencil",
+   "principal"
+  ],
+  "close": [
+   "uniform",
    "study",
    "o levels",
    "a levels",
@@ -440,12 +481,10 @@
   ],
   "warm": [
    "book",
-   "pencil",
    "pen",
    "bag",
    "bus",
    "bell",
-   "desk",
    "blackboard",
    "chalk",
    "friends",
@@ -459,32 +498,36 @@
   ]
  },
  "moon": {
-  "close": [
+  "core": [
+   "night",
+   "star",
+   "stars",
+   "sky",
+   "astronaut",
+   "crater",
    "lunar",
+   "sun",
+   "space",
+   "eclipse"
+  ],
+  "close": [
    "full moon",
    "crescent",
-   "night",
-   "stars",
    "apollo",
    "neil armstrong",
    "nasa",
-   "astronaut",
    "moonlight",
    "werewolf",
    "howl",
-   "eclipse",
    "tide",
    "poya",
    "sailor moon",
    "moon knight"
   ],
   "warm": [
-   "space",
    "orbit",
    "earth",
-   "sun",
    "planet",
-   "crater",
    "rocket",
    "landing",
    "cheese",
@@ -499,20 +542,28 @@
   ]
  },
  "garden": {
+  "core": [
+   "flower",
+   "plant",
+   "grass",
+   "soil",
+   "tree",
+   "vegetable",
+   "seed",
+   "rose",
+   "gardener",
+   "shovel"
+  ],
   "close": [
    "flowers",
    "plants",
    "gardening",
-   "gardener",
    "backyard",
    "lawn",
-   "grass",
    "roses",
    "vegetables",
-   "soil",
    "seeds",
    "watering can",
-   "shovel",
    "greenhouse",
    "botanical garden",
    "peradeniya",
@@ -520,7 +571,6 @@
    "garden of eden"
   ],
   "warm": [
-   "tree",
    "bush",
    "fence",
    "bee",
@@ -539,21 +589,23 @@
   ]
  },
  "kitchen": {
-  "close": [
+  "core": [
    "cook",
    "cooking",
-   "chef",
    "stove",
    "oven",
    "fridge",
-   "refrigerator",
+   "chef",
+   "food",
    "sink",
    "knife",
-   "pan",
+   "pan"
+  ],
+  "close": [
+   "refrigerator",
    "pot",
    "plate",
    "recipe",
-   "food",
    "dinner",
    "microwave",
    "hells kitchen",
@@ -580,15 +632,21 @@
   ]
  },
  "beach": {
-  "close": [
+  "core": [
    "sand",
    "sea",
    "ocean",
-   "waves",
-   "surf",
-   "sunbathing",
-   "sunscreen",
+   "wave",
+   "sun",
    "swim",
+   "shell",
+   "surf",
+   "towel",
+   "sunscreen"
+  ],
+  "close": [
+   "waves",
+   "sunbathing",
    "swimming",
    "seashell",
    "palm tree",
@@ -608,7 +666,6 @@
    "summer",
    "holiday",
    "vacation",
-   "towel",
    "bikini",
    "umbrella",
    "sandcastle",
@@ -624,12 +681,19 @@
   ]
  },
  "mountain": {
-  "close": [
-   "everest",
+  "core": [
    "hill",
    "peak",
-   "summit",
    "climb",
+   "snow",
+   "summit",
+   "cliff",
+   "rock",
+   "hike",
+   "valley",
+   "everest"
+  ],
+  "close": [
    "climbing",
    "hiking",
    "trek",
@@ -642,14 +706,10 @@
    "rocky",
    "kilimanjaro",
    "fuji",
-   "mount fuji",
-   "snow",
-   "cliff",
-   "valley"
+   "mount fuji"
   ],
   "warm": [
    "high",
-   "rock",
    "cold",
    "goat",
    "eagle",
@@ -668,17 +728,22 @@
   ]
  },
  "train": {
-  "close": [
+  "core": [
    "railway",
-   "railroad",
    "station",
    "track",
+   "rail",
    "locomotive",
+   "ticket",
+   "passenger",
+   "carriage",
+   "subway",
+   "platform"
+  ],
+  "close": [
+   "railroad",
    "engine",
    "steam engine",
-   "carriage",
-   "passenger",
-   "ticket",
    "conductor",
    "ella train",
    "nine arches bridge",
@@ -687,15 +752,12 @@
    "polar express",
    "thomas",
    "thomas the tank engine",
-   "subway",
    "metro"
   ],
   "warm": [
    "journey",
    "travel",
    "commute",
-   "rail",
-   "platform",
    "whistle",
    "tunnel",
    "bridge",
@@ -711,15 +773,19 @@
   ]
  },
  "doctor": {
-  "close": [
-   "hospital",
+  "core": [
    "nurse",
-   "patient",
+   "hospital",
    "medicine",
-   "surgeon",
-   "physician",
+   "patient",
+   "sick",
    "stethoscope",
+   "surgeon",
    "clinic",
+   "health",
+   "physician"
+  ],
+  "close": [
    "prescription",
    "pharmacy",
    "dentist",
@@ -734,9 +800,7 @@
    "dr dre"
   ],
   "warm": [
-   "sick",
    "ill",
-   "health",
    "fever",
    "checkup",
    "injection",
@@ -753,17 +817,22 @@
   ]
  },
  "money": {
-  "close": [
+  "core": [
    "cash",
-   "rupees",
    "dollar",
-   "dollars",
-   "coins",
    "bank",
-   "wallet",
+   "coin",
    "rich",
    "wealth",
+   "pay",
+   "wallet",
    "salary",
+   "price"
+  ],
+  "close": [
+   "rupees",
+   "dollars",
+   "coins",
    "income",
    "credit card",
    "atm",
@@ -781,7 +850,6 @@
   ],
   "warm": [
    "gold",
-   "pay",
    "buy",
    "shop",
    "spend",
@@ -790,7 +858,6 @@
    "invest",
    "stock",
    "tax",
-   "price",
    "cost",
    "cheap",
    "expensive",
@@ -802,20 +869,23 @@
   ]
  },
  "dream": {
-  "close": [
+  "core": [
    "sleep",
    "nightmare",
-   "goal",
+   "night",
+   "bed",
    "wish",
-   "hope",
-   "imagination",
    "fantasy",
+   "imagination",
+   "hope",
+   "goal",
+   "vision"
+  ],
+  "close": [
    "inception",
    "lucid dream",
    "daydream",
    "dreamer",
-   "bed",
-   "night",
    "pillow",
    "martin luther king",
    "i have a dream",
@@ -825,7 +895,6 @@
    "minecraft"
   ],
   "warm": [
-   "vision",
    "future",
    "ambition",
    "aspire",
@@ -843,12 +912,20 @@
   ]
  },
  "island": {
-  "close": [
-   "beach",
-   "ocean",
+  "core": [
    "sea",
-   "palm tree",
+   "ocean",
+   "beach",
+   "palm",
    "tropical",
+   "boat",
+   "coast",
+   "paradise",
+   "castaway",
+   "sand"
+  ],
+  "close": [
+   "palm tree",
    "sri lanka",
    "maldives",
    "hawaii",
@@ -867,15 +944,10 @@
    "fiji"
   ],
   "warm": [
-   "coast",
    "shore",
-   "sand",
-   "boat",
    "ship",
    "pirate",
-   "castaway",
    "survivor",
-   "paradise",
    "resort",
    "holiday",
    "volcano",
@@ -887,16 +959,20 @@
   ]
  },
  "desert": {
-  "close": [
+  "core": [
    "sand",
-   "sahara",
-   "dune",
-   "dunes",
    "camel",
+   "dune",
    "cactus",
-   "oasis",
    "hot",
    "dry",
+   "sahara",
+   "oasis",
+   "heat",
+   "sun"
+  ],
+  "close": [
+   "dunes",
    "arid",
    "arizona",
    "dubai",
@@ -910,8 +986,6 @@
    "tatooine"
   ],
   "warm": [
-   "sun",
-   "heat",
    "thirst",
    "water",
    "nomad",
@@ -929,13 +1003,19 @@
   ]
  },
  "volcano": {
-  "close": [
+  "core": [
    "lava",
-   "magma",
    "eruption",
-   "erupt",
+   "magma",
    "ash",
+   "mountain",
    "crater",
+   "fire",
+   "erupt",
+   "hot",
+   "earthquake"
+  ],
+  "close": [
    "vesuvius",
    "pompeii",
    "mount etna",
@@ -946,16 +1026,12 @@
    "fuji",
    "mount doom",
    "mordor",
-   "earthquake",
    "tsunami",
    "ring of fire"
   ],
   "warm": [
-   "fire",
-   "hot",
    "smoke",
    "rock",
-   "mountain",
    "island",
    "explosion",
    "danger",
@@ -970,9 +1046,19 @@
   ]
  },
  "jungle": {
-  "close": [
-   "rainforest",
+  "core": [
    "forest",
+   "tree",
+   "monkey",
+   "tiger",
+   "rainforest",
+   "vine",
+   "wild",
+   "snake",
+   "parrot",
+   "amazon"
+  ],
+  "close": [
    "trees",
    "vines",
    "tarzan",
@@ -982,18 +1068,12 @@
    "bagheera",
    "shere khan",
    "king louie",
-   "monkey",
-   "tiger",
-   "snake",
-   "parrot",
    "gorilla",
-   "amazon",
    "sinharaja",
    "yala",
    "safari"
   ],
   "warm": [
-   "wild",
    "green",
    "humid",
    "explorer",
@@ -1012,14 +1092,20 @@
   ]
  },
  "river": {
-  "close": [
-   "stream",
+  "core": [
    "water",
-   "flow",
+   "stream",
    "bank",
-   "riverbank",
-   "bridge",
+   "fish",
+   "flow",
    "boat",
+   "lake",
+   "bridge",
+   "current",
+   "canal"
+  ],
+  "close": [
+   "riverbank",
    "canoe",
    "kayak",
    "rafting",
@@ -1033,18 +1119,15 @@
    "mississippi",
    "fishing",
    "waterfall",
-   "lake",
    "delta"
   ],
   "warm": [
-   "fish",
    "crocodile",
    "hippo",
    "otter",
    "beaver",
    "dam",
    "flood",
-   "current",
    "rock",
    "stone",
    "valley",
@@ -1056,16 +1139,21 @@
   ]
  },
  "storm": {
-  "close": [
+  "core": [
    "thunder",
    "lightning",
    "rain",
    "wind",
+   "cloud",
    "hurricane",
-   "cyclone",
    "tornado",
+   "weather",
+   "gale",
+   "thunderstorm"
+  ],
+  "close": [
+   "cyclone",
    "typhoon",
-   "thunderstorm",
    "blizzard",
    "hail",
    "flood",
@@ -1078,7 +1166,6 @@
    "brainstorm"
   ],
   "warm": [
-   "weather",
    "dark",
    "grey",
    "chaos",
@@ -1099,24 +1186,27 @@
   ]
  },
  "snow": {
-  "close": [
-   "snowman",
-   "snowflake",
-   "snowball",
-   "ice",
+  "core": [
    "winter",
    "cold",
+   "ice",
+   "snowman",
+   "snowflake",
+   "white",
+   "frost",
+   "sled",
+   "ski",
+   "blizzard"
+  ],
+  "close": [
+   "snowball",
    "frozen",
    "elsa",
    "olaf",
    "frosty",
    "christmas",
-   "white",
    "jon snow",
    "snow white",
-   "ski",
-   "sled",
-   "blizzard",
    "avalanche",
    "igloo"
   ],
@@ -1136,22 +1226,25 @@
    "boots",
    "melt",
    "slush",
-   "snowboard",
-   "frost"
+   "snowboard"
   ]
  },
  "summer": {
-  "close": [
+  "core": [
    "sun",
-   "sunny",
-   "hot",
-   "heat",
    "beach",
+   "hot",
    "holiday",
    "vacation",
+   "heat",
+   "sunshine",
    "swimming",
-   "pool",
    "ice cream",
+   "warm"
+  ],
+  "close": [
+   "sunny",
+   "pool",
    "sunscreen",
    "sunglasses",
    "july",
@@ -1168,7 +1261,6 @@
    "autumn",
    "fall",
    "winter",
-   "warm",
    "sweat",
    "fan",
    "air conditioning",
@@ -1184,19 +1276,21 @@
   ]
  },
  "autumn": {
-  "close": [
+  "core": [
    "fall",
    "leaves",
-   "falling leaves",
-   "orange",
    "harvest",
    "pumpkin",
-   "halloween",
-   "thanksgiving",
-   "september",
    "october",
+   "september",
    "november",
+   "orange",
    "season",
+   "halloween"
+  ],
+  "close": [
+   "falling leaves",
+   "thanksgiving",
    "cozy",
    "sweater",
    "maple",
@@ -1226,20 +1320,23 @@
   ]
  },
  "flower": {
-  "close": [
+  "core": [
    "rose",
-   "lotus",
+   "petal",
+   "garden",
+   "bloom",
+   "plant",
    "tulip",
    "lily",
-   "sunflower",
+   "bouquet",
    "daisy",
+   "blossom"
+  ],
+  "close": [
+   "lotus",
+   "sunflower",
    "orchid",
    "jasmine",
-   "petal",
-   "bloom",
-   "blossom",
-   "bouquet",
-   "garden",
    "bee",
    "pollen",
    "nectar",
@@ -1251,7 +1348,6 @@
    "hibiscus"
   ],
   "warm": [
-   "plant",
    "stem",
    "leaf",
    "seed",
@@ -1273,15 +1369,20 @@
   ]
  },
  "tree": {
-  "close": [
-   "forest",
+  "core": [
+   "leaf",
    "leaves",
    "branch",
-   "trunk",
-   "roots",
-   "bark",
    "wood",
+   "forest",
+   "trunk",
+   "root",
    "oak",
+   "bark",
+   "plant"
+  ],
+  "close": [
+   "roots",
    "pine",
    "palm tree",
    "bodhi tree",
@@ -1303,8 +1404,6 @@
    "bird",
    "squirrel",
    "monkey",
-   "leaf",
-   "plant",
    "seed",
    "fruit",
    "paper",
@@ -1316,16 +1415,20 @@
   ]
  },
  "bird": {
-  "close": [
+  "core": [
+   "wing",
    "feather",
-   "wings",
    "fly",
-   "beak",
    "nest",
+   "beak",
    "egg",
-   "sparrow",
-   "eagle",
    "parrot",
+   "eagle",
+   "sparrow",
+   "tweet"
+  ],
+  "close": [
+   "wings",
    "owl",
    "crow",
    "pigeon",
@@ -1333,7 +1436,6 @@
    "penguin",
    "flamingo",
    "hummingbird",
-   "tweet",
    "twitter",
    "angry birds",
    "big bird",
@@ -1362,14 +1464,19 @@
   ]
  },
  "cat": {
-  "close": [
+  "core": [
    "kitten",
+   "dog",
    "meow",
+   "pet",
+   "mouse",
    "purr",
    "whiskers",
-   "paw",
-   "pet",
    "kitty",
+   "paw",
+   "fur"
+  ],
+  "close": [
    "tabby",
    "persian",
    "siamese",
@@ -1387,11 +1494,8 @@
    "litter box"
   ],
   "warm": [
-   "dog",
-   "mouse",
    "milk",
    "fish",
-   "fur",
    "tail",
    "claws",
    "scratch",
@@ -1408,21 +1512,26 @@
   ]
  },
  "horse": {
-  "close": [
+  "core": [
    "pony",
+   "ride",
+   "saddle",
    "stallion",
    "mare",
+   "gallop",
+   "rider",
+   "horseback",
+   "hoof",
+   "stable"
+  ],
+  "close": [
    "foal",
-   "saddle",
    "horseshoe",
    "hooves",
-   "gallop",
    "jockey",
    "racing",
    "racehorse",
-   "rider",
    "riding",
-   "stable",
    "cowboy",
    "unicorn",
    "pegasus",
@@ -1453,17 +1562,22 @@
   ]
  },
  "fish": {
-  "close": [
-   "fishing",
-   "fisherman",
+  "core": [
+   "water",
    "sea",
    "ocean",
-   "river",
-   "aquarium",
-   "goldfish",
+   "swim",
+   "fishing",
    "salmon",
    "tuna",
    "shark",
+   "fin",
+   "goldfish"
+  ],
+  "close": [
+   "fisherman",
+   "river",
+   "aquarium",
    "nemo",
    "dory",
    "finding nemo",
@@ -1478,8 +1592,6 @@
    "seafood"
   ],
   "warm": [
-   "water",
-   "swim",
    "hook",
    "bait",
    "net",
@@ -1541,17 +1653,23 @@
   ]
  },
  "egg": {
-  "close": [
+  "core": [
    "chicken",
-   "hen",
    "yolk",
-   "eggshell",
+   "shell",
    "omelette",
+   "breakfast",
+   "hen",
+   "boiled",
+   "fried",
    "scrambled",
+   "bird"
+  ],
+  "close": [
+   "eggshell",
    "boiled egg",
    "fried egg",
    "poached",
-   "breakfast",
    "nest",
    "hatch",
    "easter",
@@ -1563,7 +1681,6 @@
    "eggplant"
   ],
   "warm": [
-   "bird",
    "duck",
    "ostrich",
    "baby",
@@ -1576,7 +1693,6 @@
    "cake",
    "bake",
    "white",
-   "shell",
    "crack",
    "egghead",
    "minecraft",
@@ -1584,13 +1700,19 @@
   ]
  },
  "milk": {
-  "close": [
+  "core": [
    "cow",
    "dairy",
    "cheese",
+   "cream",
    "butter",
    "yogurt",
-   "cream",
+   "drink",
+   "white",
+   "breakfast",
+   "cereal"
+  ],
+  "close": [
    "curd",
    "milkshake",
    "milk tea",
@@ -1599,8 +1721,6 @@
    "highland",
    "milk rice",
    "kiribath",
-   "breakfast",
-   "cereal",
    "glass",
    "calcium",
    "baby",
@@ -1610,8 +1730,6 @@
    "coconut milk"
   ],
   "warm": [
-   "white",
-   "drink",
    "farm",
    "goat",
    "buffalo",
@@ -1628,21 +1746,25 @@
   ]
  },
  "sugar": {
-  "close": [
+  "core": [
    "sweet",
    "candy",
    "honey",
+   "cake",
    "sugarcane",
+   "syrup",
+   "chocolate",
+   "dessert",
+   "salt",
+   "glucose"
+  ],
+  "close": [
    "cane",
-   "glucose",
    "sugar cube",
    "brown sugar",
    "jaggery",
    "kitul",
    "treacle",
-   "dessert",
-   "cake",
-   "chocolate",
    "sugar rush",
    "diabetes",
    "sweet tooth",
@@ -1652,7 +1774,6 @@
   "warm": [
    "tea",
    "coffee",
-   "salt",
    "spice",
    "baking",
    "cookie",
@@ -1664,13 +1785,24 @@
    "energy",
    "crash",
    "sugar free",
-   "honey",
    "babe",
    "darling",
    "sugar sugar"
   ]
  },
  "apple": {
+  "core": [
+   "fruit",
+   "pear",
+   "orange",
+   "banana",
+   "red",
+   "tree",
+   "juice",
+   "pie",
+   "cider",
+   "orchard"
+  ],
   "close": [
    "iphone",
    "mac",
@@ -1681,13 +1813,10 @@
    "airpods",
    "apple watch",
    "ios",
-   "fruit",
    "red apple",
    "green apple",
    "apple pie",
    "apple juice",
-   "cider",
-   "orchard",
    "newton",
    "isaac newton",
    "snow white",
@@ -1696,12 +1825,8 @@
    "big apple"
   ],
   "warm": [
-   "banana",
-   "orange",
-   "pear",
    "grape",
    "mango",
-   "tree",
    "seed",
    "core",
    "crunch",
@@ -1716,14 +1841,20 @@
   ]
  },
  "banana": {
-  "close": [
-   "yellow",
+  "core": [
    "fruit",
-   "peel",
+   "yellow",
    "monkey",
-   "minions",
-   "bunch",
+   "apple",
+   "peel",
+   "orange",
+   "mango",
    "plantain",
+   "bunch",
+   "tropical"
+  ],
+  "close": [
+   "minions",
    "banana split",
    "smoothie",
    "banana bread",
@@ -1731,7 +1862,6 @@
    "ambul",
    "kolikuttu",
    "seeni kesel",
-   "tropical",
    "potassium",
    "slip",
    "mario kart",
@@ -1739,11 +1869,8 @@
    "bananas in pyjamas"
   ],
   "warm": [
-   "apple",
-   "mango",
    "papaya",
    "pineapple",
-   "orange",
    "grape",
    "tree",
    "leaf",
@@ -1759,12 +1886,20 @@
   ]
  },
  "wedding": {
-  "close": [
+  "core": [
    "bride",
-   "groom",
    "marriage",
-   "married",
+   "groom",
    "ring",
+   "dress",
+   "ceremony",
+   "cake",
+   "love",
+   "wife",
+   "husband"
+  ],
+  "close": [
+   "married",
    "wedding ring",
    "engagement",
    "proposal",
@@ -1772,7 +1907,6 @@
    "vows",
    "wedding dress",
    "veil",
-   "cake",
    "reception",
    "poruwa",
    "saree",
@@ -1783,10 +1917,7 @@
    "kandyan"
   ],
   "warm": [
-   "love",
    "couple",
-   "husband",
-   "wife",
    "family",
    "guests",
    "party",
@@ -1803,17 +1934,22 @@
   ]
  },
  "party": {
-  "close": [
+  "core": [
    "celebration",
-   "birthday",
    "dance",
    "music",
-   "dj",
+   "birthday",
    "friends",
    "fun",
+   "guests",
+   "drinks",
+   "balloon",
+   "invitation"
+  ],
+  "close": [
+   "dj",
    "balloons",
    "cake",
-   "drinks",
    "club",
    "nightclub",
    "festival",
@@ -1846,20 +1982,22 @@
   ]
  },
  "hospital": {
-  "close": [
+  "core": [
    "doctor",
    "nurse",
    "patient",
-   "ward",
    "ambulance",
    "emergency",
-   "icu",
+   "clinic",
    "surgery",
+   "ward",
+   "sick",
+   "medicine"
+  ],
+  "close": [
+   "icu",
    "operation",
    "bed",
-   "medicine",
-   "clinic",
-   "sick",
    "ill",
    "injury",
    "grey's anatomy",
@@ -1888,23 +2026,25 @@
   ]
  },
  "police": {
-  "close": [
+  "core": [
    "cop",
    "officer",
+   "crime",
+   "arrest",
    "detective",
    "sheriff",
-   "arrest",
-   "crime",
-   "criminal",
+   "law",
    "jail",
+   "siren",
+   "badge"
+  ],
+  "close": [
+   "criminal",
    "prison",
    "handcuffs",
-   "siren",
-   "badge",
    "patrol",
    "police car",
    "station",
-   "law",
    "fbi",
    "swat",
    "brooklyn nine nine",
@@ -1933,19 +2073,23 @@
   ]
  },
  "army": {
-  "close": [
+  "core": [
    "soldier",
    "military",
    "war",
    "troops",
    "navy",
-   "air force",
+   "battle",
+   "weapon",
+   "uniform",
    "general",
+   "gun"
+  ],
+  "close": [
+   "air force",
    "sergeant",
    "camouflage",
-   "uniform",
    "tank",
-   "gun",
    "rifle",
    "battalion",
    "regiment",
@@ -1955,7 +2099,6 @@
    "salvation army"
   ],
   "warm": [
-   "battle",
    "fight",
    "defence",
    "camp",
@@ -1975,18 +2118,20 @@
   ]
  },
  "king": {
-  "close": [
+  "core": [
    "queen",
-   "prince",
-   "princess",
    "crown",
    "throne",
+   "prince",
    "royal",
    "kingdom",
-   "monarch",
-   "emperor",
-   "ruler",
    "castle",
+   "monarch",
+   "princess",
+   "emperor"
+  ],
+  "close": [
+   "ruler",
    "palace",
    "lion king",
    "simba",
@@ -2022,15 +2167,19 @@
   ]
  },
  "queen": {
-  "close": [
+  "core": [
    "king",
-   "princess",
    "crown",
-   "throne",
+   "princess",
    "royal",
-   "monarch",
-   "empress",
+   "throne",
    "palace",
+   "monarch",
+   "prince",
+   "empress",
+   "kingdom"
+  ],
+  "close": [
    "queen elizabeth",
    "elizabeth",
    "victoria",
@@ -2048,7 +2197,6 @@
   "warm": [
    "power",
    "rule",
-   "kingdom",
    "castle",
    "royal family",
    "britain",
@@ -2066,24 +2214,26 @@
   ]
  },
  "baby": {
-  "close": [
-   "infant",
-   "newborn",
-   "toddler",
+  "core": [
    "child",
+   "infant",
    "mother",
-   "mom",
+   "toddler",
+   "diaper",
+   "cry",
+   "cradle",
+   "newborn",
+   "bottle",
+   "mom"
+  ],
+  "close": [
    "dad",
    "parent",
-   "cry",
-   "diaper",
    "nappy",
    "crib",
-   "cradle",
    "stroller",
    "pram",
    "pacifier",
-   "bottle",
    "milk",
    "baby shark",
    "boss baby",
@@ -2113,16 +2263,20 @@
   ]
  },
  "family": {
-  "close": [
+  "core": [
    "mother",
    "father",
-   "mom",
-   "dad",
    "parents",
    "brother",
    "sister",
-   "siblings",
    "children",
+   "home",
+   "mom",
+   "dad",
+   "relatives"
+  ],
+  "close": [
+   "siblings",
    "kids",
    "grandparents",
    "grandma",
@@ -2130,8 +2284,6 @@
    "aunt",
    "uncle",
    "cousin",
-   "relatives",
-   "home",
    "household",
    "family guy",
    "modern family",
@@ -2160,16 +2312,20 @@
   ]
  },
  "book": {
-  "close": [
-   "novel",
+  "core": [
    "read",
    "reading",
+   "novel",
+   "page",
    "library",
-   "author",
-   "writer",
-   "pages",
-   "chapter",
    "story",
+   "author",
+   "chapter",
+   "writer",
+   "paper"
+  ],
+  "close": [
+   "pages",
    "fiction",
    "textbook",
    "bookshelf",
@@ -2185,7 +2341,6 @@
    "notebook"
   ],
   "warm": [
-   "paper",
    "cover",
    "spine",
    "title",
@@ -2206,16 +2361,21 @@
   ]
  },
  "movie": {
-  "close": [
+  "core": [
    "film",
    "cinema",
+   "actor",
+   "popcorn",
    "theater",
    "hollywood",
-   "bollywood",
-   "actor",
-   "actress",
    "director",
-   "popcorn",
+   "screen",
+   "scene",
+   "ticket"
+  ],
+  "close": [
+   "bollywood",
+   "actress",
    "trailer",
    "netflix",
    "blockbuster",
@@ -2224,14 +2384,11 @@
    "pixar",
    "oscar",
    "sequel",
-   "screen",
-   "scene",
    "plot",
    "box office"
   ],
   "warm": [
    "watch",
-   "ticket",
    "date",
    "night",
    "dvd",
@@ -2251,22 +2408,24 @@
   ]
  },
  "camera": {
-  "close": [
+  "core": [
    "photo",
-   "photograph",
-   "photography",
-   "photographer",
-   "lens",
    "picture",
-   "selfie",
+   "lens",
+   "photography",
+   "photograph",
    "video",
    "film",
+   "flash",
+   "selfie",
+   "photographer"
+  ],
+  "close": [
    "canon",
    "nikon",
    "sony",
    "gopro",
    "dslr",
-   "flash",
    "shutter",
    "zoom",
    "tripod",
@@ -2295,27 +2454,29 @@
   ]
  },
  "phone": {
-  "close": [
+  "core": [
+   "call",
+   "mobile",
+   "smartphone",
+   "cellphone",
    "iphone",
+   "text",
+   "telephone",
+   "ring",
+   "message",
+   "screen"
+  ],
+  "close": [
    "samsung",
    "android",
-   "smartphone",
-   "mobile",
-   "call",
-   "text",
-   "message",
    "sms",
    "whatsapp",
-   "ring",
    "ringtone",
    "dial",
    "number",
    "charger",
    "battery",
-   "screen",
    "app",
-   "telephone",
-   "cellphone",
    "apple",
    "nokia"
   ],
@@ -2340,25 +2501,28 @@
   ]
  },
  "computer": {
-  "close": [
+  "core": [
    "laptop",
-   "pc",
-   "desktop",
    "keyboard",
    "mouse",
-   "monitor",
    "screen",
+   "software",
+   "internet",
+   "monitor",
+   "pc",
+   "computer program",
+   "desktop"
+  ],
+  "close": [
    "cpu",
    "processor",
    "gpu",
    "ram",
    "hard drive",
-   "software",
    "hardware",
    "windows",
    "mac",
    "linux",
-   "internet",
    "program",
    "programming",
    "code",
@@ -2388,25 +2552,28 @@
   ]
  },
  "internet": {
-  "close": [
-   "web",
+  "core": [
    "online",
-   "wifi",
+   "web",
    "website",
-   "google",
+   "wifi",
+   "computer",
    "browser",
+   "email",
+   "network",
+   "google",
+   "social media"
+  ],
+  "close": [
    "chrome",
-   "social media",
    "facebook",
    "instagram",
    "youtube",
    "tiktok",
    "twitter",
    "reddit",
-   "email",
    "download",
    "upload",
-   "network",
    "router",
    "broadband",
    "meme",
@@ -2426,7 +2593,6 @@
    "password",
    "app",
    "phone",
-   "computer",
    "streaming",
    "netflix",
    "wikipedia",
@@ -2435,19 +2601,24 @@
   ]
  },
  "game": {
-  "close": [
-   "video game",
+  "core": [
    "play",
    "player",
+   "fun",
+   "sport",
+   "team",
+   "win",
+   "match",
+   "video game",
+   "board game",
+   "score"
+  ],
+  "close": [
    "gamer",
    "gaming",
-   "board game",
    "chess",
    "cards",
-   "match",
    "level",
-   "score",
-   "win",
    "lose",
    "playstation",
    "xbox",
@@ -2460,15 +2631,12 @@
    "game over"
   ],
   "warm": [
-   "fun",
    "toy",
    "puzzle",
    "dice",
    "monopoly",
-   "sport",
    "football",
    "cricket",
-   "team",
    "rules",
    "cheat",
    "controller",
@@ -2481,14 +2649,22 @@
   ]
  },
  "guitar": {
-  "close": [
-   "strings",
-   "chords",
-   "acoustic",
-   "electric guitar",
+  "core": [
+   "music",
    "bass",
-   "bass guitar",
+   "strings",
+   "chord",
    "guitarist",
+   "band",
+   "rock",
+   "acoustic",
+   "piano",
+   "song"
+  ],
+  "close": [
+   "chords",
+   "electric guitar",
+   "bass guitar",
    "pick",
    "plectrum",
    "fret",
@@ -2507,15 +2683,10 @@
    "banjo"
   ],
   "warm": [
-   "music",
-   "song",
-   "band",
-   "rock",
    "concert",
    "play",
    "tune",
    "melody",
-   "piano",
    "drums",
    "violin",
    "sitar",
@@ -2526,13 +2697,20 @@
   ]
  },
  "piano": {
-  "close": [
+  "core": [
    "keys",
-   "keyboard",
+   "music",
    "pianist",
+   "keyboard",
+   "guitar",
+   "violin",
+   "chord",
    "grand piano",
+   "song",
+   "notes"
+  ],
+  "close": [
    "chords",
-   "notes",
    "melody",
    "mozart",
    "beethoven",
@@ -2550,8 +2728,6 @@
    "elton john"
   ],
   "warm": [
-   "music",
-   "song",
    "play",
    "lesson",
    "practice",
@@ -2559,8 +2735,6 @@
    "composer",
    "orchestra",
    "symphony",
-   "guitar",
-   "violin",
    "drums",
    "jazz",
    "lounge",
@@ -2570,11 +2744,19 @@
   ]
  },
  "dance": {
-  "close": [
-   "dancer",
+  "core": [
    "dancing",
+   "music",
+   "dancer",
    "ballet",
+   "party",
    "salsa",
+   "move",
+   "song",
+   "disco",
+   "rhythm"
+  ],
+  "close": [
    "hip hop",
    "breakdance",
    "tango",
@@ -2585,9 +2767,7 @@
    "kpop",
    "choreography",
    "moves",
-   "disco",
    "dance floor",
-   "party",
    "club",
    "tiktok",
    "fortnite",
@@ -2596,10 +2776,7 @@
    "michael jackson"
   ],
   "warm": [
-   "music",
-   "rhythm",
    "beat",
-   "song",
    "dj",
    "stage",
    "performance",
@@ -2617,20 +2794,26 @@
   ]
  },
  "painting": {
-  "close": [
-   "paint",
-   "painter",
+  "core": [
    "art",
+   "paint",
    "artist",
    "canvas",
    "brush",
+   "picture",
+   "portrait",
+   "drawing",
+   "gallery",
+   "color"
+  ],
+  "close": [
+   "painter",
    "paintbrush",
    "oil painting",
    "watercolor",
    "acrylic",
    "easel",
    "palette",
-   "portrait",
    "landscape",
    "mona lisa",
    "starry night",
@@ -2639,14 +2822,11 @@
    "da vinci",
    "leonardo da vinci",
    "monet",
-   "gallery",
    "museum"
   ],
   "warm": [
-   "color",
    "colour",
    "draw",
-   "drawing",
    "sketch",
    "frame",
    "wall",
@@ -2662,24 +2842,27 @@
   ]
  },
  "light": {
-  "close": [
+  "core": [
    "lamp",
-   "bulb",
-   "light bulb",
-   "sun",
-   "sunlight",
    "bright",
+   "sun",
+   "dark",
+   "bulb",
    "shine",
    "glow",
+   "candle",
+   "lightning",
+   "lantern"
+  ],
+  "close": [
+   "light bulb",
+   "sunlight",
    "flashlight",
    "torch",
-   "candle",
-   "lantern",
    "laser",
    "rainbow",
    "beam",
    "ray",
-   "lightning",
    "lighthouse",
    "neon",
    "led",
@@ -2688,7 +2871,6 @@
    "speed of light"
   ],
   "warm": [
-   "dark",
    "darkness",
    "shadow",
    "day",
@@ -2710,18 +2892,22 @@
   ]
  },
  "shadow": {
-  "close": [
+  "core": [
    "dark",
    "darkness",
-   "silhouette",
-   "shade",
    "light",
+   "shade",
+   "silhouette",
    "sun",
+   "night",
+   "ghost",
+   "figure",
+   "reflection"
+  ],
+  "close": [
    "puppet",
    "shadow puppet",
-   "ghost",
    "spooky",
-   "night",
    "shadow the hedgehog",
    "peter pan",
    "shadow clone",
@@ -2752,15 +2938,20 @@
   ]
  },
  "mirror": {
-  "close": [
+  "core": [
    "reflection",
-   "reflect",
    "glass",
-   "look",
+   "image",
+   "reflect",
    "selfie",
-   "vanity",
-   "bathroom",
+   "face",
+   "look",
    "makeup",
+   "vanity",
+   "window"
+  ],
+  "close": [
+   "bathroom",
    "magic mirror",
    "mirror mirror on the wall",
    "snow white",
@@ -2770,14 +2961,11 @@
    "periscope",
    "rearview mirror",
    "side mirror",
-   "image",
    "narcissus"
   ],
   "warm": [
-   "face",
    "beauty",
    "self",
-   "image",
    "shine",
    "polish",
    "crack",
@@ -2793,23 +2981,25 @@
   ]
  },
  "window": {
-  "close": [
+  "core": [
    "glass",
-   "pane",
+   "door",
    "curtain",
+   "view",
+   "pane",
+   "frame",
+   "house",
+   "wall",
+   "light",
+   "sill"
+  ],
+  "close": [
    "curtains",
    "blinds",
-   "frame",
    "shutter",
-   "sill",
-   "view",
    "open",
    "close",
-   "door",
-   "wall",
-   "house",
    "room",
-   "light",
    "windows",
    "microsoft",
    "windowsill",
@@ -2837,20 +3027,23 @@
   ]
  },
  "door": {
-  "close": [
-   "doorway",
-   "entrance",
-   "exit",
-   "gate",
+  "core": [
    "knock",
-   "doorbell",
-   "handle",
-   "knob",
-   "lock",
    "key",
-   "hinge",
+   "lock",
+   "handle",
+   "entrance",
+   "window",
+   "gate",
    "open",
    "close",
+   "doorway"
+  ],
+  "close": [
+   "exit",
+   "doorbell",
+   "knob",
+   "hinge",
    "slam",
    "front door",
    "back door",
@@ -2866,7 +3059,6 @@
    "home",
    "room",
    "wall",
-   "window",
    "wood",
    "frame",
    "mat",
@@ -2883,24 +3075,26 @@
   ]
  },
  "house": {
-  "close": [
+  "core": [
    "home",
    "building",
    "roof",
-   "walls",
    "room",
-   "bedroom",
-   "kitchen",
-   "living room",
-   "garden",
    "door",
-   "window",
    "apartment",
-   "flat",
-   "villa",
+   "family",
    "mansion",
    "cottage",
-   "family",
+   "kitchen"
+  ],
+  "close": [
+   "walls",
+   "bedroom",
+   "living room",
+   "garden",
+   "window",
+   "flat",
+   "villa",
    "neighbor",
    "house music",
    "dr house",
@@ -2930,23 +3124,26 @@
   ]
  },
  "bed": {
-  "close": [
+  "core": [
    "sleep",
    "pillow",
    "blanket",
    "mattress",
+   "bedroom",
+   "sheet",
+   "nap",
+   "night",
+   "rest",
+   "dream"
+  ],
+  "close": [
    "sheets",
    "duvet",
    "quilt",
-   "bedroom",
    "bunk bed",
    "bedtime",
-   "nap",
-   "dream",
-   "night",
    "tired",
    "cozy",
-   "rest",
    "crib",
    "sofa",
    "couch",
@@ -2972,19 +3169,21 @@
   ]
  },
  "sleep": {
-  "close": [
-   "nap",
-   "rest",
-   "dream",
+  "core": [
    "bed",
-   "pillow",
+   "dream",
+   "nap",
    "tired",
+   "rest",
+   "night",
    "sleepy",
    "snore",
-   "night",
+   "pillow",
+   "asleep"
+  ],
+  "close": [
    "bedtime",
    "insomnia",
-   "asleep",
    "awake",
    "yawn",
    "slumber",
@@ -3017,16 +3216,20 @@
   ]
  },
  "clock": {
-  "close": [
+  "core": [
    "time",
-   "watch",
-   "alarm",
-   "alarm clock",
    "hour",
    "minute",
+   "watch",
+   "alarm",
    "second",
-   "hands",
    "tick",
+   "wall",
+   "hands",
+   "timer"
+  ],
+  "close": [
+   "alarm clock",
    "tock",
    "tick tock",
    "big ben",
@@ -3036,7 +3239,6 @@
    "cuckoo clock",
    "midnight",
    "noon",
-   "timer",
    "countdown",
    "stopwatch"
   ],
@@ -3062,20 +3264,24 @@
   ]
  },
  "space": {
-  "close": [
-   "outer space",
-   "universe",
-   "galaxy",
-   "cosmos",
-   "stars",
+  "core": [
    "planet",
+   "star",
+   "galaxy",
+   "universe",
    "astronaut",
    "rocket",
+   "moon",
+   "alien",
+   "cosmos",
+   "nasa"
+  ],
+  "close": [
+   "outer space",
+   "stars",
    "spaceship",
-   "nasa",
    "spacex",
    "elon musk",
-   "moon",
    "mars",
    "orbit",
    "satellite",
@@ -3090,7 +3296,6 @@
    "sky",
    "sun",
    "earth",
-   "alien",
    "ufo",
    "comet",
    "asteroid",
@@ -3109,15 +3314,22 @@
   ]
  },
  "star": {
-  "close": [
-   "stars",
+  "core": [
    "sun",
    "sky",
-   "night sky",
-   "constellation",
+   "night",
+   "moon",
    "galaxy",
-   "shooting star",
+   "planet",
+   "shine",
+   "constellation",
    "twinkle",
+   "space"
+  ],
+  "close": [
+   "stars",
+   "night sky",
+   "shooting star",
    "twinkle twinkle little star",
    "north star",
    "starfish",
@@ -3133,15 +3345,11 @@
    "death star"
   ],
   "warm": [
-   "space",
    "universe",
-   "moon",
-   "planet",
    "astronomy",
    "telescope",
    "light",
    "bright",
-   "shine",
    "gold star",
    "rating",
    "review",
@@ -3154,25 +3362,27 @@
   ]
  },
  "planet": {
-  "close": [
+  "core": [
    "earth",
    "mars",
    "jupiter",
    "saturn",
+   "star",
+   "moon",
+   "orbit",
+   "space",
    "venus",
+   "solar system"
+  ],
+  "close": [
    "mercury",
    "neptune",
    "uranus",
    "pluto",
-   "solar system",
-   "orbit",
    "sun",
-   "star",
    "galaxy",
-   "space",
    "universe",
    "exoplanet",
-   "moon",
    "planet of the apes",
    "planet earth",
    "captain planet"
@@ -3196,23 +3406,26 @@
   ]
  },
  "rocket": {
-  "close": [
-   "spaceship",
-   "launch",
-   "nasa",
-   "spacex",
-   "elon musk",
-   "astronaut",
+  "core": [
    "space",
+   "launch",
+   "spaceship",
+   "astronaut",
+   "missile",
+   "nasa",
    "moon",
+   "fuel",
+   "shuttle",
+   "spacex"
+  ],
+  "close": [
+   "elon musk",
    "mars",
    "orbit",
-   "fuel",
    "booster",
    "countdown",
    "blast off",
    "liftoff",
-   "missile",
    "firework",
    "rocket raccoon",
    "guardians of the galaxy",
@@ -3240,18 +3453,20 @@
   ]
  },
  "airport": {
-  "close": [
+  "core": [
    "plane",
-   "airplane",
    "flight",
-   "airline",
-   "pilot",
-   "runway",
+   "airplane",
    "terminal",
-   "gate",
-   "boarding pass",
+   "airline",
+   "runway",
    "passport",
    "luggage",
+   "pilot",
+   "gate"
+  ],
+  "close": [
+   "boarding pass",
    "baggage",
    "suitcase",
    "security",
@@ -3286,12 +3501,19 @@
   ]
  },
  "car": {
-  "close": [
-   "vehicle",
+  "core": [
    "drive",
    "driver",
+   "vehicle",
+   "wheel",
    "road",
    "engine",
+   "truck",
+   "automobile",
+   "garage",
+   "highway"
+  ],
+  "close": [
    "wheels",
    "tyre",
    "tire",
@@ -3299,7 +3521,6 @@
    "petrol",
    "fuel",
    "traffic",
-   "garage",
    "toyota",
    "honda",
    "bmw",
@@ -3315,7 +3536,6 @@
   ],
   "warm": [
    "speed",
-   "highway",
    "park",
    "parking",
    "license",
@@ -3327,7 +3547,6 @@
    "taxi",
    "uber",
    "bus",
-   "truck",
    "van",
    "bike",
    "jeep",
@@ -3337,24 +3556,28 @@
   ]
  },
  "bicycle": {
-  "close": [
+  "core": [
    "bike",
-   "cycle",
    "cycling",
-   "cyclist",
    "pedal",
-   "wheels",
-   "chain",
+   "wheel",
+   "ride",
+   "cyclist",
    "helmet",
+   "chain",
+   "motorbike",
+   "tricycle"
+  ],
+  "close": [
+   "cycle",
+   "wheels",
    "handlebars",
    "saddle",
    "bmx",
    "mountain bike",
    "tour de france",
    "tandem",
-   "tricycle",
    "unicycle",
-   "ride",
    "spokes",
    "bell",
    "gears"
@@ -3371,7 +3594,6 @@
    "training wheels",
    "fall",
    "scooter",
-   "motorbike",
    "motorcycle",
    "et",
    "queen",
@@ -3379,21 +3601,23 @@
   ]
  },
  "road": {
-  "close": [
+  "core": [
    "street",
    "highway",
-   "lane",
-   "path",
-   "route",
-   "traffic",
    "car",
+   "path",
+   "traffic",
+   "lane",
    "drive",
-   "asphalt",
+   "route",
+   "bridge",
+   "asphalt"
+  ],
+  "close": [
    "pavement",
    "junction",
    "intersection",
    "roundabout",
-   "bridge",
    "tunnel",
    "expressway",
    "road trip",
@@ -3425,29 +3649,33 @@
   ]
  },
  "bridge": {
-  "close": [
+  "core": [
    "river",
-   "cross",
    "crossing",
-   "span",
+   "cross",
+   "road",
    "arch",
-   "suspension bridge",
+   "tunnel",
+   "water",
+   "suspension",
    "golden gate",
+   "tower"
+  ],
+  "close": [
+   "span",
+   "suspension bridge",
    "london bridge",
    "tower bridge",
    "nine arches bridge",
    "brooklyn bridge",
    "overpass",
    "flyover",
-   "tunnel",
-   "road",
    "pier",
    "canal",
    "troll",
    "bridge of sighs"
   ],
   "warm": [
-   "water",
    "boat",
    "build",
    "engineer",
@@ -3467,18 +3695,20 @@
   ]
  },
  "market": {
-  "close": [
+  "core": [
    "shop",
-   "shopping",
+   "buy",
+   "sell",
    "store",
-   "supermarket",
-   "bazaar",
-   "pettah",
    "vendor",
    "stall",
-   "sell",
-   "buy",
    "trade",
+   "shopping",
+   "bazaar",
+   "supermarket"
+  ],
+  "close": [
+   "pettah",
    "price",
    "fish market",
    "night market",
@@ -3511,14 +3741,22 @@
   ]
  },
  "gold": {
-  "close": [
-   "golden",
+  "core": [
+   "silver",
+   "money",
    "treasure",
    "jewelry",
+   "coin",
+   "rich",
+   "metal",
+   "golden",
+   "medal",
+   "diamond"
+  ],
+  "close": [
    "jewellery",
    "necklace",
    "ring",
-   "coin",
    "coins",
    "gold medal",
    "olympics",
@@ -3528,18 +3766,14 @@
    "gold bar",
    "mine",
    "mining",
-   "rich",
    "wealth",
    "precious",
-   "silver",
    "bronze",
    "platinum"
   ],
   "warm": [
    "yellow",
    "shiny",
-   "metal",
-   "money",
    "price",
    "investment",
    "bank",
@@ -3556,22 +3790,25 @@
   ]
  },
  "diamond": {
-  "close": [
-   "jewel",
-   "gem",
-   "gemstone",
+  "core": [
    "ring",
-   "engagement ring",
-   "carat",
+   "gem",
+   "jewel",
+   "gold",
+   "crystal",
    "jewelry",
+   "sparkle",
+   "ruby",
+   "emerald",
+   "carat"
+  ],
+  "close": [
+   "gemstone",
+   "engagement ring",
    "jewellery",
    "necklace",
    "earrings",
-   "sparkle",
    "shine",
-   "crystal",
-   "ruby",
-   "emerald",
    "sapphire",
    "blue sapphire",
    "ratnapura",
@@ -3600,21 +3837,24 @@
   ]
  },
  "witch": {
-  "close": [
-   "broom",
-   "broomstick",
-   "spell",
+  "core": [
    "magic",
-   "cauldron",
-   "potion",
-   "witchcraft",
    "wizard",
+   "broom",
+   "spell",
+   "halloween",
+   "potion",
+   "cauldron",
+   "ghost",
    "hat",
+   "curse"
+  ],
+  "close": [
+   "broomstick",
+   "witchcraft",
    "pointy hat",
    "black cat",
-   "halloween",
    "coven",
-   "curse",
    "wicked witch",
    "wizard of oz",
    "hermione",
@@ -3641,24 +3881,26 @@
    "frog",
    "toad",
    "pumpkin",
-   "ghost",
    "vampire"
   ]
  },
  "circus": {
-  "close": [
+  "core": [
    "clown",
-   "tent",
-   "big top",
    "acrobat",
+   "tent",
    "juggler",
-   "trapeze",
    "ringmaster",
-   "lion tamer",
-   "elephant",
+   "trapeze",
+   "carnival",
    "lion",
+   "elephant",
+   "magician"
+  ],
+  "close": [
+   "big top",
+   "lion tamer",
    "tiger",
-   "magician",
    "show",
    "performer",
    "tightrope",
@@ -3667,7 +3909,6 @@
    "the greatest showman",
    "pt barnum",
    "cirque du soleil",
-   "carnival",
    "funfair"
   ],
   "warm": [
@@ -3691,19 +3932,22 @@
   ]
  },
  "zoo": {
-  "close": [
+  "core": [
+   "animal",
    "animals",
    "lion",
-   "tiger",
    "elephant",
-   "giraffe",
    "monkey",
-   "zebra",
-   "penguin",
-   "panda",
+   "tiger",
+   "giraffe",
    "cage",
-   "enclosure",
    "zookeeper",
+   "penguin"
+  ],
+  "close": [
+   "zebra",
+   "panda",
+   "enclosure",
    "safari",
    "dehiwala",
    "aquarium",
@@ -3733,19 +3977,22 @@
   ]
  },
  "farm": {
-  "close": [
+  "core": [
    "farmer",
+   "cow",
    "barn",
    "tractor",
-   "cow",
+   "field",
+   "crop",
    "pig",
-   "sheep",
    "chicken",
+   "harvest",
+   "sheep"
+  ],
+  "close": [
    "goat",
    "horse",
    "crops",
-   "harvest",
-   "field",
    "paddy",
    "paddy field",
    "plough",
@@ -3782,16 +4029,20 @@
   ]
  },
  "cow": {
-  "close": [
-   "moo",
+  "core": [
    "milk",
-   "dairy",
-   "cattle",
    "bull",
-   "calf",
-   "ox",
-   "beef",
+   "cattle",
    "farm",
+   "calf",
+   "moo",
+   "beef",
+   "ox",
+   "goat",
+   "pig"
+  ],
+  "close": [
+   "dairy",
    "barn",
    "grass",
    "graze",
@@ -3811,9 +4062,7 @@
    "field",
    "village",
    "buffalo",
-   "goat",
    "sheep",
-   "pig",
    "chicken",
    "spots",
    "black and white",
@@ -3827,18 +4076,23 @@
   ]
  },
  "chicken": {
-  "close": [
+  "core": [
    "hen",
+   "egg",
    "rooster",
    "chick",
-   "egg",
-   "eggs",
-   "poultry",
+   "bird",
    "farm",
+   "turkey",
+   "duck",
+   "poultry",
+   "fried chicken"
+  ],
+  "close": [
+   "eggs",
    "feathers",
    "cluck",
    "kfc",
-   "fried chicken",
    "chicken curry",
    "nuggets",
    "chicken wings",
@@ -3850,9 +4104,6 @@
    "chicken run"
   ],
   "warm": [
-   "bird",
-   "duck",
-   "turkey",
    "meat",
    "dinner",
    "lunch",
@@ -3869,36 +4120,39 @@
   ]
  },
  "rainbow": {
-  "close": [
+  "core": [
+   "color",
    "colors",
+   "rain",
+   "sky",
+   "sun",
+   "unicorn",
+   "red",
+   "arc",
+   "pride",
+   "cloud"
+  ],
+  "close": [
    "colours",
    "seven colors",
-   "red",
    "orange",
    "yellow",
    "green",
    "blue",
    "indigo",
    "violet",
-   "rain",
-   "sun",
-   "sky",
    "prism",
    "spectrum",
-   "unicorn",
    "pot of gold",
    "leprechaun",
-   "pride",
    "lgbt",
    "somewhere over the rainbow",
    "rainbow six",
    "skittles"
   ],
   "warm": [
-   "cloud",
    "storm",
    "light",
-   "arc",
    "bright",
    "pretty",
    "magic",
@@ -3915,15 +4169,20 @@
   ]
  },
  "thunder": {
-  "close": [
+  "core": [
    "lightning",
    "storm",
-   "thunderstorm",
    "rain",
-   "clouds",
-   "rumble",
-   "boom",
+   "thunderstorm",
+   "cloud",
    "loud",
+   "bolt",
+   "roar",
+   "boom",
+   "rumble"
+  ],
+  "close": [
+   "clouds",
    "thunderbolt",
    "thor",
    "zeus",
@@ -3957,19 +4216,21 @@
   ]
  },
  "wind": {
-  "close": [
+  "core": [
    "breeze",
-   "gust",
+   "air",
    "storm",
+   "blow",
+   "gust",
+   "windy",
    "hurricane",
    "tornado",
-   "cyclone",
-   "air",
-   "blow",
-   "windy",
-   "windmill",
-   "wind turbine",
    "kite",
+   "windmill"
+  ],
+  "close": [
+   "cyclone",
+   "wind turbine",
    "sail",
    "weather",
    "whistle",
@@ -4002,17 +4263,20 @@
   ]
  },
  "sun": {
-  "close": [
+  "core": [
    "sunshine",
    "sunlight",
-   "sunny",
-   "solar",
+   "light",
+   "hot",
+   "heat",
+   "moon",
    "star",
    "sky",
+   "solar",
+   "sunny"
+  ],
+  "close": [
    "day",
-   "light",
-   "heat",
-   "hot",
    "summer",
    "sunrise",
    "sunset",
@@ -4028,7 +4292,6 @@
    "eclipse"
   ],
   "warm": [
-   "moon",
    "earth",
    "planet",
    "orbit",
@@ -4050,20 +4313,24 @@
   ]
  },
  "sky": {
-  "close": [
+  "core": [
    "blue",
-   "clouds",
-   "heaven",
+   "cloud",
    "sun",
+   "star",
    "moon",
-   "stars",
+   "heaven",
+   "bird",
    "air",
-   "atmosphere",
    "horizon",
+   "rainbow"
+  ],
+  "close": [
+   "clouds",
+   "stars",
+   "atmosphere",
    "sunset",
    "sunrise",
-   "rainbow",
-   "bird",
    "plane",
    "kite",
    "skyscraper",
@@ -4095,16 +4362,22 @@
   ]
  },
  "holiday": {
-  "close": [
+  "core": [
    "vacation",
    "trip",
    "travel",
    "beach",
+   "christmas",
+   "festival",
+   "break",
+   "celebration",
+   "tourist",
+   "weekend"
+  ],
+  "close": [
    "hotel",
    "resort",
-   "tourist",
    "abroad",
-   "christmas",
    "new year",
    "vesak",
    "poson",
@@ -4112,7 +4385,6 @@
    "sinhala new year",
    "deepavali",
    "eid",
-   "festival",
    "bank holiday",
    "long weekend",
    "school holidays",
@@ -4141,32 +4413,34 @@
   ]
  },
  "temple": {
-  "close": [
+  "core": [
    "shrine",
+   "church",
+   "religion",
+   "worship",
+   "buddha",
+   "monk",
+   "prayer",
+   "mosque",
    "kovil",
+   "pagoda"
+  ],
+  "close": [
    "dagoba",
    "stupa",
-   "pagoda",
    "monastery",
-   "monk",
-   "buddha",
    "buddhist",
    "hindu",
-   "worship",
    "pray",
-   "prayer",
    "temple of the tooth",
    "dalada maligawa",
    "kandy",
    "anuradhapura",
    "pilgrimage",
    "incense",
-   "bodhi tree",
-   "church",
-   "mosque"
+   "bodhi tree"
   ],
   "warm": [
-   "religion",
    "god",
    "holy",
    "sacred",
@@ -4186,13 +4460,21 @@
   ]
  },
  "festival": {
-  "close": [
+  "core": [
    "celebration",
    "carnival",
+   "parade",
+   "music",
+   "concert",
    "fair",
+   "party",
+   "feast",
+   "holiday",
+   "vesak"
+  ],
+  "close": [
    "perahera",
    "esala perahera",
-   "vesak",
    "vesak lantern",
    "poson",
    "avurudu",
@@ -4202,17 +4484,13 @@
    "christmas",
    "eid",
    "thai pongal",
-   "concert",
    "music festival",
    "coachella",
    "tomorrowland",
-   "parade",
    "fireworks"
   ],
   "warm": [
-   "party",
    "dance",
-   "music",
    "food",
    "crowd",
    "tradition",
@@ -4230,17 +4508,22 @@
   ]
  },
  "candy": {
-  "close": [
+  "core": [
    "sweet",
    "sweets",
-   "sugar",
    "chocolate",
+   "sugar",
    "lollipop",
    "toffee",
+   "gum",
+   "dessert",
+   "cotton candy",
+   "treat"
+  ],
+  "close": [
    "gummy",
    "gummy bears",
    "candy cane",
-   "cotton candy",
    "candy floss",
    "jelly beans",
    "skittles",
@@ -4249,8 +4532,7 @@
    "candy crush",
    "willy wonka",
    "halloween",
-   "trick or treat",
-   "dessert"
+   "trick or treat"
   ],
   "warm": [
    "cavity",
@@ -4273,16 +4555,20 @@
   ]
  },
  "tiger": {
-  "close": [
+  "core": [
    "lion",
+   "cat",
+   "stripes",
    "leopard",
    "jaguar",
-   "cheetah",
    "panther",
-   "big cat",
-   "stripes",
-   "roar",
    "jungle",
+   "cub",
+   "cheetah",
+   "roar"
+  ],
+  "close": [
+   "big cat",
    "bengal tiger",
    "white tiger",
    "tigress",
@@ -4296,7 +4582,6 @@
    "eye of the tiger"
   ],
   "warm": [
-   "cat",
    "predator",
    "wild",
    "zoo",
@@ -4316,12 +4601,20 @@
   ]
  },
  "elephant": {
-  "close": [
-   "tusk",
-   "tusker",
+  "core": [
    "trunk",
+   "tusk",
    "ivory",
    "mammoth",
+   "rhino",
+   "giraffe",
+   "hippo",
+   "zoo",
+   "africa",
+   "jumbo"
+  ],
+  "close": [
+   "tusker",
    "herd",
    "pinnawala",
    "elephant orphanage",
@@ -4335,7 +4628,6 @@
    "horton",
    "ganesh",
    "ganesha",
-   "africa",
    "india",
    "sri lanka"
   ],
@@ -4347,7 +4639,6 @@
    "gray",
    "ears",
    "peanut",
-   "zoo",
    "circus",
    "jungle",
    "wild",
@@ -4355,22 +4646,25 @@
    "poaching",
    "memory",
    "elephant in the room",
-   "white elephant",
-   "rhino",
-   "hippo"
+   "white elephant"
   ]
  },
  "lion": {
-  "close": [
+  "core": [
+   "tiger",
+   "king",
+   "mane",
+   "roar",
+   "cat",
    "lioness",
    "cub",
    "pride",
-   "mane",
-   "roar",
+   "leopard",
+   "jungle"
+  ],
+  "close": [
    "king of the jungle",
    "big cat",
-   "tiger",
-   "leopard",
    "cheetah",
    "lion king",
    "simba",
@@ -4387,7 +4681,6 @@
    "africa"
   ],
   "warm": [
-   "king",
    "brave",
    "courage",
    "predator",
@@ -4407,17 +4700,21 @@
   ]
  },
  "monkey": {
-  "close": [
+  "core": [
    "ape",
-   "chimp",
-   "chimpanzee",
    "gorilla",
-   "orangutan",
-   "baboon",
-   "macaque",
+   "chimpanzee",
    "banana",
-   "tree",
+   "baboon",
    "jungle",
+   "orangutan",
+   "primate",
+   "zoo",
+   "tree"
+  ],
+  "close": [
+   "chimp",
+   "macaque",
    "tail",
    "swing",
    "curious george",
@@ -4432,9 +4729,7 @@
    "hanuman"
   ],
   "warm": [
-   "zoo",
    "wild",
-   "primate",
    "cheeky",
    "naughty",
    "mischief",
@@ -4451,19 +4746,22 @@
   ]
  },
  "bee": {
-  "close": [
+  "core": [
    "honey",
-   "honeybee",
-   "bumblebee",
    "hive",
+   "wasp",
+   "buzz",
+   "sting",
+   "bumblebee",
+   "flower",
+   "insect",
+   "pollen",
+   "honeybee"
+  ],
+  "close": [
    "beehive",
    "queen bee",
-   "sting",
-   "buzz",
-   "pollen",
    "nectar",
-   "flower",
-   "wasp",
    "hornet",
    "beekeeper",
    "swarm",
@@ -4474,7 +4772,6 @@
    "busy bee"
   ],
   "warm": [
-   "insect",
    "bug",
    "fly",
    "wings",
@@ -4494,19 +4791,24 @@
   ]
  },
  "butterfly": {
-  "close": [
+  "core": [
    "caterpillar",
+   "moth",
+   "wing",
+   "insect",
+   "flower",
    "cocoon",
+   "colorful",
+   "bee",
+   "flutter",
+   "monarch"
+  ],
+  "close": [
    "chrysalis",
    "wings",
-   "moth",
    "metamorphosis",
-   "flutter",
-   "colorful",
-   "flower",
    "nectar",
    "garden",
-   "monarch",
    "butterfly effect",
    "butterflies in my stomach",
    "butterfly stroke",
@@ -4515,7 +4817,6 @@
    "mariah carey"
   ],
   "warm": [
-   "insect",
    "bug",
    "fly",
    "spring",
@@ -4523,10 +4824,8 @@
    "pretty",
    "beautiful",
    "delicate",
-   "wings",
    "pattern",
    "dragonfly",
-   "bee",
    "ladybug",
    "tattoo",
    "freedom",
@@ -4535,18 +4834,25 @@
   ]
  },
  "spider": {
-  "close": [
+  "core": [
    "web",
+   "insect",
+   "bug",
+   "tarantula",
+   "spiderman",
+   "ant",
+   "scorpion",
+   "venom",
+   "arachnid",
+   "fly"
+  ],
+  "close": [
    "spiderweb",
    "cobweb",
-   "tarantula",
    "black widow",
-   "venom",
    "fangs",
    "legs",
    "eight legs",
-   "arachnid",
-   "spiderman",
    "spider man",
    "peter parker",
    "spider verse",
@@ -4557,8 +4863,6 @@
    "itsy bitsy spider"
   ],
   "warm": [
-   "bug",
-   "insect",
    "scary",
    "fear",
    "phobia",
@@ -4567,7 +4871,6 @@
    "crawl",
    "corner",
    "ceiling",
-   "fly",
    "trap",
    "silk",
    "halloween",
@@ -4577,20 +4880,22 @@
   ]
  },
  "snake": {
-  "close": [
-   "serpent",
+  "core": [
    "python",
    "cobra",
    "viper",
-   "anaconda",
-   "rattlesnake",
-   "venom",
-   "fangs",
-   "hiss",
-   "slither",
-   "scales",
+   "serpent",
    "reptile",
+   "venom",
+   "hiss",
    "lizard",
+   "rattlesnake",
+   "scales"
+  ],
+  "close": [
+   "anaconda",
+   "fangs",
+   "slither",
    "snakes and ladders",
    "snake game",
    "nokia",
@@ -4623,15 +4928,20 @@
   ]
  },
  "wolf": {
-  "close": [
-   "werewolf",
-   "pack",
-   "howl",
-   "moon",
-   "full moon",
-   "fox",
+  "core": [
    "dog",
+   "howl",
+   "pack",
+   "fox",
+   "wolves",
+   "werewolf",
    "coyote",
+   "moon",
+   "wild",
+   "bear"
+  ],
+  "close": [
+   "full moon",
    "jackal",
    "alpha",
    "lone wolf",
@@ -4647,7 +4957,6 @@
    "wolf among us"
   ],
   "warm": [
-   "wild",
    "forest",
    "snow",
    "hunt",
@@ -4667,15 +4976,21 @@
   ]
  },
  "bear": {
-  "close": [
+  "core": [
    "grizzly",
-   "polar bear",
+   "teddy",
    "panda",
-   "brown bear",
-   "black bear",
-   "teddy bear",
+   "polar bear",
    "cub",
    "honey",
+   "forest",
+   "claw",
+   "wolf",
+   "brown bear"
+  ],
+  "close": [
+   "black bear",
+   "teddy bear",
    "hibernate",
    "cave",
    "claws",
@@ -4692,7 +5007,6 @@
    "kung fu panda"
   ],
   "warm": [
-   "forest",
    "wild",
    "salmon",
    "fish",
@@ -4713,17 +5027,22 @@
   ]
  },
  "ice": {
-  "close": [
-   "frozen",
-   "freeze",
+  "core": [
    "cold",
    "snow",
+   "frozen",
+   "freeze",
+   "water",
+   "frost",
+   "cube",
+   "iceberg",
+   "glacier",
+   "winter"
+  ],
+  "close": [
    "ice cube",
    "ice cream",
-   "glacier",
-   "iceberg",
    "titanic",
-   "frost",
    "elsa",
    "olaf",
    "ice age",
@@ -4738,8 +5057,6 @@
    "antarctica"
   ],
   "warm": [
-   "water",
-   "winter",
    "chill",
    "cool",
    "drink",
@@ -4758,17 +5075,23 @@
   ]
  },
  "hat": {
-  "close": [
+  "core": [
    "cap",
-   "baseball cap",
-   "beanie",
+   "head",
    "helmet",
-   "crown",
+   "beanie",
+   "cowboy",
+   "sombrero",
    "top hat",
+   "beret",
+   "scarf",
+   "crown"
+  ],
+  "close": [
+   "baseball cap",
    "cowboy hat",
    "sun hat",
    "fedora",
-   "beret",
    "bowler hat",
    "witch hat",
    "sorting hat",
@@ -4778,8 +5101,7 @@
    "cat in the hat",
    "magician",
    "rabbit",
-   "hat trick",
-   "head"
+   "hat trick"
   ],
   "warm": [
    "wear",
@@ -4790,7 +5112,6 @@
    "chef hat",
    "hard hat",
    "graduation",
-   "sombrero",
    "turban",
    "hood",
    "hair",
@@ -4802,10 +5123,20 @@
   ]
  },
  "shoe": {
+  "core": [
+   "sneakers",
+   "boot",
+   "sandal",
+   "foot",
+   "heel",
+   "sock",
+   "lace",
+   "slipper",
+   "footwear",
+   "trainers"
+  ],
   "close": [
    "shoes",
-   "sneakers",
-   "trainers",
    "boots",
    "heels",
    "high heels",
@@ -4824,7 +5155,6 @@
    "puma",
    "cinderella",
    "glass slipper",
-   "foot",
    "feet",
    "socks"
   ],
@@ -4844,26 +5174,29 @@
    "cobbler",
    "horseshoe",
    "shoehorn",
-   "lace",
    "kick",
    "stinky"
   ]
  },
  "dress": {
-  "close": [
-   "gown",
+  "core": [
    "skirt",
+   "gown",
+   "clothes",
+   "fashion",
+   "shirt",
+   "wedding dress",
+   "outfit",
+   "wear",
    "frock",
+   "blouse"
+  ],
+  "close": [
    "saree",
    "sari",
-   "wedding dress",
    "ball gown",
    "prom dress",
-   "fashion",
-   "outfit",
-   "clothes",
    "clothing",
-   "wear",
    "costume",
    "designer",
    "tailor",
@@ -4898,25 +5231,27 @@
   ]
  },
  "jewel": {
-  "close": [
+  "core": [
    "gem",
    "gemstone",
    "diamond",
    "ruby",
    "emerald",
    "sapphire",
-   "blue sapphire",
    "pearl",
-   "crystal",
-   "treasure",
+   "jewelry",
    "crown",
+   "treasure"
+  ],
+  "close": [
+   "blue sapphire",
+   "crystal",
    "crown jewels",
    "necklace",
    "ring",
    "bracelet",
    "earrings",
    "jewellery",
-   "jewelry",
    "ratnapura",
    "precious",
    "sparkle"
@@ -4943,15 +5278,19 @@
   ]
  },
  "kingdom": {
-  "close": [
+  "core": [
    "king",
    "queen",
-   "realm",
    "empire",
-   "royal",
-   "throne",
    "castle",
+   "realm",
+   "throne",
+   "royal",
+   "kingship",
    "crown",
+   "land"
+  ],
+  "close": [
    "monarchy",
    "prince",
    "princess",
@@ -4967,7 +5306,6 @@
    "kandyan kingdom"
   ],
   "warm": [
-   "land",
    "nation",
    "country",
    "rule",
@@ -4987,17 +5325,21 @@
   ]
  },
  "war": {
-  "close": [
+  "core": [
    "battle",
-   "fight",
-   "army",
    "soldier",
-   "military",
-   "conflict",
+   "army",
+   "fight",
    "weapon",
+   "peace",
+   "conflict",
+   "military",
+   "enemy",
+   "bomb"
+  ],
+  "close": [
    "gun",
    "tank",
-   "bomb",
    "world war",
    "ww2",
    "ww1",
@@ -5007,8 +5349,6 @@
    "war of the worlds",
    "god of war",
    "call of duty",
-   "peace",
-   "enemy",
    "victory"
   ],
   "warm": [
@@ -5033,28 +5373,30 @@
   ]
  },
  "peace": {
-  "close": [
-   "harmony",
+  "core": [
+   "war",
+   "love",
    "calm",
+   "harmony",
+   "quiet",
+   "dove",
+   "freedom",
+   "unity",
+   "truce",
+   "peaceful"
+  ],
+  "close": [
    "tranquility",
    "serenity",
-   "quiet",
-   "war",
-   "truce",
    "ceasefire",
    "treaty",
-   "dove",
    "olive branch",
    "peace sign",
-   "peaceful",
    "nobel peace prize",
    "gandhi",
    "buddha",
    "meditation",
-   "zen",
-   "love",
-   "unity",
-   "freedom"
+   "zen"
   ],
   "warm": [
    "happy",
@@ -5076,16 +5418,19 @@
   ]
  },
  "science": {
-  "close": [
+  "core": [
    "scientist",
    "experiment",
-   "laboratory",
    "lab",
-   "physics",
-   "chemistry",
    "biology",
+   "chemistry",
+   "physics",
    "research",
-   "theory",
+   "laboratory",
+   "math",
+   "theory"
+  ],
+  "close": [
    "hypothesis",
    "microscope",
    "test tube",
@@ -5101,7 +5446,6 @@
    "dna"
   ],
   "warm": [
-   "math",
    "maths",
    "technology",
    "engineering",
@@ -5122,24 +5466,26 @@
   ]
  },
  "teacher": {
-  "close": [
+  "core": [
    "student",
    "school",
    "class",
    "classroom",
    "lesson",
-   "homework",
-   "exam",
-   "principal",
+   "education",
    "professor",
    "tutor",
+   "principal",
+   "homework"
+  ],
+  "close": [
+   "exam",
    "lecturer",
    "educator",
    "chalk",
    "blackboard",
    "whiteboard",
    "teach",
-   "education",
    "tuition",
    "sir",
    "miss",
@@ -5168,21 +5514,25 @@
   ]
  },
  "chef": {
-  "close": [
+  "core": [
    "cook",
    "kitchen",
+   "cooking",
    "restaurant",
-   "cuisine",
+   "food",
    "recipe",
+   "apron",
+   "knife",
+   "menu",
+   "baker"
+  ],
+  "close": [
+   "cuisine",
    "gordon ramsay",
    "masterchef",
    "hells kitchen",
    "chef hat",
-   "apron",
-   "knife",
-   "food",
    "dish",
-   "menu",
    "head chef",
    "sous chef",
    "michelin",
@@ -5192,9 +5542,7 @@
    "jamie oliver"
   ],
   "warm": [
-   "cooking",
    "baking",
-   "baker",
    "pan",
    "pot",
    "stove",
@@ -5213,22 +5561,25 @@
   ]
  },
  "restaurant": {
-  "close": [
+  "core": [
    "food",
-   "dinner",
-   "lunch",
-   "meal",
    "menu",
    "waiter",
-   "waitress",
    "chef",
+   "dinner",
+   "eat",
+   "cafe",
    "kitchen",
    "table",
+   "meal"
+  ],
+  "close": [
+   "lunch",
+   "waitress",
    "reservation",
    "booking",
    "bill",
    "tip",
-   "cafe",
    "diner",
    "bistro",
    "fast food",
@@ -5239,7 +5590,6 @@
    "michelin"
   ],
   "warm": [
-   "eat",
    "eating",
    "date",
    "family",
@@ -5255,32 +5605,33 @@
    "buffet",
    "hotel",
    "review",
-   "chef",
    "ratatouille",
    "krusty krab"
   ]
  },
  "hotel": {
-  "close": [
+  "core": [
    "room",
+   "motel",
    "resort",
    "guest",
-   "reception",
+   "travel",
+   "inn",
    "lobby",
+   "bed",
+   "reception",
+   "vacation"
+  ],
+  "close": [
    "booking",
    "check in",
    "check out",
    "suite",
-   "bed",
    "room service",
-   "motel",
    "hostel",
-   "inn",
    "villa",
    "stay",
    "holiday",
-   "vacation",
-   "travel",
    "tourist",
    "booking.com",
    "airbnb",
@@ -5310,21 +5661,23 @@
   ]
  },
  "ship": {
-  "close": [
+  "core": [
    "boat",
-   "vessel",
+   "sea",
    "sail",
-   "sailor",
+   "ocean",
    "captain",
-   "crew",
-   "deck",
-   "anchor",
+   "sailor",
+   "cruise",
    "port",
+   "deck",
+   "anchor"
+  ],
+  "close": [
+   "vessel",
+   "crew",
    "harbor",
    "harbour",
-   "ocean",
-   "sea",
-   "cruise",
    "cruise ship",
    "titanic",
    "pirate ship",
@@ -5358,16 +5711,21 @@
   ]
  },
  "submarine": {
-  "close": [
-   "sub",
+  "core": [
    "underwater",
    "ocean",
    "sea",
-   "deep sea",
    "navy",
    "torpedo",
    "periscope",
+   "ship",
+   "boat",
    "sonar",
+   "deep"
+  ],
+  "close": [
+   "sub",
+   "deep sea",
    "nuclear submarine",
    "u boat",
    "yellow submarine",
@@ -5380,8 +5738,6 @@
    "dive"
   ],
   "warm": [
-   "ship",
-   "boat",
    "water",
    "pressure",
    "depth",
@@ -5401,21 +5757,25 @@
   ]
  },
  "telescope": {
-  "close": [
-   "stars",
+  "core": [
+   "star",
    "astronomy",
-   "astronomer",
+   "lens",
    "space",
    "planet",
-   "galaxy",
    "moon",
-   "lens",
+   "sky",
+   "binoculars",
    "observatory",
+   "astronomer"
+  ],
+  "close": [
+   "stars",
+   "galaxy",
    "hubble",
    "james webb",
    "jwst",
    "galileo",
-   "binoculars",
    "microscope",
    "zoom",
    "magnify",
@@ -5444,20 +5804,22 @@
   ]
  },
  "crown": {
-  "close": [
+  "core": [
    "king",
    "queen",
    "royal",
    "throne",
-   "tiara",
    "jewel",
-   "crown jewels",
-   "monarch",
    "prince",
    "princess",
-   "kingdom",
-   "coronation",
    "gold",
+   "tiara",
+   "kingdom"
+  ],
+  "close": [
+   "crown jewels",
+   "monarch",
+   "coronation",
    "diamond",
    "royalty",
    "the crown",
@@ -5487,17 +5849,22 @@
   ]
  },
  "knight": {
-  "close": [
+  "core": [
    "armor",
-   "armour",
    "sword",
-   "shield",
-   "lance",
-   "horse",
    "castle",
    "king",
-   "queen",
+   "horse",
+   "shield",
    "medieval",
+   "warrior",
+   "princess",
+   "dragon"
+  ],
+  "close": [
+   "armour",
+   "lance",
+   "queen",
    "chivalry",
    "squire",
    "joust",
@@ -5519,8 +5886,6 @@
    "brave",
    "hero",
    "quest",
-   "dragon",
-   "princess",
    "kingdom",
    "battle",
    "war",
@@ -5535,11 +5900,19 @@
   ]
  },
  "tower": {
-  "close": [
+  "core": [
    "building",
+   "castle",
    "skyscraper",
    "tall",
    "eiffel tower",
+   "height",
+   "spire",
+   "clock tower",
+   "lighthouse",
+   "fortress"
+  ],
+  "close": [
    "lotus tower",
    "burj khalifa",
    "leaning tower of pisa",
@@ -5548,18 +5921,13 @@
    "big ben",
    "cn tower",
    "tokyo tower",
-   "castle",
    "rapunzel",
-   "lighthouse",
-   "spire",
    "minaret",
    "watchtower",
-   "clock tower",
    "twin towers"
   ],
   "warm": [
    "high",
-   "height",
    "view",
    "top",
    "stairs",
@@ -5579,21 +5947,23 @@
   ]
  },
  "prison": {
-  "close": [
+  "core": [
    "jail",
    "prisoner",
-   "inmate",
    "cell",
-   "bars",
+   "inmate",
    "guard",
-   "warden",
-   "sentence",
    "crime",
    "criminal",
+   "bars",
+   "sentence",
+   "escape"
+  ],
+  "close": [
+   "warden",
    "police",
    "court",
    "judge",
-   "escape",
    "jailbreak",
    "prison break",
    "alcatraz",
@@ -5625,26 +5995,28 @@
   ]
  },
  "museum": {
-  "close": [
-   "exhibit",
-   "exhibition",
-   "gallery",
+  "core": [
    "art",
-   "artifact",
+   "gallery",
+   "exhibit",
    "history",
+   "painting",
+   "statue",
+   "artifact",
+   "dinosaur",
+   "curator",
+   "exhibition"
+  ],
+  "close": [
    "ancient",
    "fossil",
-   "dinosaur",
    "mummy",
-   "statue",
    "sculpture",
-   "painting",
    "louvre",
    "mona lisa",
    "british museum",
    "colombo museum",
    "national museum",
-   "curator",
    "night at the museum"
   ],
   "warm": [
@@ -5668,17 +6040,21 @@
   ]
  },
  "theatre": {
-  "close": [
-   "theater",
+  "core": [
    "stage",
    "play",
-   "drama",
    "actor",
-   "actress",
+   "drama",
    "audience",
    "curtain",
+   "show",
    "performance",
    "musical",
+   "cinema"
+  ],
+  "close": [
+   "theater",
+   "actress",
    "broadway",
    "west end",
    "shakespeare",
@@ -5686,13 +6062,11 @@
    "romeo and juliet",
    "opera",
    "ballet",
-   "cinema",
    "movie theater",
    "ticket",
    "box office"
   ],
   "warm": [
-   "show",
    "act",
    "scene",
    "script",
@@ -5711,14 +6085,19 @@
   ]
  },
  "opera": {
-  "close": [
+  "core": [
    "singer",
+   "music",
    "soprano",
    "tenor",
    "aria",
-   "orchestra",
-   "stage",
    "theatre",
+   "concert",
+   "orchestra",
+   "ballet",
+   "stage"
+  ],
+  "close": [
    "theater",
    "classical",
    "mozart",
@@ -5730,11 +6109,9 @@
    "sydney opera house",
    "la scala",
    "musical",
-   "ballet",
    "symphony"
   ],
   "warm": [
-   "music",
    "song",
    "sing",
    "voice",
@@ -5755,21 +6132,25 @@
   ]
  },
  "library": {
-  "close": [
-   "books",
+  "core": [
    "book",
+   "books",
    "librarian",
+   "read",
+   "reading",
+   "shelf",
+   "study",
+   "quiet",
+   "borrow",
+   "novel"
+  ],
+  "close": [
    "shelves",
    "bookshelf",
-   "borrow",
    "library card",
-   "reading",
-   "quiet",
    "shh",
-   "study",
    "archive",
    "catalog",
-   "novel",
    "dewey decimal",
    "public library",
    "school library",
@@ -5797,6 +6178,4328 @@
    "steam library",
    "beauty and the beast",
    "belle"
+  ]
+ },
+ "pumpkin": {
+  "core": [
+   "halloween",
+   "orange",
+   "pie",
+   "squash",
+   "jack o lantern",
+   "autumn",
+   "harvest",
+   "gourd",
+   "carve",
+   "seeds"
+  ],
+  "close": [
+   "thanksgiving",
+   "fall",
+   "patch",
+   "spice",
+   "soup",
+   "vegetable",
+   "zucchini",
+   "cinderella",
+   "carriage",
+   "witch",
+   "scarecrow",
+   "candle",
+   "october",
+   "melon",
+   "carrot"
+  ],
+  "warm": [
+   "farm",
+   "field",
+   "ghost",
+   "costume",
+   "trick or treat",
+   "candy",
+   "cinnamon",
+   "latte",
+   "round",
+   "giant",
+   "vine",
+   "garden"
+  ]
+ },
+ "christmas": {
+  "core": [
+   "santa",
+   "tree",
+   "gift",
+   "presents",
+   "december",
+   "xmas",
+   "reindeer",
+   "snow",
+   "carol",
+   "holiday"
+  ],
+  "close": [
+   "stocking",
+   "elf",
+   "ornament",
+   "mistletoe",
+   "sleigh",
+   "chimney",
+   "turkey",
+   "eve",
+   "jingle",
+   "wreath",
+   "candy cane",
+   "nativity",
+   "jesus",
+   "bells",
+   "gingerbread",
+   "snowman",
+   "new year"
+  ],
+  "warm": [
+   "winter",
+   "family",
+   "celebration",
+   "festive",
+   "lights",
+   "star",
+   "angel",
+   "church",
+   "cookies",
+   "cake",
+   "card",
+   "red",
+   "green",
+   "joy",
+   "kris kringle"
+  ]
+ },
+ "halloween": {
+  "core": [
+   "costume",
+   "pumpkin",
+   "ghost",
+   "witch",
+   "candy",
+   "trick or treat",
+   "october",
+   "spooky",
+   "scary",
+   "vampire"
+  ],
+  "close": [
+   "skeleton",
+   "zombie",
+   "monster",
+   "haunted",
+   "mask",
+   "jack o lantern",
+   "bat",
+   "spider",
+   "horror",
+   "werewolf",
+   "mummy",
+   "black cat",
+   "cobweb",
+   "graveyard",
+   "broom",
+   "party"
+  ],
+  "warm": [
+   "autumn",
+   "night",
+   "dark",
+   "fear",
+   "scream",
+   "dress up",
+   "treat",
+   "chocolate",
+   "costume party",
+   "fun",
+   "orange",
+   "moon",
+   "festival"
+  ]
+ },
+ "snowman": {
+  "core": [
+   "snow",
+   "winter",
+   "carrot",
+   "scarf",
+   "frosty",
+   "snowball",
+   "olaf",
+   "cold",
+   "snowflake",
+   "ice"
+  ],
+  "close": [
+   "hat",
+   "coal",
+   "buttons",
+   "frozen",
+   "christmas",
+   "sled",
+   "snowfall",
+   "igloo",
+   "blizzard",
+   "frost",
+   "mitten",
+   "december",
+   "yeti"
+  ],
+  "warm": [
+   "white",
+   "melt",
+   "kids",
+   "play",
+   "holiday",
+   "round",
+   "nose",
+   "smile",
+   "ski",
+   "mountain",
+   "cute"
+  ]
+ },
+ "penguin": {
+  "core": [
+   "antarctica",
+   "ice",
+   "bird",
+   "emperor",
+   "seal",
+   "polar bear",
+   "arctic",
+   "fish",
+   "waddle",
+   "snow"
+  ],
+  "close": [
+   "puffin",
+   "iceberg",
+   "walrus",
+   "cold",
+   "swim",
+   "flipper",
+   "colony",
+   "igloo",
+   "pingu",
+   "happy feet",
+   "madagascar",
+   "tuxedo",
+   "zoo"
+  ],
+  "warm": [
+   "ocean",
+   "south pole",
+   "winter",
+   "black",
+   "white",
+   "cute",
+   "egg",
+   "glacier",
+   "whale",
+   "shark",
+   "aquarium"
+  ]
+ },
+ "dolphin": {
+  "core": [
+   "whale",
+   "porpoise",
+   "ocean",
+   "sea",
+   "shark",
+   "orca",
+   "fish",
+   "swim",
+   "marine",
+   "mammal"
+  ],
+  "close": [
+   "flipper",
+   "seal",
+   "sea lion",
+   "wave",
+   "beach",
+   "aquarium",
+   "clever",
+   "smart",
+   "coral",
+   "reef",
+   "manatee",
+   "jellyfish",
+   "octopus",
+   "turtle"
+  ],
+  "warm": [
+   "water",
+   "blue",
+   "tropical",
+   "boat",
+   "dive",
+   "play",
+   "jump",
+   "fin",
+   "splash",
+   "sonar",
+   "pod"
+  ]
+ },
+ "whale": {
+  "core": [
+   "ocean",
+   "dolphin",
+   "sea",
+   "shark",
+   "orca",
+   "humpback",
+   "blue whale",
+   "fish",
+   "sperm whale",
+   "mammal"
+  ],
+  "close": [
+   "seal",
+   "ocean life",
+   "krill",
+   "porpoise",
+   "walrus",
+   "moby dick",
+   "harpoon",
+   "whaling",
+   "beluga",
+   "narwhal",
+   "octopus",
+   "tail",
+   "giant"
+  ],
+  "warm": [
+   "water",
+   "wave",
+   "boat",
+   "swim",
+   "deep",
+   "ship",
+   "big",
+   "huge",
+   "jonah",
+   "jaws",
+   "splash"
+  ]
+ },
+ "octopus": {
+  "core": [
+   "squid",
+   "tentacle",
+   "sea",
+   "ocean",
+   "ink",
+   "crab",
+   "jellyfish",
+   "lobster",
+   "shark",
+   "cuttlefish"
+  ],
+  "close": [
+   "starfish",
+   "seafood",
+   "oyster",
+   "shrimp",
+   "eel",
+   "coral",
+   "clam",
+   "kraken",
+   "reef",
+   "sucker",
+   "arms",
+   "sea creature",
+   "calamari"
+  ],
+  "warm": [
+   "fish",
+   "whale",
+   "dolphin",
+   "deep",
+   "dive",
+   "aquarium",
+   "smart",
+   "camouflage",
+   "swim",
+   "sushi",
+   "monster"
+  ]
+ },
+ "turtle": {
+  "core": [
+   "tortoise",
+   "shell",
+   "reptile",
+   "sea turtle",
+   "slow",
+   "terrapin",
+   "lizard",
+   "crocodile",
+   "ocean",
+   "beach"
+  ],
+  "close": [
+   "snake",
+   "frog",
+   "pond",
+   "egg",
+   "ninja turtle",
+   "hare",
+   "crawl",
+   "iguana",
+   "alligator",
+   "amphibian",
+   "flipper",
+   "swim"
+  ],
+  "warm": [
+   "water",
+   "sand",
+   "old",
+   "green",
+   "sea",
+   "nest",
+   "river",
+   "rabbit",
+   "race",
+   "pet"
+  ]
+ },
+ "frog": {
+  "core": [
+   "toad",
+   "pond",
+   "tadpole",
+   "lizard",
+   "amphibian",
+   "salamander",
+   "jump",
+   "croak",
+   "snake",
+   "turtle"
+  ],
+  "close": [
+   "lily pad",
+   "swamp",
+   "newt",
+   "fly",
+   "prince",
+   "kermit",
+   "insect",
+   "leap",
+   "green",
+   "bullfrog",
+   "crocodile",
+   "slimy"
+  ],
+  "warm": [
+   "water",
+   "rain",
+   "river",
+   "wet",
+   "hop",
+   "garden",
+   "jungle",
+   "bug",
+   "princess",
+   "fairy tale"
+  ]
+ },
+ "owl": {
+  "core": [
+   "bird",
+   "hawk",
+   "night",
+   "hoot",
+   "eagle",
+   "falcon",
+   "nocturnal",
+   "owlet",
+   "raven",
+   "crow"
+  ],
+  "close": [
+   "barn owl",
+   "feather",
+   "nest",
+   "wise",
+   "wisdom",
+   "bat",
+   "mouse",
+   "moon",
+   "hedwig",
+   "harry potter",
+   "woodpecker",
+   "sparrow",
+   "parrot"
+  ],
+  "warm": [
+   "forest",
+   "tree",
+   "dark",
+   "eyes",
+   "wing",
+   "fly",
+   "prey",
+   "hunt",
+   "branch",
+   "midnight"
+  ]
+ },
+ "eagle": {
+  "core": [
+   "hawk",
+   "falcon",
+   "bird",
+   "vulture",
+   "owl",
+   "wing",
+   "feather",
+   "condor",
+   "prey",
+   "talon"
+  ],
+  "close": [
+   "bald eagle",
+   "raven",
+   "crow",
+   "fly",
+   "soar",
+   "nest",
+   "beak",
+   "america",
+   "freedom",
+   "hunt",
+   "kite",
+   "buzzard"
+  ],
+  "warm": [
+   "sky",
+   "mountain",
+   "cliff",
+   "flight",
+   "wild",
+   "symbol",
+   "flag",
+   "majestic",
+   "fish",
+   "eye"
+  ]
+ },
+ "parrot": {
+  "core": [
+   "bird",
+   "macaw",
+   "cockatoo",
+   "parakeet",
+   "feather",
+   "talk",
+   "beak",
+   "toucan",
+   "pirate",
+   "pigeon"
+  ],
+  "close": [
+   "budgie",
+   "jungle",
+   "colorful",
+   "tropical",
+   "cage",
+   "cracker",
+   "wing",
+   "nest",
+   "canary",
+   "flamingo",
+   "peacock",
+   "mimic"
+  ],
+  "warm": [
+   "pet",
+   "tree",
+   "green",
+   "red",
+   "fly",
+   "rainforest",
+   "zoo",
+   "voice",
+   "captain",
+   "island"
+  ]
+ },
+ "giraffe": {
+  "core": [
+   "zebra",
+   "elephant",
+   "neck",
+   "rhino",
+   "hippo",
+   "safari",
+   "lion",
+   "africa",
+   "savanna",
+   "antelope"
+  ],
+  "close": [
+   "cheetah",
+   "leopard",
+   "gazelle",
+   "wildebeest",
+   "tall",
+   "spots",
+   "zoo",
+   "kenya",
+   "camel",
+   "okapi",
+   "tree",
+   "leaves"
+  ],
+  "warm": [
+   "animal",
+   "jungle",
+   "wild",
+   "long",
+   "yellow",
+   "legs",
+   "giraffes",
+   "kangaroo",
+   "monkey",
+   "tiger"
+  ]
+ },
+ "kangaroo": {
+  "core": [
+   "koala",
+   "australia",
+   "wallaby",
+   "joey",
+   "pouch",
+   "emu",
+   "platypus",
+   "hop",
+   "jump",
+   "marsupial"
+  ],
+  "close": [
+   "dingo",
+   "wombat",
+   "outback",
+   "possum",
+   "boomerang",
+   "rabbit",
+   "ostrich",
+   "deer",
+   "crocodile",
+   "sydney"
+  ],
+  "warm": [
+   "animal",
+   "zoo",
+   "jungle",
+   "desert",
+   "tail",
+   "boxing",
+   "wild",
+   "baby",
+   "legs",
+   "tree"
+  ]
+ },
+ "panda": {
+  "core": [
+   "bear",
+   "bamboo",
+   "china",
+   "giant panda",
+   "koala",
+   "cub",
+   "polar bear",
+   "red panda",
+   "grizzly",
+   "kung fu panda"
+  ],
+  "close": [
+   "black",
+   "white",
+   "cute",
+   "zoo",
+   "raccoon",
+   "monkey",
+   "gorilla",
+   "sloth",
+   "lemur",
+   "endangered",
+   "fluffy"
+  ],
+  "warm": [
+   "animal",
+   "forest",
+   "wild",
+   "wildlife",
+   "tiger",
+   "chinese",
+   "eat",
+   "sleep",
+   "lazy",
+   "soft"
+  ]
+ },
+ "rabbit": {
+  "core": [
+   "bunny",
+   "hare",
+   "carrot",
+   "easter",
+   "rodent",
+   "hamster",
+   "guinea pig",
+   "mouse",
+   "squirrel",
+   "ears"
+  ],
+  "close": [
+   "hop",
+   "burrow",
+   "fox",
+   "deer",
+   "pet",
+   "cage",
+   "lettuce",
+   "cottontail",
+   "bugs bunny",
+   "white rabbit",
+   "alice",
+   "kitten"
+  ],
+  "warm": [
+   "animal",
+   "cute",
+   "fur",
+   "garden",
+   "field",
+   "farm",
+   "grass",
+   "chicken",
+   "hole",
+   "tail",
+   "magician"
+  ]
+ },
+ "mouse": {
+  "core": [
+   "rat",
+   "mice",
+   "cheese",
+   "hamster",
+   "rodent",
+   "squirrel",
+   "cat",
+   "rabbit",
+   "keyboard",
+   "mickey"
+  ],
+  "close": [
+   "trap",
+   "gerbil",
+   "guinea pig",
+   "hole",
+   "tail",
+   "squeak",
+   "pest",
+   "jerry",
+   "computer",
+   "click",
+   "laptop",
+   "owl",
+   "snake"
+  ],
+  "warm": [
+   "animal",
+   "pet",
+   "small",
+   "house",
+   "grey",
+   "tiny",
+   "run",
+   "little",
+   "cute",
+   "fur"
+  ]
+ },
+ "dinosaur": {
+  "core": [
+   "dino",
+   "t rex",
+   "fossil",
+   "jurassic",
+   "reptile",
+   "tyrannosaurus",
+   "raptor",
+   "prehistoric",
+   "extinct",
+   "triceratops"
+  ],
+  "close": [
+   "stegosaurus",
+   "velociraptor",
+   "brontosaurus",
+   "pterodactyl",
+   "mammoth",
+   "lizard",
+   "dragon",
+   "bones",
+   "skeleton",
+   "museum",
+   "jurassic park",
+   "asteroid",
+   "egg"
+  ],
+  "warm": [
+   "crocodile",
+   "alligator",
+   "monster",
+   "giant",
+   "ancient",
+   "roar",
+   "rex",
+   "big",
+   "godzilla",
+   "history"
+  ]
+ },
+ "unicorn": {
+  "core": [
+   "horse",
+   "rainbow",
+   "horn",
+   "pegasus",
+   "magic",
+   "fairy",
+   "pony",
+   "dragon",
+   "mermaid",
+   "fantasy"
+  ],
+  "close": [
+   "sparkle",
+   "glitter",
+   "magical",
+   "mythical",
+   "myth",
+   "legend",
+   "princess",
+   "fairy tale",
+   "elf",
+   "wizard",
+   "castle",
+   "stallion"
+  ],
+  "warm": [
+   "pink",
+   "cute",
+   "white",
+   "cloud",
+   "dream",
+   "star",
+   "wings",
+   "kids",
+   "toy",
+   "cartoon",
+   "wish"
+  ]
+ },
+ "mermaid": {
+  "core": [
+   "fairy",
+   "siren",
+   "ocean",
+   "sea",
+   "tail",
+   "ariel",
+   "little mermaid",
+   "unicorn",
+   "dolphin",
+   "princess"
+  ],
+  "close": [
+   "merman",
+   "mermaids",
+   "nymph",
+   "mythical",
+   "myth",
+   "legend",
+   "magic",
+   "pearl",
+   "shell",
+   "coral",
+   "atlantis",
+   "sailor"
+  ],
+  "warm": [
+   "water",
+   "beach",
+   "fish",
+   "swim",
+   "wave",
+   "island",
+   "pirate",
+   "dream",
+   "disney",
+   "beautiful",
+   "song"
+  ]
+ },
+ "fairy": {
+  "core": [
+   "elf",
+   "magic",
+   "pixie",
+   "fairy tale",
+   "wings",
+   "wand",
+   "angel",
+   "unicorn",
+   "witch",
+   "mermaid"
+  ],
+  "close": [
+   "fairies",
+   "goblin",
+   "gnome",
+   "tinkerbell",
+   "princess",
+   "wizard",
+   "dust",
+   "spell",
+   "enchanted",
+   "forest",
+   "tooth fairy",
+   "godmother"
+  ],
+  "warm": [
+   "dream",
+   "story",
+   "cinderella",
+   "sparkle",
+   "flower",
+   "garden",
+   "tiny",
+   "little",
+   "star",
+   "wish",
+   "beautiful"
+  ]
+ },
+ "angel": {
+  "core": [
+   "heaven",
+   "wings",
+   "god",
+   "halo",
+   "devil",
+   "demon",
+   "saint",
+   "guardian",
+   "archangel",
+   "cherub"
+  ],
+  "close": [
+   "gabriel",
+   "michael",
+   "jesus",
+   "holy",
+   "spirit",
+   "prayer",
+   "church",
+   "soul",
+   "fairy",
+   "light",
+   "harp",
+   "baby"
+  ],
+  "warm": [
+   "love",
+   "sky",
+   "cloud",
+   "white",
+   "beautiful",
+   "kind",
+   "pure",
+   "christmas",
+   "heavenly",
+   "dream"
+  ]
+ },
+ "astronaut": {
+  "core": [
+   "space",
+   "rocket",
+   "nasa",
+   "spaceship",
+   "moon",
+   "cosmonaut",
+   "shuttle",
+   "mars",
+   "pilot",
+   "spacesuit"
+  ],
+  "close": [
+   "orbit",
+   "launch",
+   "space station",
+   "helmet",
+   "gravity",
+   "alien",
+   "planet",
+   "galaxy",
+   "mission",
+   "armstrong",
+   "apollo",
+   "astronomy",
+   "star"
+  ],
+  "warm": [
+   "sky",
+   "flight",
+   "science",
+   "explore",
+   "scientist",
+   "crew",
+   "earth",
+   "satellite",
+   "hero",
+   "dream"
+  ]
+ },
+ "pyramid": {
+  "core": [
+   "egypt",
+   "pharaoh",
+   "tomb",
+   "mummy",
+   "sphinx",
+   "desert",
+   "giza",
+   "temple",
+   "ancient",
+   "nile"
+  ],
+  "close": [
+   "cleopatra",
+   "tut",
+   "sarcophagus",
+   "hieroglyphs",
+   "obelisk",
+   "triangle",
+   "maya",
+   "aztec",
+   "ruins",
+   "archaeology",
+   "treasure",
+   "camel"
+  ],
+  "warm": [
+   "sand",
+   "sun",
+   "gold",
+   "history",
+   "monument",
+   "stone",
+   "wonder",
+   "king",
+   "curse",
+   "egyptian"
+  ]
+ },
+ "cave": {
+  "core": [
+   "cavern",
+   "rock",
+   "bat",
+   "tunnel",
+   "grotto",
+   "mine",
+   "mountain",
+   "stalactite",
+   "caveman",
+   "underground"
+  ],
+  "close": [
+   "hole",
+   "dark",
+   "cliff",
+   "cave painting",
+   "den",
+   "bear",
+   "crystal",
+   "dungeon",
+   "lair",
+   "spelunking",
+   "waterfall",
+   "echo"
+  ],
+  "warm": [
+   "stone",
+   "explore",
+   "forest",
+   "hidden",
+   "treasure",
+   "dragon",
+   "light",
+   "torch",
+   "deep",
+   "adventure",
+   "wild"
+  ]
+ },
+ "lake": {
+  "core": [
+   "pond",
+   "river",
+   "water",
+   "lagoon",
+   "sea",
+   "reservoir",
+   "shore",
+   "boat",
+   "fishing",
+   "dam"
+  ],
+  "close": [
+   "stream",
+   "swamp",
+   "island",
+   "loch",
+   "mountain",
+   "canoe",
+   "kayak",
+   "beach",
+   "fish",
+   "swan",
+   "duck",
+   "waterfall"
+  ],
+  "warm": [
+   "forest",
+   "park",
+   "nature",
+   "cabin",
+   "camping",
+   "ocean",
+   "valley",
+   "calm",
+   "blue",
+   "swim",
+   "view"
+  ]
+ },
+ "waterfall": {
+  "core": [
+   "river",
+   "cascade",
+   "stream",
+   "falls",
+   "water",
+   "niagara",
+   "rainbow",
+   "lake",
+   "cliff",
+   "rapids"
+  ],
+  "close": [
+   "creek",
+   "gorge",
+   "rock",
+   "jungle",
+   "pond",
+   "mist",
+   "splash",
+   "spray",
+   "mountain",
+   "canyon",
+   "cave",
+   "rainforest"
+  ],
+  "warm": [
+   "forest",
+   "nature",
+   "flow",
+   "waterfalls",
+   "swim",
+   "scenic",
+   "beautiful",
+   "hike",
+   "tropical",
+   "paradise"
+  ]
+ },
+ "lighthouse": {
+  "core": [
+   "beacon",
+   "lantern",
+   "coast",
+   "harbor",
+   "ship",
+   "sea",
+   "ocean",
+   "lamp",
+   "keeper",
+   "light"
+  ],
+  "close": [
+   "tower",
+   "rocks",
+   "shore",
+   "port",
+   "sailor",
+   "boat",
+   "cliff",
+   "storm",
+   "fog",
+   "island",
+   "anchor",
+   "pier"
+  ],
+  "warm": [
+   "beach",
+   "wave",
+   "night",
+   "signal",
+   "bright",
+   "white",
+   "red",
+   "bay",
+   "fisherman",
+   "coastline"
+  ]
+ },
+ "cloud": {
+  "core": [
+   "sky",
+   "rain",
+   "fog",
+   "mist",
+   "storm",
+   "white",
+   "smoke",
+   "thunder",
+   "weather",
+   "sun"
+  ],
+  "close": [
+   "cloudy",
+   "haze",
+   "rainbow",
+   "overcast",
+   "fluffy",
+   "cotton",
+   "air",
+   "wind",
+   "heaven",
+   "snow",
+   "thundercloud",
+   "drizzle"
+  ],
+  "warm": [
+   "blue",
+   "grey",
+   "dark",
+   "shadow",
+   "moon",
+   "star",
+   "airplane",
+   "flying",
+   "icloud",
+   "dream",
+   "float"
+  ]
+ },
+ "lightning": {
+  "core": [
+   "thunder",
+   "storm",
+   "bolt",
+   "thunderstorm",
+   "rain",
+   "electricity",
+   "flash",
+   "strike",
+   "cloud",
+   "spark"
+  ],
+  "close": [
+   "tornado",
+   "hurricane",
+   "weather",
+   "electric",
+   "energy",
+   "sky",
+   "zap",
+   "power",
+   "thor",
+   "flash flood",
+   "wind",
+   "shock"
+  ],
+  "warm": [
+   "night",
+   "dark",
+   "bright",
+   "fire",
+   "light",
+   "danger",
+   "speed",
+   "fast",
+   "loud",
+   "nature"
+  ]
+ },
+ "earthquake": {
+  "core": [
+   "quake",
+   "tsunami",
+   "tremor",
+   "seismic",
+   "volcano",
+   "disaster",
+   "landslide",
+   "aftershock",
+   "flood",
+   "eruption"
+  ],
+  "close": [
+   "tornado",
+   "hurricane",
+   "richter scale",
+   "fault",
+   "crack",
+   "shake",
+   "damage",
+   "collapse",
+   "rubble",
+   "rescue",
+   "emergency",
+   "storm"
+  ],
+  "warm": [
+   "ground",
+   "earth",
+   "destruction",
+   "danger",
+   "japan",
+   "building",
+   "dead",
+   "victim",
+   "fear",
+   "nature"
+  ]
+ },
+ "tornado": {
+  "core": [
+   "hurricane",
+   "storm",
+   "twister",
+   "cyclone",
+   "tornadoes",
+   "thunderstorm",
+   "wind",
+   "typhoon",
+   "lightning",
+   "flood"
+  ],
+  "close": [
+   "earthquake",
+   "hail",
+   "gust",
+   "funnel",
+   "blizzard",
+   "disaster",
+   "destruction",
+   "weather",
+   "tsunami",
+   "kansas",
+   "dorothy",
+   "siren"
+  ],
+  "warm": [
+   "rain",
+   "sky",
+   "cloud",
+   "spin",
+   "danger",
+   "chase",
+   "house",
+   "damage",
+   "wild",
+   "power"
+  ]
+ },
+ "sunset": {
+  "core": [
+   "sunrise",
+   "dusk",
+   "sun",
+   "evening",
+   "twilight",
+   "sky",
+   "horizon",
+   "beach",
+   "dawn",
+   "sundown"
+  ],
+  "close": [
+   "glow",
+   "orange",
+   "red",
+   "golden",
+   "sunlight",
+   "ocean",
+   "view",
+   "romantic",
+   "silhouette",
+   "clouds",
+   "sea",
+   "night"
+  ],
+  "warm": [
+   "beautiful",
+   "pink",
+   "purple",
+   "light",
+   "warm",
+   "photo",
+   "summer",
+   "moment",
+   "end",
+   "day"
+  ]
+ },
+ "rose": {
+  "core": [
+   "flower",
+   "tulip",
+   "red",
+   "petal",
+   "lily",
+   "orchid",
+   "bouquet",
+   "thorn",
+   "daisy",
+   "carnation"
+  ],
+  "close": [
+   "blossom",
+   "garden",
+   "valentine",
+   "love",
+   "romance",
+   "pink",
+   "white",
+   "rosebud",
+   "jasmine",
+   "lavender",
+   "perfume",
+   "bloom"
+  ],
+  "warm": [
+   "beautiful",
+   "scent",
+   "smell",
+   "green",
+   "gift",
+   "wedding",
+   "kiss",
+   "heart",
+   "spring",
+   "sweet"
+  ]
+ },
+ "cactus": {
+  "core": [
+   "desert",
+   "succulent",
+   "cacti",
+   "spike",
+   "thorn",
+   "plant",
+   "aloe",
+   "mexico",
+   "agave",
+   "palm"
+  ],
+  "close": [
+   "sand",
+   "dry",
+   "sahara",
+   "arizona",
+   "cowboy",
+   "camel",
+   "needle",
+   "prickly",
+   "flower",
+   "tequila",
+   "pot"
+  ],
+  "warm": [
+   "green",
+   "hot",
+   "sun",
+   "heat",
+   "garden",
+   "sharp",
+   "water",
+   "tree",
+   "western",
+   "drought"
+  ]
+ },
+ "mushroom": {
+  "core": [
+   "fungus",
+   "fungi",
+   "toadstool",
+   "mold",
+   "truffle",
+   "mushrooms",
+   "shiitake",
+   "button",
+   "spore",
+   "porcini"
+  ],
+  "close": [
+   "onion",
+   "garlic",
+   "broccoli",
+   "spinach",
+   "salad",
+   "soup",
+   "mario",
+   "forest",
+   "gnome",
+   "magic",
+   "pizza",
+   "risotto"
+  ],
+  "warm": [
+   "food",
+   "vegetable",
+   "cook",
+   "eat",
+   "toad",
+   "tree",
+   "poison",
+   "garden",
+   "wild",
+   "grow"
+  ]
+ },
+ "strawberry": {
+  "core": [
+   "raspberry",
+   "blueberry",
+   "berry",
+   "cherry",
+   "fruit",
+   "cream",
+   "jam",
+   "blackberry",
+   "banana",
+   "apple"
+  ],
+  "close": [
+   "peach",
+   "grape",
+   "watermelon",
+   "pineapple",
+   "mango",
+   "lemon",
+   "smoothie",
+   "milkshake",
+   "shortcake",
+   "chocolate",
+   "red",
+   "sweet",
+   "dessert"
+  ],
+  "warm": [
+   "juice",
+   "ice cream",
+   "cake",
+   "yogurt",
+   "summer",
+   "pink",
+   "flavor",
+   "garden",
+   "farm",
+   "pie"
+  ]
+ },
+ "lemon": {
+  "core": [
+   "lime",
+   "orange",
+   "citrus",
+   "fruit",
+   "grapefruit",
+   "lemonade",
+   "juice",
+   "sour",
+   "lemon juice",
+   "tangerine"
+  ],
+  "close": [
+   "zest",
+   "yellow",
+   "tea",
+   "honey",
+   "ginger",
+   "mint",
+   "vinegar",
+   "garlic",
+   "pineapple",
+   "mango",
+   "apple",
+   "cherry"
+  ],
+  "warm": [
+   "sweet",
+   "sugar",
+   "salt",
+   "water",
+   "fresh",
+   "drink",
+   "tart",
+   "pie",
+   "cake",
+   "soda"
+  ]
+ },
+ "grape": {
+  "core": [
+   "grapes",
+   "wine",
+   "fruit",
+   "vine",
+   "raisin",
+   "berry",
+   "cherry",
+   "apple",
+   "vineyard",
+   "strawberry"
+  ],
+  "close": [
+   "plum",
+   "blueberry",
+   "peach",
+   "juice",
+   "melon",
+   "raspberry",
+   "pear",
+   "orange",
+   "olive",
+   "purple",
+   "watermelon",
+   "banana"
+  ],
+  "warm": [
+   "green",
+   "red",
+   "sweet",
+   "salad",
+   "jam",
+   "jelly",
+   "harvest",
+   "farm",
+   "tree",
+   "seed"
+  ]
+ },
+ "watermelon": {
+  "core": [
+   "melon",
+   "cantaloupe",
+   "fruit",
+   "pineapple",
+   "strawberry",
+   "mango",
+   "papaya",
+   "seed",
+   "cucumber",
+   "grape"
+  ],
+  "close": [
+   "summer",
+   "slice",
+   "juice",
+   "red",
+   "green",
+   "rind",
+   "picnic",
+   "peach",
+   "coconut",
+   "banana",
+   "sweet",
+   "juicy"
+  ],
+  "warm": [
+   "water",
+   "beach",
+   "fresh",
+   "salad",
+   "dessert",
+   "eat",
+   "farm",
+   "big",
+   "round",
+   "smoothie"
+  ]
+ },
+ "pineapple": {
+  "core": [
+   "mango",
+   "coconut",
+   "papaya",
+   "banana",
+   "fruit",
+   "melon",
+   "watermelon",
+   "pina colada",
+   "tropical",
+   "guava"
+  ],
+  "close": [
+   "orange",
+   "lemon",
+   "lime",
+   "peach",
+   "strawberry",
+   "apple",
+   "grape",
+   "kiwi",
+   "passion fruit",
+   "pizza",
+   "juice",
+   "hawaii"
+  ],
+  "warm": [
+   "sweet",
+   "yellow",
+   "beach",
+   "island",
+   "summer",
+   "cake",
+   "smoothie",
+   "salad",
+   "spongebob",
+   "fresh"
+  ]
+ },
+ "carrot": {
+  "core": [
+   "potato",
+   "vegetable",
+   "onion",
+   "celery",
+   "broccoli",
+   "cabbage",
+   "cucumber",
+   "beet",
+   "rabbit",
+   "lettuce"
+  ],
+  "close": [
+   "orange",
+   "garlic",
+   "turnip",
+   "radish",
+   "pea",
+   "corn",
+   "tomato",
+   "spinach",
+   "salad",
+   "soup",
+   "snowman",
+   "bunny"
+  ],
+  "warm": [
+   "root",
+   "garden",
+   "farm",
+   "healthy",
+   "cake",
+   "stick",
+   "juice",
+   "food",
+   "green",
+   "eat"
+  ]
+ },
+ "potato": {
+  "core": [
+   "potatoes",
+   "tomato",
+   "onion",
+   "carrot",
+   "chips",
+   "vegetable",
+   "mashed potato",
+   "fries",
+   "rice",
+   "cabbage"
+  ],
+  "close": [
+   "yam",
+   "garlic",
+   "corn",
+   "bean",
+   "broccoli",
+   "beet",
+   "turnip",
+   "pumpkin",
+   "pea",
+   "soup",
+   "bread",
+   "cheese"
+  ],
+  "warm": [
+   "food",
+   "baked",
+   "boil",
+   "roast",
+   "salt",
+   "butter",
+   "farm",
+   "field",
+   "harvest",
+   "starch",
+   "ketchup"
+  ]
+ },
+ "tomato": {
+  "core": [
+   "tomatoes",
+   "onion",
+   "cucumber",
+   "potato",
+   "garlic",
+   "pepper",
+   "lettuce",
+   "carrot",
+   "ketchup",
+   "salad"
+  ],
+  "close": [
+   "basil",
+   "eggplant",
+   "zucchini",
+   "spinach",
+   "olive",
+   "pizza",
+   "pasta",
+   "sauce",
+   "soup",
+   "cherry",
+   "red",
+   "vegetable"
+  ],
+  "warm": [
+   "food",
+   "fruit",
+   "garden",
+   "fresh",
+   "sandwich",
+   "burger",
+   "juice",
+   "farm",
+   "cook",
+   "salsa"
+  ]
+ },
+ "onion": {
+  "core": [
+   "garlic",
+   "potato",
+   "tomato",
+   "carrot",
+   "celery",
+   "shallot",
+   "cabbage",
+   "pepper",
+   "cucumber",
+   "leek"
+  ],
+  "close": [
+   "ginger",
+   "spinach",
+   "broccoli",
+   "mushroom",
+   "vegetable",
+   "scallion",
+   "chili",
+   "salad",
+   "soup",
+   "cry",
+   "tears",
+   "layers"
+  ],
+  "warm": [
+   "food",
+   "cook",
+   "fry",
+   "curry",
+   "sauce",
+   "burger",
+   "smell",
+   "ring",
+   "chop",
+   "shrek",
+   "kitchen"
+  ]
+ },
+ "salt": {
+  "core": [
+   "pepper",
+   "sugar",
+   "vinegar",
+   "spice",
+   "seasoning",
+   "sea salt",
+   "salty",
+   "flour",
+   "butter",
+   "sodium"
+  ],
+  "close": [
+   "garlic",
+   "oil",
+   "herb",
+   "cinnamon",
+   "mustard",
+   "ketchup",
+   "crystal",
+   "sea",
+   "ocean",
+   "taste",
+   "flavor",
+   "chips"
+  ],
+  "warm": [
+   "food",
+   "cook",
+   "kitchen",
+   "recipe",
+   "water",
+   "white",
+   "popcorn",
+   "fries",
+   "meat",
+   "tears",
+   "salad"
+  ]
+ },
+ "butter": {
+  "core": [
+   "margarine",
+   "cheese",
+   "cream",
+   "milk",
+   "bread",
+   "toast",
+   "yogurt",
+   "peanut butter",
+   "oil",
+   "egg"
+  ],
+  "close": [
+   "flour",
+   "sugar",
+   "honey",
+   "jam",
+   "garlic",
+   "cake",
+   "cookie",
+   "pancake",
+   "popcorn",
+   "dairy",
+   "knife",
+   "sandwich"
+  ],
+  "warm": [
+   "breakfast",
+   "bake",
+   "cook",
+   "kitchen",
+   "food",
+   "yellow",
+   "fat",
+   "soft",
+   "sweet",
+   "croissant"
+  ]
+ },
+ "sandwich": {
+  "core": [
+   "bread",
+   "burger",
+   "toast",
+   "cheese",
+   "ham",
+   "sub",
+   "lunch",
+   "pizza",
+   "salad",
+   "wrap"
+  ],
+  "close": [
+   "taco",
+   "burrito",
+   "hot dog",
+   "bacon",
+   "egg",
+   "tuna",
+   "mayo",
+   "mustard",
+   "lettuce",
+   "tomato",
+   "sausage",
+   "roll",
+   "picnic"
+  ],
+  "warm": [
+   "food",
+   "meal",
+   "snack",
+   "breakfast",
+   "cafe",
+   "deli",
+   "eat",
+   "peanut butter",
+   "chicken",
+   "subway"
+  ]
+ },
+ "pasta": {
+  "core": [
+   "spaghetti",
+   "noodle",
+   "macaroni",
+   "lasagna",
+   "pizza",
+   "ravioli",
+   "sauce",
+   "risotto",
+   "penne",
+   "fettuccine"
+  ],
+  "close": [
+   "rice",
+   "bread",
+   "salad",
+   "soup",
+   "cheese",
+   "tomato",
+   "garlic",
+   "olive oil",
+   "basil",
+   "meatball",
+   "italy",
+   "parmesan"
+  ],
+  "warm": [
+   "food",
+   "dinner",
+   "cook",
+   "recipe",
+   "restaurant",
+   "italian",
+   "chef",
+   "meal",
+   "eat",
+   "kitchen"
+  ]
+ },
+ "cookie": {
+  "core": [
+   "biscuit",
+   "cake",
+   "cupcake",
+   "brownie",
+   "chocolate",
+   "muffin",
+   "cracker",
+   "candy",
+   "pie",
+   "doughnut"
+  ],
+  "close": [
+   "cookies",
+   "pastry",
+   "chocolate chip",
+   "oreo",
+   "cream",
+   "sugar",
+   "butter",
+   "milk",
+   "dough",
+   "bake",
+   "oven",
+   "jar",
+   "monster"
+  ],
+  "warm": [
+   "sweet",
+   "snack",
+   "dessert",
+   "treat",
+   "kid",
+   "grandma",
+   "christmas",
+   "browser",
+   "crumbs",
+   "bakery"
+  ]
+ },
+ "pancake": {
+  "core": [
+   "waffle",
+   "crepe",
+   "syrup",
+   "breakfast",
+   "toast",
+   "muffin",
+   "omelette",
+   "pancakes",
+   "cake",
+   "butter"
+  ],
+  "close": [
+   "biscuit",
+   "cookie",
+   "egg",
+   "bacon",
+   "honey",
+   "maple",
+   "berry",
+   "banana",
+   "blueberry",
+   "flour",
+   "batter",
+   "cream"
+  ],
+  "warm": [
+   "morning",
+   "sweet",
+   "brunch",
+   "food",
+   "dessert",
+   "cafe",
+   "stack",
+   "flip",
+   "plate",
+   "chocolate",
+   "sugar"
+  ]
+ },
+ "juice": {
+  "core": [
+   "orange juice",
+   "lemonade",
+   "smoothie",
+   "drink",
+   "soda",
+   "milk",
+   "coffee",
+   "fruit",
+   "apple",
+   "beverage"
+  ],
+  "close": [
+   "tea",
+   "water",
+   "wine",
+   "cocktail",
+   "lemon",
+   "mango",
+   "pineapple",
+   "grape",
+   "carrot",
+   "milkshake",
+   "tomato",
+   "straw"
+  ],
+  "warm": [
+   "glass",
+   "bottle",
+   "fresh",
+   "breakfast",
+   "healthy",
+   "cold",
+   "sweet",
+   "ice",
+   "cup",
+   "sugar"
+  ]
+ },
+ "umbrella": {
+  "core": [
+   "rain",
+   "raincoat",
+   "parasol",
+   "wet",
+   "hat",
+   "coat",
+   "storm",
+   "drizzle",
+   "shade",
+   "poncho"
+  ],
+  "close": [
+   "cloud",
+   "puddle",
+   "boots",
+   "wind",
+   "weather",
+   "sun",
+   "beach",
+   "sunscreen",
+   "scarf",
+   "cane",
+   "mary poppins",
+   "rihanna"
+  ],
+  "warm": [
+   "sky",
+   "cover",
+   "shelter",
+   "open",
+   "black",
+   "colorful",
+   "protect",
+   "london",
+   "cold",
+   "autumn"
+  ]
+ },
+ "backpack": {
+  "core": [
+   "bag",
+   "rucksack",
+   "schoolbag",
+   "suitcase",
+   "purse",
+   "satchel",
+   "luggage",
+   "school",
+   "pocket",
+   "tent"
+  ],
+  "close": [
+   "hiking",
+   "camping",
+   "travel",
+   "student",
+   "books",
+   "laptop",
+   "notebook",
+   "zipper",
+   "strap",
+   "jacket",
+   "map",
+   "boots"
+  ],
+  "warm": [
+   "carry",
+   "heavy",
+   "trip",
+   "adventure",
+   "school bus",
+   "classroom",
+   "pencil",
+   "water bottle",
+   "explorer"
+  ]
+ },
+ "key": {
+  "core": [
+   "lock",
+   "door",
+   "keys",
+   "keychain",
+   "unlock",
+   "password",
+   "padlock",
+   "safe",
+   "handle",
+   "locksmith"
+  ],
+  "close": [
+   "code",
+   "secret",
+   "car",
+   "house",
+   "gate",
+   "chest",
+   "treasure",
+   "open",
+   "keyhole",
+   "piano",
+   "chain",
+   "card"
+  ],
+  "warm": [
+   "important",
+   "answer",
+   "solution",
+   "music",
+   "map",
+   "metal",
+   "gold",
+   "pocket",
+   "lost"
+  ]
+ },
+ "candle": {
+  "core": [
+   "wax",
+   "flame",
+   "light",
+   "lantern",
+   "lamp",
+   "candlelight",
+   "candles",
+   "incense",
+   "fire",
+   "wick"
+  ],
+  "close": [
+   "match",
+   "lighter",
+   "torch",
+   "birthday",
+   "cake",
+   "dinner",
+   "romantic",
+   "church",
+   "christmas",
+   "darkness",
+   "smoke",
+   "oil lamp"
+  ],
+  "warm": [
+   "night",
+   "dark",
+   "burn",
+   "glow",
+   "warm",
+   "smell",
+   "scent",
+   "room",
+   "prayer"
+  ]
+ },
+ "balloon": {
+  "core": [
+   "balloons",
+   "party",
+   "helium",
+   "birthday",
+   "kite",
+   "confetti",
+   "float",
+   "air",
+   "bubble",
+   "pop"
+  ],
+  "close": [
+   "airship",
+   "blimp",
+   "hot air balloon",
+   "gift",
+   "decorations",
+   "celebration",
+   "string",
+   "sky",
+   "clown",
+   "cake"
+  ],
+  "warm": [
+   "fun",
+   "red",
+   "colorful",
+   "fly",
+   "color",
+   "wind",
+   "kid",
+   "happy",
+   "round",
+   "carnival"
+  ]
+ },
+ "kite": {
+  "core": [
+   "balloon",
+   "string",
+   "fly",
+   "wind",
+   "sky",
+   "paper",
+   "tail",
+   "glider",
+   "flying",
+   "breeze"
+  ],
+  "close": [
+   "bird",
+   "hawk",
+   "eagle",
+   "beach",
+   "park",
+   "summer",
+   "parachute",
+   "frame",
+   "fabric",
+   "cloud",
+   "plane",
+   "festival"
+  ],
+  "warm": [
+   "blue",
+   "high",
+   "run",
+   "child",
+   "toy",
+   "play",
+   "spring",
+   "field",
+   "colorful"
+  ]
+ },
+ "toy": {
+  "core": [
+   "toys",
+   "doll",
+   "game",
+   "teddy",
+   "lego",
+   "puzzle",
+   "ball",
+   "robot",
+   "kid",
+   "plaything"
+  ],
+  "close": [
+   "barbie",
+   "train",
+   "car",
+   "toy story",
+   "gift",
+   "child",
+   "children",
+   "playground",
+   "fun",
+   "play",
+   "stuffed animal",
+   "action figure"
+  ],
+  "warm": [
+   "baby",
+   "store",
+   "christmas",
+   "birthday",
+   "box",
+   "collect",
+   "small",
+   "play time",
+   "plastic",
+   "cute"
+  ]
+ },
+ "doll": {
+  "core": [
+   "barbie",
+   "toy",
+   "dolls",
+   "puppet",
+   "teddy",
+   "dollhouse",
+   "baby",
+   "girl",
+   "princess",
+   "figurine"
+  ],
+  "close": [
+   "toys",
+   "stuffed animal",
+   "chucky",
+   "annabelle",
+   "porcelain",
+   "dress",
+   "hair",
+   "cute",
+   "play",
+   "child",
+   "kid",
+   "mannequin"
+  ],
+  "warm": [
+   "pink",
+   "gift",
+   "christmas",
+   "creepy",
+   "little",
+   "small",
+   "face",
+   "eyes",
+   "collector",
+   "sister"
+  ]
+ },
+ "puzzle": {
+  "core": [
+   "jigsaw",
+   "riddle",
+   "crossword",
+   "maze",
+   "sudoku",
+   "game",
+   "mystery",
+   "rubik",
+   "enigma",
+   "problem"
+  ],
+  "close": [
+   "piece",
+   "brain",
+   "logic",
+   "clue",
+   "solve",
+   "solution",
+   "chess",
+   "toy",
+   "board game",
+   "quiz",
+   "word",
+   "cube"
+  ],
+  "warm": [
+   "think",
+   "smart",
+   "fun",
+   "difficult",
+   "hard",
+   "challenge",
+   "answer",
+   "question",
+   "find",
+   "picture"
+  ]
+ },
+ "ball": {
+  "core": [
+   "football",
+   "soccer",
+   "basketball",
+   "kick",
+   "throw",
+   "catch",
+   "bat",
+   "game",
+   "round",
+   "bounce"
+  ],
+  "close": [
+   "volleyball",
+   "tennis",
+   "golf",
+   "baseball",
+   "cricket",
+   "goal",
+   "player",
+   "sport",
+   "net",
+   "toy",
+   "sphere",
+   "dance"
+  ],
+  "warm": [
+   "play",
+   "team",
+   "field",
+   "circle",
+   "beach",
+   "dog",
+   "child",
+   "park",
+   "fun",
+   "prom"
+  ]
+ },
+ "chess": {
+  "core": [
+   "checkmate",
+   "king",
+   "queen",
+   "pawn",
+   "knight",
+   "bishop",
+   "rook",
+   "board",
+   "checkers",
+   "game"
+  ],
+  "close": [
+   "move",
+   "strategy",
+   "grandmaster",
+   "tournament",
+   "magnus carlsen",
+   "kasparov",
+   "opening",
+   "endgame",
+   "stalemate",
+   "tactic",
+   "puzzle",
+   "castle"
+  ],
+  "warm": [
+   "smart",
+   "brain",
+   "think",
+   "black",
+   "white",
+   "play",
+   "win",
+   "lose",
+   "timer",
+   "champion",
+   "master"
+  ]
+ },
+ "map": {
+  "core": [
+   "atlas",
+   "globe",
+   "compass",
+   "route",
+   "navigation",
+   "gps",
+   "chart",
+   "travel",
+   "geography",
+   "directions"
+  ],
+  "close": [
+   "country",
+   "city",
+   "road",
+   "street",
+   "location",
+   "treasure map",
+   "legend",
+   "world",
+   "north",
+   "south",
+   "island",
+   "explorer"
+  ],
+  "warm": [
+   "trip",
+   "find",
+   "guide",
+   "paper",
+   "lost",
+   "place",
+   "border",
+   "mountain",
+   "river",
+   "adventure"
+  ]
+ },
+ "compass": {
+  "core": [
+   "north",
+   "map",
+   "direction",
+   "navigation",
+   "south",
+   "east",
+   "west",
+   "needle",
+   "magnet",
+   "gps"
+  ],
+  "close": [
+   "atlas",
+   "globe",
+   "sailor",
+   "ship",
+   "explorer",
+   "travel",
+   "guide",
+   "route",
+   "arrow",
+   "hiking",
+   "star",
+   "magnetic"
+  ],
+  "warm": [
+   "lost",
+   "find",
+   "way",
+   "adventure",
+   "journey",
+   "camping",
+   "path",
+   "sea",
+   "mountain",
+   "moral"
+  ]
+ },
+ "letter": {
+  "core": [
+   "mail",
+   "envelope",
+   "postcard",
+   "stamp",
+   "post",
+   "write",
+   "note",
+   "message",
+   "alphabet",
+   "postman"
+  ],
+  "close": [
+   "email",
+   "card",
+   "writing",
+   "pen",
+   "paper",
+   "mailbox",
+   "sender",
+   "word",
+   "love letter",
+   "address",
+   "page"
+  ],
+  "warm": [
+   "send",
+   "read",
+   "letters",
+   "friend",
+   "story",
+   "delivery",
+   "office",
+   "long",
+   "hand"
+  ]
+ },
+ "newspaper": {
+  "core": [
+   "magazine",
+   "journal",
+   "press",
+   "journalist",
+   "headline",
+   "article",
+   "news",
+   "editor",
+   "paper",
+   "tabloid"
+  ],
+  "close": [
+   "reporter",
+   "column",
+   "print",
+   "gazette",
+   "times",
+   "story",
+   "report",
+   "media",
+   "daily",
+   "page",
+   "ink",
+   "front page"
+  ],
+  "warm": [
+   "read",
+   "morning",
+   "coffee",
+   "word",
+   "crossword",
+   "sport",
+   "politics",
+   "information",
+   "sunday"
+  ]
+ },
+ "pencil": {
+  "core": [
+   "pen",
+   "eraser",
+   "crayon",
+   "paper",
+   "sharpener",
+   "pencils",
+   "marker",
+   "notebook",
+   "ink",
+   "drawing"
+  ],
+  "close": [
+   "ruler",
+   "chalk",
+   "brush",
+   "sketch",
+   "write",
+   "school",
+   "desk",
+   "graphite",
+   "lead",
+   "paint",
+   "colour",
+   "art"
+  ],
+  "warm": [
+   "student",
+   "homework",
+   "draw",
+   "line",
+   "teacher",
+   "tool",
+   "yellow",
+   "office",
+   "notes",
+   "book"
+  ]
+ },
+ "radio": {
+  "core": [
+   "broadcast",
+   "station",
+   "music",
+   "fm",
+   "dj",
+   "podcast",
+   "microphone",
+   "television",
+   "speaker",
+   "signal"
+  ],
+  "close": [
+   "channel",
+   "listen",
+   "song",
+   "news",
+   "stereo",
+   "antenna",
+   "frequency",
+   "wireless",
+   "record",
+   "show",
+   "host",
+   "talk"
+  ],
+  "warm": [
+   "car",
+   "sound",
+   "voice",
+   "live",
+   "noise",
+   "morning",
+   "program",
+   "airwaves",
+   "tune"
+  ]
+ },
+ "television": {
+  "core": [
+   "tv",
+   "tv show",
+   "channel",
+   "cable",
+   "screen",
+   "broadcast",
+   "netflix",
+   "series",
+   "remote",
+   "movie"
+  ],
+  "close": [
+   "episode",
+   "film",
+   "sitcom",
+   "news",
+   "radio",
+   "show",
+   "program",
+   "cartoon",
+   "documentary",
+   "couch",
+   "viewer",
+   "ad"
+  ],
+  "warm": [
+   "watch",
+   "family",
+   "home",
+   "living room",
+   "night",
+   "sport",
+   "video",
+   "entertainment",
+   "star",
+   "actor"
+  ]
+ },
+ "battery": {
+  "core": [
+   "batteries",
+   "charger",
+   "charge",
+   "power",
+   "lithium",
+   "cell",
+   "electricity",
+   "energy",
+   "voltage",
+   "phone"
+  ],
+  "close": [
+   "plug",
+   "socket",
+   "solar",
+   "generator",
+   "flashlight",
+   "car",
+   "electric",
+   "current",
+   "outlet",
+   "laptop",
+   "low",
+   "recharge"
+  ],
+  "warm": [
+   "life",
+   "dead",
+   "full",
+   "empty",
+   "device",
+   "gadget",
+   "cable",
+   "wire",
+   "light",
+   "remote"
+  ]
+ },
+ "truck": {
+  "core": [
+   "lorry",
+   "van",
+   "vehicle",
+   "car",
+   "bus",
+   "trailer",
+   "pickup",
+   "tractor",
+   "driver",
+   "jeep"
+  ],
+  "close": [
+   "engine",
+   "diesel",
+   "cargo",
+   "delivery",
+   "freight",
+   "highway",
+   "wheel",
+   "road",
+   "trucker",
+   "ambulance",
+   "firetruck",
+   "garbage"
+  ],
+  "warm": [
+   "drive",
+   "big",
+   "heavy",
+   "haul",
+   "load",
+   "road trip",
+   "mud",
+   "monster truck",
+   "farm",
+   "transport"
+  ]
+ },
+ "bus": {
+  "core": [
+   "train",
+   "taxi",
+   "car",
+   "coach",
+   "truck",
+   "van",
+   "tram",
+   "subway",
+   "bus stop",
+   "passenger"
+  ],
+  "close": [
+   "driver",
+   "ticket",
+   "school bus",
+   "route",
+   "metro",
+   "transport",
+   "travel",
+   "station",
+   "ride",
+   "commute",
+   "double decker",
+   "tour"
+  ],
+  "warm": [
+   "road",
+   "city",
+   "street",
+   "traffic",
+   "yellow",
+   "red",
+   "seat",
+   "people",
+   "journey",
+   "wheels"
+  ]
+ },
+ "helicopter": {
+  "core": [
+   "chopper",
+   "aircraft",
+   "airplane",
+   "plane",
+   "pilot",
+   "jet",
+   "drone",
+   "rotor",
+   "blade",
+   "helipad"
+  ],
+  "close": [
+   "military",
+   "rescue",
+   "fly",
+   "flight",
+   "airport",
+   "army",
+   "ambulance",
+   "hover",
+   "propeller",
+   "sky",
+   "landing",
+   "navy"
+  ],
+  "warm": [
+   "air",
+   "noise",
+   "loud",
+   "wind",
+   "high",
+   "spin",
+   "emergency",
+   "mountain",
+   "police",
+   "gun",
+   "war"
+  ]
+ },
+ "airplane": {
+  "core": [
+   "plane",
+   "aircraft",
+   "jet",
+   "airport",
+   "pilot",
+   "flight",
+   "airline",
+   "helicopter",
+   "wing",
+   "runway"
+  ],
+  "close": [
+   "jumbo",
+   "passenger",
+   "boarding",
+   "airliner",
+   "takeoff",
+   "landing",
+   "cockpit",
+   "seat",
+   "travel",
+   "trip",
+   "cloud",
+   "sky"
+  ],
+  "warm": [
+   "fly",
+   "high",
+   "holiday",
+   "vacation",
+   "ticket",
+   "window",
+   "engine",
+   "baggage",
+   "luggage",
+   "crew"
+  ]
+ },
+ "boat": {
+  "core": [
+   "ship",
+   "yacht",
+   "canoe",
+   "sail",
+   "kayak",
+   "ferry",
+   "vessel",
+   "raft",
+   "fishing",
+   "sailboat"
+  ],
+  "close": [
+   "sailor",
+   "dock",
+   "harbor",
+   "river",
+   "lake",
+   "ocean",
+   "sea",
+   "row",
+   "paddle",
+   "anchor",
+   "captain",
+   "port",
+   "motorboat"
+  ],
+  "warm": [
+   "water",
+   "trip",
+   "beach",
+   "island",
+   "wave",
+   "swim",
+   "float",
+   "cruise",
+   "net",
+   "fish"
+  ]
+ },
+ "anchor": {
+  "core": [
+   "ship",
+   "boat",
+   "sailor",
+   "chain",
+   "harbor",
+   "dock",
+   "port",
+   "rope",
+   "navy",
+   "sea"
+  ],
+  "close": [
+   "anchorage",
+   "captain",
+   "mooring",
+   "vessel",
+   "sail",
+   "deck",
+   "ocean",
+   "pirate",
+   "tattoo",
+   "crew",
+   "wave",
+   "lighthouse"
+  ],
+  "warm": [
+   "heavy",
+   "metal",
+   "water",
+   "beach",
+   "steel",
+   "drop",
+   "iron",
+   "newsreader",
+   "steady",
+   "hold"
+  ]
+ },
+ "hammer": {
+  "core": [
+   "nail",
+   "tool",
+   "wrench",
+   "screwdriver",
+   "drill",
+   "saw",
+   "axe",
+   "mallet",
+   "chisel",
+   "carpenter"
+  ],
+  "close": [
+   "hit",
+   "bang",
+   "metal",
+   "iron",
+   "blade",
+   "steel",
+   "toolbox",
+   "construction",
+   "builder",
+   "workshop",
+   "sickle",
+   "thor"
+  ],
+  "warm": [
+   "build",
+   "wood",
+   "house",
+   "work",
+   "heavy",
+   "strong",
+   "tools",
+   "repair",
+   "sound",
+   "smash"
+  ]
+ },
+ "shield": {
+  "core": [
+   "sword",
+   "armor",
+   "spear",
+   "helmet",
+   "shields",
+   "knight",
+   "axe",
+   "warrior",
+   "protection",
+   "bow"
+  ],
+  "close": [
+   "dagger",
+   "captain america",
+   "gladiator",
+   "crest",
+   "defense",
+   "protect",
+   "guard",
+   "soldier",
+   "battle",
+   "castle",
+   "war",
+   "medieval"
+  ],
+  "warm": [
+   "metal",
+   "wood",
+   "iron",
+   "steel",
+   "round",
+   "strong",
+   "safety",
+   "hero",
+   "block",
+   "coat of arms"
+  ]
+ },
+ "arrow": {
+  "core": [
+   "bow",
+   "archer",
+   "archery",
+   "spear",
+   "dart",
+   "sword",
+   "crossbow",
+   "quiver",
+   "target",
+   "arrowhead"
+  ],
+  "close": [
+   "hunter",
+   "axe",
+   "dagger",
+   "shield",
+   "robin hood",
+   "cupid",
+   "feather",
+   "point",
+   "shoot",
+   "aim",
+   "direction",
+   "sign"
+  ],
+  "warm": [
+   "sharp",
+   "fly",
+   "wood",
+   "wind",
+   "bullseye",
+   "forest",
+   "native",
+   "warrior",
+   "right",
+   "left",
+   "up"
+  ]
+ },
+ "nurse": {
+  "core": [
+   "doctor",
+   "hospital",
+   "patient",
+   "nursing",
+   "physician",
+   "paramedic",
+   "clinic",
+   "surgeon",
+   "midwife",
+   "medic"
+  ],
+  "close": [
+   "therapist",
+   "caregiver",
+   "medicine",
+   "ward",
+   "injection",
+   "emergency",
+   "ambulance",
+   "uniform",
+   "care",
+   "health",
+   "healthcare",
+   "sick"
+  ],
+  "warm": [
+   "help",
+   "kind",
+   "night shift",
+   "white",
+   "staff",
+   "baby",
+   "school",
+   "treat",
+   "bandage",
+   "needle"
+  ]
+ },
+ "farmer": {
+  "core": [
+   "farm",
+   "farmers",
+   "harvest",
+   "crop",
+   "tractor",
+   "barn",
+   "cow",
+   "field",
+   "rancher",
+   "peasant"
+  ],
+  "close": [
+   "agriculture",
+   "cattle",
+   "sheep",
+   "pig",
+   "chicken",
+   "grain",
+   "wheat",
+   "rice",
+   "paddy",
+   "plough",
+   "village",
+   "gardener"
+  ],
+  "warm": [
+   "land",
+   "soil",
+   "work",
+   "rain",
+   "sun",
+   "hat",
+   "rural",
+   "food",
+   "market",
+   "hardworking"
+  ]
+ },
+ "soldier": {
+  "core": [
+   "army",
+   "military",
+   "troops",
+   "war",
+   "warrior",
+   "marine",
+   "battle",
+   "gun",
+   "infantry",
+   "sergeant"
+  ],
+  "close": [
+   "navy",
+   "officer",
+   "general",
+   "weapon",
+   "uniform",
+   "combat",
+   "rifle",
+   "captain",
+   "veteran",
+   "commando",
+   "camp",
+   "enemy"
+  ],
+  "warm": [
+   "fight",
+   "hero",
+   "country",
+   "brave",
+   "honor",
+   "helmet",
+   "guard",
+   "duty",
+   "peace",
+   "mission"
+  ]
+ },
+ "pilot": {
+  "core": [
+   "airplane",
+   "plane",
+   "flight",
+   "aircraft",
+   "jet",
+   "airline",
+   "captain",
+   "cockpit",
+   "helicopter",
+   "aviator"
+  ],
+  "close": [
+   "navigator",
+   "airport",
+   "crew",
+   "flight attendant",
+   "runway",
+   "fly",
+   "wings",
+   "aviation",
+   "air force",
+   "astronaut",
+   "sky",
+   "drone"
+  ],
+  "warm": [
+   "travel",
+   "uniform",
+   "high",
+   "cloud",
+   "job",
+   "career",
+   "license",
+   "tv pilot",
+   "ship",
+   "steer"
+  ]
+ },
+ "artist": {
+  "core": [
+   "painter",
+   "painting",
+   "art",
+   "musician",
+   "sculptor",
+   "artwork",
+   "designer",
+   "singer",
+   "songwriter",
+   "illustrator"
+  ],
+  "close": [
+   "gallery",
+   "canvas",
+   "brush",
+   "paint",
+   "drawing",
+   "writer",
+   "poet",
+   "photographer",
+   "creator",
+   "creative",
+   "studio",
+   "portrait"
+  ],
+  "warm": [
+   "music",
+   "dance",
+   "colors",
+   "talent",
+   "famous",
+   "museum",
+   "crafts",
+   "imagination",
+   "show",
+   "picasso"
+  ]
+ },
+ "student": {
+  "core": [
+   "school",
+   "teacher",
+   "college",
+   "university",
+   "classroom",
+   "pupil",
+   "homework",
+   "exam",
+   "class",
+   "graduate"
+  ],
+  "close": [
+   "study",
+   "studying",
+   "campus",
+   "professor",
+   "lecture",
+   "degree",
+   "textbook",
+   "scholarship",
+   "freshman",
+   "notebook",
+   "library",
+   "dorm"
+  ],
+  "warm": [
+   "learn",
+   "young",
+   "knowledge",
+   "books",
+   "essay",
+   "test",
+   "grade",
+   "education",
+   "friend",
+   "life"
+  ]
+ },
+ "grandmother": {
+  "core": [
+   "grandma",
+   "grandfather",
+   "granny",
+   "mother",
+   "grandpa",
+   "aunt",
+   "grandson",
+   "granddaughter",
+   "nana",
+   "grandparents"
+  ],
+  "close": [
+   "family",
+   "mom",
+   "daughter",
+   "father",
+   "cousin",
+   "uncle",
+   "sister",
+   "niece",
+   "kitchen",
+   "cookies",
+   "knitting",
+   "love"
+  ],
+  "warm": [
+   "old",
+   "house",
+   "home",
+   "story",
+   "visit",
+   "care",
+   "wise",
+   "kind",
+   "cook",
+   "garden",
+   "christmas"
+  ]
+ },
+ "friend": {
+  "core": [
+   "friends",
+   "buddy",
+   "best friend",
+   "pal",
+   "mate",
+   "friendship",
+   "companion",
+   "family",
+   "brother",
+   "classmate"
+  ],
+  "close": [
+   "colleague",
+   "neighbour",
+   "partner",
+   "sister",
+   "girlfriend",
+   "boyfriend",
+   "bestie",
+   "trust",
+   "loyal",
+   "laugh",
+   "together"
+  ],
+  "warm": [
+   "love",
+   "help",
+   "school",
+   "party",
+   "kind",
+   "close",
+   "support",
+   "talk",
+   "fun",
+   "social"
+  ]
+ },
+ "love": {
+  "core": [
+   "romance",
+   "heart",
+   "kiss",
+   "hug",
+   "passion",
+   "affection",
+   "valentine",
+   "relationship",
+   "couple",
+   "lover"
+  ],
+  "close": [
+   "marriage",
+   "wedding",
+   "crush",
+   "girlfriend",
+   "boyfriend",
+   "date",
+   "hate",
+   "care",
+   "friendship",
+   "rose",
+   "feelings",
+   "soulmate"
+  ],
+  "warm": [
+   "happy",
+   "family",
+   "beautiful",
+   "life",
+   "song",
+   "poem",
+   "dream",
+   "peace",
+   "joy",
+   "sweet",
+   "forever"
+  ]
+ },
+ "heart": {
+  "core": [
+   "love",
+   "chest",
+   "blood",
+   "pulse",
+   "heartbeat",
+   "organ",
+   "lungs",
+   "valentine",
+   "soul",
+   "cardio"
+  ],
+  "close": [
+   "kidney",
+   "brain",
+   "liver",
+   "vein",
+   "artery",
+   "heart attack",
+   "red",
+   "kiss",
+   "romance",
+   "emotion",
+   "feelings",
+   "mind"
+  ],
+  "warm": [
+   "life",
+   "body",
+   "health",
+   "beat",
+   "strong",
+   "broken",
+   "care",
+   "doctor",
+   "shape",
+   "card"
+  ]
+ },
+ "smile": {
+  "core": [
+   "laugh",
+   "grin",
+   "happy",
+   "smiling",
+   "laughter",
+   "face",
+   "joy",
+   "cheerful",
+   "giggle",
+   "teeth"
+  ],
+  "close": [
+   "frown",
+   "wink",
+   "kiss",
+   "hug",
+   "eyes",
+   "lips",
+   "cute",
+   "emoji",
+   "beautiful",
+   "friendly",
+   "happiness",
+   "warmth"
+  ],
+  "warm": [
+   "photo",
+   "look",
+   "sweet",
+   "kind",
+   "nice",
+   "love",
+   "mouth",
+   "fun",
+   "sunshine",
+   "positive"
+  ]
+ },
+ "laugh": {
+  "core": [
+   "laughter",
+   "giggle",
+   "smile",
+   "joke",
+   "funny",
+   "chuckle",
+   "grin",
+   "cry",
+   "humor",
+   "comedy"
+  ],
+  "close": [
+   "comedian",
+   "tickle",
+   "hilarious",
+   "smiling",
+   "happy",
+   "joy",
+   "scream",
+   "jokes",
+   "prank",
+   "fun",
+   "clown",
+   "meme"
+  ],
+  "warm": [
+   "friend",
+   "party",
+   "cheerful",
+   "sound",
+   "laughing",
+   "face",
+   "story",
+   "show",
+   "silly",
+   "amused"
+  ]
+ },
+ "fear": {
+  "core": [
+   "afraid",
+   "scared",
+   "terror",
+   "horror",
+   "anxiety",
+   "panic",
+   "fright",
+   "nervous",
+   "phobia",
+   "dread"
+  ],
+  "close": [
+   "worry",
+   "scary",
+   "danger",
+   "ghost",
+   "nightmare",
+   "scream",
+   "courage",
+   "brave",
+   "shock",
+   "stress",
+   "darkness",
+   "monster"
+  ],
+  "warm": [
+   "dark",
+   "night",
+   "death",
+   "pain",
+   "feeling",
+   "emotion",
+   "cry",
+   "run",
+   "hide",
+   "shadow",
+   "heart"
+  ]
+ },
+ "secret": {
+  "core": [
+   "mystery",
+   "hidden",
+   "confidential",
+   "private",
+   "password",
+   "lie",
+   "rumour",
+   "spy",
+   "truth",
+   "gossip"
+  ],
+  "close": [
+   "puzzle",
+   "clue",
+   "code",
+   "whisper",
+   "diary",
+   "treasure",
+   "conspiracy",
+   "agent",
+   "surprise",
+   "magic",
+   "plan",
+   "trust"
+  ],
+  "warm": [
+   "friend",
+   "tell",
+   "hide",
+   "keep",
+   "dark",
+   "story",
+   "love",
+   "quiet",
+   "special",
+   "door"
+  ]
+ },
+ "luck": {
+  "core": [
+   "lucky",
+   "fortune",
+   "chance",
+   "fate",
+   "destiny",
+   "clover",
+   "blessing",
+   "charm",
+   "gamble",
+   "karma"
+  ],
+  "close": [
+   "jackpot",
+   "lottery",
+   "dice",
+   "bet",
+   "winner",
+   "wish",
+   "horseshoe",
+   "rabbit foot",
+   "success",
+   "superstition",
+   "coincidence"
+  ],
+  "warm": [
+   "life",
+   "money",
+   "hope",
+   "try",
+   "game",
+   "random",
+   "magic",
+   "star",
+   "happy",
+   "smile",
+   "prize"
+  ]
+ },
+ "history": {
+  "core": [
+   "past",
+   "historian",
+   "war",
+   "museum",
+   "ancient",
+   "archive",
+   "culture",
+   "heritage",
+   "legacy",
+   "timeline"
+  ],
+  "close": [
+   "century",
+   "civilization",
+   "empire",
+   "kingdom",
+   "revolution",
+   "story",
+   "record",
+   "document",
+   "history book",
+   "era",
+   "dynasty",
+   "monument"
+  ],
+  "warm": [
+   "school",
+   "teacher",
+   "lesson",
+   "book",
+   "learn",
+   "old",
+   "time",
+   "world",
+   "people"
+  ]
+ },
+ "memory": {
+  "core": [
+   "memories",
+   "remember",
+   "recall",
+   "mind",
+   "brain",
+   "nostalgia",
+   "past",
+   "forget",
+   "dream",
+   "thought"
+  ],
+  "close": [
+   "reminder",
+   "history",
+   "diary",
+   "photo",
+   "album",
+   "childhood",
+   "moment",
+   "experience",
+   "imagination",
+   "recollection",
+   "ram",
+   "storage"
+  ],
+  "warm": [
+   "life",
+   "love",
+   "time",
+   "old",
+   "happy",
+   "sad",
+   "story",
+   "feeling",
+   "friend"
+  ]
+ },
+ "picnic": {
+  "core": [
+   "lunch",
+   "park",
+   "sandwich",
+   "basket",
+   "barbecue",
+   "camping",
+   "beach",
+   "dinner",
+   "outdoors",
+   "blanket"
+  ],
+  "close": [
+   "grass",
+   "tree",
+   "meadow",
+   "family",
+   "friends",
+   "garden",
+   "summer",
+   "fruit",
+   "juice",
+   "cake",
+   "salad",
+   "bread"
+  ],
+  "warm": [
+   "sun",
+   "weekend",
+   "day",
+   "holiday",
+   "fun",
+   "eat",
+   "food",
+   "nature",
+   "river",
+   "field"
+  ]
+ },
+ "camping": {
+  "core": [
+   "tent",
+   "hiking",
+   "campfire",
+   "camp",
+   "fishing",
+   "outdoors",
+   "picnic",
+   "backpack",
+   "cabin",
+   "campground"
+  ],
+  "close": [
+   "trail",
+   "forest",
+   "woods",
+   "marshmallow",
+   "sleeping bag",
+   "lantern",
+   "canoe",
+   "mountain",
+   "lake",
+   "hunting",
+   "caravan",
+   "adventure"
+  ],
+  "warm": [
+   "nature",
+   "night",
+   "star",
+   "fire",
+   "wild",
+   "holiday",
+   "trip",
+   "summer",
+   "sleep",
+   "river"
+  ]
+ },
+ "church": {
+  "core": [
+   "chapel",
+   "cathedral",
+   "mass",
+   "priest",
+   "pastor",
+   "worship",
+   "prayer",
+   "temple",
+   "congregation",
+   "christian"
+  ],
+  "close": [
+   "bible",
+   "god",
+   "jesus",
+   "faith",
+   "choir",
+   "wedding",
+   "sunday",
+   "altar",
+   "bell",
+   "steeple",
+   "cross",
+   "sermon"
+  ],
+  "warm": [
+   "religion",
+   "holy",
+   "building",
+   "service",
+   "community",
+   "family",
+   "christmas",
+   "easter",
+   "saint",
+   "heaven"
+  ]
+ },
+ "village": {
+  "core": [
+   "town",
+   "hamlet",
+   "villagers",
+   "countryside",
+   "farm",
+   "rural",
+   "city",
+   "community",
+   "cottage",
+   "settlement"
+  ],
+  "close": [
+   "farmer",
+   "peasant",
+   "valley",
+   "river",
+   "field",
+   "hut",
+   "church",
+   "temple",
+   "market",
+   "well",
+   "neighbour",
+   "home"
+  ],
+  "warm": [
+   "people",
+   "village life",
+   "family",
+   "house",
+   "land",
+   "road",
+   "quiet",
+   "green",
+   "life",
+   "small",
+   "mountain"
+  ]
+ },
+ "park": {
+  "core": [
+   "playground",
+   "garden",
+   "lawn",
+   "trail",
+   "bench",
+   "grass",
+   "tree",
+   "picnic",
+   "swing",
+   "pond"
+  ],
+  "close": [
+   "lake",
+   "forest",
+   "zoo",
+   "path",
+   "field",
+   "fountain",
+   "meadow",
+   "slide",
+   "jog",
+   "dog",
+   "walk",
+   "national park"
+  ],
+  "warm": [
+   "play",
+   "fun",
+   "family",
+   "kid",
+   "outdoor",
+   "sunny",
+   "weekend",
+   "city",
+   "green",
+   "nature",
+   "car"
+  ]
+ },
+ "bakery": {
+  "core": [
+   "bread",
+   "baker",
+   "cake",
+   "pastry",
+   "bakeries",
+   "bake",
+   "croissant",
+   "muffin",
+   "cafe",
+   "cookie"
+  ],
+  "close": [
+   "flour",
+   "dough",
+   "oven",
+   "cupcake",
+   "donut",
+   "pie",
+   "bun",
+   "loaf",
+   "butter",
+   "sugar",
+   "shop",
+   "coffee"
+  ],
+  "warm": [
+   "sweet",
+   "morning",
+   "smell",
+   "fresh",
+   "food",
+   "warm",
+   "sell",
+   "street",
+   "corner",
+   "town"
+  ]
+ },
+ "office": {
+  "core": [
+   "desk",
+   "work",
+   "workplace",
+   "computer",
+   "boss",
+   "employee",
+   "meeting",
+   "company",
+   "building",
+   "job"
+  ],
+  "close": [
+   "manager",
+   "staff",
+   "secretary",
+   "colleague",
+   "coworker",
+   "cubicle",
+   "chair",
+   "phone",
+   "file",
+   "paper",
+   "printer",
+   "email"
+  ],
+  "warm": [
+   "business",
+   "room",
+   "corporate",
+   "worker",
+   "team",
+   "monday",
+   "coffee",
+   "lunch",
+   "city",
+   "suit"
+  ]
+ },
+ "skeleton": {
+  "core": [
+   "bones",
+   "skull",
+   "bone",
+   "ribs",
+   "spine",
+   "skeletal",
+   "corpse",
+   "body",
+   "zombie",
+   "ghost"
+  ],
+  "close": [
+   "skeletons",
+   "fossil",
+   "dinosaur",
+   "halloween",
+   "grave",
+   "mummy",
+   "dead",
+   "death",
+   "anatomy",
+   "x ray",
+   "pirate",
+   "spooky"
+  ],
+  "warm": [
+   "scary",
+   "horror",
+   "dark",
+   "white",
+   "closet",
+   "monster",
+   "creepy",
+   "human",
+   "museum"
+  ]
+ },
+ "palace": {
+  "core": [
+   "castle",
+   "mansion",
+   "king",
+   "queen",
+   "royal",
+   "throne",
+   "kingdom",
+   "fortress",
+   "chateau",
+   "villa"
+  ],
+  "close": [
+   "court",
+   "prince",
+   "princess",
+   "crown",
+   "buckingham",
+   "emperor",
+   "temple",
+   "cathedral",
+   "monarch",
+   "garden",
+   "gate",
+   "empire"
+  ],
+  "warm": [
+   "gold",
+   "rich",
+   "big",
+   "beautiful",
+   "grand",
+   "ancient",
+   "home",
+   "building",
+   "history",
+   "luxury"
   ]
  }
 }

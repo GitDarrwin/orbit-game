@@ -224,8 +224,13 @@ def main():
     days = [d for d in old_days if d in ok_cores]
     if len(days) < len(old_days): print("  ! some past core words are missing from cores.txt; their days were dropped")
     new = [c for c in daily_cores if c in ok_cores and c not in days]
-    random.Random(20261125 + len(days)).shuffle(new)
-    days += new
+    # days up to 75 days from now never move (today's Daily and Mystery Sun, and everything already played);
+    # later days are reshuffled together with any new words, so new words show up within a few months, not after the old list runs out
+    import datetime
+    lock = (datetime.date.today() - datetime.date(2026, 11, 25)).days + 1 + 75
+    rest = days[lock:] + new
+    random.Random(20261125 + lock + len(rest)).shuffle(rest)
+    days = days[:lock] + rest
     (OUT / "days.json").write_text(json.dumps(days))
     out_packs = {"all": {"name": "Everything", "cores": [c for c in daily_cores if c in ok_cores]}}
     for k, p in packs.items():

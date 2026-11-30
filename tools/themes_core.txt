@@ -1,0 +1,132 @@
+# The top 10 for each daily word: the answers most people would say first.
+# Merged into themes_daily.json as the "core" tier by tools/merge_themes.py.
+ocean: sea, water, wave, waves, fish, whale, beach, shark, coral, tide
+fire: flame, smoke, heat, burn, ash, blaze, fireplace, firefighter, campfire, lava
+winter: snow, cold, ice, christmas, december, frost, scarf, snowman, blizzard, freezing
+music: song, sing, melody, guitar, piano, band, concert, rhythm, singer, lyrics
+forest: tree, trees, woods, jungle, leaves, deer, bear, pine, hiking, wildlife
+night: dark, moon, stars, sleep, midnight, evening, darkness, bedtime, owl, nighttime
+city: town, building, skyscraper, street, traffic, downtown, urban, taxi, metropolis, skyline
+dog: puppy, cat, bark, pet, bone, leash, walk, fetch, paw, woof
+rain: umbrella, water, cloud, storm, wet, drizzle, puddle, thunder, raincoat, monsoon
+birthday: cake, party, candles, gift, presents, balloon, celebration, wish, age, card
+school: teacher, student, class, classroom, homework, exam, lesson, desk, pencil, principal
+moon: night, star, stars, sky, astronaut, crater, lunar, sun, space, eclipse
+garden: flower, plant, grass, soil, tree, vegetable, seed, rose, gardener, shovel
+kitchen: cook, cooking, stove, oven, fridge, chef, food, sink, knife, pan
+beach: sand, sea, ocean, wave, sun, swim, shell, surf, towel, sunscreen
+mountain: hill, peak, climb, snow, summit, cliff, rock, hike, valley, everest
+train: railway, station, track, rail, locomotive, ticket, passenger, carriage, subway, platform
+doctor: nurse, hospital, medicine, patient, sick, stethoscope, surgeon, clinic, health, physician
+money: cash, dollar, bank, coin, rich, wealth, pay, wallet, salary, price
+dream: sleep, nightmare, night, bed, wish, fantasy, imagination, hope, goal, vision
+island: sea, ocean, beach, palm, tropical, boat, coast, paradise, castaway, sand
+desert: sand, camel, dune, cactus, hot, dry, sahara, oasis, heat, sun
+volcano: lava, eruption, magma, ash, mountain, crater, fire, erupt, hot, earthquake
+jungle: forest, tree, monkey, tiger, rainforest, vine, wild, snake, parrot, amazon
+river: water, stream, bank, fish, flow, boat, lake, bridge, current, canal
+storm: thunder, lightning, rain, wind, cloud, hurricane, tornado, weather, gale, thunderstorm
+snow: winter, cold, ice, snowman, snowflake, white, frost, sled, ski, blizzard
+summer: sun, beach, hot, holiday, vacation, heat, sunshine, swimming, ice cream, warm
+autumn: fall, leaves, harvest, pumpkin, october, september, november, orange, season, halloween
+flower: rose, petal, garden, bloom, plant, tulip, lily, bouquet, daisy, blossom
+tree: leaf, leaves, branch, wood, forest, trunk, root, oak, bark, plant
+bird: wing, feather, fly, nest, beak, egg, parrot, eagle, sparrow, tweet
+cat: kitten, dog, meow, pet, mouse, purr, whiskers, kitty, paw, fur
+horse: pony, ride, saddle, stallion, mare, gallop, rider, horseback, hoof, stable
+fish: water, sea, ocean, swim, fishing, salmon, tuna, shark, fin, goldfish
+egg: chicken, yolk, shell, omelette, breakfast, hen, boiled, fried, scrambled, bird
+milk: cow, dairy, cheese, cream, butter, yogurt, drink, white, breakfast, cereal
+sugar: sweet, candy, honey, cake, sugarcane, syrup, chocolate, dessert, salt, glucose
+apple: fruit, pear, orange, banana, red, tree, juice, pie, cider, orchard
+banana: fruit, yellow, monkey, apple, peel, orange, mango, plantain, bunch, tropical
+wedding: bride, marriage, groom, ring, dress, ceremony, cake, love, wife, husband
+party: celebration, dance, music, birthday, friends, fun, guests, drinks, balloon, invitation
+hospital: doctor, nurse, patient, ambulance, emergency, clinic, surgery, ward, sick, medicine
+police: cop, officer, crime, arrest, detective, sheriff, law, jail, siren, badge
+army: soldier, military, war, troops, navy, battle, weapon, uniform, general, gun
+king: queen, crown, throne, prince, royal, kingdom, castle, monarch, princess, emperor
+queen: king, crown, princess, royal, throne, palace, monarch, prince, empress, kingdom
+baby: child, infant, mother, toddler, diaper, cry, cradle, newborn, bottle, mom
+family: mother, father, parents, brother, sister, children, home, mom, dad, relatives
+book: read, reading, novel, page, library, story, author, chapter, writer, paper
+movie: film, cinema, actor, popcorn, theater, hollywood, director, screen, scene, ticket
+camera: photo, picture, lens, photography, photograph, video, film, flash, selfie, photographer
+phone: call, mobile, smartphone, cellphone, iphone, text, telephone, ring, message, screen
+computer: laptop, keyboard, mouse, screen, software, internet, monitor, pc, computer program, desktop
+internet: online, web, website, wifi, computer, browser, email, network, google, social media
+game: play, player, fun, sport, team, win, match, video game, board game, score
+guitar: music, bass, strings, chord, guitarist, band, rock, acoustic, piano, song
+piano: keys, music, pianist, keyboard, guitar, violin, chord, grand piano, song, notes
+dance: dancing, music, dancer, ballet, party, salsa, move, song, disco, rhythm
+painting: art, paint, artist, canvas, brush, picture, portrait, drawing, gallery, color
+light: lamp, bright, sun, dark, bulb, shine, glow, candle, lightning, lantern
+shadow: dark, darkness, light, shade, silhouette, sun, night, ghost, figure, reflection
+mirror: reflection, glass, image, reflect, selfie, face, look, makeup, vanity, window
+window: glass, door, curtain, view, pane, frame, house, wall, light, sill
+door: knock, key, lock, handle, entrance, window, gate, open, close, doorway
+house: home, building, roof, room, door, apartment, family, mansion, cottage, kitchen
+bed: sleep, pillow, blanket, mattress, bedroom, sheet, nap, night, rest, dream
+sleep: bed, dream, nap, tired, rest, night, sleepy, snore, pillow, asleep
+clock: time, hour, minute, watch, alarm, second, tick, wall, hands, timer
+space: planet, star, galaxy, universe, astronaut, rocket, moon, alien, cosmos, nasa
+star: sun, sky, night, moon, galaxy, planet, shine, constellation, twinkle, space
+planet: earth, mars, jupiter, saturn, star, moon, orbit, space, venus, solar system
+rocket: space, launch, spaceship, astronaut, missile, nasa, moon, fuel, shuttle, spacex
+airport: plane, flight, airplane, terminal, airline, runway, passport, luggage, pilot, gate
+car: drive, driver, vehicle, wheel, road, engine, truck, automobile, garage, highway
+bicycle: bike, cycling, pedal, wheel, ride, cyclist, helmet, chain, motorbike, tricycle
+road: street, highway, car, path, traffic, lane, drive, route, bridge, asphalt
+bridge: river, crossing, cross, road, arch, tunnel, water, suspension, golden gate, tower
+market: shop, buy, sell, store, vendor, stall, trade, shopping, bazaar, supermarket
+gold: silver, money, treasure, jewelry, coin, rich, metal, golden, medal, diamond
+diamond: ring, gem, jewel, gold, crystal, jewelry, sparkle, ruby, emerald, carat
+witch: magic, wizard, broom, spell, halloween, potion, cauldron, ghost, hat, curse
+circus: clown, acrobat, tent, juggler, ringmaster, trapeze, carnival, lion, elephant, magician
+zoo: animal, animals, lion, elephant, monkey, tiger, giraffe, cage, zookeeper, penguin
+farm: farmer, cow, barn, tractor, field, crop, pig, chicken, harvest, sheep
+cow: milk, bull, cattle, farm, calf, moo, beef, ox, goat, pig
+chicken: hen, egg, rooster, chick, bird, farm, turkey, duck, poultry, fried chicken
+rainbow: color, colors, rain, sky, sun, unicorn, red, arc, pride, cloud
+thunder: lightning, storm, rain, thunderstorm, cloud, loud, bolt, roar, boom, rumble
+wind: breeze, air, storm, blow, gust, windy, hurricane, tornado, kite, windmill
+sun: sunshine, sunlight, light, hot, heat, moon, star, sky, solar, sunny
+sky: blue, cloud, sun, star, moon, heaven, bird, air, horizon, rainbow
+holiday: vacation, trip, travel, beach, christmas, festival, break, celebration, tourist, weekend
+temple: shrine, church, religion, worship, buddha, monk, prayer, mosque, kovil, pagoda
+festival: celebration, carnival, parade, music, concert, fair, party, feast, holiday, vesak
+candy: sweet, sweets, chocolate, sugar, lollipop, toffee, gum, dessert, cotton candy, treat
+tiger: lion, cat, stripes, leopard, jaguar, panther, jungle, cub, cheetah, roar
+elephant: trunk, tusk, ivory, mammoth, rhino, giraffe, hippo, zoo, africa, jumbo
+lion: tiger, king, mane, roar, cat, lioness, cub, pride, leopard, jungle
+monkey: ape, gorilla, chimpanzee, banana, baboon, jungle, orangutan, primate, zoo, tree
+bee: honey, hive, wasp, buzz, sting, bumblebee, flower, insect, pollen, honeybee
+butterfly: caterpillar, moth, wing, insect, flower, cocoon, colorful, bee, flutter, monarch
+spider: web, insect, bug, tarantula, spiderman, ant, scorpion, venom, arachnid, fly
+snake: python, cobra, viper, serpent, reptile, venom, hiss, lizard, rattlesnake, scales
+wolf: dog, howl, pack, fox, wolves, werewolf, coyote, moon, wild, bear
+bear: grizzly, teddy, panda, polar bear, cub, honey, forest, claw, wolf, brown bear
+ice: cold, snow, frozen, freeze, water, frost, cube, iceberg, glacier, winter
+hat: cap, head, helmet, beanie, cowboy, sombrero, top hat, beret, scarf, crown
+shoe: sneakers, boot, sandal, foot, heel, sock, lace, slipper, footwear, trainers
+dress: skirt, gown, clothes, fashion, shirt, wedding dress, outfit, wear, frock, blouse
+jewel: gem, gemstone, diamond, ruby, emerald, sapphire, pearl, jewelry, crown, treasure
+kingdom: king, queen, empire, castle, realm, throne, royal, kingship, crown, land
+war: battle, soldier, army, fight, weapon, peace, conflict, military, enemy, bomb
+peace: war, love, calm, harmony, quiet, dove, freedom, unity, truce, peaceful
+science: scientist, experiment, lab, biology, chemistry, physics, research, laboratory, math, theory
+teacher: student, school, class, classroom, lesson, education, professor, tutor, principal, homework
+chef: cook, kitchen, cooking, restaurant, food, recipe, apron, knife, menu, baker
+restaurant: food, menu, waiter, chef, dinner, eat, cafe, kitchen, table, meal
+hotel: room, motel, resort, guest, travel, inn, lobby, bed, reception, vacation
+ship: boat, sea, sail, ocean, captain, sailor, cruise, port, deck, anchor
+submarine: underwater, ocean, sea, navy, torpedo, periscope, ship, boat, sonar, deep
+telescope: star, astronomy, lens, space, planet, moon, sky, binoculars, observatory, astronomer
+crown: king, queen, royal, throne, jewel, prince, princess, gold, tiara, kingdom
+knight: armor, sword, castle, king, horse, shield, medieval, warrior, princess, dragon
+tower: building, castle, skyscraper, tall, eiffel tower, height, spire, clock tower, lighthouse, fortress
+prison: jail, prisoner, cell, inmate, guard, crime, criminal, bars, sentence, escape
+museum: art, gallery, exhibit, history, painting, statue, artifact, dinosaur, curator, exhibition
+theatre: stage, play, actor, drama, audience, curtain, show, performance, musical, cinema
+opera: singer, music, soprano, tenor, aria, theatre, concert, orchestra, ballet, stage
+library: book, books, librarian, read, reading, shelf, study, quiet, borrow, novel

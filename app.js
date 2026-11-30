@@ -452,7 +452,7 @@ function renderHUD(){
   const list = $('#glist');
   if (!landed.length){ list.innerHTML = '<div class="empty">Launch a word to begin…</div>'; return; }
   list.innerHTML = [...landed].sort((a,b)=>b.s-a.s).map(g => { const tr = TIER(g.s);
-    return `<div class="gi" style="${g.fresh?'':'animation:none'}"><span class="w" style="color:${tr.c}">${ic(tr.ic)} ${esc(cap(g.name))}</span><span class="rk">${rankTxt(g)}</span><span class="p" style="color:${tr.c}">${G.mode === 'mystery' ? (g.hit ? ic('check') : '') : ptsOf(g.s)}</span><div class="bar"><i style="width:${g.s}%;background:${tr.c}"></i></div></div>`; }).join('');
+    return `<div class="gi" style="${g.fresh?'':'animation:none'}"><span class="w" style="color:${g.hit ? 'var(--amber)' : tr.c}">${ic(g.hit ? 'sun' : tr.ic)} ${esc(cap(g.name))}</span><span class="rk">${g.hit ? 'THE SUN' : rankTxt(g)}</span><span class="p" style="color:${tr.c}">${G.mode === 'mystery' ? (g.hit ? ic('check') : '') : ptsOf(g.s)}</span><div class="bar"><i style="width:${g.s}%;background:${tr.c}"></i></div></div>`; }).join('');
   landed.forEach(g => g.fresh = false);
 }
 function countUp(el, to){ const from = +el.dataset.v || 0; el.dataset.v = to; const t0 = performance.now();
@@ -517,6 +517,9 @@ function showDock(on){
   if (on){
     row.innerHTML = `<input type="text" id="inp" placeholder="type a word…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24" enterkeyhint="go"><button class="btn" id="bLaunch">${ic('rocket')}LAUNCH</button>`;
     const i = $('#inp'); i.onkeydown = e => { if (e.key === 'Enter') launch(); else if (e.key.length === 1) sfx.key(); }; $('#bLaunch').onclick = launch;
+  } else if (G && G.mode === 'mystery'){
+    row.innerHTML = `<button class="btn wide" id="bRes" style="margin:0 0 8px;flex:2">${ic('starInk')}SEE RESULTS</button>${G.topShown ? '' : `<button class="btn ghost" id="bTop" style="margin:0 0 8px 8px;flex:1">${ic('sun')}TOP 10</button>`}`;
+    $('#bRes').onclick = () => mysteryCard(); $('#bTop') && ($('#bTop').onclick = mysteryTop);
   } else { row.innerHTML = `<button class="btn wide" id="bRes" style="margin:0 0 8px">${ic('starInk')}SEE RESULTS</button>`; $('#bRes').onclick = () => G && G.mode === 'mystery' ? mysteryCard() : results(); }
 }
 function nope(msg){ setFB(msg); sfx.err(); const r = $('#inrow'); r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); const i=$('#inp'); i && i.select(); }
@@ -685,7 +688,7 @@ async function startMystery(){
   G.showClue = showClue;
   if (prog && Array.isArray(prog.gs) && prog.gs.length){
     G.shown = 0; clearScene(); showClue(true); showClue(true);
-    prog.gs.forEach(g => { G.guesses.push(g); if (g.rank || g.hit) addPlanet(g, { instant: true, noPts: true }); if (!g.hit) showClue(true); });
+    prog.gs.forEach(g => { G.guesses.push(g); if (g.rank && !g.hit) addPlanet(g, { instant: true, noPts: true }); if (!g.hit) showClue(true); });
     G.landed = G.guesses.length;
     if (saved){ G.done = true; G.score = saved.score; if (saved.won) revealMystery(true); else coreEl.textContent = word.w.toUpperCase(); renderHUD(); showDock(false);
       if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'mystery', day: n, won: !!saved.won, k: saved.gs.length, grid: saved.gs.map(g => g.hit ? '☀️' : g.far ? '🧊' : TIER(g.s).em).join('') });
@@ -755,12 +758,21 @@ function mysteryCard(won = G.guesses.some(g => g.hit)){
     <div class="miss">${G.word.entries.slice(0, 10).map(e => `<span class="chip">${esc(cap(e.name))}</span>`).join('')}</div>
     <div style="margin-top:16px">
       <button class="btn wide" id="bMShare">${ic('share')}SHARE RESULT</button>
+      <button class="btn ghost wide" id="bMView">${ic('ringed')}VIEW MY ORBIT</button>
       <button class="btn alt wide" id="bMHome">${ic('play')}BACK TO MENU</button>
     </div>
     <div class="center mute small" style="margin-top:8px">Next Mystery Sun in <span id="cd">${untilMidnight()}</span></div>`);
   tickCD();
   $('#bMShare').onclick = () => share(`ORBIT Mystery Sun #${n} ${won ? k : 'X'}/6\n${em}\n${baseURL()}`);
   $('#bMHome').onclick = goHome;
+  $('#bMView').onclick = () => { closeOv(); showDock(false); setFB(`${ic('ringed')} Your Mystery Sun orbit. Tap <b>TOP 10</b> to drop the closest words in too.`, true); };
+}
+// after a Mystery Sun: put the 10 closest words into the orbit so you can look around
+function mysteryTop(){
+  if (!G || G.mode !== 'mystery' || !G.done || G.topShown) return; G.topShown = true;
+  const have = new Set([...G.guesses.map(g => g.key), ...G.clues.slice(0, G.shown).map(c => c.key)]);
+  G.word.entries.slice(0, 10).filter(e => !have.has(e.key)).forEach((e, i) => setTimeout(() => G && G.mode === 'mystery' && addPlanet(e, { color: '#ffe9a8', quiet: true, noPts: true, from: 'edge' }), i * 120));
+  sfx.launch(); showDock(false); setFB(`${ic('sun')} The 10 closest words to <b>${esc(G.word.w.toUpperCase())}</b> are in orbit now.`, true);
 }
 
 function picker(){

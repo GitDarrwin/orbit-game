@@ -784,3 +784,144 @@ buntline hitch, marlinspike hitch, running bowline, bowline on a bight, spanish 
 eldredge knot, pratt knot, kelvin knot, trinity knot, eternity knot, celtic knot, sailor's knot?, square lashing, diagonal lashing, tripod lashing, whipping,
 eye splice, back splice, short splice, sheepshank?, figure eight loop, double overhand, stopper knot, ashley stopper, heaving line knot, thief knot, packer's knot,
 miller's knot, bag knot?, hunter's bend, ashley bend, double sheet bend, versatackle, magnus hitch, killick hitch, icicle hitch, klemheist, bachmann hitch
+
+Q Name a Sri Lankan dish
+rice and curry, kottu/kottu roti, hoppers/appa, string hoppers/idiyappam, pol sambol, dhal curry/parippu, lamprais, kiribath/milk rice, pittu, roti/pol roti,
+fish ambul thiyal/ambul thiyal, devilled chicken, devilled prawns, polos curry, gotu kola sambol, mallung, wambatu moju/brinjal moju, lunu miris, seeni sambol,
+egg hoppers, chicken curry, fish curry, crab curry, jaffna crab curry, cuttlefish curry, dry fish curry, jackfruit curry, beetroot curry, potato curry,
+dhal, kukul mas curry, isso wade/prawn vadai, parippu wade/dhal vadai, ulundu wade, fish bun, fish cutlet, egg roll, chinese roll, patties, samosa,
+watalappan, kavum, kokis, aluwa, aasmi, athirasa/athirasa, mung kavum, dodol/kalu dodol, bibikkan, love cake, wattalappam?, kalu dodol?, curd and treacle/curd,
+falooda, thalaguli, aggala, pani pol, helapa, lavariya, pittu?, string hopper kottu, cheese kottu, dolphin kottu, chicken kottu, biryani/buriyani,
+yellow rice/kaha bath, ghee rice, fried rice, pol roti?, coconut roti, godamba roti, egg roti, vegetable roti, thosai/dosa, idli, vadai, sambar,
+jaffna kool/kool, odiyal kool, achcharu, malay pickle, pineapple achcharu, kalu pol, red rice, kola kenda, ala thel dala/tempered potatoes, devilled potatoes,
+sprats/haal masso, karawala, katta sambol, wambatu pahi/brinjal pahi, ambarella curry, kos ata, kehel muwa, polos, mango curry, ash plantain curry, dhal tempered,
+kurakkan roti, thala guli?, mun ata kiribath, imbul kiribath, coconut sambol, mutton rolls, chicken rolls, vegetable rolls, kimbula banis/kimbula bun, seeni banis, tea bun, malu pang
+Q Name a city or town in Sri Lanka
+colombo, kandy, galle, jaffna, negombo, trincomalee, batticaloa, anuradhapura, polonnaruwa, nuwara eliya, matara, kurunegala, ratnapura, badulla,
+dambulla, sigiriya, ella, hikkaduwa, mirissa, bentota, unawatuna, kalutara, panadura, moratuwa, dehiwala, mount lavinia, sri jayawardenepura kotte/kotte,
+gampaha, kegalle, puttalam, chilaw, vavuniya, mannar, kilinochchi, mullaitivu, ampara, hambantota, tangalle, tissamaharama, kataragama, monaragala,
+haputale, bandarawela, hatton, nawalapitiya, gampola, matale, kadugannawa, peradeniya, katugastota, kurunegala?, kuliyapitiya, wennappuwa, ja-ela, wattala,
+kelaniya, maharagama, nugegoda, battaramulla, malabe, kaduwela, homagama, kottawa, piliyandala, horana, avissawella, embilipitiya, balangoda, beruwala,
+aluthgama, ambalangoda, weligama, dikwella, kalmunai, akkaraipattu, arugam bay, pottuvil, kinniya, eravur, point pedro, chavakachcheri, kayts, minuwangoda,
+divulapitiya, katunayake, seeduwa, kiribathgoda, kadawatha, ragama, biyagama, mawanella, warakapola, kuruwita, eheliyagoda, pelmadulla, kahawatta,
+deniyaya, akuressa, hakmana, kekirawa, habarana, mihintale, medawachchiya, horowpothana, dehiattakandiya, mahiyanganaya, welimada, passara, lunugala, maskeliya, talawakele
+Q Name a city in the United States
+new york, los angeles, chicago, houston, phoenix, philadelphia, san antonio, san diego, dallas, san jose, austin, jacksonville, fort worth, columbus,
+charlotte, san francisco, indianapolis, seattle, denver, washington/washington dc, boston, el paso, nashville, detroit, oklahoma city, portland, las vegas,
+memphis, louisville, baltimore, milwaukee, albuquerque, tucson, fresno, mesa, sacramento, atlanta, kansas city, colorado springs, omaha, raleigh, miami,
+long beach, virginia beach, oakland, minneapolis, tulsa, tampa, arlington, new orleans, wichita, cleveland, bakersfield, aurora, anaheim, honolulu,
+santa ana, riverside, corpus christi, lexington, henderson, stockton, saint paul/st paul, cincinnati, st louis/saint louis, pittsburgh, greensboro, lincoln,
+anchorage, plano, orlando, irvine, newark, durham, chula vista, toledo, fort wayne, st petersburg, laredo, jersey city, chandler, madison, lubbock,
+scottsdale, reno, buffalo, gilbert, glendale, north las vegas, winston-salem, chesapeake, norfolk, fremont, garland, irving, hialeah, richmond, boise,
+spokane, baton rouge, tacoma, san bernardino, modesto, fontana, des moines, moreno valley, santa clarita, fayetteville, birmingham, oxnard, rochester,
+port st lucie, grand rapids, huntsville, salt lake city, tallahassee, huntington beach, grand prairie, montgomery, akron, little rock, augusta, amarillo,
+columbus?, mobile, knoxville, shreveport, worcester, providence, chattanooga, savannah, hartford, syracuse, springfield, charleston, burlington,
+portland maine?, manchester, albany, trenton, dover, annapolis, harrisburg, montpelier, concord, cheyenne, bismarck, pierre, helena, juneau, olympia,
+santa fe, carson city, topeka, jefferson city, frankfort, columbia, raleigh?, salem, berkeley, palo alto, malibu, beverly hills, hollywood, miami beach,
+key west, aspen, atlantic city, cambridge, princeton, ann arbor, boulder, flint, gary, scranton, sedona, napa, santa barbara, santa monica, pasadena
+Q Name a mammal
+dog, cat, horse, cow, pig, sheep, goat, lion, tiger, elephant, bear, wolf, fox, deer, rabbit, mouse, rat, squirrel, monkey, gorilla, chimpanzee,
+human, whale, dolphin, bat, kangaroo, koala, giraffe, zebra, hippopotamus/hippo, rhinoceros/rhino, camel, llama, alpaca, panda, leopard, cheetah,
+jaguar, cougar/puma/mountain lion, lynx, bobcat, hyena, jackal, coyote, raccoon, skunk, otter, beaver, badger, weasel, ferret, mink, wolverine, mole,
+hedgehog, porcupine, armadillo, sloth, anteater, platypus, echidna, wombat, opossum/possum, wallaby, tasmanian devil, seal, sea lion, walrus, manatee,
+dugong, orca/killer whale, narwhal, beluga, porpoise, moose, elk, reindeer/caribou, bison, buffalo, yak, ox, antelope, gazelle, impala, wildebeest/gnu,
+okapi, tapir, warthog, boar/wild boar, donkey, mule, hamster, guinea pig, gerbil, chinchilla, capybara, lemur, baboon, orangutan, gibbon, mandrill,
+meerkat, mongoose, pangolin, aardvark, hare, shrew, vole, lemming, chipmunk, marmot, groundhog, prairie dog, polar bear, grizzly bear, red panda,
+snow leopard, ocelot, serval, caracal, civet, binturong, tarsier, loris, marmoset, tamarin, capuchin, macaque, howler monkey, spider monkey, proboscis monkey,
+dingo, fennec fox, arctic fox, ibex, chamois, mountain goat, musk ox, pronghorn, kudu, oryx, eland, springbok, dik-dik, sambar, chital/spotted deer,
+mouse deer, giant anteater, numbat, quokka, bandicoot, sugar glider, dormouse, jerboa, mole rat/naked mole rat, vampire bat, fruit bat/flying fox
+Q Name a reptile or amphibian
+snake, lizard, crocodile, alligator, turtle, tortoise, frog, toad, salamander, newt, gecko, iguana, chameleon, komodo dragon, monitor lizard,
+python, cobra, viper, rattlesnake, anaconda, boa/boa constrictor, king cobra, black mamba, green mamba, gila monster, bearded dragon, skink, axolotl,
+caiman, gharial, terrapin, sea turtle, leatherback, loggerhead, snapping turtle, box turtle, tuatara, basilisk, horned lizard/horned toad, anole,
+frilled lizard, thorny devil, water monitor, land monitor, garter snake, corn snake, king snake, milk snake, coral snake, copperhead, cottonmouth/water moccasin,
+adder, krait, taipan, sea snake, tree frog, bullfrog, poison dart frog, cane toad, horned frog, glass frog, caecilian, mudpuppy, hellbender, fire salamander,
+olm, siren, spring peeper, natterjack toad, midwife toad, leopard frog, wood frog, chuckwalla, uromastyx, tegu, glass lizard, slow worm, blind snake,
+hognose snake, rat snake, tree python, reticulated python, burmese python, ball python, green iguana, marine iguana, flying dragon/draco, agama, galapagos tortoise
+Q Name a kitchen utensil or tool
+knife, fork, spoon, spatula, whisk, ladle, tongs, peeler, grater, colander, sieve/strainer, rolling pin, cutting board/chopping board, can opener,
+bottle opener, corkscrew, measuring cup, measuring spoon, mixing bowl, pan/frying pan, pot, saucepan, wok, kettle, toaster, blender, mixer, food processor,
+microwave, oven, stove, kitchen scissors, garlic press, pizza cutter, ice cream scoop, potato masher, skimmer, slotted spoon, wooden spoon, baster,
+basting brush/pastry brush, mortar and pestle/mortar, pestle, zester, mandoline, nutcracker, salad spinner, funnel, thermometer, timer, scale/kitchen scale,
+skewer, chopsticks, cleaver, paring knife, bread knife, chef's knife, steak knife, sharpener/knife sharpener, apple corer, melon baller, egg slicer,
+lemon squeezer/juicer, citrus press, pressure cooker, rice cooker, slow cooker, air fryer, dutch oven, casserole dish, baking tray/baking sheet, muffin tin,
+cake tin, loaf pan, cooling rack, piping bag, cookie cutter, oven mitt/oven glove, apron, tea towel, trivet, coffee grinder, french press, coffee maker,
+teapot, tea strainer, ice cube tray, griddle, grill pan, steamer, double boiler, dough scraper/bench scraper, pastry cutter, mezzaluna, fish slice, coconut scraper/hiramanaya
+Q Name a piece of clothing
+shirt, t-shirt/tshirt, pants/trousers, jeans, shorts, skirt, dress, jacket, coat, sweater/jumper, hoodie, socks, shoes, hat, cap, scarf, gloves,
+underwear, boxers, briefs, bra, vest, blouse, suit, tie, bow tie, belt, pajamas/pyjamas, robe/bathrobe, nightgown, cardigan, blazer, tuxedo, gown,
+leggings, tights, stockings, overalls/dungarees, jumpsuit, romper, tank top, crop top, polo shirt, sweatshirt, sweatpants/joggers, tracksuit, raincoat,
+trench coat, parka, poncho, cape, cloak, shawl, sari/saree, sarong, kimono, kilt, toga, tunic, kaftan, abaya, hijab, turban, beanie, beret, fedora,
+bandana, balaclava, mittens, slippers, sandals, boots, sneakers/trainers, heels, flip flops, swimsuit, bikini, trunks/swim trunks, wetsuit, apron,
+uniform, lab coat, waistcoat, camisole, corset, petticoat, slip, chinos, cargo pants, capris, culottes, lungi, dhoti, salwar, kurta, lehenga, osariya,
+sherwani, cheongsam/qipao, dirndl, lederhosen, poncho?, earmuffs, leg warmers, onesie, bodysuit, catsuit, windbreaker, puffer jacket, bomber jacket, denim jacket, leather jacket
+Q Name a type of shoe
+sneakers/trainers, boots, sandals, heels/high heels, flip flops, slippers, loafers, oxfords, brogues, moccasins, clogs, flats/ballet flats, pumps,
+stilettos, wedges, platforms, espadrilles, mules, slides, crocs, cowboy boots, chelsea boots, combat boots, hiking boots, ugg boots/uggs, rain boots/wellies/wellingtons,
+ankle boots, knee high boots, thigh high boots, desert boots, chukka boots, work boots, steel toe boots, snow boots, running shoes, football boots/cleats,
+spikes, golf shoes, tennis shoes, basketball shoes, skate shoes, climbing shoes, bowling shoes, ballet shoes/pointe shoes, tap shoes, dance shoes,
+boat shoes/deck shoes, derby, monk strap, kitten heels, mary janes, slingbacks, peep toes, gladiator sandals, birkenstocks, jelly shoes, plimsolls,
+canvas shoes, high tops, slip ons, platform sneakers, waders, galoshes, geta, zori, jutti, kolhapuri, chappals, huaraches, sabots, brothel creepers, winklepickers
+Q Name a dessert
+ice cream, cake, pie, brownie, cookie, cheesecake, pudding, tiramisu, mousse, creme brulee, pancakes, waffles, donut/doughnut, cupcake, muffin, eclair,
+macaron, cannoli, baklava, churros, crepe, sundae, banana split, apple pie, pecan pie, pumpkin pie, key lime pie, lemon tart, trifle, jelly/jello,
+panna cotta, flan, custard, gelato, sorbet, frozen yogurt, milkshake, sticky toffee pudding, bread pudding, rice pudding, crumble, cobbler, pavlova,
+eton mess, black forest cake, red velvet cake, carrot cake, chocolate cake, angel food cake, pound cake, sponge cake, swiss roll, profiteroles,
+souffle, fondue, mochi, gulab jamun, rasgulla, kheer, jalebi, halwa, barfi, kulfi, watalappan, kavum, kokis, falooda, tres leches, alfajores, brigadeiro,
+churro?, beignet, cinnamon roll, croissant?, strudel, sachertorte, linzer torte, madeleine, mille-feuille, tarte tatin, clafoutis, opera cake, affogato,
+semifreddo, zabaglione, gelatin?, fudge, toffee, brittle, marshmallow, s'mores, rocky road, lamington, anzac biscuit, tim tam, pastel de nata/egg tart, dango, taiyaki, halo-halo, bingsu
+Q Name a card game
+poker, blackjack, uno, solitaire, bridge, rummy, go fish, snap, war, crazy eights, hearts, spades, gin rummy, canasta, cribbage, euchre, baccarat,
+old maid, president/scum, cheat/bullshit/i doubt it, spoons, slapjack, speed, spit, egyptian ratscrew, kings in the corner, texas hold'em, omaha, seven card stud,
+pinochle, whist, bezique, piquet, belote, skat, durak, sheepshead, oh hell, pitch, pinochle?, mahjong?, exploding kittens, cards against humanity, magic the gathering,
+pokemon tcg/pokemon, yu-gi-oh/yugioh, hearthstone, gwent, top trumps, happy families, beggar my neighbour, rummikub?, phase 10, skip-bo, sushi go, dobble/spot it,
+coup, love letter, the mind, dominion, 7 wonders, munchkin, fluxx, bang, cassino, scopa, briscola, tarot, klondike, spider solitaire, freecell, pyramid solitaire,
+patience, concentration/memory, black jack?, 304, omi, ajith?, teen patti, rang, twenty-nine/29, mendicot, court piece
+Q Name an island
+sri lanka, iceland, greenland, madagascar, borneo, sumatra, java, bali, honshu, hokkaido, great britain/britain, ireland, sicily, sardinia, corsica,
+crete, cyprus, malta, mallorca/majorca, ibiza, tenerife, gran canaria, santorini, mykonos, rhodes, corfu, hawaii, maui, oahu, kauai, tahiti, bora bora,
+fiji, samoa, tonga, new guinea, papua, tasmania, new zealand, north island, south island, cuba, jamaica, hispaniola, puerto rico, trinidad, tobago,
+barbados, bahamas, bermuda, aruba, curacao, st lucia, grenada, antigua, martinique, guadeloupe, galapagos, easter island, falkland islands, sri lanka?,
+maldives, mauritius, seychelles, zanzibar, reunion, socotra, bahrain, singapore, taiwan, hong kong, macau, hainan, luzon, mindanao, cebu, palawan,
+phuket, koh samui, langkawi, penang, lombok, komodo, sulawesi, timor, okinawa, kyushu, shikoku, jeju, sakhalin, vancouver island, newfoundland, baffin island,
+long island, manhattan, staten island, martha's vineyard, nantucket, alcatraz, isle of man, isle of wight, anglesey, skye, jersey, guernsey, faroe islands,
+svalbard, gotland, capri, elba, ischia, lampedusa, zakynthos, lesbos, kos, paros, naxos, delos, mannar island, delft, kayts, pigeon island, nainativu
+Q Name a Batman villain
+joker, harley quinn, penguin, riddler, catwoman, two-face, poison ivy, bane, scarecrow, mr freeze, ra's al ghul, killer croc, clayface, mad hatter,
+hush, deadshot, the court of owls, black mask, firefly, killer moth, man-bat, ventriloquist/scarface, victor zsasz/zsasz, hugo strange, talia al ghul,
+deathstroke, red hood, calendar man, kgbeast, maxie zeus, solomon grundy, professor pyg, mr hammer?, the mad monk, joker's daughter, punchline, the batman who laughs,
+anarky, lady shiva, cluemaster, killer frost?, mister zsasz?, carmine falcone/falcone, sal maroni/maroni, rupert thorne, roman sionis?, the penguin?, the trickster?,
+copperhead, electrocutioner, firebug, the great white shark, humpty dumpty, kite man, magpie, mr toad?, orca, ratcatcher, tweedledum, tweedledee, the joker?, red hood?
+Q Name a SpongeBob character
+spongebob, patrick, squidward, mr krabs, sandy, plankton, gary, karen, pearl, mrs puff, larry the lobster/larry, mermaid man, barnacle boy, flying dutchman,
+squilliam, king neptune, man ray, dirty bubble, bubble bass, patchy the pirate, potty, doodlebob, old man jenkins, nat peterson, fred, harold, tom,
+kevin the sea cucumber, princess mindy, dennis, the hash slinging slasher, mama krabs, grandma squarepants, mr and mrs squarepants, stanley, purple doctorfish?,
+the atomic flounder, the elastic waistband, the quickster, larry?, perch perkins, frankie, scooter, sheldon?, plankton's cousins?, rube, smitty werbenjagermanjensen
+Q Name a Street Fighter character
+ryu, ken, chun-li, guile, blanka, zangief, dhalsim, e honda, m bison/bison, sagat, vega, balrog, cammy, akuma, dee jay, fei long, t hawk, gouken,
+gen, guy, cody, sakura, dan, rose, karin, rolento, birdie, adon, juri, abel, el fuerte, rufus, c viper, seth, hakan, gouki?, ibuki, makoto, dudley,
+alex, yun, yang, elena, necro, oro, urien, gill, twelve, remy, hugo, poison, q, sean, laura, rashid, necalli, fang, nash/charlie, kolin, menat, ed,
+abigail, zeku, kage, lucia, seth?, falke, g, sagat?, luke, jamie, kimberly, marisa, manon, lily, jp, a.k.i./aki, rashid?, terry, mai, elena?
+Q Name a type of boat
+canoe, kayak, rowboat, sailboat, yacht, ferry, cruise ship, submarine, tugboat, speedboat, motorboat, catamaran, raft, gondola, junk, sampan, dhow,
+catamaran?, trimaran, schooner, galleon, frigate, destroyer, aircraft carrier, battleship, cruiser, corvette, lifeboat, dinghy, pontoon, houseboat, barge,
+trawler, fishing boat, oil tanker/tanker, container ship, cargo ship, freighter, icebreaker, hovercraft, hydrofoil, jet ski, paddle boat, pedalo, punt,
+dragon boat, longboat, longship, trireme, galley, clipper, steamboat, paddle steamer, narrowboat, coracle, outrigger/oruwa, dugout, pirogue, felucca,
+yawl, ketch, sloop, cutter, brig, brigantine, caravel, carrack, man-o'-war, u-boat, ironclad, pt boat, gunboat, patrol boat, coast guard cutter, tender, skiff, scow, ark
+Q Name a hairstyle
+bob, ponytail, braid, bun, pixie cut, mohawk, buzz cut, crew cut, afro, dreadlocks/dreads, cornrows, mullet, undercut, fade, quiff, pompadour, bangs/fringe,
+pigtails, top knot, man bun, french braid, fishtail braid, dutch braid, box braids, perm, bowl cut, shag, lob, layers, side part, comb over, slicked back,
+faux hawk, flat top, high and tight, caesar cut, taper, skin fade, spiky hair, emo fringe, beehive, bouffant, chignon, french twist, updo, half up half down,
+space buns, bantu knots, twists, locs, curtain bangs, wolf cut, butterfly cut, rachel, feathered hair, finger waves, victory rolls, pageboy, curtains,
+bald/shaved head, ducktail, liberty spikes, rattail, frosted tips, jheri curl, hi-top fade, waves/360 waves, twist out, wash and go, silk press, beach waves, hime cut, octopus cut
+Q Name a job
+doctor, nurse, teacher, lawyer, engineer, police officer, firefighter, chef, pilot, farmer, carpenter, plumber, electrician, mechanic, dentist, pharmacist,
+accountant, architect, artist, actor, singer, writer, journalist, photographer, scientist, programmer/software engineer/developer, designer, cashier, waiter/waitress,
+barista, bartender, baker, butcher, fisherman, soldier, sailor, astronaut, judge, banker, manager, secretary, receptionist, librarian, postman/mail carrier,
+driver, taxi driver, bus driver, truck driver, cleaner/janitor, gardener, hairdresser/barber, tailor, cobbler, builder, bricklayer, painter, welder,
+surgeon, vet/veterinarian, paramedic, therapist, psychologist, psychiatrist, professor, principal, tutor, coach, athlete, footballer, cricketer, dancer,
+musician, dj, comedian, magician, clown, model, influencer, youtuber, streamer, translator, interpreter, economist, analyst, consultant, entrepreneur,
+salesman, real estate agent, insurance agent, travel agent, tour guide, flight attendant, air traffic controller, lifeguard, security guard, bodyguard,
+detective, spy, politician, diplomat, priest, monk, nun, imam, pastor, rabbi, midwife, optician, physiotherapist, nutritionist, zookeeper, park ranger,
+miner, lumberjack, blacksmith, jeweler, florist, locksmith, glazier, roofer, surveyor, geologist, astronomer, biologist, chemist, physicist, mathematician,
+historian, archaeologist, curator, editor, publisher, producer, director, animator, illustrator, game developer, data scientist, nurse?, tuk tuk driver, toddy tapper, tea plucker

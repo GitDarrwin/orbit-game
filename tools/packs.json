@@ -22,7 +22,13 @@
    "sword",
    "magic",
    "tokyo",
-   "ramen"
+   "ramen",
+   "anime",
+   "cosplay",
+   "sensei",
+   "kimono",
+   "shogun",
+   "dojo"
   ]
  },
  "movies": {
@@ -47,7 +53,18 @@
    "vampire",
    "zombie",
    "villain",
-   "monster"
+   "monster",
+   "director",
+   "blockbuster",
+   "gangster",
+   "musical",
+   "documentary",
+   "netflix",
+   "dinosaur",
+   "mermaid",
+   "astronaut",
+   "skeleton",
+   "halloween"
   ]
  },
  "sports": {
@@ -72,7 +89,13 @@
    "golf",
    "wrestling",
    "racing",
-   "volleyball"
+   "volleyball",
+   "goalkeeper",
+   "penalty",
+   "skateboard",
+   "surfing",
+   "karate",
+   "badminton"
   ]
  },
  "food": {
@@ -97,7 +120,23 @@
    "tea",
    "coffee",
    "biryani",
-   "honey"
+   "honey",
+   "dumpling",
+   "taco",
+   "salad",
+   "steak",
+   "waffle",
+   "smoothie",
+   "strawberry",
+   "pineapple",
+   "watermelon",
+   "pasta",
+   "pancake",
+   "cookie",
+   "sandwich",
+   "potato",
+   "butter",
+   "juice"
   ]
  },
  "gaming": {
@@ -118,7 +157,15 @@
    "dragon",
    "castle",
    "treasure",
-   "monster"
+   "monster",
+   "mario",
+   "zelda",
+   "roblox",
+   "controller",
+   "boss",
+   "console",
+   "chess",
+   "puzzle"
   ]
  },
  "celebs": {
@@ -141,7 +188,13 @@
    "paparazzi",
    "scandal",
    "oscar",
-   "chef"
+   "chef",
+   "fame",
+   "autograph",
+   "tabloid",
+   "limousine",
+   "gossip",
+   "bodyguard"
   ]
  },
  "music": {
@@ -164,7 +217,14 @@
    "violin",
    "orchestra",
    "headphones",
-   "opera"
+   "opera",
+   "microphone",
+   "playlist",
+   "symphony",
+   "saxophone",
+   "choir",
+   "trumpet",
+   "radio"
   ]
  },
  "animals": {
@@ -187,7 +247,21 @@
    "wolf",
    "bear",
    "cow",
-   "chicken"
+   "chicken",
+   "penguin",
+   "dolphin",
+   "whale",
+   "octopus",
+   "turtle",
+   "frog",
+   "owl",
+   "eagle",
+   "parrot",
+   "giraffe",
+   "kangaroo",
+   "panda",
+   "rabbit",
+   "dinosaur"
   ]
  },
  "travel": {
@@ -210,7 +284,19 @@
    "museum",
    "festival",
    "market",
-   "tower"
+   "tower",
+   "passport",
+   "suitcase",
+   "cruise",
+   "safari",
+   "pyramid",
+   "cave",
+   "lake",
+   "waterfall",
+   "lighthouse",
+   "village",
+   "palace",
+   "camping"
   ]
  }
 }
