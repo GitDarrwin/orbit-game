@@ -385,7 +385,7 @@ function burst(x, y, c, n=26, sp=.09){ for (let i=0;i<n;i++){ const a=Math.rando
 function floatText(x, y, txt, c){ const d=document.createElement('div'); d.className='float'; d.textContent=txt; d.style.color=c; d.style.left=(x*S)+'px'; d.style.top=(y*S-30)+'px'; $('#stage').appendChild(d); setTimeout(()=>d.remove(),1150); }
 
 function addPlanet(e, opts={}){
-  const moon = e.rank === 1 && !opts.ghost && !opts.friend && !opts.color;           // the #1 word: a glowing blue moon, not a ringed planet
+  const moon = e.rank === 1 && !opts.ghost && !opts.friend && !opts.color && !(G && G.mode === 'mystery');   // the #1 word: a glowing blue moon (main ORBIT only, never Mystery Sun)
   const s = e.s, tr = TIER(s), col = moon ? '#9fd4ff' : opts.color || (opts.friend ? '#c79bff' : tr.c), seed = Math.random()*10, kind = moon ? 2 : Math.floor(Math.random()*3);
   const p = { e, s, c: col, r: orbitR(s), ang: opts.ang ?? Math.random()*Math.PI*2,
     pr: moon ? 6.4 : s>=76 ? 5.5 : s>=58 ? 4.5 : s>=39 ? 3.6 : 2.8, ringed: !moon && !!e.rank && e.rank <= 3 && !opts.ghost, moon, ghost: !!opts.ghost, friend: !!opts.friend,
