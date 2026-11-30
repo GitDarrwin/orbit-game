@@ -215,11 +215,10 @@ function shareMysteryCard(won){
     seed: G.day * 13 + k, file: 'mystery-' + G.day, tag: `MYSTERY SUN #${G.day}`, tagColor: '#ffd23f', solved: won, sun: '?',
     planets: [...G.clues.slice(0, G.shown).map(c => ({ s: c.s, rank: c.rank, color: '#c79bff' })), ...G.guesses.filter(g => !g.hit).map(g => ({ s: g.far ? 0 : g.s, rank: g.rank, far: g.far }))],
     row: G.guesses.map(g => g.hit ? '#ffd23f' : g.far ? '#5ab0ff' : SC_TIER(g.s)),
-    big: won ? `SOLVED ${k}/6` : 'X/6', bigColor: won ? '#ffd23f' : '#ff8fae', blueMoon: won && k === 1,
-    lines: won && k === 1 ? [{ t: 'BLUE MOON · FIRST GUESS', c: '#d9ecff', icon: 'moon' }, { t: `${G.score} PTS`, c: '#e8dff5' }]
-         : [{ t: won ? `${G.score} PTS · ${k <= 2 ? 'BIG BRAIN' : k <= 4 ? 'NICE' : 'CLUTCH'}` : 'THE SUN STAYED HIDDEN', c: '#e8dff5' }],
+    big: won ? `SOLVED ${k}/6` : 'X/6', bigColor: won ? '#ffd23f' : '#ff8fae',
+    lines: [{ t: won ? `${G.score} PTS · ${k === 1 ? 'FIRST TRY!' : k <= 2 ? 'BIG BRAIN' : k <= 4 ? 'NICE' : 'CLUTCH'}` : 'THE SUN STAYED HIDDEN', c: '#e8dff5' }],
     cta: won ? 'CAN YOU FIND IT FASTER?' : 'CAN YOU FIND IT?',
-    text: `ORBIT Mystery Sun #${G.day} ${won ? k : 'X'}/6${won && k === 1 ? ' · 🌕 BLUE MOON' : ''}\n${em}\nCan you find it? https://${SC.URL}`,
+    text: `ORBIT Mystery Sun #${G.day} ${won ? k : 'X'}/6\n${em}\nCan you find it? https://${SC.URL}`,
   });
 }
 function shareRaceCard(place, cars, words, fin){

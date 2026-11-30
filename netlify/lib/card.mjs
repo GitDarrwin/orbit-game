@@ -158,7 +158,7 @@ export async function renderCard(mode, day, players){
     panel(P, x, y, TW, TH, border);
     if (win) crown(P, cx, y + 2);
     drawAvatar(P, avs[i], x + (TW - 28) / 2, y + 8, 28, hex(win ? '#ffd23f' : '#5c4f99'), p.name);
-    if (mode === 'daily' ? p.daily.best === 1 : p.mystery.won && p.mystery.k === 1){       // Blue Moon badge
+    if (mode === 'daily' && p.daily.best === 1){                                          // Blue Moon badge (main ORBIT only)
       P.glow(x + TW - 11, y + 11, 10, hex('#5ab0ff'), .7); P.sphere(x + TW - 11, y + 11, 5, hex('#9fd4ff')); }
     if (mode === 'daily'){
       const d = p.daily, tiers = gridTiers(d.grid), ranks = Array.isArray(d.ranks) ? d.ranks : [];

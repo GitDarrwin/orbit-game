@@ -776,7 +776,6 @@ function mysteryGuess(){
     G.guesses.push(g); G.landed = G.guesses.length; i.value = '';
     G.score = MYS_PTS[G.guesses.length - 1] || 10; G.done = true; save();
     revealMystery(false); sfx.land(100); setFB(`${ic('ringed')} <b>${esc(G.word.w.toUpperCase())}</b>! Solved in ${G.guesses.length}/6.`, true);
-    if (G.guesses.length === 1) setTimeout(() => blueMoon('Solved on the first guess'), 700);
     renderHUD(); return setTimeout(() => mysteryEnd(true), 1500);
   }
   const e = find(G.word, raw);
