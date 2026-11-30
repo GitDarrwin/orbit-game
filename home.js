@@ -141,7 +141,7 @@ function homeIntro({ n, done, st, ch }){
     </div>
     <nav class="hnav">
       <a href="#" id="hHow">How to play</a><a href="/how-to-play/" target="_blank" rel="noopener">Guide</a>
-      ${window.IN_DISCORD ? `<span id="dcLine">${window.DISCORD && DISCORD.line ? esc(DISCORD.line()) : 'Signing in to Discord…'}</span>` : `<a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>`}
+      ${window.IN_DISCORD ? `<span id="dcLine">${window.DISCORD && DISCORD.line ? esc(DISCORD.line()) : 'Signing in to Discord…'}</span>` : `<a href="${RATE_URL}" target="_blank" rel="noopener" class="hrate" onclick="store.set('orbit:rated', true)">★ Rate ORBIT</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>`}
     </nav>`;
   document.body.classList.add('home'); HOME.on = true; HOME.t0 = performance.now(); HOME.last = 0;
   homeLayout(); cancelAnimationFrame(HOME.raf); HOME.raf = requestAnimationFrame(homeFrame);
