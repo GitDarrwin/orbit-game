@@ -13,7 +13,7 @@ const scShade = (h, f) => '#' + scHex(h).map(v => Math.max(0, Math.min(255, Math
 
 // dithered, lit sphere (the same look as the in-game planets)
 function scSphere(x, cx, cy, r, col, opt = {}){
-  const pal = opt.sun ? ['#c2410c', '#ff8c1a', '#ffb627', '#ffd23f', '#fff3b0'] : [scShade(col, .45), scShade(col, .75), col, scShade(col, 1.3), scShade(col, 1.7)];
+  const pal = opt.sun ? ['#c2410c', '#ff8c1a', '#ffb627', '#ffd23f', '#fff3b0'] : [scShade(col, .45), scShade(col, .75), col, scMix(col, '#ffffff', .25), scMix(col, '#ffffff', .55)];   // highlights go toward white, so orange stays orange
   const L = [-.55, -.6, .58];
   for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let i = Math.floor(cx - r); i <= cx + r; i++){
     const nx = (i + .5 - cx) / r, ny = (y + .5 - cy) / r, d = nx * nx + ny * ny; if (d > 1) continue;
@@ -65,11 +65,13 @@ function scOrbit(x, o, cx, cy, R){
   if (o.sun && o.sun.length > 2) placed.push({ x: cx, y: cy + 33, r: 14 }, { x: cx - 18, y: cy + 33, r: 8 }, { x: cx + 18, y: cy + 33, r: 8 });   // keep the word's label clear
   const items = o.planets.slice().sort((a, b) => b.s - a.s);
   items.forEach((p, i) => {
-    const far = p.far || !p.s || p.s < 6, dist = far ? R + 4 : 30 + Math.pow(1 - p.s / 100, .85) * (R - 30) + 4;
+    const far = p.far || !p.s || p.s < 6;
+    // distance by rank on a log scale (#1 hugs the sun, #5000 sits on the edge), so close guesses don't all bunch into one ring
+    const f = p.rank ? Math.log(p.rank) / Math.log(5000) : Math.pow(1 - p.s / 100, .85), dist = far ? R + 4 : 30 + f * (R - 30) + 2;
     const size = far ? 2.5 : p.s >= 76 ? 8 : p.s >= 58 ? 6.5 : p.s >= 39 ? 5 : 4;
     let best = null;
     for (let t = 0; t < 40; t++){
-      const a = rnd() * Math.PI * 2, px = cx + Math.cos(a) * dist, py = cy + Math.sin(a) * dist * .92;
+      const a = rnd() * Math.PI * 2, d2 = far ? dist : dist + (rnd() - .5) * 14, px = cx + Math.cos(a) * d2, py = cy + Math.sin(a) * d2 * .92;
       const gap = Math.min(99, ...placed.map(q => Math.hypot(q.x - px, q.y - py) - q.r - size));
       if (!best || gap > best.gap) best = { x: px, y: py, gap }; if (gap > 5) break;
     }
@@ -185,7 +187,7 @@ function shareOrbitCard(){
     seed: (G.day || 1) * 7 + total, file: daily ? 'daily-' + G.day : 'orbit',
     tag: daily ? `DAILY #${G.day}` : G.mode === 'challenge' ? 'CHALLENGE' : 'PRACTICE',
     sun: daily ? '?' : G.word.w.toUpperCase(),
-    planets: G.guesses.map(g => ({ s: g.s, far: !g.rank, ringed: g.rank && g.rank <= 3 })),
+    planets: G.guesses.map(g => ({ s: g.s, rank: g.rank, far: !g.rank, ringed: g.rank && g.rank <= 3 })),
     row: G.guesses.map(g => SC_TIER(g.s)),
     big: String(total), bigSub: '/ ' + max,
     line: best ? `CLOSEST WORD #${best}${cores ? ` · ${cores} CORE HIT${cores > 1 ? 'S' : ''}` : ''}` : 'ALL FAR OUT',
@@ -197,7 +199,7 @@ function shareMysteryCard(won){
   const k = G.guesses.length, em = G.guesses.map(g => g.hit ? '☀️' : g.far ? '🧊' : TIER(g.s).em).join('');
   shareCard({
     seed: G.day * 13 + k, file: 'mystery-' + G.day, tag: `MYSTERY SUN #${G.day}`, tagColor: '#ffd23f', solved: won, sun: '?',
-    planets: [...G.clues.slice(0, G.shown).map(c => ({ s: c.s, color: '#c79bff' })), ...G.guesses.filter(g => !g.hit).map(g => ({ s: g.far ? 0 : g.s, far: g.far }))],
+    planets: [...G.clues.slice(0, G.shown).map(c => ({ s: c.s, rank: c.rank, color: '#c79bff' })), ...G.guesses.filter(g => !g.hit).map(g => ({ s: g.far ? 0 : g.s, rank: g.rank, far: g.far }))],
     row: G.guesses.map(g => g.hit ? '#ffd23f' : g.far ? '#5ab0ff' : SC_TIER(g.s)),
     big: won ? `SOLVED ${k}/6` : 'X/6', bigColor: won ? '#ffd23f' : '#ff8fae',
     line: won ? `${G.score} PTS · ${k === 1 ? 'FIRST TRY!' : k <= 2 ? 'BIG BRAIN' : k <= 4 ? 'NICE' : 'CLUTCH'}` : 'THE SUN STAYED HIDDEN',
@@ -209,7 +211,7 @@ function shareRaceCard(place, cars, words, fin){
   const PL = ['1ST', '2ND', '3RD'][place - 1] || place + 'TH';
   shareCard({
     seed: words.length * 31 + place, file: 'race', tag: 'RACE', tagColor: '#ff5a8a', sun: RACE.word.w.toUpperCase(),
-    planets: words.map(g => ({ s: g.s, ringed: g.rank && g.rank <= 3 })), row: words.slice(0, 12).map(g => SC_TIER(g.s)),
+    planets: words.map(g => ({ s: g.s, rank: g.rank, ringed: g.rank && g.rank <= 3 })), row: words.slice(0, 12).map(g => SC_TIER(g.s)),
     big: `${PL} PLACE`, line: `${fin !== null ? fin.toFixed(1) + 's · ' : ''}${words.length} WORD${words.length === 1 ? '' : 'S'} · ${cars} RACERS`,
     cta: 'RACE ME', text: `ORBIT RACE 🏎️ ${PL.toLowerCase()} place on "${RACE.word.w.toUpperCase()}"${fin !== null ? ' in ' + fin.toFixed(1) + 's' : ''}\n${words.slice(0, 10).map(g => TIER(g.s).em).join('')}\nRace me: https://${SC.URL}`,
   });
