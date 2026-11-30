@@ -375,7 +375,7 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 .lcfloat{position:absolute;z-index:5;transform:translate(-50%,-50%);font-family:'Press Start 2P',monospace;font-size:16px;text-shadow:3px 3px 0 #000;animation:flo 1.3s steps(12) forwards;pointer-events:none}
 #lcModal{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
 #lcModal.on{display:flex} #lcModal .card{width:min(440px,92vw);max-height:90vh;max-height:90dvh;overflow:auto}
-.lcbig{font-family:'Press Start 2P',monospace;font-size:clamp(18px,4vw,28px);text-align:center;margin:8px 0 10px;color:var(--amber);word-break:break-all}
+.lcbig{font-family:'Press Start 2P',monospace;font-size:clamp(16px,3.6vw,24px);line-height:1.35;text-align:center;margin:8px 0 10px;color:var(--amber);overflow-wrap:break-word}
 .lctb{display:flex!important;justify-content:space-between;align-items:center;background:var(--tc)!important;color:#1a0610!important}
 .lctb span{font-size:9px;opacity:.75}
 .lctiers{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:10px 0 14px;font-family:'Press Start 2P',monospace;font-size:8px}
@@ -466,7 +466,9 @@ body.home #home{display:block}
 .hword{position:absolute;left:40px;top:32px;font-family:'Press Start 2P',monospace;font-size:24px;letter-spacing:3px;color:#ffd23f;text-shadow:2px 2px 0 #c2410c,4px 4px 0 #05041a}
 .htop{position:absolute;right:28px;top:22px;display:flex;gap:12px;align-items:center}
 .hpill{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;background:#120c2a;box-shadow:0 0 0 2px #2c2660;font-family:'Press Start 2P',monospace;font-size:11px;color:#ff8c4a}
-.hpill.moon{color:#9fd4ff}.hpill img{height:20px;image-rendering:pixelated}
+.hpill.moon{color:#9fd4ff}.hpill{cursor:default}.nw{white-space:nowrap}
+#tip{position:fixed;z-index:9999;pointer-events:none;max-width:260px;padding:8px 11px;background:#120c2a;box-shadow:0 0 0 2px #2c2660,4px 4px 0 #05041a;color:var(--cream);font-size:19px;line-height:1.15;opacity:0;transform:translateY(-3px);transition:opacity .12s,transform .12s}
+#tip.on{opacity:1;transform:none}.hpill img{height:20px;image-rendering:pixelated}
 .hplanet{position:absolute;left:0;top:0;margin-left:-90px;width:180px;padding-top:0;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;will-change:transform}
 .hplanet::before{content:'';width:var(--pw,60px);height:var(--ph,60px)}
 .hplanet b{font-family:'Press Start 2P',monospace;font-weight:normal;font-size:11px;color:var(--c);display:flex;align-items:center;gap:8px;text-shadow:2px 2px 0 #05041a}
@@ -572,17 +574,17 @@ body.home #home{display:block}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=43"></script>
-<script src="app.js?v=43"></script>
-<script src="raceaudio.js?v=43"></script>
-<script src="race3d.js?v=43"></script>
-<script src="race.js?v=43"></script>
-<script src="lastcallaudio.js?v=43"></script>
-<script src="lastcall3d.js?v=43"></script>
-<script src="lastcall.js?v=43"></script>
-<script src="share.js?v=43"></script>
-<script src="home.js?v=43"></script>
-<script src="polish.js?v=43"></script>
-<script src="discord.js?v=43"></script>
+<script src="config.js?v=44"></script>
+<script src="app.js?v=44"></script>
+<script src="raceaudio.js?v=44"></script>
+<script src="race3d.js?v=44"></script>
+<script src="race.js?v=44"></script>
+<script src="lastcallaudio.js?v=44"></script>
+<script src="lastcall3d.js?v=44"></script>
+<script src="lastcall.js?v=44"></script>
+<script src="share.js?v=44"></script>
+<script src="home.js?v=44"></script>
+<script src="polish.js?v=44"></script>
+<script src="discord.js?v=44"></script>
 </body>
 </html>

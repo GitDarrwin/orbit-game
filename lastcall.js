@@ -580,8 +580,8 @@ function lcEnsureDom(){
   if (el('lc')) return;
   const d = document.createElement('div'); d.id = 'lc';
   d.innerHTML = `<canvas id="lc3d"></canvas>
-    <div id="lcTop"><button class="icon" id="lcBack" title="Leave the bar">◀</button>
-      <div id="lcPrompt"></div><button class="icon" id="lcMute" title="Sound"></button></div>
+    <div id="lcTop"><button class="icon" id="lcBack" data-tip="Leave the bar" aria-label="Leave the bar">◀</button>
+      <div id="lcPrompt"></div><button class="icon" id="lcMute" data-tip="Sound" aria-label="Sound"></button></div>
     <div id="lcRoom"></div>
     <div id="lcStrip"></div>
     <div id="lcPlates"></div><div id="lcFloats"></div>
@@ -681,7 +681,7 @@ function lcSay(who, text, o = {}){
     const iv = setInterval(() => { if (g !== LC.g){ clearInterval(iv); return rej(LC_ABORT); } i++; tx.textContent = text.slice(0, i); if (i % 2 && text[i - 1] !== ' ') lcSfx.blip(pitch); if (i >= text.length) finish(); }, o.quick ? 22 : 30);
   });
 }
-const lcRev = n => `<span class="rev" title="${n} bullet${n > 1 ? 's' : ''} in 6">${[0, 1, 2, 3, 4, 5].map(i => `<i class="${i < n ? 'b' : ''}"></i>`).join('')}</span>`;
+const lcRev = n => `<span class="rev" data-tip="${n} bullet${n > 1 ? 's' : ''} in 6">${[0, 1, 2, 3, 4, 5].map(i => `<i class="${i < n ? 'b' : ''}"></i>`).join('')}</span>`;
 function lcRender(){
   if (!el('lc') || !LC.V) return;
   const V = LC.V, me = lcMeP(); if (!me) return;
@@ -710,7 +710,7 @@ function lcRender(){
   const dock = el('lcDock'), cur = lcP(V.cur);
   if (lcMyTurn()){
     if (!el('lcIn')){ dock.innerHTML = `<div id="lcMsg" class="lcmsg">${esc(lcTurnMsg(V))}</div>
-      <div class="row"><input id="lcIn" type="text" maxlength="30" placeholder="your answer…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="lcGo">SAY IT</button><button class="btn ghost" id="lcPassB" title="Pass and load a bullet">PASS</button></div><div class="tbar"><i id="lcTime"></i></div>`;
+      <div class="row"><input id="lcIn" type="text" maxlength="30" placeholder="your answer…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="lcGo">SAY IT</button><button class="btn ghost" id="lcPassB" data-tip="Pass and load a bullet">PASS</button></div><div class="tbar"><i id="lcTime"></i></div>`;
       el('lcIn').onkeydown = e => { if (e.key === 'Enter') lcSubmit(); }; el('lcGo').onclick = lcSubmit; el('lcPassB').onclick = lcPass; }
     else el('lcMsg').textContent = lcTurnMsg(V);
   } else dock.innerHTML = `<div class="lcmsg">${!me.alive ? "You're out. Watching the table." : V.busy ? 'Call-out in progress…' : cur ? `${esc(cur.name)} is thinking…` : V.lastCall ? 'Any objections? Call LIAR now or never.' : ''}</div>`;

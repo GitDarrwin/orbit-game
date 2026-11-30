@@ -739,7 +739,7 @@ async function intro(){
     <button class="btn alt wide" id="bUnl">${ic('inf')}UNLIMITED · CATEGORIES · RACE</button>
     <button class="btn pink wide" id="bParty">${ic('swordsInk')}PARTY · PLAY WITH FRIENDS</button>
     <button class="btn ghost wide" id="bExtras">EXTRAS<span class="new">NEW</span></button>
-    <div class="center mute small" style="margin-top:12px">Played ${st.played} · Streak ${st.streak} · Best ${st.best}${store.get('orbit:bm', 0) ? ` · <img class="pi" src="${BM_ICON()}" alt="" style="height:.9em;vertical-align:-1px"> ${store.get('orbit:bm', 0)} Blue Moon${store.get('orbit:bm', 0) > 1 ? 's' : ''}` : ''}<br>Next daily in <span id="cd">${untilMidnight()}</span></div>
+    <div class="center mute small" style="margin-top:12px"><span class="nw">Played ${st.played}</span> · <span class="nw">Streak ${st.streak}</span> · <span class="nw">Best ${st.best}</span>${store.get('orbit:bm', 0) ? `<br><span class="nw" style="color:#9fd4ff"><img class="pi" src="${BM_ICON()}" alt="" style="height:1em;vertical-align:-2px;margin-right:4px">${store.get('orbit:bm', 0)} Blue Moon${store.get('orbit:bm', 0) > 1 ? 's' : ''}</span>` : ''}<br>Next daily in <span id="cd">${untilMidnight()}</span></div>
     ${window.IN_DISCORD ? `<div class="center small" id="dcLine" style="margin-top:10px;color:var(--teal)">${window.DISCORD && DISCORD.line ? esc(DISCORD.line()) : 'Signing in to Discord…'}</div>` : ''}
     <div class="center mute small" style="margin-top:8px"><a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a></div>`);
   tickCD();

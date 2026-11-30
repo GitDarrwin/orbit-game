@@ -121,8 +121,8 @@ function homeIntro({ n, done, st, ch }){
     <div id="hSun" class="hsun" data-w="${word ? esc(word) : '?'}">${word ? esc(word) : '?'}</div>
     <div class="hword">ORBIT</div>
     <div class="htop">
-      ${streak ? `<div class="hpill" title="Day streak"><img src="${ICONS.fire}" alt="">${streak} DAY${streak > 1 ? 'S' : ''}</div>` : ''}
-      ${bm ? `<div class="hpill moon" title="Blue Moons found"><img src="${BM_ICON()}" alt="">${bm}</div>` : ''}
+      ${streak ? `<div class="hpill" data-tip="${streak}-day streak. Play the daily every day to keep it going." aria-label="${streak} day streak"><img src="${ICONS.fire}" alt="">${streak} DAY${streak > 1 ? 'S' : ''}</div>` : ''}
+      ${bm ? `<div class="hpill moon" data-tip="${bm} Blue Moon${bm > 1 ? 's' : ''}: the times you found the #1 closest word." aria-label="${bm} Blue Moons"><img src="${BM_ICON()}" alt="">${bm}</div>` : ''}
       <button class="icon" id="hMute" aria-label="Sound">${ic(muted ? 'noteOff' : 'note')}</button><button class="icon" id="hHelp" aria-label="How to play">?</button>
     </div>
     ${pl('mystery', 'MYSTERY SUN', mysDone ? 'see your result' : 'guess the hidden word', '#e3cfff')}

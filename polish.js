@@ -86,3 +86,21 @@
     }).observe(card, { childList: true });
   }
 })();
+
+// ---- small in-game hover tips for anything with data-tip (mouse only; replaces the browser's title popups)
+(() => {
+  const tip = document.createElement('div'); tip.id = 'tip'; document.body.appendChild(tip); let cur = null;
+  const hide = () => { cur = null; tip.classList.remove('on'); };
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const t = e.target.closest && e.target.closest('[data-tip]'); if (!t || t === cur) return;
+    cur = t; tip.textContent = t.dataset.tip; tip.classList.add('on');
+    const r = t.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = r.left + r.width / 2 - w / 2, y = r.bottom + 10;
+    if (y + h > innerHeight - 6) y = r.top - h - 10;
+    tip.style.left = Math.max(6, Math.min(innerWidth - w - 6, x)) + 'px'; tip.style.top = y + 'px';
+  }, { passive: true });
+  document.addEventListener('pointerout', e => { if (cur && !cur.contains(e.relatedTarget)) hide(); }, { passive: true });
+  document.addEventListener('pointerdown', hide, { passive: true });
+  addEventListener('scroll', hide, { passive: true, capture: true });
+})();
