@@ -586,6 +586,10 @@ function rareFind(guesses, R){
   const good = guesses.filter(g => g.rank && g.rank <= 60 && R.found[g.key] != null).sort((a, b) => R.found[a.key] - R.found[b.key] || a.rank - b.rank);
   return good.length ? { g: good[0], p: pct(R.found[good[0].key], R.players), n: R.players } : null;
 }
+// "Enjoying ORBIT? Rate it on Dle Hunt": not inside Discord, and not again once tapped
+const RATE_URL = 'https://dlehunt.com/game/orbit';
+const rateLine = () => window.IN_DISCORD || store.get('orbit:rated', false) ? '' :
+  `<div class="center small" style="margin-top:10px"><a class="rate" href="${RATE_URL}" target="_blank" rel="noopener" onclick="store.set('orbit:rated', true)">★ Enjoying ORBIT? Rate it on Dle Hunt</a></div>`;
 // share of today's other players you outscored (null until there are enough of them)
 const beatPct = R => R && R.of >= RARE_MIN - 1 && R.beat != null ? Math.round(R.beat / R.of * 100) : null;
 // the per-launch breakdown on the results screen
@@ -862,7 +866,8 @@ function mysteryCard(won = G.guesses.some(g => g.hit)){
       <button class="btn ghost wide" id="bMView">${ic('ringed')}VIEW MY ORBIT</button>
       <button class="btn alt wide" id="bMHome">${ic('play')}BACK TO MENU</button>
     </div>
-    <div class="center mute small" style="margin-top:8px">Next Mystery Sun in <span id="cd">${untilMidnight()}</span></div>`);
+    <div class="center mute small" style="margin-top:8px">Next Mystery Sun in <span id="cd">${untilMidnight()}</span></div>
+    ${rateLine()}`);
   tickCD();
   $('#bMShare').onclick = () => typeof shareMysteryCard === 'function' ? shareMysteryCard(won) : share(`ORBIT Mystery Sun #${n} ${won ? k : 'X'}/6\n${em}\n${baseURL()}`);
   $('#bMHome').onclick = goHome;
@@ -943,7 +948,8 @@ function results(){
       <button class="btn alt wide" id="bUnl2">${ic('inf')}PLAY UNLIMITED</button>
       <button class="btn ghost wide" id="bView">${ic('ringed')}VIEW MY ORBIT</button>
     </div>
-    ${G.mode==='daily' ? `<div class="center mute small" style="margin-top:8px">Next daily in <span id="cd">${untilMidnight()}</span></div>` : ''}`);
+    ${G.mode==='daily' ? `<div class="center mute small" style="margin-top:8px">Next daily in <span id="cd">${untilMidnight()}</span></div>` : ''}
+    ${rateLine()}`);
   tickCD();
   if (G.mode === 'daily'){ const g0 = G; (G.rarityP || (G.rarityP = rarity(G.day, G.guesses.filter(g => g.rank).map(g => g.key), true, G.guesses.reduce((a, g) => a + ptsOf(g.s), 0)))).then(R => G === g0 && fillRarity(R)); }
   const grid = G.guesses.map(g => TIER(g.s).em).join('');   // real emoji in share text so it works in any chat
@@ -970,7 +976,7 @@ function help(){
       <div>${ic('rocket')}<span>Type a word and press <kbd>ENTER</kbd> to launch it. You get <b>8 launches</b>.</span></div>
       <div>${ic('pClose')}<span>Every word is ranked by closeness in meaning, from #1 to #5,000. Closer words orbit tighter and score far more. Words too far away (or made up) drift off and <b>don't use a launch</b>.</span></div>
       <div>${ic('star')}<span><b>How is closeness measured?</b> By how words are used: words that turn up in the same kinds of sentences across millions of pages sit close together (<i>coffee</i> and <i>tea</i>), then the top words are hand-checked so they're the ones people would actually say. Every rank is fixed: same word, same rank, for everyone.</span></div>
-      <div>${ic('ringed')}<span>The 3 closest words of all get a ringed planet.</span></div>
+      <div>${ic('bmoonIc')}<span>The #1 closest word is a <b style="color:#d9ecff">Blue Moon</b>. The #2 and #3 words get ringed planets.</span></div>
     </div>
     <div class="miss" style="justify-content:center;margin:6px 0 12px">
       <span class="chip" style="color:#ff5a36">${ic('fire')}Core · top 10</span><span class="chip" style="color:#ffb627">${ic('pClose')}Close · top 60</span>
