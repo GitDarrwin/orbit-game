@@ -99,6 +99,23 @@ function scCar(x, X, Y, h, col, sy, k = 1.75){
     x.fillStyle = c; x.fillRect(Math.round(X + px), Math.round(Y + py), 1, 1);
   }
 }
+function scBoat(x, X, Y, h, col, sy, k = 1.75){
+  // a top-down race boat: pointed bow, cockpit, outboard at the stern
+  const ch = Math.cos(h), sh = Math.sin(h), dark = scShade(col, .6), lite = scMix(col, '#ffffff', .35);
+  const half = u => u > 2 ? 3.5 * (7.5 - u) / 5.5 : 3.5;
+  const inHull = (u, v) => u >= -6.5 && u <= 7.5 && Math.abs(v) <= half(u);
+  for (let py = -16; py <= 16; py++) for (let px = -16; px <= 16; px++){
+    const gx = px / k, gy = py / sy / k, u = gx * ch + gy * sh, v = -gx * sh + gy * ch;
+    let c = null;
+    if (inHull(u, v)){ c = Math.abs(v) > half(u) - 1 ? dark : Math.abs(v) < .55 ? '#f4f2ff' : col;
+      if (u > -4 && u < -.6 && Math.abs(v) < 2.3) c = '#160f2c';                                 // cockpit
+      if (u >= -.6 && u < .3 && Math.abs(v) < 2.6) c = '#7fe3ff';                                // windscreen
+      if (u > 3 && Math.abs(v) < .55) c = lite; }
+    else if (u < -6.5 && u > -8.3 && Math.abs(v) < 1.4) c = '#2a2838';                           // outboard
+    else if (inHull(u * .88, v * .8)) c = '#05041a';
+    if (c){ x.fillStyle = c; x.fillRect(Math.round(X + px), Math.round(Y + py), 1, 1); }
+  }
+}
 function scTrack(x, o, cx, cy){
   const rx = 114, ry = 76, sy = ry / rx, W = .11;
   scGlow(x, cx, cy, 56, '#ff8c1a', .5); scGlow(x, cx, cy, 34, '#ffd23f', .45);
@@ -106,9 +123,16 @@ function scTrack(x, o, cx, cy){
   for (let py = Math.floor(cy - ry * 1.1); py <= cy + ry * 1.1; py++) for (let px = Math.floor(cx - rx * 1.1); px <= cx + rx * 1.1; px++){
     const dx = (px - cx) / rx, dy = (py - cy) / ry, e = Math.hypot(dx, dy), t = e - 1; if (Math.abs(t) > W) continue;
     const a = Math.atan2(dy, dx), edge = W - Math.abs(t);
-    let c = (px + py * 2) % 5 === 0 ? '#241d40' : scB(px, py) > .8 ? '#1c1736' : '#161230';
+    let c;
+    if (o.sea){                     // open water: deep blue with ripples, lane buoys instead of neon kerbs
+      const rip = Math.sin(px * .9 + py * 2.1) + Math.sin(px * .37 - py * 1.3);
+      c = rip > 1.75 ? '#3f7fae' : rip > 1.2 && scB(px, py) > .5 ? '#1a4470' : scB(px, py) > .85 ? '#0f2a4c' : '#0a1d38';
+      if (edge < .02){ const k = Math.floor((a + 7) * 26); c = k % 3 === 0 ? (k % 2 ? '#ff5a8a' : '#3ee6c4') : c; }
+    } else {
+    c = (px + py * 2) % 5 === 0 ? '#241d40' : scB(px, py) > .8 ? '#1c1736' : '#161230';
     if (edge < .018) c = t > 0 ? '#ff5a8a' : '#3ee6c4';
     else if (Math.abs(t) < .008 && Math.floor((a + 7) * 18) % 2 === 0) c = '#8a80a8';
+    }
     if (Math.abs(a - Math.PI / 2) < .06) c = ((Math.floor(px / 2) + Math.floor(py)) % 2) ? '#ffffff' : '#05041a';   // chequered finish line, front and centre
     x.fillStyle = c; x.fillRect(px, py, 1, 1);
   }
@@ -121,12 +145,17 @@ function scTrack(x, o, cx, cy){
   // racers in finishing order: the winner just over the line, everyone else strung out behind
   const cars = o.cars || [], gap = Math.min(.55, 2.7 / Math.max(1, cars.length - 1)), pos = cars.map((c, i) => {
     const th = Math.PI / 2 - .36 + i * gap; return { c, th, X: cx + Math.cos(th) * rx, Y: cy + Math.sin(th) * ry, h: th - Math.PI / 2 }; });
-  pos.slice().reverse().forEach(p => {             // speed streaks first, so no car is drawn over by someone's trail
+  if (o.sea) pos.forEach(p => {                    // white wakes spreading out behind each boat
+    for (let k = 1; k < 34; k++){ const th = p.th + .07 + k * .009, spread = 1 + k * .17;
+      [-1, 1].forEach(sd => { if (scB(k, sd + 2) > 1.05 - k / 36) return; const f = 1 + sd * spread / ry;
+        x.fillStyle = k < 10 ? '#ffffff' : '#9fd4ff'; x.fillRect(Math.round(cx + Math.cos(th) * rx * (1 + sd * spread / rx)), Math.round(cy + Math.sin(th) * ry * f), 1, 1); });
+      if (k < 14 && scB(k, 1) < .6){ x.fillStyle = '#d9ecff'; x.fillRect(Math.round(cx + Math.cos(th) * rx), Math.round(cy + Math.sin(th) * ry), 1, 1); } } });
+  else pos.slice().reverse().forEach(p => {             // speed streaks first, so no car is drawn over by someone's trail
     for (let k = 1; k < 30; k++){ const th = p.th + .09 + k * .011; if (scB(k, Math.round(p.Y)) > 1 - k / 30) continue;
       x.fillStyle = k < 8 ? scMix(p.c.color, '#ffffff', .3) : p.c.color; x.fillRect(Math.round(cx + Math.cos(th) * rx), Math.round(cy + Math.sin(th) * ry) + (k % 2 ? 1 : -1), 1, 1); } });
   pos.sort((a, b) => a.Y - b.Y).forEach(p => {
     scGlow(x, p.X, p.Y + 2, 15, p.c.color, p.c.me ? .5 : .32);
-    scCar(x, p.X, p.Y, p.h, p.c.color, sy);
+    (o.sea ? scBoat : scCar)(x, p.X, p.Y, p.h, p.c.color, sy);
     if (p.c.me) o.youAt = { x: p.X, y: p.Y - 11 };
   });
 }
@@ -276,10 +305,10 @@ function shareRaceCard(place, cars, words, fin){
   const PL = ['1ST', '2ND', '3RD'][place - 1] || place + 'TH';
   const order = [...RACE.cars].sort((a, b) => (a.fin ?? 1e9) - (b.fin ?? 1e9) || b.d - a.d).map(c => ({ color: c.color, me: c === RACE.me }));
   shareCard({
-    seed: words.length * 31 + place, file: 'race', tag: 'RACE', tagColor: '#ff5a8a', sun: RACE.word.w.toUpperCase(), scene: 'track', cars: order,
+    seed: words.length * 31 + place, file: 'race', tag: RACE.sea ? 'BOAT RACE' : 'RACE', tagColor: RACE.sea ? '#3ee6c4' : '#ff5a8a', sun: RACE.word.w.toUpperCase(), scene: 'track', cars: order, sea: !!RACE.sea,
     planets: words.map(g => ({ s: g.s, rank: g.rank, ringed: g.rank && g.rank <= 3 })), row: words.slice(0, 12).map(g => SC_TIER(g.s)),
     big: `${PL} PLACE`, line: `${fin !== null ? fin.toFixed(1) + 's · ' : ''}${words.length} WORD${words.length === 1 ? '' : 'S'} · ${cars} RACERS`,
-    cta: 'RACE ME', text: `ORBIT RACE 🏎️ ${PL.toLowerCase()} place on "${RACE.word.w.toUpperCase()}"${fin !== null ? ' in ' + fin.toFixed(1) + 's' : ''}\n${words.slice(0, 10).map(g => TIER(g.s).em).join('')}\nRace me: https://${SC.URL}`,
+    cta: 'RACE ME', text: `ORBIT ${RACE.sea ? 'BOAT RACE 🚤' : 'RACE 🏎️'} ${PL.toLowerCase()} place on "${RACE.word.w.toUpperCase()}"${fin !== null ? ' in ' + fin.toFixed(1) + 's' : ''}\n${words.slice(0, 10).map(g => TIER(g.s).em).join('')}\nRace me: https://${SC.URL}`,
   });
 }
 function shareLastCallCard(ev){

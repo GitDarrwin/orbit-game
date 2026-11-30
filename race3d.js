@@ -43,6 +43,7 @@ function buildTrack(){
 function frameAt(s){            // position, heading, forward and right vectors at track distance s
   const T = R3.track, f = Math.max(0, Math.min(T.n - 1.001, s - TR_S0)), i = Math.floor(f), k = f - i;
   const x = T.X[i] + (T.X[i + 1] - T.X[i]) * k, z = T.Z[i] + (T.Z[i + 1] - T.Z[i]) * k, y = T.Y[i] + (T.Y[i + 1] - T.Y[i]) * k, h = T.H[i] + (T.H[i + 1] - T.H[i]) * k;
+  if (R3.flatOn) return { x, y: 0, z, h, fx: Math.sin(h), fz: -Math.cos(h), rx: Math.cos(h), rz: Math.sin(h), slope: 0 };   // boat races: water is flat
   return { x, y, z, h, fx: Math.sin(h), fz: -Math.cos(h), rx: Math.cos(h), rz: Math.sin(h), slope: (T.Y[i + 1] - T.Y[i]) };
 }
 function ptAt(s, lat, up){ const f = frameAt(s); return [f.x + f.rx * lat, f.y + (up || 0), f.z + f.rz * lat]; }
@@ -115,6 +116,7 @@ function build3D(THREE, PP){
   scene.add(new T.HemisphereLight(0x6a58b8, 0x0a0614, .7));
   const moonLight = new T.DirectionalLight(0xa8b4ff, .6); moonLight.position.set(-.5, 1, -.6); scene.add(moonLight);
 
+  const roadW = new T.Group(); R3.roadW = roadW; scene.add(roadW);
   // road: wet asphalt with lane markings
   const X = (m, w) => (m + 7.6) / 15.2 * w;
   const paint = (g, w, h, col, dash) => { g.fillStyle = col; g.fillRect(X(-7.1, w) - 4, 0, 8, h); g.fillRect(X(7.1, w) - 4, 0, 8, h);
@@ -127,43 +129,43 @@ function build3D(THREE, PP){
   }, true);
   const lines = canvasTex(256, 1024, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); paint(g, w, h, '#ffffff'); }, true);
   const road = new T.Mesh(ribbon(-7.6, 7.6, .02, TR_S0, TR_S1, 2, 16), new T.MeshStandardMaterial({ map: asphalt, roughness: .38, metalness: .12, color: 0xa9a6bb, emissive: 0xc8c0e0, emissiveMap: lines, emissiveIntensity: .42 }));
-  scene.add(road);
-  scene.add(new T.Mesh(ribbon(-10.5, -7.6, -.06, TR_S0, TR_S1, 4, 8), new T.MeshStandardMaterial({ color: 0x0e0c16, roughness: .9 })));
-  scene.add(new T.Mesh(ribbon(7.6, 10.5, -.06, TR_S0, TR_S1, 4, 8), new T.MeshStandardMaterial({ color: 0x0e0c16, roughness: .9 })));
+  roadW.add(road);
+  roadW.add(new T.Mesh(ribbon(-10.5, -7.6, -.06, TR_S0, TR_S1, 4, 8), new T.MeshStandardMaterial({ color: 0x0e0c16, roughness: .9 })));
+  roadW.add(new T.Mesh(ribbon(7.6, 10.5, -.06, TR_S0, TR_S1, 4, 8), new T.MeshStandardMaterial({ color: 0x0e0c16, roughness: .9 })));
   // neon edge lines + finish/start checker
   const neonPink = new T.MeshBasicMaterial({ color: new T.Color(3.2, .35, 1.4) }), neonCyan = new T.MeshBasicMaterial({ color: new T.Color(.3, 2.4, 2.6) });
   R3.neonPink = neonPink; R3.neonCyan = neonCyan;
-  scene.add(new T.Mesh(ribbon(-7.62, -7.42, .05, TR_S0, TR_S1, 2, 8), neonPink));
-  scene.add(new T.Mesh(ribbon(7.42, 7.62, .05, TR_S0, TR_S1, 2, 8), neonPink));
+  roadW.add(new T.Mesh(ribbon(-7.62, -7.42, .05, TR_S0, TR_S1, 2, 8), neonPink));
+  roadW.add(new T.Mesh(ribbon(7.42, 7.62, .05, TR_S0, TR_S1, 2, 8), neonPink));
   const checker = canvasTex(256, 32, (g, w, h) => { for (let i = 0; i < 16; i++) for (let j = 0; j < 2; j++){ g.fillStyle = (i + j) % 2 ? '#f4f0ff' : '#101018'; g.fillRect(i * 16, j * 16, 16, 16); } });
-  const fin = new T.Mesh(ribbon(-7.6, 7.6, .04, R_LEN - 1, R_LEN + 1, 2, 2), new T.MeshStandardMaterial({ map: checker, roughness: .5 })); scene.add(fin);
-  const startLine = new T.Mesh(ribbon(-7.6, 7.6, .04, -.5, .5, 1, 1), new T.MeshBasicMaterial({ color: 0xeeeeff })); scene.add(startLine);
+  const fin = new T.Mesh(ribbon(-7.6, 7.6, .04, R_LEN - 1, R_LEN + 1, 2, 2), new T.MeshStandardMaterial({ map: checker, roughness: .5 })); roadW.add(fin);
+  const startLine = new T.Mesh(ribbon(-7.6, 7.6, .04, -.5, .5, 1, 1), new T.MeshBasicMaterial({ color: 0xeeeeff })); roadW.add(startLine);
   // synthwave grid ground
   const grid = canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#07051a'; g.fillRect(0, 0, w, h); g.fillStyle = '#5b1a7a'; g.fillRect(0, 0, w, 3); g.fillRect(0, 0, 3, h); g.fillStyle = 'rgba(255,60,180,.5)'; g.fillRect(0, 0, w, 1); g.fillRect(0, 0, 1, h); }, true);
-  [[-420, -10.5], [10.5, 420]].forEach(([a, b]) => { const gm = new T.Mesh(ribbon(a, b, -1.6, TR_S0, TR_S1, 6, 14, (b - a) / 14), new T.MeshBasicMaterial({ map: grid, color: 0xb070ff })); scene.add(gm); });
+  [[-420, -10.5], [10.5, 420]].forEach(([a, b]) => { const gm = new T.Mesh(ribbon(a, b, -1.6, TR_S0, TR_S1, 6, 14, (b - a) / 14), new T.MeshBasicMaterial({ map: grid, color: 0xb070ff })); roadW.add(gm); });
   const emb = new T.MeshStandardMaterial({ color: 0x120f22, roughness: .9, side: T.DoubleSide });
-  scene.add(new T.Mesh(wall(-10.5, -1.6, -.06, TR_S0, TR_S1, 4), emb)); scene.add(new T.Mesh(wall(10.5, -1.6, -.06, TR_S0, TR_S1, 4), emb));
+  roadW.add(new T.Mesh(wall(-10.5, -1.6, -.06, TR_S0, TR_S1, 4), emb)); roadW.add(new T.Mesh(wall(10.5, -1.6, -.06, TR_S0, TR_S1, 4), emb));
   // guardrails: metal band + glowing top line + posts
   const metal = new T.MeshStandardMaterial({ color: 0x9aa0bb, metalness: .85, roughness: .3, side: T.DoubleSide });
   [-1, 1].forEach(sd => {
-    scene.add(new T.Mesh(wall(8.4 * sd, .45, .85, TR_S0, TR_S1, 3), metal));
-    scene.add(new T.Mesh(ribbon(8.4 * sd - .06, 8.4 * sd + .06, .88, TR_S0, TR_S1, 3, 8), neonCyan));
+    roadW.add(new T.Mesh(wall(8.4 * sd, .45, .85, TR_S0, TR_S1, 3), metal));
+    roadW.add(new T.Mesh(ribbon(8.4 * sd - .06, 8.4 * sd + .06, .88, TR_S0, TR_S1, 3, 8), neonCyan));
   });
   const posts = []; for (let s = TR_S0; s < TR_S1; s += 4){ posts.push({ s, lat: -8.4, up: .45 }); posts.push({ s, lat: 8.4, up: .45 }); }
-  scene.add(instanced(new T.BoxGeometry(.12, .9, .12), new T.MeshStandardMaterial({ color: 0x55586e, metalness: .7, roughness: .4 }), posts));
+  roadW.add(instanced(new T.BoxGeometry(.12, .9, .12), new T.MeshStandardMaterial({ color: 0x55586e, metalness: .7, roughness: .4 }), posts));
   // street lamps (poles + arms + glowing heads) with light pools + wet reflections on the road
   const lamps = []; for (let s = -100; s < TR_S1; s += 36){ lamps.push({ s, lat: -9.6 }); lamps.push({ s: s + 18, lat: 9.6 }); }
   const poleMat = new T.MeshStandardMaterial({ color: 0x2a2838, metalness: .6, roughness: .5 });
-  scene.add(instanced(new T.BoxGeometry(.22, 8, .22), poleMat, lamps.map(l => ({ ...l, up: 4 }))));
-  scene.add(instanced(new T.BoxGeometry(2.6, .16, .16), poleMat, lamps.map(l => ({ s: l.s, lat: l.lat - Math.sign(l.lat) * 1.2, up: 7.9 }))));
+  roadW.add(instanced(new T.BoxGeometry(.22, 8, .22), poleMat, lamps.map(l => ({ ...l, up: 4 }))));
+  roadW.add(instanced(new T.BoxGeometry(2.6, .16, .16), poleMat, lamps.map(l => ({ s: l.s, lat: l.lat - Math.sign(l.lat) * 1.2, up: 7.9 }))));
   R3.lampMat = new T.MeshBasicMaterial({ color: new T.Color(4, 2.4, 1.1) });
-  scene.add(instanced(new T.BoxGeometry(.9, .14, .45), R3.lampMat, lamps.map(l => ({ s: l.s, lat: l.lat - Math.sign(l.lat) * 2.3, up: 7.78 }))));
+  roadW.add(instanced(new T.BoxGeometry(.9, .14, .45), R3.lampMat, lamps.map(l => ({ s: l.s, lat: l.lat - Math.sign(l.lat) * 2.3, up: 7.78 }))));
   const poolMat = new T.MeshBasicMaterial({ map: glowTex, color: new T.Color(.5, .26, .1), transparent: true, blending: T.AdditiveBlending, depthWrite: false });
   const pool = new T.PlaneGeometry(11, 11); pool.rotateX(-Math.PI / 2);
-  scene.add(instanced(pool, poolMat, lamps.map(l => ({ s: l.s, lat: l.lat - Math.sign(l.lat) * 3.2, up: .06 }))));
+  roadW.add(instanced(pool, poolMat, lamps.map(l => ({ s: l.s, lat: l.lat - Math.sign(l.lat) * 3.2, up: .06 }))));
   const streakMat = new T.MeshBasicMaterial({ map: glowTex, color: new T.Color(.32, .17, .07), transparent: true, blending: T.AdditiveBlending, depthWrite: false });
   const streak = new T.PlaneGeometry(1.4, 16); streak.rotateX(-Math.PI / 2);
-  scene.add(instanced(streak, streakMat, lamps.map(l => ({ s: l.s - 8, lat: l.lat - Math.sign(l.lat) * 2.9, up: .07 }))));
+  roadW.add(instanced(streak, streakMat, lamps.map(l => ({ s: l.s - 8, lat: l.lat - Math.sign(l.lat) * 2.9, up: .07 }))));
   // overpasses
   const deckMat = new T.MeshStandardMaterial({ color: 0x1b1930, roughness: .8 }), stripMat = new T.MeshBasicMaterial({ color: new T.Color(3.5, 1.9, .7) }), cyanStrip = new T.MeshBasicMaterial({ color: new T.Color(.3, 2, 2.4) });
   [300, 560, 820, 1300].forEach(s => {
@@ -173,7 +175,7 @@ function build3D(THREE, PP){
     const l1 = new T.Mesh(new T.BoxGeometry(90, .14, .14), stripMat); l1.position.set(0, 7.45, 5.05); g.add(l1);
     const l2 = new T.Mesh(new T.BoxGeometry(90, .12, .12), cyanStrip); l2.position.set(0, 8.95, 5.05); g.add(l2);
     for (let px = -40; px <= 40; px += 6.5){ const b = new T.Mesh(new T.BoxGeometry(.5, .2, .3), stripMat); b.position.set(px, 7.4, -4.8); g.add(b); }
-    scene.add(g);
+    roadW.add(g);
   });
   // gantries with neon signs (core word) + finish gantry
   R3.signTex = canvasTex(1024, 256, () => {}); R3.signs = [];
@@ -185,7 +187,7 @@ function build3D(THREE, PP){
     const beam = new T.Mesh(new T.BoxGeometry(19.8, .6, .6), gantryMat); beam.position.y = 8.3; g.add(beam);
     const sign = new T.Mesh(new T.PlaneGeometry(11, 2.75), mat); sign.position.set(0, 9.9, .35); g.add(sign);
     const frame = new T.Mesh(new T.BoxGeometry(11.4, 3.1, .2), gantryMat); frame.position.set(0, 9.9, .2); g.add(frame);
-    scene.add(g); return g;
+    roadW.add(g); return g;
   };
   [140, 430, 690, 950].forEach(s => gantry(s, signMat));
   const finTex = canvasTex(1024, 256, (g, w, h) => { for (let i = 0; i < 32; i++) for (let j = 0; j < 2; j++){ g.fillStyle = (i + j) % 2 ? '#f4f0ff' : '#111'; g.fillRect(i * 32, j * 32, 32, 32); g.fillRect(i * 32, h - 64 + j * 32, 32, 32); }
@@ -197,11 +199,12 @@ function build3D(THREE, PP){
   const towers = [], rnd = mulberry32(99);
   for (let i = 0; i < 340; i++){ const s = TR_S0 + rnd() * (TR_S1 - TR_S0 + 300), side = rnd() < .5 ? -1 : 1, lat = side * (170 + rnd() * 420), h = 25 + Math.pow(rnd(), 1.5) * 170 * Math.min(1, .35 + (Math.abs(lat) - 170) / 300);
     towers.push({ s, lat, up: h / 2 - 28, sx: 14 + rnd() * 30, sy: h, sz: 14 + rnd() * 30, yaw: rnd() * .4 }); }
-  scene.add(instanced(new T.BoxGeometry(1, 1, 1), new T.MeshStandardMaterial({ color: 0x0b0a18, emissive: 0xffffff, emissiveMap: win, emissiveIntensity: .75, roughness: .9 }), towers));
+  const towerMat = new T.MeshStandardMaterial({ color: 0x0b0a18, emissive: 0xffffff, emissiveMap: win, emissiveIntensity: .75, roughness: .9 });
+  roadW.add(instanced(new T.BoxGeometry(1, 1, 1), towerMat, towers));
   // antenna beacons on the tallest towers
   const beacons = towers.filter(t => t.sy > 120).map(t => ({ s: t.s, lat: t.lat, up: t.sy - 28 + 2 }));
   R3.beaconMat = new T.MeshBasicMaterial({ color: new T.Color(4, .3, .4) });
-  if (beacons.length) scene.add(instanced(new T.SphereGeometry(1.6, 8, 6), R3.beaconMat, beacons));
+  if (beacons.length) roadW.add(instanced(new T.SphereGeometry(1.6, 8, 6), R3.beaconMat, beacons));
 
   // ======== ORBIT sky: horizon sun with the core word, a ringed planet, shooting stars ========
   R3.sunTex = canvasTex(512, 512, () => {});
@@ -243,7 +246,7 @@ function build3D(THREE, PP){
     const fr = new T.Mesh(new T.BoxGeometry(15, 4.6, .4), gantryMat); fr.position.set(0, 10.6, -.1); g.add(fr);
     const pl = new T.Mesh(new T.PlaneGeometry(14.2, 3.9), mat); pl.position.set(0, 10.6, .12); g.add(pl);
     const edge = new T.Mesh(new T.BoxGeometry(15.2, .12, .12), neonPink); edge.position.set(0, 12.95, .1); g.add(edge);
-    scene.add(g); R3.boards.push({ tex, mat });
+    roadW.add(g); R3.boards.push({ tex, mat });
   });
   // glowing chevron arrows on the road (pulse with the beat)
   const chevTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.strokeStyle = '#ffffff'; g.lineWidth = 18; g.lineJoin = 'miter';
@@ -251,7 +254,91 @@ function build3D(THREE, PP){
   R3.chevMat = new T.MeshBasicMaterial({ map: chevTex, color: new T.Color(.2, 1.6, 1.9), transparent: true, blending: T.AdditiveBlending, depthWrite: false });
   const chevG = new T.PlaneGeometry(3.2, 4.2); chevG.rotateX(-Math.PI / 2);
   const chevs = []; for (let s = 70; s < R_LEN - 20; s += 115) if ([140, 430, 690, 950].every(g2 => Math.abs(g2 - s) > 12)) [-3.5, 0, 3.5].forEach(lat => chevs.push({ s, lat: lat + 1.75 * (lat === 0 ? 0 : 0), up: .05 }));
-  scene.add(instanced(chevG, R3.chevMat, chevs.map(c => ({ ...c, lat: c.lat === 0 ? 0 : c.lat }))));
+  roadW.add(instanced(chevG, R3.chevMat, chevs.map(c => ({ ...c, lat: c.lat === 0 ? 0 : c.lat }))));
+  // ======== SEA course (boat races): the same route laid flat across open water at night ========
+  // Built once next to the road world; setupRace3D shows one or the other.
+  const seaW = new T.Group(); R3.seaW = seaW; seaW.visible = false; scene.add(seaW);
+  R3.flatOn = true;
+  // water: one big plane that follows the camera, shaded from world position so it never seams
+  R3.waterMat = new T.ShaderMaterial({ uniforms: { uT: { value: 0 }, uCam: { value: new T.Vector3() }, uFog: { value: scene.fog.color.clone() } },
+    vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: `uniform float uT; uniform vec3 uCam; uniform vec3 uFog; varying vec3 vW;
+      void main(){ vec2 p = vW.xz;
+        float w1 = sin(p.x * .23 + uT * 1.1 + sin(p.y * .17) * 2.) * sin(p.y * .29 - uT * .9 + sin(p.x * .13) * 1.7);
+        float w2 = sin(p.x * 1.1 - uT * 2.3 + p.y * .63) * sin(p.y * .97 + uT * 1.9 - p.x * .2);
+        float w3 = sin(p.x * 2.9 + uT * 3.1 - p.y * 1.7) * sin(p.y * 3.3 - uT * 2.7 + p.x * .4);
+        vec3 V = vW - uCam; float dist = length(V); V /= dist;
+        float fres = pow(1. - abs(V.y), 9.);
+        vec3 c = mix(vec3(.002, .008, .03), vec3(.008, .03, .075), .5 + w1 * .3 + w2 * .2);
+        c += vec3(.42, .1, .36) * fres * .35;                                      // the pink horizon glow mirrored on the water
+        float sp = smoothstep(.86, .995, w2 * .5 + .5) * smoothstep(.7, 1., w3 * .5 + .5);
+        c += vec3(.35, .7, .9) * sp * (.12 + fres * .4);                           // glints on the wave tops
+        c += vec3(.05, .16, .22) * smoothstep(.85, 1., w3) * .25;
+        float f = 1. - exp(-pow(dist * .0036, 2.));
+        gl_FragColor = vec4(mix(c, uFog, f), 1.); }` });
+  const wpG = new T.PlaneGeometry(3200, 3200, 1, 1); wpG.rotateX(-Math.PI / 2);
+  R3.water = new T.Mesh(wpG, R3.waterMat); R3.water.frustumCulled = false; seaW.add(R3.water);
+  // lane ropes + buoys (alternating pink / cyan) with their reflections streaking across the water
+  [-1, 1].forEach(sd => seaW.add(new T.Mesh(ribbon(7.6 * sd - .06, 7.6 * sd + .06, .07, TR_S0, TR_S1, 2, 8), neonPink)));
+  const buoyG = new T.SphereGeometry(.45, 12, 8), buoys = [[], []];
+  for (let s = TR_S0, k = 0; s < TR_S1; s += 9, k++) buoys[k & 1].push({ s, lat: -8.7, up: .08 }, { s, lat: 8.7, up: .08 });
+  seaW.add(instanced(buoyG, neonPink, buoys[0])); seaW.add(instanced(buoyG, neonCyan, buoys[1]));
+  const bReflG = new T.PlaneGeometry(.9, 7); bReflG.rotateX(-Math.PI / 2);
+  [[buoys[0], 0xff4fa0], [buoys[1], 0x3ee6c4]].forEach(([list, c]) => seaW.add(instanced(bReflG,
+    new T.MeshBasicMaterial({ map: glowTex, color: new T.Color(c).multiplyScalar(.55), transparent: true, blending: T.AdditiveBlending, depthWrite: false }), list.map(b => ({ ...b, s: b.s - 3.3, up: .03 })))));
+  // start + finish lines floating on the water
+  seaW.add(new T.Mesh(ribbon(-8.7, 8.7, .05, R_LEN - 1, R_LEN + 1, 2, 2), fin.material));
+  seaW.add(new T.Mesh(ribbon(-8.7, 8.7, .05, -.5, .5, 1, 1), startLine.material));
+  // floating gates with the core word, on pontoons ringed in neon
+  const pontoonMat = new T.MeshStandardMaterial({ color: 0x1d1a33, roughness: .55, metalness: .35 });
+  const seaGate = (s, mat) => { const g = new T.Group(); placeOnTrack(g, s, 0, 0);
+    [-10.4, 10.4].forEach(px => { const p = new T.Mesh(new T.BoxGeometry(.5, 9.4, .5), gantryMat); p.position.set(px, 4.6, 0); g.add(p);
+      const pt = new T.Mesh(new T.CylinderGeometry(1.2, 1.3, 1.2, 14), pontoonMat); pt.position.set(px, .1, 0); g.add(pt);
+      const ring = new T.Mesh(new T.TorusGeometry(1.24, .07, 6, 28), neonCyan); ring.rotation.x = Math.PI / 2; ring.position.set(px, .55, 0); g.add(ring); });
+    const beam = new T.Mesh(new T.BoxGeometry(21.4, .6, .6), gantryMat); beam.position.y = 8.9; g.add(beam);
+    const sign = new T.Mesh(new T.PlaneGeometry(11, 2.75), mat); sign.position.set(0, 10.5, .35); g.add(sign);
+    const frame = new T.Mesh(new T.BoxGeometry(11.4, 3.1, .2), gantryMat); frame.position.set(0, 10.5, .2); g.add(frame);
+    seaW.add(g); };
+  [140, 430, 690, 950].forEach(s => seaGate(s, signMat));
+  seaGate(R_LEN, new T.MeshBasicMaterial({ map: finTex, toneMapped: false }));
+  // neon hoops arching over the course (they pulse with the beat)
+  R3.hoopMat = new T.MeshBasicMaterial({ color: new T.Color(.3, 2.2, 2.6) });
+  const hoops = []; for (let s = 70; s < R_LEN - 20; s += 115) if ([140, 430, 690, 950].every(g2 => Math.abs(g2 - s) > 14)) hoops.push({ s, lat: 0, up: 0 });
+  seaW.add(instanced(new T.TorusGeometry(9.6, .17, 6, 56, Math.PI), R3.hoopMat, hoops));
+  // big arch bridges over the water
+  [300, 820, 1300].forEach(s => { const g = new T.Group(); placeOnTrack(g, s, 0, 0);
+    const deck = new T.Mesh(new T.BoxGeometry(170, 1.6, 11), deckMat); deck.position.y = 16; g.add(deck);
+    [-24, 24, -64, 64].forEach(px => { const p = new T.Mesh(new T.BoxGeometry(2.6, 19, 2.6), deckMat); p.position.set(px, 6.5, 0); g.add(p); });
+    [-1, 1].forEach(sd => { const arch = new T.Mesh(new T.TorusGeometry(24, .5, 6, 48, Math.PI), deckMat); arch.position.set(0, 16.8, sd * 5); arch.scale.y = .5; g.add(arch);
+      const glow = new T.Mesh(new T.TorusGeometry(24, .12, 4, 48, Math.PI), sd < 0 ? neonPink : neonCyan); glow.position.set(0, 16.8, sd * 5.5); glow.scale.y = .5; g.add(glow); });
+    const l1 = new T.Mesh(new T.BoxGeometry(170, .14, .14), stripMat); l1.position.set(0, 15.2, 5.6); g.add(l1);
+    const l2 = new T.Mesh(new T.BoxGeometry(170, .12, .12), cyanStrip); l2.position.set(0, 16.85, 5.6); g.add(l2);
+    seaW.add(g); });
+  // islands, kept well clear of the course (checked against the whole route, not just their own spot)
+  const clear = (s, lat, r) => { const [x, , z] = ptAt(s, lat, 0); for (let q = TR_S0; q <= TR_S1; q += 6){ const f = frameAt(q); if (Math.hypot(f.x - x, f.z - z) < r) return false; } return true; };
+  const rockMat = new T.MeshStandardMaterial({ color: 0x120d22, roughness: .95, flatShading: true, emissive: 0x0a0418 });
+  const isl = [], rI = mulberry32(7);
+  for (let i = 0, tries = 0; i < 60 && tries < 400; tries++){ const s = TR_S0 + rI() * (TR_S1 - TR_S0), sd = rI() < .5 ? -1 : 1, r = 14 + rI() * 42, lat = sd * (r + 26 + Math.pow(rI(), 1.4) * 360);
+    const sz = r * (.6 + rI() * .7); if (!clear(s, lat, Math.max(r, sz) + 38)) continue; isl.push({ s, lat, up: -3, sx: r, sy: 6 + rI() * 24, sz, yaw: rI() * 6 }); i++; }
+  seaW.add(instanced(new T.IcosahedronGeometry(1, 1), rockMat, isl));
+  // lighthouses on the bigger islands, beams sweeping round
+  const lhTex = canvasTex(16, 64, (g, w, h) => { for (let y = 0; y < h; y += 16){ g.fillStyle = '#e8e2f0'; g.fillRect(0, y, w, 8); g.fillStyle = '#c81e3a'; g.fillRect(0, y + 8, w, 8); } });
+  const lhMat = new T.MeshStandardMaterial({ map: lhTex, roughness: .7 }), lampM = new T.MeshBasicMaterial({ color: new T.Color(4, 3.2, 1.4) });
+  const beamM = new T.MeshBasicMaterial({ color: 0xfff0b0, transparent: true, opacity: .09, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false });
+  const lbG = new T.ConeGeometry(9, 190, 18, 1, true); lbG.translate(0, -95, 0); lbG.rotateZ(Math.PI / 2);
+  R3.lighthouses = [];
+  isl.filter(it => it.sy > 18).slice(0, 7).forEach((it, i) => { const [x, , z] = ptAt(it.s, it.lat, 0), y0 = -3 + it.sy * .82, g = new T.Group(); g.position.set(x, y0, z); seaW.add(g);
+    const tw = new T.Mesh(new T.CylinderGeometry(1.3, 2.1, 15, 12), lhMat); tw.position.y = 7.5; g.add(tw);
+    const lamp = new T.Mesh(new T.CylinderGeometry(1.5, 1.5, 2, 12), lampM); lamp.position.y = 16; g.add(lamp);
+    const cap = new T.Mesh(new T.ConeGeometry(1.9, 1.8, 12), gantryMat); cap.position.y = 17.9; g.add(cap);
+    const pivot = new T.Group(); pivot.position.y = 16; pivot.rotation.y = i * 1.3; g.add(pivot); pivot.add(new T.Mesh(lbG, beamM));
+    R3.lighthouses.push(pivot); });
+  // harbour skyline glowing on the horizon
+  const sky2 = [];
+  for (let i = 0, tries = 0; i < 150 && tries < 600; tries++){ const s = TR_S0 + rI() * (TR_S1 - TR_S0 + 300), sd = rI() < .5 ? -1 : 1, lat = sd * (560 + rI() * 520), h = 30 + Math.pow(rI(), 1.4) * 200;
+    if (!clear(s, lat, 90)) continue; sky2.push({ s, lat, up: h / 2 - 6, sx: 16 + rI() * 30, sy: h, sz: 16 + rI() * 30, yaw: rI() * .4 }); i++; }
+  seaW.add(instanced(new T.BoxGeometry(1, 1, 1), towerMat, sky2));
+  R3.flatOn = false;
   // sparks / fireworks particle pool
   const NP = 900, spPos = new Float32Array(NP * 3), sc2 = new Float32Array(NP * 3);
   const spG = new T.BufferGeometry(); spG.setAttribute('position', new T.BufferAttribute(spPos, 3)); spG.setAttribute('color', new T.BufferAttribute(sc2, 3));
@@ -488,6 +575,139 @@ function makeCar(color, style){
   return { car, wheels, flames, flameMat, light, glow, holders, fx: { boostT: -1e9, col: '#ffffff' } };
 }
 
+/* ---------------- boats (sea races) ----------------
+   Three original race boats, same lofted-body approach as the cars:
+   0 = OFFSHORE  deep-V powerboat: long foredeck, wraparound screen, radar arch, twin outboards
+   1 = CAT       racing catamaran: two slim hulls, bubble canopy, tail wing on twin fins, twin outboards
+   2 = HYDRO     hydroplane: wide sponsons, centre pod + canopy, front canard, tall tail fin, jet nozzle
+   Model axes: +x forward, +y up, +z right (same as the cars). The keel sits at y = 0.            */
+const BOAT_SPECS = [
+  { hulls: [0], w: [[-2.7, 1.02], [-1.2, 1.08], [.5, 1.0], [1.6, .8], [2.4, .44], [2.95, .05]], sheer: [[-2.7, .8], [.2, .86], [1.9, 1.0], [2.95, 1.12]], keel: [[-2.7, 0], [.9, 0], [2.2, .22], [2.95, .72]], dead: 1 },
+  { hulls: [-.84, .84], w: [[-2.7, .42], [-.8, .45], [1.2, .38], [2.3, .22], [3.0, .03]], sheer: [[-2.7, .76], [1, .82], [3.0, .98]], keel: [[-2.7, 0], [1.4, 0], [2.5, .2], [3.0, .56]], dead: .8 },
+  { hulls: [-1.08, 1.08], w: [[-2.5, .4], [-.5, .43], [1.5, .41], [2.4, .3], [2.85, .06]], sheer: [[-2.5, .62], [1.5, .68], [2.85, .8]], keel: [[-2.5, .05], [1.6, .05], [2.5, .2], [2.85, .46]], dead: .55 },
+];
+function hullRing(sp, x, zc){
+  const w = lerpKeys(sp.w, x), h = lerpKeys(sp.sheer, x), k = lerpKeys(sp.keel, x), ch = k + .26 * sp.dead;
+  const R = [[w, h], [w * 1.01, (h + ch) / 2], [w * .93, ch], [w * .58, k + .12 * sp.dead], [w * .22, k + .03]];
+  return [...R.map(([z, y]) => [zc + z, y]), [zc, k], ...R.slice().reverse().map(([z, y]) => [zc - z, y])];
+}
+function boatTex(color){
+  const T = R3.T, base = new T.Color(color), hsl = {}; base.getHSL(hsl);
+  const accent = new T.Color().setHSL((hsl.h + .5) % 1, .85, .58).getStyle(), stripe = hsl.l > .62 ? '#14121c' : '#f4f2ff';
+  return canvasTex(512, 256, (g, W, H) => {
+    g.fillStyle = '#0d0b18'; g.fillRect(0, 0, W, H);                                            // bottom paint, mostly under water
+    g.fillStyle = base.getStyle(); g.fillRect(0, 0, W, H * .21); g.fillRect(0, H * .79, W, H * .21);   // topsides (v 0 and 1 are the two gunwales)
+    g.fillStyle = accent; g.fillRect(0, H * .21, W, 5); g.fillRect(0, H * .79 - 5, W, 5);           // boot stripe at the waterline
+    [[0, 1], [H, -1]].forEach(([y, d]) => {
+      g.fillStyle = stripe; g.fillRect(W * .03, y + d * H * .06 - (d < 0 ? 4 : 0), W * .82, 4);
+      const gr = g.createLinearGradient(W * .96, 0, W * .3, 0); gr.addColorStop(0, accent); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr;
+      g.beginPath(); g.moveTo(W * .97, y + d * H * .02); g.lineTo(W * .3, y + d * H * .1); g.lineTo(W * .3, y + d * H * .13); g.lineTo(W * .97, y + d * H * .18); g.fill(); });
+  });
+}
+function deckTex(color){
+  const T = R3.T, base = new T.Color(color), hsl = {}; base.getHSL(hsl);
+  const accent = new T.Color().setHSL((hsl.h + .5) % 1, .85, .58).getStyle(), stripe = hsl.l > .62 ? '#14121c' : '#f4f2ff';
+  return canvasTex(256, 128, (g, W, H) => {
+    g.fillStyle = base.clone().multiplyScalar(.72).getStyle(); g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(0,0,0,.18)'; for (let x = 0; x < W; x += 6) for (let y = 0; y < H; y += 6) if ((x + y) % 12 === 0) g.fillRect(x, y, 2, 2);   // non-slip
+    g.fillStyle = stripe; g.fillRect(0, H * .44, W, H * .04); g.fillRect(0, H * .52, W, H * .04);
+    g.fillStyle = accent; g.fillRect(0, H * .41, W, 2); g.fillRect(0, H * .59 - 2, W, 2);
+  });
+}
+function wakeTex(){
+  return R3.wakeTex || (R3.wakeTex = canvasTex(128, 256, (g, W, H) => {
+    const img = g.createImageData(W, H), R = mulberry32(5);
+    for (let y = 0; y < H; y++){ const k = y / H, fade = Math.pow(1 - k, 1.25) * Math.min(1, y / 6), spread = 9 + k * 50;
+      for (let x = 0; x < W; x++){ const dx = Math.abs(x - W / 2); let a = 0;
+        a += Math.max(0, 1 - Math.abs(dx - spread) / (2.2 + k * 6)) * (.55 + R() * .45);       // the V
+        a += Math.max(0, 1 - dx / (8 + k * 13)) * (.3 + R() * .7) * .85;                        // churned water down the middle
+        if (dx < spread && R() < .035 * (1 - k)) a += .55;                                       // foam flecks
+        const o = (y * W + x) * 4; img.data[o] = img.data[o + 1] = img.data[o + 2] = 255; img.data[o + 3] = Math.min(255, a * fade * 255); } }
+    g.putImageData(img, 0, 0); }));
+}
+function makeBoat(color, style){
+  const T = R3.T, sp = BOAT_SPECS[style % 3], boat = new T.Group(), model = new T.Group(); boat.add(model); model.rotation.y = Math.PI / 2;
+  const col = new T.Color(color), x0 = sp.w[0][0], x1 = sp.w[sp.w.length - 1][0], L = x1 - x0;
+  const hullM = new T.MeshPhysicalMaterial({ map: boatTex(color), metalness: .35, roughness: .3, clearcoat: 1, clearcoatRoughness: .08, side: T.DoubleSide });
+  hullM.map.flipY = false; hullM.map.needsUpdate = true;
+  const deckM = new T.MeshPhysicalMaterial({ map: deckTex(color), metalness: .3, roughness: .35, clearcoat: .8, side: T.DoubleSide });
+  deckM.map.flipY = false; deckM.map.needsUpdate = true;
+  const paint = new T.MeshPhysicalMaterial({ color: col, metalness: .45, roughness: .28, clearcoat: 1, clearcoatRoughness: .07 });
+  const carbon = new T.MeshStandardMaterial({ color: 0x0c0c10, metalness: .5, roughness: .45 });
+  const chrome = new T.MeshStandardMaterial({ color: 0xd8dbe8, metalness: 1, roughness: .18 });
+  const glassM = new T.MeshPhysicalMaterial({ color: 0x05060f, metalness: .9, roughness: .05, clearcoat: 1, transparent: true, opacity: .88 });
+  const red = new T.MeshBasicMaterial({ color: new T.Color(5, .22, .28) }), green = new T.MeshBasicMaterial({ color: new T.Color(.2, 4, .6) });
+  const white = new T.MeshBasicMaterial({ color: new T.Color(3.2, 3.2, 3.6) }), neon = new T.MeshBasicMaterial({ color: col.clone().multiplyScalar(2.8) });
+  const add = (geo, mat, x, y, z, rx, ry, rz) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, rz || 0); model.add(m); return m; };
+  const finM = new T.MeshPhysicalMaterial({ color: col, metalness: .45, roughness: .28, clearcoat: 1, side: T.DoubleSide });
+  const fin = (len, hgt) => new T.ShapeGeometry(new T.Shape([[0, 0], [len, 0], [len * .3, hgt], [-len * .25, hgt]].map(([a, b]) => new T.Vector2(-a, b))));   // swept-back fin, leading edge forward
+  const sheer = x => lerpKeys(sp.sheer, x), wid = x => lerpKeys(sp.w, x), outer = Math.max(...sp.hulls.map(Math.abs));
+  // hulls (+ a transom on each) and the deck over them
+  const xs = []; for (let i = 0; i <= 40; i++) xs.push(x0 + L * i / 40);
+  const V = Array.from({ length: 11 }, (_, i) => i / 10);
+  sp.hulls.forEach(zc => {
+    model.add(new T.Mesh(loftGeo(xs, x => hullRing(sp, x, zc), V, x0, L, false), hullM));
+    const tg = new T.ShapeGeometry(new T.Shape(hullRing(sp, x0, zc).map(([z, y]) => new T.Vector2(z, y)))); tg.rotateY(-Math.PI / 2); add(tg, hullM, x0, 0, 0);
+  });
+  const dEnd = sp.hulls.length > 1 ? x1 - .9 : x1, dxs = xs.filter(x => x <= dEnd);
+  const deckRing = x => { const W2 = outer + wid(x) * .97, h = sheer(x); return [[-W2, h], [-W2 * .5, h + .03], [0, h + .05], [W2 * .5, h + .03], [W2, h]]; };
+  model.add(new T.Mesh(loftGeo(dxs, deckRing, [0, .25, .5, .75, 1], x0, L, false), deckM));
+  if (sp.hulls.length > 1){ const fr = deckRing(dEnd), sg = new T.ShapeGeometry(new T.Shape([...fr.map(([z, y]) => new T.Vector2(z, y)), new T.Vector2(outer - .3, fr[0][1] - .35), new T.Vector2(-outer + .3, fr[0][1] - .35)]));
+    sg.rotateY(Math.PI / 2); add(sg, carbon, dEnd, 0, 0); }                                            // front face of the bridge deck between the hulls
+  // gunwale neon + nav lights (red port / green starboard) + white bow light + red stern lights
+  sp.hulls.forEach(zc => [-1, 1].forEach(sd => { if (sp.hulls.length > 1 && Math.sign(zc) !== sd) return;
+    add(new T.BoxGeometry(3.6, .03, .03), neon, -.5, sheer(-.5) - .07, zc + sd * (wid(-.5) * 1.01 + .012)); }));
+  [-1, 1].forEach(sd => add(new T.BoxGeometry(.12, .07, .05), sd < 0 ? red : green, 1.1, sheer(1.1) + .02, sd * (outer + wid(1.1) * .95)));
+  add(new T.BoxGeometry(.08, .06, .08), white, x1 - .25, sheer(x1 - .25) + .06, sp.hulls.length > 1 ? 0 : 0);
+  sp.hulls.forEach(zc => add(new T.BoxGeometry(.03, .06, .5), red, x0 - .01, sheer(x0) - .12, zc));
+  const flames = [], tails = [];
+  const tailG = new T.ConeGeometry(.55, 6, 10, 1, true); tailG.rotateZ(-Math.PI / 2); tailG.translate(-3, 0, 0);
+  const flameMat = new T.MeshBasicMaterial({ color: new T.Color(1.3, 1.5, 1.8), transparent: true, opacity: .55, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide });
+  const outboard = (z) => {                       // racing outboard: cowling in the boat colour, carbon leg, rooster tail behind it
+    add(new T.BoxGeometry(.5, .62, .4), paint, x0 - .28, sheer(x0) + .2, z);
+    add(new T.BoxGeometry(.52, .1, .42), carbon, x0 - .28, sheer(x0) + .52, z);
+    add(new T.BoxGeometry(.04, .05, .42), neon, x0 - .54, sheer(x0) + .3, z);
+    add(new T.BoxGeometry(.16, 1.0, .1), carbon, x0 - .36, sheer(x0) - .4, z);
+    const f = add(tailG, flameMat, x0 - .5, .15, z, 0, 0, -.32); f.visible = false; flames.push(f); };
+  if (style === 0){
+    add(new T.BoxGeometry(1.7, .1, 1.5), carbon, -1.05, sheer(-1.05) + .01, 0);                                          // cockpit
+    [-1, 1].forEach(sd => { add(new T.BoxGeometry(.5, .32, .44), carbon, -1.3, sheer(-1.3) + .2, sd * .4); add(new T.BoxGeometry(.12, .5, .44), paint, -1.55, sheer(-1.3) + .38, sd * .4); });
+    add(new T.BoxGeometry(.05, .46, 1.62), glassM, -.1, sheer(-.1) + .26, 0, 0, 0, .62);                                  // wraparound screen
+    [-1, 1].forEach(sd => add(new T.BoxGeometry(.62, .34, .04), glassM, -.42, sheer(-.42) + .2, sd * .84, 0, sd * .42, 0));
+    add(new T.BoxGeometry(.06, .04, 1.66), chrome, -.27, sheer(-.27) + .48, 0);
+    [-1, 1].forEach(sd => add(new T.BoxGeometry(.09, .78, .09), carbon, -1.85, sheer(-1.85) + .39, sd * .74, sd * .18, 0, 0));   // radar arch, legs splayed
+    add(new T.BoxGeometry(.3, .08, 1.36), carbon, -1.85, sheer(-1.85) + .78, 0);
+    add(new T.BoxGeometry(.07, .07, .07), white, -1.85, sheer(-1.85) + .85, 0);
+    [-.45, .45].forEach(outboard);
+  }
+  if (style === 1){
+    const can = add(new T.SphereGeometry(.55, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), glassM, .1, sheer(.1) + .02, 0); can.scale.set(2.3, .95, 1.1);
+    const rim = add(new T.TorusGeometry(.55, .035, 6, 28), paint, .1, sheer(.1) + .03, 0, Math.PI / 2, 0, 0); rim.scale.set(2.3, 1.1, 1);
+    [-1, 1].forEach(sd => add(fin(.9, .85), finM, -1.85, sheer(-2.25), sd * .72));
+    add(new T.BoxGeometry(.5, .06, 2.1), carbon, -2.45, sheer(-2.25) + .86, 0, 0, 0, -.08); add(new T.BoxGeometry(.52, .025, 2.12), neon, -2.45, sheer(-2.25) + .9, 0);
+    sp.hulls.forEach(outboard);
+  }
+  if (style === 2){
+    const pod = add(new T.CapsuleGeometry(.4, 3.2, 6, 14), paint, .05, sheer(0) + .1, 0, 0, 0, Math.PI / 2);
+    const can = add(new T.SphereGeometry(.42, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), glassM, .75, sheer(0) + .38, 0); can.scale.set(1.9, 1, 1);
+    add(new T.BoxGeometry(.4, .05, 2.6), carbon, 2.35, sheer(2.35) + .12, 0); add(new T.BoxGeometry(.42, .02, 2.62), neon, 2.15, sheer(2.35) + .15, 0);    // canard
+    add(fin(1.3, 1.05), finM, -1.55, sheer(-2) + .35, 0);                                                                // tail fin
+    add(new T.BoxGeometry(.5, .06, 2.0), carbon, -2.3, sheer(-2) + 1.4, 0); add(new T.BoxGeometry(.52, .025, 2.02), neon, -2.3, sheer(-2) + 1.44, 0);
+    const noz = new T.CylinderGeometry(.24, .3, .5, 16, 1, true); noz.rotateZ(Math.PI / 2); add(noz, chrome, x0 - .1, sheer(0) - .05, 0);
+    add(new T.TorusGeometry(.25, .04, 6, 20), neon, x0 - .36, sheer(0) - .05, 0, 0, Math.PI / 2, 0);
+    const f = add(tailG, flameMat, x0 - .3, .2, 0, 0, 0, -.3); f.visible = false; f.scale.y = 1.3; flames.push(f);
+  }
+  // underglow on the water, a red stern reflection, and the wake (a separate object so it stays flat on the water)
+  const light = new T.PointLight(col, 4, 9, 1.6); light.position.set(0, 1.4, 0); boat.add(light);
+  const glowG = new T.PlaneGeometry(4.2, 7.2); glowG.rotateX(-Math.PI / 2);
+  const glow = new T.Mesh(glowG, new T.MeshBasicMaterial({ map: R3.glowTex, color: col.clone().multiplyScalar(.75), transparent: true, blending: T.AdditiveBlending, depthWrite: false })); boat.add(glow);
+  const reflG = new T.PlaneGeometry(1.6, 6); reflG.rotateX(-Math.PI / 2);
+  const refl = new T.Mesh(reflG, new T.MeshBasicMaterial({ map: R3.glowTex, color: new T.Color(.9, .05, .08), transparent: true, blending: T.AdditiveBlending, depthWrite: false })); refl.position.z = 4.6; boat.add(refl);
+  const wG = new T.PlaneGeometry(9, 24); wG.rotateX(-Math.PI / 2); wG.translate(0, 0, 12);
+  const wake = new T.Mesh(wG, new T.MeshBasicMaterial({ map: wakeTex(), color: new T.Color(.75, .95, 1.1), transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false }));
+  return { car: boat, boat: true, wheels: [], flames, flameMat, light, glow, refl, wake, holders: [], fx: { boostT: -1e9, col: '#ffffff' } };
+}
+
 function newStreak(L, z){
   let a; do { a = Math.random() * 6.283; } while (a > 4.2 && a < 5.2);          // not straight below the camera, where your car is
   L.a = a; L.r = 2.2 + Math.random() * 3.4; L.z = z; L.w = .03 + Math.random() * .06; L.len = .6 + Math.random() * .9;
@@ -497,8 +717,10 @@ function newStreak(L, z){
 /* ---------------- per race ---------------- */
 async function setupRace3D(){
   const T = R3.T, scene = R3.scene;
-  R3.cars.forEach(c => scene.remove(c.car)); R3.cars.clear();
-  RACE.cars.forEach((c, i) => { const m = makeCar(c.color, c.style); scene.add(m.car); R3.cars.set(c.id, m); });
+  // road or water: same route, different world (the sea course is flat)
+  R3.flatOn = !!RACE.sea; R3.roadW.visible = !RACE.sea; R3.seaW.visible = !!RACE.sea;
+  R3.cars.forEach(c => { scene.remove(c.car); c.wake && scene.remove(c.wake); }); R3.cars.clear();
+  RACE.cars.forEach((c, i) => { const m = RACE.sea ? makeBoat(c.color, c.style) : makeCar(c.color, c.style); scene.add(m.car); m.wake && scene.add(m.wake); R3.cars.set(c.id, m); });
   // sign texture: the core word in neon
   try { await document.fonts.load('80px "Press Start 2P"'); } catch(e){}
   const cv2 = R3.signTex.image, g = cv2.getContext('2d'), w = cv2.width, h = cv2.height, word = RACE.word.w.toUpperCase();
@@ -518,7 +740,7 @@ function stop3D(){
   if (!R3.ok) return;
   R3.active = false; document.body.classList.remove('racing3d');
   try { R3.renderer.setRenderTarget(null); R3.renderer.clear(); } catch(e){}
-  R3.cars.forEach(c => R3.scene.remove(c.car)); R3.cars.clear();
+  R3.cars.forEach(c => { R3.scene.remove(c.car); c.wake && R3.scene.remove(c.wake); }); R3.cars.clear();
 }
 
 /* ---------------- render ---------------- */
@@ -539,17 +761,31 @@ function render3D(t, dt){
     L.pitch += (Math.max(-.07, Math.min(.06, -L.acc * .0032)) - L.pitch) * Math.min(1, s * 6);
     L.roll += (Math.max(-.08, Math.min(.08, turn * c.v * .02 + ax * .012)) - L.roll) * Math.min(1, s * 5);
     const bob = (Math.sin(tm * 9 + L.p3) * .012 + Math.sin(tm * 23 + L.p1) * .005) * live + (c.flame > .3 ? (Math.random() - .5) * .02 : 0);
+    if (m.boat){
+      // on the water: rides the swell, climbs onto the plane with speed (bow up), banks into turns, skips on a boost
+      const plane = Math.min(1, c.v / 30), swell = Math.sin(tm * 2.1 + L.p1) * .07 + Math.sin(tm * 3.7 + L.p3) * .04;
+      const skip = c.flame > .3 ? Math.abs(Math.sin(tm * 9 + L.p1)) * .09 : 0;
+      m.car.position.set(f.x + f.rx * c.x, -.36 + plane * .2 + swell * (1 - plane * .5) + skip, f.z + f.rz * c.x);
+      m.car.rotation.set(.015 + plane * .075 - L.pitch * 1.6 + Math.sin(tm * 1.7 + L.p3) * .025, -f.h - turn * .35 + R3.steerSign * steer, -L.roll * 1.5 + Math.sin(tm * 1.3 + L.p1) * .03, 'YXZ');
+      const y0 = .07 - m.car.position.y; m.glow.position.y = y0; m.refl.position.y = y0;          // keep the glow on the water, not under it
+      const w = m.wake, run = c.v > 2 && RACE.phase !== 'count';
+      w.position.set(m.car.position.x - f.fx * 2.6, .04, m.car.position.z - f.fz * 2.6); w.rotation.y = m.car.rotation.y;
+      w.material.opacity += ((run ? Math.min(.95, .25 + c.v / 45) : .08) - w.material.opacity) * Math.min(1, s * 4);
+      w.scale.set(.8 + Math.min(.5, c.v / 90), 1, .35 + Math.min(1.1, c.v / 40) + (c.flame > .3 ? .3 : 0));
+    } else {
     m.car.position.set(f.x + f.rx * c.x, f.y + bob, f.z + f.rz * c.x);
     m.car.rotation.set(Math.atan(f.slope) * .9 + L.pitch, -f.h - turn * .35 + R3.steerSign * steer, L.roll, 'YXZ');
+    }
     m.wheels.forEach(w => w.rotation.z -= c.v * s / .38);
     const fl = c.flame;
     m.flames.forEach(fm => { fm.visible = fl > .04; fm.scale.set(.35 + fl * (c.nitro ? .55 : .4) * (.75 + Math.random() * .5), .7 + fl * .35, .7 + fl * .35); });
-    if (fl > .04) m.flameMat.color.setRGB(c.nitro ? .5 : 1.6, c.nitro ? .28 : .6, c.nitro ? 1.5 : .15);
+    if (fl > .04){ if (m.boat) m.flameMat.color.setRGB(c.nitro ? .9 : 1.3, c.nitro ? 1.2 : 1.5, c.nitro ? 2.6 : 1.8);      // rooster tail of spray
+      else m.flameMat.color.setRGB(c.nitro ? .5 : 1.6, c.nitro ? .28 : .6, c.nitro ? 1.5 : .15); }
     m.light.intensity = 6 + fl * 5;
   });
   // chase camera
   const cf = frameAt(VD(me) - 7.4), lf = frameAt(VD(me) + 12);
-  const want = new T.Vector3(cf.x + cf.rx * me.x * .85, cf.y + 2.75, cf.z + cf.rz * me.x * .85);
+  const want = new T.Vector3(cf.x + cf.rx * me.x * .85, cf.y + (RACE.sea ? 3.6 : 2.75), cf.z + cf.rz * me.x * .85);   // a little higher on the water so you see the deck and the wake
   if (!R3.camPos) R3.camPos = want.clone();
   R3.camPos.lerp(want, 1 - Math.exp(-s * 22));
   cam.position.copy(R3.camPos);
@@ -563,6 +799,8 @@ function render3D(t, dt){
   R3.fovKick = Math.max(0, R3.fovKick - s * 6);
   cam.fov = Math.min(88, 60 + Math.max(0, me.v - 12) * .26 + R3.fovKick * .7); cam.updateProjectionMatrix();
   R3.sky.position.copy(cam.position);
+  if (RACE.sea){ R3.water.position.set(cam.position.x, 0, cam.position.z); R3.waterMat.uniforms.uT.value = t / 1000; R3.waterMat.uniforms.uCam.value.copy(cam.position);
+    R3.lighthouses.forEach((p, i) => p.rotation.y += s * (.55 + i * .07)); }
   // wind streaks: start at normal speed, more / longer / cyan on nitro
   const sp = Math.max(0, me.v - 30), vk = Math.max(0, me.v - 7), nit = me.nitro && me.flame > .3, o = new T.Object3D();
   const op = Math.min(nit ? .62 : .75, .12 + vk / 30) * (RACE.phase === 'go' || RACE.phase === 'done' ? 1 : 0);
@@ -685,6 +923,7 @@ function renderFX(t, s, me, cam){
   R3.signMat.color.setScalar(.7 + pulse * .55);
   R3.chevMat.color.setRGB(.2 + pulse * .6, 1.2 + pulse * 1.6, 1.5 + pulse * 1.6);
   R3.beaconMat.color.setRGB(Math.sin(t / 380) > .3 ? 4 : .4, .3, .4);
+  R3.hoopMat.color.setRGB(.2 + pulse * .7, 1.3 + pulse * 1.5, 1.6 + pulse * 1.5);
   R3.bloom.strength += pulse * .16;
   // sun position: toward the finish line, far away (moves with the sky)
   const fin = frameAt(R_LEN + 400), d = R3.sunDir.set(fin.x - cam.position.x, 0, fin.z - cam.position.z);
@@ -728,7 +967,7 @@ function renderFX(t, s, me, cam){
       const side = Math.random() < .5 ? -1 : 1, nitro = c.nitro && c.flame > .3;
       const x = p.x - f.fx * 2.4 + f.rx * side * (.3 + Math.random() * .4), z = p.z - f.fz * 2.4 + f.rz * side * (.3 + Math.random() * .4);
       const bk = -(4 + Math.random() * 6);
-      if (c.flame > .15) sparkEmit(x, p.y + .4, z, f.fx * bk + (Math.random() - .5) * 2, 1 + Math.random() * 2.5, f.fz * bk + (Math.random() - .5) * 2, nitro ? 1.6 : 3, nitro ? .9 : 1.4, nitro ? 3.2 : .3, .5 + Math.random() * .3);
+      if (c.flame > .15) sparkEmit(x, p.y + .4, z, f.fx * bk + (Math.random() - .5) * 2, 1 + Math.random() * 2.5, f.fz * bk + (Math.random() - .5) * 2, RACE.sea ? 1.2 : nitro ? 1.6 : 3, RACE.sea ? 1.6 : nitro ? .9 : 1.4, RACE.sea ? 2.4 : nitro ? 3.2 : .3, .5 + Math.random() * .3);
       else sparkEmit(x, p.y + .1, z, f.fx * bk + (Math.random() - .5) * 3, .5 + Math.random() * 1.5, f.fz * bk + (Math.random() - .5) * 3, 1.8, 1.8, 2.6, .25 + Math.random() * .2);
     }
   });
@@ -738,7 +977,8 @@ function renderFX(t, s, me, cam){
     const tr = R3.trails.get(c.id), m = R3.cars.get(c.id); if (!tr || !m || !tr.tyre) return;
     const f = frameAt(VD(c)), p = m.car.position, boost = c.flame > .15;
     const bc = (now - m.fx.boostT) < 1800 && c === RACE.me ? new T.Color(m.fx.col) : null, col = bc || tr.col;
-    const wheel = sd => [p.x - f.fx * 1.42 + f.rx * sd * .86, p.y + .06, p.z - f.fz * 1.42 + f.rz * sd * .86];
+    const wheel = RACE.sea ? sd => [p.x - f.fx * 2.6 + f.rx * sd * .95, .06, p.z - f.fz * 2.6 + f.rz * sd * .95]      // boats: off the stern quarters, on the water
+                           : sd => [p.x - f.fx * 1.42 + f.rx * sd * .86, p.y + .06, p.z - f.fz * 1.42 + f.rz * sd * .86];
     tr.thist.unshift({ t: now, w: [-1, 1].map(wheel) });
     const moving = c.v > 4 && RACE.phase !== 'count';
     const life = !moving ? 0 : (boost ? 600 : 340 + Math.min(220, c.v * 3));
@@ -753,7 +993,15 @@ function renderFX(t, s, me, cam){
         C.setXYZ(i * 2, r, g, b); C.setXYZ(i * 2 + 1, r, g, b); }
       P.needsUpdate = true; C.needsUpdate = true; });
     // sparkle off the wheels (more at speed and on boosts), only for cars near you
-    if (moving && Math.abs(VD(c) - VD(RACE.me)) < 60){
+    if (moving && RACE.sea && Math.abs(VD(c) - VD(RACE.me)) < 70){
+      // spray: thrown out sideways off the stern quarters and the bow, whiter and higher on a boost
+      const rate = boost ? 1 : Math.min(.8, c.v / 60);
+      [-1, 1].forEach(sd => { for (let k = 0; k < 2; k++){ if (Math.random() > rate) continue;
+        const bow = k === 1, bx = bow ? p.x + f.fx * 1.6 + f.rx * sd * 1.0 : wheel(sd)[0], bz = bow ? p.z + f.fz * 1.6 + f.rz * sd * 1.0 : wheel(sd)[2], out = (bow ? 1.8 : 1) + Math.random() * 1.8, br = (boost ? 1.4 : .9) * (.7 + Math.random() * .5);
+        sparkEmit(bx, .15, bz, f.fx * c.v * .9 + f.rx * sd * out, (bow ? 1 : 1.6) + Math.random() * (boost ? 3.2 : 2), f.fz * c.v * .9 + f.rz * sd * out,      // they travel with the boat, so they don't fly into the camera
+          1.1 * br, 1.45 * br, 1.9 * br, .22 + Math.random() * .25); } });
+    }
+    else if (moving && Math.abs(VD(c) - VD(RACE.me)) < 60){
       const rate = boost ? .9 : Math.min(.45, c.v / 120);
       [-1, 1].forEach(sd => { if (Math.random() > rate) return; const [x, y, z] = wheel(sd), br = boost ? 2.4 : 1.6;
         sparkEmit(x + (Math.random() - .5) * .2, y + .05, z + (Math.random() - .5) * .2, f.fx * c.v * .85 + (Math.random() - .5) * 1.5, .6 + Math.random() * 1.6, f.fz * c.v * .85 + (Math.random() - .5) * 1.5,

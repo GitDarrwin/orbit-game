@@ -35,7 +35,9 @@ async function startRace(opts){
   if (typeof clearScene === 'function') clearScene();
   stopRace();
   G = null; renderHUD();
-  Object.assign(RACE, { word, used: new Set(), words: [], phase: 'count', solo: !!opts.solo, shake: 0, skyOff: 0,
+  // road or water: solo races take turns, party races pick from the round's word so every player gets the same course
+  const sea = opts.sea != null ? !!opts.sea : [...String(opts.core)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) | 0, 7) & 1;
+  Object.assign(RACE, { word, used: new Set(), words: [], phase: 'count', solo: !!opts.solo, shake: 0, skyOff: 0, sea: !!sea && !R3.failed,
     goAt: performance.now() + (opts.goIn ?? 3600), finishedShown: false, packName: opts.packName || '' });
   RACE.endAt = RACE.goAt + R_LIMIT * 1000;
   RACE.cars = opts.players.map((p, i) => ({ id: p.id, name: p.name, color: p.color, bot: !!p.bot, skill: p.skill || 1,
@@ -51,15 +53,15 @@ async function startRace(opts){
   hud.innerHTML = `
     <div class="rcore"><span class="rcat">${esc(RACE.packName || 'CORE WORD')}</span><b>${esc(word.w.toUpperCase())}</b></div>
     <div class="rpos" id="rPos">–</div>
-    <div class="rspd"><b id="rSpd">0</b><span>KM/H</span><i id="rTime">75.0</i></div>
+    <div class="rspd"><b id="rSpd">0</b><span>${RACE.sea ? 'KNOTS' : 'KM/H'}</span><i id="rTime">75.0</i></div>
     <div class="rprog" id="rProg">${RACE.cars.map(c => `<span class="rdot ${c === RACE.me ? 'me' : ''}" data-id="${esc(c.id)}" style="--pc:${c.color}"></span>`).join('')}<em class="rflag"></em></div>`;
   closeOv(); showDock(true);
   const i = $('#inp'); i.placeholder = 'type words close to ' + word.w + '…'; i.disabled = true; $('#bLaunch').innerHTML = `${ic('fire')}BOOST`;
-  setFB(`Words close to <b style="color:var(--amber)">${esc(word.w.toUpperCase())}</b> boost your car. Closer = faster!`, true);
+  setFB(`Words close to <b style="color:var(--amber)">${esc(word.w.toUpperCase())}</b> boost your ${RACE.sea ? 'boat' : 'car'}. Closer = faster!`, true);
   if (RACE.solo){ clearInterval(RACE.botT); RACE.botT = setInterval(botTick, 120); }
   raStart(RACE.goAt - performance.now());       // music: build-up now, drop on GO
   if (!R3.failed) document.body.classList.add('raceload');   // hide the 2D road while 3D loads (no flash)
-  if (await init3D()) await setupRace3D();      // 3D highway when WebGL works, otherwise the 2D road
+  if (await init3D()) await setupRace3D(); else RACE.sea = false;      // 3D highway when WebGL works, otherwise the 2D road
   document.body.classList.remove('raceload');
   return true;
 }
@@ -72,7 +74,8 @@ async function startSoloRace(packId){
   const names = [...BOT_NAMES].sort(() => Math.random() - .5);
   const bots = [0, 1, 2].map(i => ({ id: 'bot' + i, name: names[i], color: ['#ff5d8f','#ffe066','#c79bff'][i], bot: true, skill: [0.82, 1, 1.15][i] }));
   RACE.soloPack = packId;
-  startRace({ core, solo: true, players: [me, ...bots], meId: 'me', packName: pack.name.toUpperCase() });
+  const sea = !store.get('orbit:rsea', false); store.set('orbit:rsea', sea);   // alternate: road, water, road…
+  startRace({ core, solo: true, sea, players: [me, ...bots], meId: 'me', packName: pack.name.toUpperCase() });
 }
 
 /* ---------------- input ---------------- */
@@ -419,7 +422,7 @@ function raceHud(now){
     if (p){ p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
   }
   RACE.lastPlace = RACE.phase === 'go' ? pos : 0;
-  const s = $('#rSpd'); if (s) s.textContent = Math.round(me.v * 3.6);
+  const s = $('#rSpd'); if (s) s.textContent = Math.round(me.v * (RACE.sea ? 1.944 : 3.6));
   const tl = $('#rTime'); if (tl) tl.textContent = RACE.phase === 'count' ? R_LIMIT.toFixed(1) : me.fin !== null ? me.fin.toFixed(1) + 's' : Math.max(0, (RACE.endAt - now) / 1000).toFixed(1);
   RACE.cars.forEach(c => { const d = document.querySelector(`.rdot[data-id="${CSS.escape(c.id)}"]`); if (d) d.style.left = Math.min(100, c.d / R_LEN * 100) + '%'; });
 }
