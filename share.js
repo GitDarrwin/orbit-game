@@ -84,6 +84,52 @@ function scOrbit(x, o, cx, cy, R){
     if (p.ringed) scRing(x, best.x, best.y, size, true);
   });
 }
+// Race: the core word is the sun and the racers lap an orbit around it, finishing order shown on the track
+function scCar(x, X, Y, h, col, sy, k = 1.75){
+  // a top-down sports car, h = heading on the ground, squashed by sy for the tilted view
+  const ch = Math.cos(h), sh = Math.sin(h), dark = scShade(col, .62), lite = scMix(col, '#ffffff', .35);
+  const inBody = (u, v) => u >= -7 && u <= 7 && Math.abs(v) <= (u > 4.5 ? 3.6 - (u - 4.5) * .9 : u < -6 ? 3.2 : 3.6);
+  for (let py = -16; py <= 16; py++) for (let px = -16; px <= 16; px++){
+    const gx = px / k, gy = py / sy / k, u = gx * ch + gy * sh, v = -gx * sh + gy * ch;
+    if (!inBody(u, v)){ if (inBody(u * .86, v * .78)) { x.fillStyle = '#05041a'; x.fillRect(Math.round(X + px), Math.round(Y + py), 1, 1); } continue; }
+    let c = v > 1.2 ? dark : Math.abs(v) < .7 ? lite : col;
+    if (u > -3 && u < 2.6 && Math.abs(v) < 2.5) c = u > 1.4 ? '#7fe3ff' : '#160f2c';          // windscreen + roof glass
+    if (u >= 5.6 && Math.abs(v) >= 1.2 && Math.abs(v) <= 3) c = '#fff3b0';                    // headlights
+    if (u <= -6.2) c = Math.abs(v) > 1.1 ? '#ff2a4a' : '#2a0a14';                             // tail lights
+    x.fillStyle = c; x.fillRect(Math.round(X + px), Math.round(Y + py), 1, 1);
+  }
+}
+function scTrack(x, o, cx, cy){
+  const rx = 114, ry = 76, sy = ry / rx, W = .11;
+  scGlow(x, cx, cy, 56, '#ff8c1a', .5); scGlow(x, cx, cy, 34, '#ffd23f', .45);
+  // the track: wet asphalt band with neon edges (pink outside, teal inside) and a dashed centre line
+  for (let py = Math.floor(cy - ry * 1.1); py <= cy + ry * 1.1; py++) for (let px = Math.floor(cx - rx * 1.1); px <= cx + rx * 1.1; px++){
+    const dx = (px - cx) / rx, dy = (py - cy) / ry, e = Math.hypot(dx, dy), t = e - 1; if (Math.abs(t) > W) continue;
+    const a = Math.atan2(dy, dx), edge = W - Math.abs(t);
+    let c = (px + py * 2) % 5 === 0 ? '#241d40' : scB(px, py) > .8 ? '#1c1736' : '#161230';
+    if (edge < .018) c = t > 0 ? '#ff5a8a' : '#3ee6c4';
+    else if (Math.abs(t) < .008 && Math.floor((a + 7) * 18) % 2 === 0) c = '#8a80a8';
+    if (Math.abs(a - Math.PI / 2) < .06) c = ((Math.floor(px / 2) + Math.floor(py)) % 2) ? '#ffffff' : '#05041a';   // chequered finish line, front and centre
+    x.fillStyle = c; x.fillRect(px, py, 1, 1);
+  }
+  // your boost words orbit inside the track, coloured by how close they were
+  const ws = (o.planets || []).slice(0, 8), skip = o.sun && o.sun.length > 2;
+  ws.forEach((p, i) => { const a = -Math.PI * .95 + (i + .5) / ws.length * Math.PI * (skip ? 1.25 : 1.9), d = .55;
+    const px = cx + Math.cos(a) * rx * d, py = cy + Math.sin(a) * ry * d * 1.05, sz = p.s >= 76 ? 4.2 : p.s >= 58 ? 3.6 : p.s >= 39 ? 3 : 2.4, col = SC_TIER(p.s);
+    scGlow(x, px, py, sz * 2.4, col, .25); scSphere(x, px, py, sz, col); });
+  scSphere(x, cx, cy, 21, '#ffd23f', { sun: true });
+  // racers in finishing order: the winner just over the line, everyone else strung out behind
+  const cars = o.cars || [], gap = Math.min(.55, 2.7 / Math.max(1, cars.length - 1)), pos = cars.map((c, i) => {
+    const th = Math.PI / 2 - .36 + i * gap; return { c, th, X: cx + Math.cos(th) * rx, Y: cy + Math.sin(th) * ry, h: th - Math.PI / 2 }; });
+  pos.slice().reverse().forEach(p => {             // speed streaks first, so no car is drawn over by someone's trail
+    for (let k = 1; k < 30; k++){ const th = p.th + .09 + k * .011; if (scB(k, Math.round(p.Y)) > 1 - k / 30) continue;
+      x.fillStyle = k < 8 ? scMix(p.c.color, '#ffffff', .3) : p.c.color; x.fillRect(Math.round(cx + Math.cos(th) * rx), Math.round(cy + Math.sin(th) * ry) + (k % 2 ? 1 : -1), 1, 1); } });
+  pos.sort((a, b) => a.Y - b.Y).forEach(p => {
+    scGlow(x, p.X, p.Y + 2, 15, p.c.color, p.c.me ? .5 : .32);
+    scCar(x, p.X, p.Y, p.h, p.c.color, sy);
+    if (p.c.me) o.youAt = { x: p.X, y: p.Y - 11 };
+  });
+}
 // Last Call: the revolver cylinder, one chamber per pull
 function scCylinder(x, o, cx, cy){
   scGlow(x, cx, cy, 80, '#ff5a8a', .35);
@@ -108,7 +154,7 @@ async function scRender(o){
   const lo = document.createElement('canvas'); lo.width = SC.W; lo.height = SC.H; const x = lo.getContext('2d');
   scBackground(x, o.seed);
   const cy = 198;
-  if (o.scene === 'cylinder') scCylinder(x, o, SC.W / 2, cy); else scOrbit(x, o, SC.W / 2, cy, 94);
+  if (o.scene === 'cylinder') scCylinder(x, o, SC.W / 2, cy); else if (o.scene === 'track') scTrack(x, o, SC.W / 2, cy); else scOrbit(x, o, SC.W / 2, cy, 94);
   // tier row under the score
   const row = o.row || [], gap = row.length > 8 ? 11 : 14, y0 = 338, x0 = SC.W / 2 - (row.length - 1) * gap / 2;
   row.forEach((c, i) => scSphere(x, x0 + i * gap, y0, 4.2, c));
@@ -132,6 +178,9 @@ async function scRender(o){
   g.fillStyle = '#05041a'; g.fillRect((C - tw / 2 + 1) * S, 82 * S, tw * S, 15 * S);
   g.fillStyle = o.tagColor || '#3ee6c4'; g.fillRect((C - tw / 2) * S, 81 * S, tw * S, 15 * S);
   text(o.tag, C, 92, 8, '#05041a', null);
+  if (o.youAt){ const yx = o.youAt.x, yy = o.youAt.y; g.fillStyle = '#3ee6c4';
+    for (let k = 0; k < 3; k++) g.fillRect((yx - 2 + k) * S, (yy + k - 4) * S, (5 - k * 2) * S, S);   // little arrow pointing down
+    text('YOU', yx, yy - 7, 6, '#3ee6c4'); }
   // what's on the sun
   if (o.sun){ const short = o.sun.length <= 2, px = fit(o.sun, short ? 16 : 8, short ? 38 : 120, 4);
     if (short || g.measureText(o.sun).width <= 38 * S) text(o.sun, C, cy + px / 2, px, '#3a1200', 'rgba(255,243,176,.7)');
@@ -225,8 +274,9 @@ function shareMysteryCard(won){
 }
 function shareRaceCard(place, cars, words, fin){
   const PL = ['1ST', '2ND', '3RD'][place - 1] || place + 'TH';
+  const order = [...RACE.cars].sort((a, b) => (a.fin ?? 1e9) - (b.fin ?? 1e9) || b.d - a.d).map(c => ({ color: c.color, me: c === RACE.me }));
   shareCard({
-    seed: words.length * 31 + place, file: 'race', tag: 'RACE', tagColor: '#ff5a8a', sun: RACE.word.w.toUpperCase(),
+    seed: words.length * 31 + place, file: 'race', tag: 'RACE', tagColor: '#ff5a8a', sun: RACE.word.w.toUpperCase(), scene: 'track', cars: order,
     planets: words.map(g => ({ s: g.s, rank: g.rank, ringed: g.rank && g.rank <= 3 })), row: words.slice(0, 12).map(g => SC_TIER(g.s)),
     big: `${PL} PLACE`, line: `${fin !== null ? fin.toFixed(1) + 's · ' : ''}${words.length} WORD${words.length === 1 ? '' : 'S'} · ${cars} RACERS`,
     cta: 'RACE ME', text: `ORBIT RACE 🏎️ ${PL.toLowerCase()} place on "${RACE.word.w.toUpperCase()}"${fin !== null ? ' in ' + fin.toFixed(1) + 's' : ''}\n${words.slice(0, 10).map(g => TIER(g.s).em).join('')}\nRace me: https://${SC.URL}`,
