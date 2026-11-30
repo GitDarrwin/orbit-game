@@ -23,7 +23,6 @@ function homeSprite(kind, r){
     ring(false); scSphere(x, m, m, r, '#ff5a8a'); ring(true);
   } else if (kind === 'party'){
     scSphere(x, m, m, r, '#3ee6c4');
-    [[-.6, r + 4, r * .28, '#ffd23f'], [2.4, r + 5, r * .3, '#c79bff'], [1.2, r + 4.5, r * .24, '#ff5a36']].forEach(([a, d, mr, c]) => scSphere(x, m + Math.cos(a) * d, m + Math.sin(a) * d * .8, Math.max(1.4, mr), c));
   } else {
     scSphere(x, m, m, r, '#c2185b');
     x.fillStyle = '#ff8fae'; for (let k = 0; k < r * 2; k++) x.fillRect(Math.round(m - r + k), Math.round(m + Math.sin(k * .9) * .8), 1, 1);
@@ -41,19 +40,21 @@ function homeLayout(){
   for (let y = 0; y < lh; y++) for (let x = 0; x < lw; x++){ const t = Math.min(1, Math.hypot(x - cx, (y - cy) * 1.3) / Math.max(lw, lh) * 1.6), o = (y * lw + x) * 4;
     img.data[o] = A[0] + (B2[0] - A[0]) * t; img.data[o + 1] = A[1] + (B2[1] - A[1]) * t; img.data[o + 2] = A[2] + (B2[2] - A[2]) * t; img.data[o + 3] = 255; }
   g.putImageData(img, 0, 0);
-  const R = scRand(17);
-  for (let i = 0; i < lw * lh / 140; i++){ g.fillStyle = R() > .85 ? '#a9a2d8' : '#3d3770'; g.fillRect(Math.floor(R() * lw), Math.floor(R() * lh), 1, 1); }
+  const R = scRand(17), stars = [];
+  for (let i = 0; i < lw * lh / 140; i++) stars.push({ x: R() * lw, y: R() * lh, b: R(), ph: R() * 6.28, sp: .6 + R() * 2.2, z: R() < .7 ? 1 : 2.5 });
   [rin, rout].forEach(([rx, ry]) => { g.fillStyle = '#2c2660'; const n = Math.floor(rx * 6); for (let i = 0; i < n; i += 2){ const a = i / n * Math.PI * 2; g.fillRect(Math.round(cx + Math.cos(a) * rx), Math.round(cy + Math.sin(a) * ry), 1, 1); } });
   scGlow(g, cx, cy, sr * 2.2, '#7a2a08', .45); scGlow(g, cx, cy, sr * 1.55, '#ff8c1a', .45);
   const sun = document.createElement('canvas'); sun.width = sun.height = Math.ceil(sr * 2 + 4); scSphere(sun.getContext('2d'), sr + 2, sr + 2, sr, '#ffd23f', { sun: true });
   const P = [
-    { k: 'mystery', ring: rout, a: 192 * Math.PI / 180, sp: .007, r: sr * .38 },
-    { k: 'race', ring: rin, a: -28 * Math.PI / 180, sp: .011, r: sr * .3 },
-    { k: 'party', ring: rin, a: 152 * Math.PI / 180, sp: .011, r: sr * .32 },
-    { k: 'lastcall', ring: rout, a: 16 * Math.PI / 180, sp: .007, r: sr * .3 }];
+    { k: 'mystery', ring: rout, a: 192 * Math.PI / 180, sp: .034, r: sr * .38 },
+    { k: 'race', ring: rin, a: -28 * Math.PI / 180, sp: .052, r: sr * .3 },
+    { k: 'party', ring: rin, a: 152 * Math.PI / 180, sp: .052, r: sr * .32 },
+    { k: 'lastcall', ring: rout, a: 16 * Math.PI / 180, sp: .034, r: sr * .3 }];
+  const moons = [['#ffd23f', .28, 4, 1.1], ['#c79bff', .3, 5.2, -.8], ['#ff5a36', .24, 4.6, 1.6]].map(([c, f, d, sp]) => {
+    const r = Math.max(1.4, sr * .32 * f), cv = document.createElement('canvas'); cv.width = cv.height = Math.ceil(r * 2 + 3); scSphere(cv.getContext('2d'), r + 1.5, r + 1.5, r, c); return { cv, d: sr * .32 + d, sp, a: R() * 6 }; });
   P.forEach(p => { p.spr = homeSprite(p.k, p.r); const el = document.getElementById('hp-' + p.k);
     if (el){ el.style.setProperty('--ph', Math.round(p.r * 2 * L + 6) + 'px'); el.style.setProperty('--pw', Math.round(p.r * 2.4 * L) + 'px'); } });
-  Object.assign(HOME, { lw, lh, sr, cx, cy, bg, sun, P });
+  Object.assign(HOME, { lw, lh, sr, cx, cy, bg, sun, P, stars, moons, shoot: null, nextShoot: 2 });
   const s = document.getElementById('hSun'), word = s.dataset.w || '?', d = sr * 2 * L * .78;
   s.style.left = cx * L + 'px'; s.style.top = cy * L + 'px';
   s.style.fontSize = Math.round(word === '?' ? Math.min(44, sr * L * .5) : Math.min(28, d / (word.length * 1.05))) + 'px';
@@ -63,12 +64,30 @@ function homeLayout(){
 function homeFrame(t){
   if (!HOME.on) return;
   HOME.raf = requestAnimationFrame(homeFrame);
-  if (t - (HOME.last || 0) < 33) return; HOME.last = t;                 // 30 fps is plenty for a slow orbit
-  const { lw, lh, cx, cy, bg, sun, P, sr, L } = HOME, x = document.getElementById('homeCv').getContext('2d'), sec = (t - HOME.t0) / 1000;
+  const { lw, lh, cx, cy, bg, sun, P, sr, L, stars, moons } = HOME, x = document.getElementById('homeCv').getContext('2d'), sec = (t - HOME.t0) / 1000;
+  const px = (X, Y, c) => { x.fillStyle = c; x.fillRect(Math.round(X), Math.round(Y), 1, 1); };
   x.drawImage(bg, 0, 0);
-  const pos = P.map(p => { const a = p.a + sec * p.sp; return { p, x: cx + Math.cos(a) * p.ring[0], y: cy + Math.sin(a) * p.ring[1], back: Math.sin(a) < 0 }; });
-  const draw = q => x.drawImage(q.p.spr, Math.round(q.x - q.p.spr.width / 2), Math.round(q.y - q.p.spr.height / 2));
+  // stars: twinkle, and drift a little with the mouse (near ones more)
+  const mx = HOME.mx || 0, my = HOME.my || 0;
+  stars.forEach(s => { const tw = .5 + .5 * Math.sin(sec * s.sp + s.ph), X = s.x - mx * s.z * 2, Y = s.y - my * s.z * 1.4;
+    px(X, Y, s.b > .85 ? (tw > .55 ? '#fff3b0' : '#a9a2d8') : tw > .7 ? '#7d76b8' : '#3d3770');
+    if (s.b > .97 && tw > .85){ x.fillStyle = '#5c5590'; x.fillRect(Math.round(X) - 1, Math.round(Y), 3, 1); x.fillRect(Math.round(X), Math.round(Y) - 1, 1, 3); } });
+  // a shooting star every few seconds
+  if (!HOME.shoot && !HOME.calm && sec > HOME.nextShoot){ HOME.shoot = { x: lw * (.45 + Math.random() * .5), y: lh * Math.random() * .25, t: sec }; HOME.nextShoot = sec + 4 + Math.random() * 6; }
+  if (HOME.shoot){ const k = (sec - HOME.shoot.t) / .9; if (k > 1) HOME.shoot = null; else for (let i = 0; i < 10; i++){ const f = k * 40 - i * 1.6; if (f < 0) continue;
+    px(HOME.shoot.x - f, HOME.shoot.y + f * .45, i < 2 ? '#fff3b0' : i < 5 ? '#ffd23f' : '#5c5590'); } }
+  const calm = HOME.calm ?? (HOME.calm = matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const pos = P.map(p => { const a = p.a + sec * p.sp * (calm ? .2 : 1); return { p, x: cx + Math.cos(a) * p.ring[0], y: cy + Math.sin(a) * p.ring[1], back: Math.sin(a) < 0 }; });
+  const draw = q => {
+    if (q.p.k === HOME.hover){ const r = q.p.r + 4 + Math.sin(sec * 6) * .8; for (let i = 0; i < 28; i += 2){ const a = i / 28 * 6.28 + sec; px(q.x + Math.cos(a) * r, q.y + Math.sin(a) * r, '#fff3b0'); } }
+    x.drawImage(q.p.spr, Math.round(q.x - q.p.spr.width / 2), Math.round(q.y - q.p.spr.height / 2));
+    if (q.p.k === 'party') moons.forEach(m => { const a = m.a + sec * m.sp; x.drawImage(m.cv, Math.round(q.x + Math.cos(a) * m.d - m.cv.width / 2), Math.round(q.y + Math.sin(a) * m.d * .7 - m.cv.height / 2)); });
+    if (q.p.k === 'mystery') for (let i = 0; i < 5; i++){ const a = Math.random() * 6.28, d = q.p.r + 1.5 + Math.random() * 2.5; px(q.x + Math.cos(a) * d, q.y + Math.sin(a) * d, Math.random() < .5 ? '#ffd23f' : '#ff8c1a'); }
+  };
   pos.filter(q => q.back).forEach(draw);
+  // the sun's rays turn slowly and flicker
+  for (let k = 0; k < 18; k++){ const a = k / 18 * 6.28 + sec * .12, len = sr * (k % 2 ? .32 : .55) * (.8 + .25 * Math.sin(sec * 3 + k * 1.7));
+    for (let d = sr + 2; d < sr + 2 + len; d += 2) px(cx + Math.cos(a) * d, cy + Math.sin(a) * d, d < sr + len * .5 ? '#ffd23f' : '#ff8c1a'); }
   x.drawImage(sun, Math.round(cx - sun.width / 2), Math.round(cy - sun.height / 2));
   pos.filter(q => !q.back).forEach(draw);
   pos.forEach(q => { const el = document.getElementById('hp-' + q.p.k); if (el) el.style.transform = `translate(${Math.round(q.x * L)}px,${Math.round((q.y - q.p.r) * L - 3)}px)`; });
@@ -80,7 +99,10 @@ function homeIntro({ n, done, st, ch }){
   closeOv();
   let el = document.getElementById('home');
   if (!el){ el = document.createElement('div'); el.id = 'home'; document.body.appendChild(el);
-    addEventListener('resize', () => { if (!HOME.on) return; if (!homeWide()) { hideHome(); intro(); } else homeLayout(); }); }
+    addEventListener('resize', () => { if (!HOME.on) return; if (!homeWide()) { hideHome(); intro(); } else homeLayout(); });
+    addEventListener('pointermove', e => { if (!HOME.on) return; HOME.mx = (e.clientX / innerWidth - .5) * 2; HOME.my = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
+    el.addEventListener('pointerover', e => { const a = e.target.closest && e.target.closest('.hplanet'); HOME.hover = a ? a.id.slice(3) : null; });
+    el.addEventListener('pointerleave', () => HOME.hover = null); }
   const word = done && G === null && DATA.days ? dailyWord(n).toUpperCase() : null;
   const mysDone = store.get('orbit:m:' + n, null), streak = st.streak && (st.last === n || st.last === n - 1) ? st.streak : 0, bm = store.get('orbit:bm', 0) || 0;
   const pl = (k, name, sub, color, extra = '') => `<a class="hplanet" id="hp-${k}" href="#" style="--c:${color}"><b>${name}${extra}</b><span>${sub}</span></a>`;
