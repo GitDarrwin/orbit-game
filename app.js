@@ -547,7 +547,11 @@ function blueMoon(sub){
   let el = document.getElementById('bmoon'); if (!el){ el = document.createElement('div'); el.id = 'bmoon'; document.body.appendChild(el); }
   el.innerHTML = `<div class="bm"><img src="${bigMoon()}" alt=""><b>BLUE MOON</b><span>${esc(sub)}</span></div>`;
   el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
-  el.onclick = () => el.classList.remove('on'); clearTimeout(blueMoon.t); blueMoon.t = setTimeout(() => el.classList.remove('on'), 3200);
+  // a tap only skips it after the first 2 seconds (a tap to put the phone keyboard away shouldn't kill the moment)
+  const t0 = performance.now(); el.onclick = () => { if (performance.now() - t0 > 2000) el.classList.remove('on'); };
+  clearTimeout(blueMoon.t); blueMoon.t = setTimeout(() => el.classList.remove('on'), 3200);
+  // on phones, drop the keyboard so the whole moon is visible
+  if (matchMedia('(pointer:coarse)').matches && document.activeElement && document.activeElement.tagName === 'INPUT') document.activeElement.blur();
   // a soft rising chime, and the sky lights up blue
   [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .5, 'triangle', .05, 0, i * .09));
   tone(262, 1.2, 'sine', .04, 0, .1);
