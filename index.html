@@ -4,6 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>ORBIT — Guess the words closest to the core</title>
+<link rel="canonical" href="https://play-orbit.fun/">
+<script>
+/* Moving house: orbittesty.netlify.app -> play-orbit.fun.
+   Browsers keep saved data per address, so the old address packs up the player's ORBIT data (streak, stats, results)
+   into the link and the new address unpacks it. The old address only sends people over once the new one really answers,
+   and Discord is never affected: inside Discord the game runs from Discord's own address. */
+(function(){
+  var NEW = 'play-orbit.fun', OLD = 'orbittesty.netlify.app';
+  try {
+    if (location.hostname === OLD){
+      var go = function(){
+        if (document.body && document.body.classList.contains('ingame')) return setTimeout(go, 3000);   // never yank someone mid-game
+        var d = {}, n = 0;
+        for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if (k && k.indexOf('orbit:') === 0){ d[k] = localStorage.getItem(k); n++; } }
+        location.replace('https://' + NEW + location.pathname + location.search + (n ? '#mig=' + encodeURIComponent(JSON.stringify(d)) : ''));
+      };
+      var ctl = window.AbortController ? new AbortController() : null; setTimeout(function(){ ctl && ctl.abort(); }, 4000);
+      fetch('https://' + NEW + '/robots.txt?ping=' + Date.now(), { mode: 'no-cors', cache: 'no-store', signal: ctl ? ctl.signal : undefined }).then(go, function(){});
+    } else if (location.hash.indexOf('#mig=') === 0){
+      var d = JSON.parse(decodeURIComponent(location.hash.slice(5)));
+      Object.keys(d).forEach(function(k){
+        if (k.indexOf('orbit:') !== 0 || typeof d[k] !== 'string') return;
+        var cur = localStorage.getItem(k);
+        if (cur === null) localStorage.setItem(k, d[k]);
+        else if (k === 'orbit:stats'){ try { if ((JSON.parse(d[k]).played || 0) > (JSON.parse(cur).played || 0)) localStorage.setItem(k, d[k]); } catch (e) {} }
+      });
+      history.replaceState(null, '', location.pathname + location.search);
+      window.ORBIT_MOVED = true;
+    }
+  } catch (e) {}
+})();
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -12,13 +44,13 @@
 <meta property="og:site_name" content="ORBIT">
 <meta property="og:title" content="ORBIT: guess what's closest to the core">
 <meta property="og:description" content="A daily word game in space. Can you beat my score?">
-<meta property="og:url" content="https://orbittesty.netlify.app/">
-<meta property="og:image" content="https://orbittesty.netlify.app/assets/og.jpg">
+<meta property="og:url" content="https://play-orbit.fun/">
+<meta property="og:image" content="https://play-orbit.fun/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ORBIT: a pixel sun with planets in orbit">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://orbittesty.netlify.app/assets/og.jpg">
+<meta name="twitter:image" content="https://play-orbit.fun/assets/og.jpg">
 <meta name="theme-color" content="#05041a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -455,15 +487,15 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=24"></script>
-<script src="app.js?v=24"></script>
-<script src="raceaudio.js?v=24"></script>
-<script src="race3d.js?v=24"></script>
-<script src="race.js?v=24"></script>
-<script src="lastcallaudio.js?v=24"></script>
-<script src="lastcall3d.js?v=24"></script>
-<script src="lastcall.js?v=24"></script>
-<script src="share.js?v=24"></script>
-<script src="discord.js?v=24"></script>
+<script src="config.js?v=25"></script>
+<script src="app.js?v=25"></script>
+<script src="raceaudio.js?v=25"></script>
+<script src="race3d.js?v=25"></script>
+<script src="race.js?v=25"></script>
+<script src="lastcallaudio.js?v=25"></script>
+<script src="lastcall3d.js?v=25"></script>
+<script src="lastcall.js?v=25"></script>
+<script src="share.js?v=25"></script>
+<script src="discord.js?v=25"></script>
 </body>
 </html>

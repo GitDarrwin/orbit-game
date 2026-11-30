@@ -94,7 +94,8 @@ function untilMidnight(){ const ms = 864e5 - ((Date.now()-EPOCH) % 864e5); const
 function toast(m){ const t=$('#toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>t.style.display='none',1800); }
 const b64e = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d = s => { try { s=s.replace(/-/g,'+').replace(/_/g,'/'); return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch(e){ return null; } };
-const baseURL = () => location.href.split('#')[0].split('?')[0];
+// links people share always point at the real site (inside Discord, location is Discord's proxy address)
+const baseURL = () => window.IN_DISCORD || /discordsays\.com$/.test(location.hostname) ? 'https://play-orbit.fun/' : location.href.split('#')[0].split('?')[0];
 const shade = (hex, f) => { const n=parseInt(hex.slice(1),16); const r=n>>16&255,g=n>>8&255,b=n&255; const m=v=>Math.max(0,Math.min(255,Math.round(f>1?v+(255-v)*(f-1):v*f))); return '#'+((1<<24)|(m(r)<<16)|(m(g)<<8)|m(b)).toString(16).slice(1); };
 const rgba = (hex, a) => { const n=parseInt(hex.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; };
 const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => v/16 - .5);
@@ -1340,6 +1341,7 @@ layout(); renderHUD(); showDock(true); $('#inp').disabled = true; $('#bLaunch').
 (function demo(){ [1,3,9,40,150,900].forEach(r => addPlanet({name:'', key:'d'+r, rank:r, s:sOf(r)}, {instant:true, noLabel:true})); coreEl.textContent = '?'; coreEl.style.fontSize = '16px'; })();
 requestAnimationFrame(frame);
 const BOOT = loadBase().catch(e => { console.error(e); return 'fail'; });
-setTimeout(() => track('open'), 1500);   // after discord.js has set IN_DISCORD
+setTimeout(() => track('open'), 1500);
+if (window.ORBIT_MOVED) setTimeout(() => toast('ORBIT MOVED TO PLAY-ORBIT.FUN · YOUR STREAK CAME WITH YOU'), 2500);   // after discord.js has set IN_DISCORD
 if (document.fonts) document.fonts.ready.then(() => { planets.forEach(p => p.lw = 0); coreEl.style.fontSize = coreFont()+'px'; });
 intro();

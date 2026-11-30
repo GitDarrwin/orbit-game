@@ -3,7 +3,7 @@
    Pixel art is drawn at 270x480 and scaled up 4x with no smoothing; text is drawn on top at full size
    (Press Start 2P at multiples of 8 stays crisp). Daily and Mystery Sun never show the answer.
    ===================================================================== */
-const SC = { W: 270, H: 480, S: 4, URL: 'orbittesty.netlify.app' };
+const SC = { W: 270, H: 480, S: 4, URL: 'play-orbit.fun' };
 const SC_BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
 const scB = (x, y) => SC_BAYER[y & 3][x & 3] / 16;
 function scRand(seed){ let s = (seed * 2654435761) >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
