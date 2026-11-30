@@ -327,7 +327,7 @@ function frame(t){
   g = gx.createRadialGradient(0,0,0,0,0,gr*4.5); g.addColorStop(0, `rgba(255,220,150,${.28+sunBoost*.3})`); g.addColorStop(1, 'rgba(255,160,80,0)');
   gx.fillStyle = g; gx.beginPath(); gx.arc(0,0,gr*4.5,0,Math.PI*2); gx.fill(); gx.restore();
   // planet glows
-  planets.forEach(p => { if (p.ghost) return; const px = (p.x+ox)*S, py = (p.y+oy)*S, rr = p.pr*p.scale*S*3.2, a = p.depth < 0 ? .16 : .3;
+  planets.forEach(p => { if (p.ghost) return; const px = (p.x+ox)*S, py = (p.y+oy)*S, rr = p.pr*p.scale*S*(p.moon ? 5.2 + Math.sin(performance.now()*.003)*.6 : 3.2), a = p.moon ? (p.depth < 0 ? .35 : .6) : p.depth < 0 ? .16 : .3;
     const gg = gx.createRadialGradient(px,py,0,px,py,rr); gg.addColorStop(0, rgba(p.c, a)); gg.addColorStop(1, rgba(p.c, 0)); gx.fillStyle = gg; gx.fillRect(px-rr,py-rr,rr*2,rr*2); });
   // vignette
   gx.globalCompositeOperation = 'source-over';
@@ -370,17 +370,27 @@ function drawPlanet(p, t){
   if (p.ringed) ring(false);
   sphere(p.x, p.y, r, p.pal, L, p.tex, t);
   if (p.ringed) ring(true);
+  if (p.moon){                                                     // four sparkles orbiting the moon, each twinkling in turn
+    for (let k = 0; k < 4; k++){
+      const a = t * .0009 + k * Math.PI / 2, d = r + 3.5 + Math.sin(t * .004 + k) * 1.2, tw = Math.sin(t * .006 + k * 1.7);
+      if (tw < -.2) continue;
+      const x = Math.round(p.x + Math.cos(a) * d), y = Math.round(p.y + Math.sin(a) * d * .8);
+      cx.fillStyle = tw > .6 ? '#ffffff' : '#9fd4ff'; cx.fillRect(x, y, 1, 1);
+      if (tw > .6){ cx.fillStyle = '#9fd4ff'; cx.fillRect(x - 1, y, 1, 1); cx.fillRect(x + 1, y, 1, 1); cx.fillRect(x, y - 1, 1, 1); cx.fillRect(x, y + 1, 1, 1); }
+    }
+  }
 }
 
 function burst(x, y, c, n=26, sp=.09){ for (let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=sp*(.4+Math.random()); parts.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v*.8, l:400+Math.random()*500, c: Math.random()<.3?'#fff3d6':c}); } }
 function floatText(x, y, txt, c){ const d=document.createElement('div'); d.className='float'; d.textContent=txt; d.style.color=c; d.style.left=(x*S)+'px'; d.style.top=(y*S-30)+'px'; $('#stage').appendChild(d); setTimeout(()=>d.remove(),1150); }
 
 function addPlanet(e, opts={}){
-  const s = e.s, tr = TIER(s), col = opts.color || (opts.friend ? '#c79bff' : tr.c), seed = Math.random()*10, kind = Math.floor(Math.random()*3);
+  const moon = e.rank === 1 && !opts.ghost && !opts.friend && !opts.color;           // the #1 word: a glowing blue moon, not a ringed planet
+  const s = e.s, tr = TIER(s), col = moon ? '#9fd4ff' : opts.color || (opts.friend ? '#c79bff' : tr.c), seed = Math.random()*10, kind = moon ? 2 : Math.floor(Math.random()*3);
   const p = { e, s, c: col, r: orbitR(s), ang: opts.ang ?? Math.random()*Math.PI*2,
-    pr: s>=76 ? 5.5 : s>=58 ? 4.5 : s>=39 ? 3.6 : 2.8, ringed: !!e.rank && e.rank <= 3 && !opts.ghost, ghost: !!opts.ghost, friend: !!opts.friend,
+    pr: moon ? 6.4 : s>=76 ? 5.5 : s>=58 ? 4.5 : s>=39 ? 3.6 : 2.8, ringed: !moon && !!e.rank && e.rank <= 3 && !opts.ghost, moon, ghost: !!opts.ghost, friend: !!opts.friend,
     quiet: !!opts.quiet, noPts: !!opts.noPts, state: opts.instant ? 'orbit' : 'fly', t0: performance.now(), fx: opts.from === 'edge' ? (Math.random() < .5 ? -8 : W + 8) : CX, fy: opts.from === 'edge' ? Math.random()*H*.6 : H + 8, bend: (Math.random()-.5)*90, x: CX, y: H, scale: 1, depth: 0,
-    pal: [shade(col,.18), shade(col,.38), shade(col,.62), col, shade(col,1.3), shade(col,1.65)],
+    pal: moon ? ['#2a4fa8', '#4a86e0', '#6fbcff', '#a8dbff', '#dcefff', '#ffffff'] : [shade(col,.18), shade(col,.38), shade(col,.62), col, shade(col,1.3), shade(col,1.65)],
     tex: kind === 0 ? (nx,ny,nz,t) => Math.sin(ny*7 + seed)*.13                                                   // gas bands
        : kind === 1 ? (nx,ny,nz,t) => { const lon = Math.atan2(nx,nz) + t*.0006; return Math.sin(lon*3+seed)*Math.sin(ny*4+seed)*.16; } // rotating continents
        :              (nx,ny,nz,t) => { const lon = Math.atan2(nx,nz) + t*.0004; return (Math.sin(lon*6+seed)*Math.cos(ny*5) > .55 ? -.22 : 0); } };   // craters
@@ -388,7 +398,7 @@ function addPlanet(e, opts={}){
   p.q = proj(p.ang, p.r);          // so a planet added mid-frame (e.g. a new clue) can be drawn straight away
   if (!opts.noLabel){
     const l = document.createElement('div'); l.className = 'lbl' + (p.ghost ? ' ghost' : '');
-    l.textContent = opts.label || e.name.toUpperCase(); l.style.color = p.ghost && !p.friend ? '#8f88c9' : col; labels.appendChild(l); p.lbl = l;
+    l.textContent = opts.label || e.name.toUpperCase(); l.style.color = p.ghost && !p.friend ? '#8f88c9' : moon ? '#d9ecff' : col; if (moon) l.classList.add('moonlbl'); labels.appendChild(l); p.lbl = l;
   }
   planets.push(p);
   return p;
@@ -592,7 +602,7 @@ function breakdown(){
 function fillRarity(R){
   const box = document.getElementById('rarity'); if (!box || !G) return;
   G.rarity = R;
-  if (!R || R.players < RARE_MIN){ box.innerHTML = R && R.players ? `<div class="center mute small">You're one of today's first ${R.players} player${R.players === 1 ? '' : 's'}. Rarity shows from ${RARE_MIN} players.</div>` : ''; return; }
+  if (!R || R.players < RARE_MIN){ box.innerHTML = R && R.players ? `<div class="center mute small">Rarity stats unlock at ${RARE_MIN} players · ${R.players} so far today</div>` : ''; return; }
   const best = rareFind(G.guesses, R);
   const bm = R.found && G.word.entries[0] && R.found[G.word.entries[0].key] != null ? R.found[G.word.entries[0].key] : null;
   const beat = beatPct(R);
@@ -635,7 +645,7 @@ function launch(){
   p.onArrive = () => {
     G.busy = false; G.landed++; renderHUD();
     const tr = TIER(e.s);
-    setFB(`${ic(tr.ic)} ${esc(cap(e.name))}: ${tr.nm} · ${rankTxt(e)} closest${e.rank && e.rank<=3?' '+ic('ringed'):''}`, true);
+    setFB(e.rank === 1 ? `${ic('bmoonIc')} <b style="color:#d9ecff">${esc(cap(e.name))}: BLUE MOON · #1 closest</b>` : `${ic(tr.ic)} ${esc(cap(e.name))}: ${tr.nm} · ${rankTxt(e)} closest${e.rank && e.rank<=3?' '+ic('ringed'):''}`, true);
     if (e.rank === 1) blueMoon(`${cap(e.name)} is the #1 closest word`);
     if (G.guesses.length >= maxG()) finish();
     else { const ii = $('#inp'); ii && ii.focus(); }
