@@ -31,6 +31,7 @@ function stopRace(){
 async function startRace(opts){
   // opts: {core, solo, players:[{id,name,color}], meId, goIn(ms), packName}
   let word; try { word = await loadWord(opts.core); } catch(e){ toast('COULD NOT LOAD WORD'); return false; }
+  if (!opts.solo && typeof track === 'function') track('party');
   if (typeof clearScene === 'function') clearScene();
   stopRace();
   G = null; renderHUD();
@@ -63,6 +64,7 @@ async function startRace(opts){
   return true;
 }
 async function startSoloRace(packId){
+  typeof track === 'function' && track('race');
   if (typeof loveNote === 'function') await loveNote();
   const pack = DATA.packs[packId] || DATA.packs.all, pool = pack.cores;
   const core = pool[Math.floor(Math.random() * pool.length)];

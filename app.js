@@ -77,6 +77,15 @@ const TIER = s => s>=76 ? {ic:'fire',  em:'🔥', c:'#ff5a36', nm:'CORE'}
                : s>=58 ? {ic:'pClose',em:'🟠', c:'#ffb627', nm:'CLOSE'}
                : s>=39 ? {ic:'pWarm', em:'🟡', c:'#ffe066', nm:'WARM'}
                :         {ic:'pFar',  em:'🔵', c:'#5ab0ff', nm:'FAR'};
+// anonymous play counter: a random device id and which mode started, nothing else. Fire and forget, never waited on.
+function track(m){ try {
+  const now = Date.now(); track.last = track.last || {}; if (now - (track.last[m] || 0) < 20000) return; track.last[m] = now;
+  let id = localStorage.getItem('orbit:sid'); if (!id){ id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()) + now).replace(/[^a-z0-9]/g, '').slice(0, 20); localStorage.setItem('orbit:sid', id); }
+  const src = window.IN_DISCORD ? 'discord' : (matchMedia('(display-mode: standalone)').matches || navigator.standalone) ? 'app' : 'web';
+  if (/^(localhost|127\.)/.test(location.hostname) || location.hash === '#localtest') return;
+  const body = JSON.stringify({ id, m, src }), url = (window.IN_DISCORD ? '/.proxy' : '') + '/api/hit';
+  if (!(navigator.sendBeacon && navigator.sendBeacon(url, body))) fetch(url, { method: 'POST', body, keepalive: true }).catch(() => {});
+} catch (e) {} }
 const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} } };
 const EPOCH = Date.UTC(2026,10,25);
 const dayNum = () => Math.floor((Date.now()-EPOCH)/864e5) + 1;
@@ -483,6 +492,7 @@ async function start(mode, core, challenge){
   try { word = await loadWord(core); } catch(e){ toast('COULD NOT LOAD WORD'); return; }
   clearScene();
   G = { mode, day: dayNum(), wi: core, word, guesses: [], landed: 0, done: false, challenge, busy: false };
+  track(mode === 'daily' || mode === 'challenge' || mode === 'party' ? mode : 'practice');
   layout(); revealCore(); renderHUD(); showDock(true); closeOv();
   document.body.classList.add('ingame');
   setFB(`${ic('rocket')} Launch words close in meaning to the core!`, true);
@@ -665,6 +675,7 @@ async function startMystery(){
   const core = mysteryWord(n); let word;
   try { word = await loadWord(core); } catch(e){ toast('COULD NOT LOAD WORD'); return; }
   clearScene();
+  track('mystery');
   G = { mode: 'mystery', day: n, wi: core, word, guesses: [], landed: 0, done: false, busy: false, score: 0, clues: mysteryClues(word), shown: 0 };
   layout(); coreEl.style.fontSize = Math.round(coreFont() * 1.8) + 'px'; coreEl.textContent = '?';
   renderHUD(); showDock(true); closeOv(); document.body.classList.add('ingame');
@@ -1165,7 +1176,7 @@ function planetIcon(c){ return planetIconCache[c] || (planetIconCache[c] = spher
 async function startPartyRound(st, silentReveal){
   stopRace();
   let word; try { word = await loadWord(st.round.core); } catch(e){ toast('COULD NOT LOAD WORD'); return; }
-  clearScene(); Party.seen = new Set();
+  clearScene(); Party.seen = new Set(); track('party');
   const playing = st.round.ids.includes(Party.me.id);
   G = { mode: 'party', day: dayNum(), wi: st.round.core, word, guesses: [], landed: 0, done: !playing || !!silentReveal, busy: false };
   layout(); revealCore(); renderHUD(); closeOv();
@@ -1317,5 +1328,6 @@ layout(); renderHUD(); showDock(true); $('#inp').disabled = true; $('#bLaunch').
 (function demo(){ [1,3,9,40,150,900].forEach(r => addPlanet({name:'', key:'d'+r, rank:r, s:sOf(r)}, {instant:true, noLabel:true})); coreEl.textContent = '?'; coreEl.style.fontSize = '16px'; })();
 requestAnimationFrame(frame);
 const BOOT = loadBase().catch(e => { console.error(e); return 'fail'; });
+setTimeout(() => track('open'), 1500);   // after discord.js has set IN_DISCORD
 if (document.fonts) document.fonts.ready.then(() => { planets.forEach(p => p.lw = 0); coreEl.style.fontSize = coreFont()+'px'; });
 intro();

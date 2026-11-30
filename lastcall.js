@@ -181,6 +181,7 @@ function lcAct(a){ if (LC.isHost) lcHostAct(LC.me, a); else if (LC.net) LC.net.s
    HOST: runs the game
    ===================================================================== */
 function lcHostStart(humans, size, net, code){
+  typeof track === 'function' && track('lastcall');
   const n = Math.min(LC_MAX, Math.max(size, humans.length, 2));
   const names = new Set(humans.map(p => p.name));
   const crew = [...LC_CREW].filter(c => !names.has(c.name)).sort(() => Math.random() - .5);
@@ -389,6 +390,7 @@ async function lcHCall(caller, w){
    GUEST start + shared bar entry
    ===================================================================== */
 async function lcGuestStart(m){
+  typeof track === 'function' && track('lastcall');
   LC.isHost = false; LC.H = null; LC.guest = true; LC.early = [];
   if (!LC3.ok || !LC.cats){ try { await Promise.all([lcLoadCats(), lc3Init()]); } catch (e){} }
   if (!LC3.ok){ toast('LAST CALL NEEDS WEBGL'); return lcLeaveLobby(); }
