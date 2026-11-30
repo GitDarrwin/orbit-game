@@ -936,6 +936,7 @@ function help(){
       <span class="chip" style="color:#ffe066">${ic('pWarm')}Warm · top 400</span><span class="chip" style="color:#5ab0ff">${ic('pFar')}Far · top 5,000</span>
     </div>
     <p class="small mute center" style="margin:0 0 8px">Move your mouse (or drag on mobile) to tilt the solar system. Finish the daily, then send a challenge link. Your friend gets the same core word and sees your planets next to theirs.</p>
+    ${window.IN_DISCORD ? '' : '<p class="small center" style="margin:0 0 10px"><a href="/how-to-play/" target="_blank" rel="noopener" style="color:var(--teal)">Full guide: every mode, Blue Moons and more</a></p>'}
     <button class="btn wide" id="bOk">GOT IT</button>`);
   $('#bOk').onclick = () => (G || Party.st) ? (Party.st && Party.st.phase === 'lobby' ? (Party.lobbyCode = '', lobby()) : closeOv()) : intro();
 }

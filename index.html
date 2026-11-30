@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>ORBIT — Guess the words closest to the core</title>
+<title>ORBIT: Daily Word Game in Space | Find the Closest Words</title>
 <link rel="canonical" href="https://play-orbit.fun/">
 <script>
 /* Moving house: orbittesty.netlify.app -> play-orbit.fun.
@@ -39,7 +39,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="description" content="A daily word game in space. Launch words at the sun: the closer in meaning, the tighter they orbit. Daily puzzle, Mystery Sun, races and Last Call.">
+<meta name="description" content="ORBIT is a free daily word game in space. Launch words at the sun: the closer in meaning, the tighter they orbit. New puzzle every day, plus Mystery Sun, races, party mode and Last Call. Play in your browser or in Discord.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://play-orbit.fun/#site","name":"ORBIT","alternateName":"ORBIT word game","url":"https://play-orbit.fun/"},
+ {"@type":"VideoGame","name":"ORBIT","url":"https://play-orbit.fun/","image":"https://play-orbit.fun/assets/og.jpg",
+  "description":"A free daily word game in space. Each day has one core word on the sun; launch words at it, and the closer they are in meaning, the tighter they orbit.",
+  "genre":["Word game","Puzzle","Trivia"],"gamePlatform":["Web browser","Discord"],"applicationCategory":"GameApplication","operatingSystem":"Any",
+  "playMode":["SinglePlayer","MultiPlayer"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+]}
+</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ORBIT">
 <meta property="og:title" content="ORBIT: guess what's closest to the core">
@@ -467,6 +476,7 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 </style>
 </head>
 <body>
+<noscript><div style="padding:24px;font-family:monospace;color:#e8dff5;background:#05041a"><h1>ORBIT: the daily word game in space</h1><p>Launch words at the sun: the closer they are in meaning to the core word, the tighter they orbit. ORBIT needs JavaScript to play. <a href="/how-to-play/" style="color:#3ee6c4">How to play ORBIT</a></p></div></noscript>
 <div id="stage">
   <canvas id="c"></canvas>
   <canvas id="glow"></canvas>
@@ -499,15 +509,15 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=28"></script>
-<script src="app.js?v=28"></script>
-<script src="raceaudio.js?v=28"></script>
-<script src="race3d.js?v=28"></script>
-<script src="race.js?v=28"></script>
-<script src="lastcallaudio.js?v=28"></script>
-<script src="lastcall3d.js?v=28"></script>
-<script src="lastcall.js?v=28"></script>
-<script src="share.js?v=28"></script>
-<script src="discord.js?v=28"></script>
+<script src="config.js?v=30"></script>
+<script src="app.js?v=30"></script>
+<script src="raceaudio.js?v=30"></script>
+<script src="race3d.js?v=30"></script>
+<script src="race.js?v=30"></script>
+<script src="lastcallaudio.js?v=30"></script>
+<script src="lastcall3d.js?v=30"></script>
+<script src="lastcall.js?v=30"></script>
+<script src="share.js?v=30"></script>
+<script src="discord.js?v=30"></script>
 </body>
 </html>
