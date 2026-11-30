@@ -1037,23 +1037,39 @@ const pid = () => Math.random().toString(36).slice(2, 10);
 // bundled locally and loaded as a module: no CDN, and no injected <script> (Discord's CSP blocks both)
 async function loadSupabase(){ if (!window.supabase){ const m = await import('./vendor/supabase/supabase-bundle.js'); window.supabase = { createClient: m.createClient }; } }
 
-async function makeNet(code, onMsg){
+// race: true connects to the separate races project (race positions are the chatty part), if config.js has one
+async function makeNet(code, onMsg, race){
   if (LOCAL_TEST){
     const bc = new BroadcastChannel('orbit-' + code);
     bc.onmessage = e => onMsg(e.data);
     return { send: m => bc.postMessage(m), close: () => bc.close() };
   }
   await loadSupabase();
-  const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
+  const sb = race ? window.supabase.createClient(CFG.raceSupabaseUrl, CFG.raceSupabaseKey) : window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
   const ch = sb.channel('orbit-' + code, { config: { broadcast: { self: false, ack: false } } });
   ch.on('broadcast', { event: 'm' }, ({ payload }) => onMsg(payload));
-  await new Promise((res, rej) => {
-    const to = setTimeout(() => rej(new Error('timeout')), 10000);
-    ch.subscribe(s => { if (s === 'SUBSCRIBED'){ clearTimeout(to); res(); } else if (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT'){ clearTimeout(to); rej(new Error(s)); } });
-  });
+  try {
+    await new Promise((res, rej) => {
+      const to = setTimeout(() => rej(new Error('timeout')), race ? 5000 : 10000);
+      ch.subscribe(s => { if (s === 'SUBSCRIBED'){ clearTimeout(to); res(); } else if (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT'){ clearTimeout(to); rej(new Error(s)); } });
+    });
+  } catch (e){ try { sb.removeChannel(ch); sb.realtime.disconnect(); } catch (_){} throw e; }   // don't leave a socket retrying in the background
   return { send: m => ch.send({ type: 'broadcast', event: 'm', payload: m }), close: () => sb.removeChannel(ch) };
 }
-function send(m){ if (Party.net) Party.net.send({ ...m, from: Party.me.id }); }
+function send(m){ if (Party.net){ Party.net.send({ ...m, from: Party.me.id }); Party.lastSend = performance.now(); } }
+// party races: positions go over their own channel (on the races project when there is one) so they can't crowd out the room
+// (inside Discord it needs a "/supabase-race" URL mapping in the Developer Portal first: set raceInDiscord once that's added)
+const RACE_PROJECT = () => !!(CFG.raceSupabaseUrl && CFG.raceSupabaseKey) && (!window.IN_DISCORD || !!CFG.raceInDiscord);
+function sendRace(m){ if (Party.raceNet) Party.raceNet.send({ ...m, from: Party.me.id }); else send(m); }
+async function openRaceNet(){
+  closeRaceNet(); if (!RACE_PROJECT() || LOCAL_TEST) return;        // no races project: positions use the room channel, same as before
+  const want = Party.code + '-' + (Party.st && Party.st.round ? Party.st.round.n : 0), tag = Party.raceTag = want;
+  try {
+    const net = await makeNet('race-' + want, onMsg, true);
+    if (Party.raceTag === tag && Party.net) Party.raceNet = net; else net.close();
+  } catch (e){ console.warn('[orbit] race channel unavailable, using the room channel', e); }   // positions just go over the room channel instead
+}
+function closeRaceNet(){ Party.raceTag = null; if (Party.raceNet){ try { Party.raceNet.close(); } catch (e){} Party.raceNet = null; } }
 
 /* ---------------- entry screens ---------------- */
 function partyMenu(prefill){
@@ -1095,7 +1111,7 @@ async function connect(code){
   try { Party.net = await makeNet(code, onMsg); }
   catch(e){ toast('COULD NOT CONNECT'); const er = $('#pErr'); if (er) er.textContent = 'Could not connect to the room service. Check your internet and try again.'; return false; }
   clearInterval(Party.pingT);
-  Party.pingT = setInterval(() => { send({ t: 'ping' }); if (Party.isHost) hostTick(); else watchHost(); }, 1000);
+  Party.pingT = setInterval(() => { if (Party.isHost) return hostTick(); if (performance.now() - (Party.lastSend || 0) > 2800) send({ t: 'ping' }); watchHost(); }, 1000);
   return true;
 }
 async function createRoom(name){
@@ -1121,6 +1137,7 @@ async function joinRoom(name, code){
 function leaveParty(silent){
   try { send({ t: 'bye' }); } catch(e){}
   clearInterval(Party.pingT); clearTimeout(Party.joinT); Party.timers.forEach(clearTimeout); Party.timers = [];
+  closeRaceNet(); Party.pending = null;
   if (Party.net) Party.net.close();
   document.body.classList.remove('inparty', 'phost'); $('#endMenu').classList.remove('on');
   Party.net = null; Party.st = null; Party.isHost = false; Party.shownRound = 0; Party.shownPhase = ''; Party.seen = new Set();
@@ -1149,7 +1166,7 @@ function hostBroadcast(){
 function hostTick(){
   const st = Party.st; if (!st) return;
   const now = performance.now(); let changed = false;
-  st.players.forEach(p => { if (p.id !== Party.me.id && !p.gone && now - (Party.hostSeen[p.id] || 0) > 9000){ p.gone = true; changed = true; } });
+  st.players.forEach(p => { if (p.id !== Party.me.id && !p.gone && now - (Party.hostSeen[p.id] || 0) > 15000){ p.gone = true; changed = true; } });
   if (st.phase === 'round'){
     const active = st.round.ids.filter(id => { const p = st.players.find(x => x.id === id); return p && !p.gone; });
     const allDone = st.round.mode === 'race' ? active.every(id => st.fin && st.fin[id]) : active.every(id => (st.guesses[id] || []).length >= P_LAUNCHES);
@@ -1236,14 +1253,16 @@ function onMsg(m){
     else if (m.t === 'pos'){ hostRacePos(m.from, +m.d || 0); if (window.RACE_ON) onRacePos(m.from, m); }
     else if (m.t === 'fin') hostRaceFin(m.from, +m.time, Array.isArray(m.words) ? m.words : []);
     else if (m.t === 'w' && Array.isArray(m.words)) hostRaceWords(m.from, m.words);
+  } else if (m.t === 'bye' && Party.st && m.from === Party.st.host){ toast('THE HOST LEFT'); leaveParty();
   } else if (m.t === 'pos'){ if (window.RACE_ON) onRacePos(m.from, m);
   } else if (m.t === 'state' && m.st && m.st.code === Party.code){
     Party.lastHostMsg = performance.now(); clearTimeout(Party.joinT);
+    partyResend(m.st);
     onState(m.st);
   }
 }
 function watchHost(){
-  if (Party.st && performance.now() - Party.lastHostMsg > 12000){ toast('HOST DISCONNECTED'); leaveParty(); }
+  if (Party.st && performance.now() - Party.lastHostMsg > 20000){ toast('HOST DISCONNECTED'); leaveParty(); }
 }
 
 /* ---------------- client view ---------------- */
@@ -1316,7 +1335,7 @@ function updateLobby(){
     <div class="sec">GAME</div><div>${['orbit','race'].map(v => opt('mode', v, st.settings.mode || 'orbit')).join('')}</div>
     <div class="sec">CATEGORY</div><div>${Object.keys(DATA.packs).map(v => opt('pack', v, st.settings.pack || 'all')).join('')}</div>
     <div class="sec">ROUNDS</div><div>${[3,5,7].map(v => opt('rounds', v, st.settings.rounds)).join('')}</div>
-    ${(st.settings.mode || 'orbit') === 'orbit' ? `<div class="sec">TIME PER ROUND</div><div>${[45,60,90].map(v => opt('secs', v, st.settings.secs)).join('')}</div>` : `<p class="mute small" style="margin:10px 0 0">Race: type words close to the core word to boost your car. First to the finish wins!</p>`}
+    ${(st.settings.mode || 'orbit') === 'orbit' ? `<div class="sec">TIME PER ROUND</div><div>${[45,60,90].map(v => opt('secs', v, st.settings.secs)).join('')}</div>` : `<p class="mute small" style="margin:10px 0 0">Race: type words close to the core word to boost your car or boat. First to the finish wins!</p>`}
     ${host ? `<button class="btn pink wide" id="pStart" style="margin-top:14px" ${here.length < 2 ? 'disabled' : ''}>${ic('rocket')}${here.length < 2 ? 'WAITING FOR PLAYERS…' : 'START GAME'}</button>`
            : `<p class="center mute" style="margin:14px 0 6px">Waiting for the host to start…</p>`}`;
   if (host){
@@ -1349,7 +1368,18 @@ function syncMystery(st){
     });
   });
 }
-function partyLaunched(g){ const m = { key: g.key, name: g.name, s: g.s, rank: g.rank }; if (Party.isHost) hostRecordGuess(Party.me.id, m); else send({ t: 'guess', g: m }); }
+function partyLaunched(g){ const m = { key: g.key, name: g.name, s: g.s, rank: g.rank }; if (Party.isHost) return hostRecordGuess(Party.me.id, m);
+  const n = Party.st && Party.st.round ? Party.st.round.n : 0; if (!Party.pending || Party.pending.n !== n) Party.pending = { n, gs: [], at: 0 };
+  Party.pending.gs.push(m); Party.pending.at = performance.now(); send({ t: 'guess', g: m }); }
+// after a connection blip, anything the host never got is sent again (the host ignores duplicates)
+function partyResend(st){
+  if (Party.isHost || !st || st.phase !== 'round' || !st.round) return; const now = performance.now(), me = Party.me.id;
+  const P = Party.pending;
+  if (P && P.n === st.round.n && now - P.at > 2500){ const have = st.guesses && st.guesses[me] || [];
+    const miss = P.gs.filter(g => !have.some(x => x.key === g.key)); if (miss.length){ P.at = now; miss.forEach(g => send({ t: 'guess', g })); } }
+  if (st.round.mode === 'race' && window.RACE_ON && RACE.me && RACE.me.fin != null && st.fin && !st.fin[me] && now - (Party.finAt || 0) > 2500){
+    Party.finAt = now; send({ t: 'fin', time: RACE.me.fin, words: RACE.words.slice() }); }
+}
 function partyDone(){ setFB(`${ic('check')} All 3 launched! Waiting for the others…`, true); showDock(false); $('#inrow').innerHTML = ''; }
 
 function renderPBar(){

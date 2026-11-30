@@ -211,7 +211,7 @@ function lcHostBeat(){
   const H = LC.H; if (!H || !LC.on) return; lcSync();
   const now = Date.now();   // humans who stop answering become bots
   H.players.forEach(p => { if (p.bot || p.id === LC.me || p.gone) return; if (H.seen[p.id] === undefined) H.seen[p.id] = now;
-    if (now - H.seen[p.id] > 12000){ p.gone = true; p.bot = true; Object.assign(p, { bluff: .2, bold: 1, skill: .5 });
+    if (now - H.seen[p.id] > 20000){ p.gone = true; p.bot = true; Object.assign(p, { bluff: .2, bold: 1, skill: .5 });
       lcEmit({ k: 'say', who: 'keep', text: `${lcName(p)} stepped out. A regular's playing their hand.` }); lcSync(); } });
 }
 const lcHP = id => LC.H.players.find(p => p.id === id);

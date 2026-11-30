@@ -22,6 +22,7 @@ function tierBoost(rank){
 /* ---------------- setup ---------------- */
 function stopRace(){
   window.RACE_ON = false; RACE.phase = 'idle';
+  if (typeof closeRaceNet === 'function') closeRaceNet();
   if (typeof stop3D === 'function') stop3D();
   if (typeof raStop === 'function') raStop();
   RACE.cars.forEach(c => c.lbl && c.lbl.remove()); RACE.cars = [];
@@ -47,6 +48,7 @@ async function startRace(opts){
   RACE.me = RACE.cars.find(c => c.id === opts.meId);
   RACE.cars.forEach(c => { if (c !== RACE.me){ const l = document.createElement('div'); l.className = 'lbl'; l.textContent = c.name.toUpperCase(); l.style.color = c.color; labels.appendChild(l); c.lbl = l; } });
   window.RACE_ON = true;
+  if (!opts.solo && typeof openRaceNet === 'function') openRaceNet();     // party: positions get their own channel (doesn't hold up the race)
   document.body.classList.add('racing'); document.body.classList.toggle('ingame', !!opts.solo);
   coreEl.textContent = '';
   const hud = $('#raceHud'); hud.style.display = 'block';
@@ -178,6 +180,7 @@ function stepCar(c, dt){
   const target = c.fin ? R_BASE * .6 : R_BASE;
   c.v = target + (c.v - target) * Math.exp(-s / R_TAU);
   c.d += c.v * s;
+  if (c.corr){ const k = 1 - Math.exp(-s / .3), dd = c.corr * k; c.d += dd; c.corr -= dd; if (Math.abs(c.corr) < .01) c.corr = 0; }   // other players: smooth network corrections
   // second-row cars close the visual gap only when there's open road ahead of them
   if (c.gridOff && RACE.phase !== 'count' && performance.now() > RACE.goAt + 800){
     const vd = VD(c), blocked = RACE.cars.some(o => o !== c && VD(o) - vd > 0 && VD(o) - vd < 8 && Math.abs(o.x - c.x) < 2.4);
@@ -210,21 +213,25 @@ function myFinish(){
   if (typeof r3Fireworks === 'function') r3Fireworks();
   $('#inp') && ($('#inp').disabled = true);
   setFB(`Finished in ${me.fin.toFixed(1)}s with ${RACE.words.length} words!`, true);
-  if (!RACE.solo) send({ t: 'fin', time: me.fin, words: RACE.words.slice() }), (Party.isHost && hostRaceFin(Party.me.id, me.fin, RACE.words));
+  if (!RACE.solo){ Party.finAt = performance.now(); send({ t: 'fin', time: me.fin, words: RACE.words.slice() }); Party.isHost && hostRaceFin(Party.me.id, me.fin, RACE.words); }
 }
 function sendPos(force){
   const now = performance.now();
-  if (!force && now - RACE.lastSend < 250) return;
+  // bigger rooms send less often: everyone's game already moves the other racers between updates, and boosts are sent instantly
+  const n = RACE.cars.length, gap = n <= 3 ? 250 : n === 4 ? 333 : n <= 6 ? 500 : 1000;
+  if (!force && now - RACE.lastSend < gap) return;
   RACE.lastSend = now;
   const m = { t: 'pos', d: +RACE.me.d.toFixed(2), v: +RACE.me.v.toFixed(2), fl: RACE.me.flame > .3 ? 1 : 0 };
-  send(m);
+  sendRace(m);
   if (Party.isHost) hostRacePos(Party.me.id, m.d);
 }
 function onRacePos(id, m){
   const c = RACE.cars.find(x => x.id === id); if (!c || c === RACE.me) return;
   const d = +m.d || 0, v = +m.v || 0;
   if (m.fl && c.flame < .5) c.flame = 1;
-  c.d = Math.max(c.d, d); c.v = v; c.at = performance.now();
+  // ease towards the reported spot instead of jumping (a big gap, e.g. after a reconnect, still snaps)
+  const gap = d - c.d; if (Math.abs(gap) > 25) { c.d = Math.max(c.d, d); c.corr = 0; } else c.corr = gap;
+  c.v = v; c.at = performance.now();
   if (c.d >= R_LEN && c.fin === null) c.fin = (performance.now() - RACE.goAt) / 1000;
 }
 function soloEnd(){

@@ -66,7 +66,9 @@
     if (!CFG.discordClientId){ console.warn('[orbit] discordClientId missing in config.js'); return; }
     const { DiscordSDK, patchUrlMappings } = await import('./vendor/discord/discord-sdk.js');
     // Discord only lets the activity talk to its own proxy: send Supabase through the "/supabase" mapping
-    if (CFG.supabaseUrl) patchUrlMappings([{ prefix: '/supabase', target: new URL(CFG.supabaseUrl).host }]);
+    // (the races project, if there is one, needs its own "/supabase-race" mapping in the Developer Portal)
+    if (CFG.supabaseUrl) patchUrlMappings([{ prefix: '/supabase', target: new URL(CFG.supabaseUrl).host },
+      ...(CFG.raceSupabaseUrl ? [{ prefix: '/supabase-race', target: new URL(CFG.raceSupabaseUrl).host }] : [])]);
     const sdk = D.sdk = new DiscordSDK(CFG.discordClientId);
     await sdk.ready();
     // sign in: Discord gives a one-time code, our Netlify function swaps it for a token (the secret stays on the server)
