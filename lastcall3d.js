@@ -141,8 +141,8 @@ function lcPerson(look){
   const head = P.head = new T.Group(); head.position.set(0, .74, .01); body.add(head);
   const skull = new T.Mesh(new T.SphereGeometry(.13, 6, 5), skin); skull.scale.set(1, 1.12, 1); head.add(skull);
   P.faceA = faceTex(look.skin, look.face, false); P.faceB = faceTex(look.skin, look.face, true);
-  P.face = new T.Mesh(new T.PlaneGeometry(.2, .2), unlit({ map: P.faceA, transparent: true })); P.face.position.set(0, -.005, .123); head.add(P.face);
-  const nose = lcBox(.03, .05, .04, skin, 0, -.01, .13, head);
+  P.face = new T.Mesh(new T.PlaneGeometry(.2, .2), unlit({ map: P.faceA, transparent: true })); P.face.position.set(0, -.005, .134); head.add(P.face);
+  const nose = lcBox(.03, .05, .04, skin, 0, -.012, .145, head);
   const hm = lam(look.hairC || 0x1a0f08);
   if (look.hat === 'fedora'){ const hat = lam(look.hatC); lcCyl(.2, .2, .015, 8, hat, 0, .11, 0, head); lcCyl(.12, .14, .12, 7, hat, 0, .17, 0, head); lcCyl(.141, .141, .025, 7, lam(0x111111), 0, .125, 0, head); }
   else if (look.hat === 'cap'){ const hat = lam(look.hatC); lcCyl(.135, .14, .07, 7, hat, 0, .1, 0, head); lcBox(.16, .015, .1, hat, 0, .07, .14, head); }
@@ -304,7 +304,10 @@ function lc3Talk(seat, ms){ const P = LC3.seats[seat] || (seat === 'keep' ? LC3.
 function lc3Look(seat, target){ const P = LC3.seats[seat]; if (P) P.lookAt = target; }
 function lc3Mode(seat, mode){ const P = LC3.seats[seat]; if (P){ P.mode = mode; P.modeT = performance.now(); } }
 function lc3GunHome(){ const g = LC3.gun; if (!g) return; g.visible = true; LC3.gunAt = null; LC3.youGun = false; LC3.table.add(g); g.scale.setScalar(1.6); g.position.copy(LC3.gunHome.p); g.rotation.copy(LC3.gunHome.r); }
-function lc3Point(seat, target){ const P = LC3.seats[seat]; if (!P) return; const me = LC_SEAT_A[seat], them = LC_SEAT_A[target]; P.pointD = -((them - me + Math.PI * 3) % (Math.PI * 2) - Math.PI) * .6; lc3Mode(seat, 'point'); }
+// how far a seated person turns from facing the table centre to face another seat. Two points on a circle:
+// the chord sits (pi - |gap|)/2 off the line to the centre, so the person straight across turns 0, a neighbour turns 45deg
+function lcTurn(me, them){ const d = ((them - me) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI; return d === 0 ? 0 : -Math.sign(d) * (Math.PI - Math.abs(d)) / 2; }
+function lc3Point(seat, target){ const P = LC3.seats[seat]; if (!P) return; P.pointD = lcTurn(LC_SEAT_A[seat], LC_SEAT_A[target]) * 1.2; lc3Mode(seat, 'point'); }
 function lc3GunTo(seat){
   const g = LC3.gun; LC3.gunAt = seat;
   if (seat === 0){ LC3.youGun = true; LC3.scene.attach(g); return; }
@@ -358,10 +361,9 @@ function lcAnimate(P, now, t){
   P.body.position.y = (P.body.position.y || .52) + 0;
   P.body.scale.y = 1 + Math.sin(ph * 1.7) * .012;
   // head: look at someone (seat index) or wander
-  let hy = Math.sin(ph * .37) * .3, hx = Math.sin(ph * .53) * .05;
+  let hy = Math.sin(ph * .37) * .2, hx = Math.sin(ph * .53) * .05;
   if (P.lookAt !== null && P.lookAt !== undefined && P.seat !== undefined){
-    const me = LC_SEAT_A[P.seat], them = P.lookAt === 0 ? 0 : LC_SEAT_A[P.lookAt];
-    let d = (them - me + Math.PI * 3) % (Math.PI * 2) - Math.PI; hy = Math.max(-1, Math.min(1, -d * .5)); hx = .08; }
+    hy = Math.max(-1.2, Math.min(1.2, lcTurn(LC_SEAT_A[P.seat], LC_SEAT_A[P.lookAt] || 0))) + Math.sin(ph * .37) * .04; hx = .06; }
   if (m === 'slump'){ hy = .3; hx = .5; }
   P.head.rotation.y += (hy - P.head.rotation.y) * .12; P.head.rotation.x += (hx - P.head.rotation.x) * .12;
   if (talking) P.head.rotation.x += Math.sin(now / 90) * .01;
