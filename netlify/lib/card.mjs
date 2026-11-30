@@ -6,7 +6,7 @@ import { PNG } from 'pngjs';
 const S = 3;                                                     // scale-up
 const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
 const bay = (x, y) => BAYER[y & 3][x & 3] / 16;
-const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+export const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 const shade = (c, f) => c.map(v => Math.max(0, Math.min(255, Math.round(v * f))));
 function rng(seed){ let s = (seed * 2654435761) >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
@@ -34,11 +34,11 @@ const F = {
   Y: ['10001', '10001', '01010', '00100', '00100', '00100', '00100'], Z: ['11111', '00001', '00010', '00100', '01000', '10000', '11111'],
   '#': ['01010', '01010', '11111', '01010', '11111', '01010', '01010'], '/': ['00001', '00010', '00010', '00100', '01000', '01000', '10000'],
   '-': ['00000', '00000', '00000', '11111', '00000', '00000', '00000'], '.': ['00000', '00000', '00000', '00000', '00000', '01100', '01100'],
-  '+': ['00000', '00100', '00100', '11111', '00100', '00100', '00000'], ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
+  '+': ['00000', '00100', '00100', '11111', '00100', '00100', '00000'], '?': ['01110', '10001', '00001', '00010', '00100', '00000', '00100'], ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
 };
 const CROWN = ['1..1..1', '11.1.11', '1111111', '1111111'];
 
-class Pix {
+export class Pix {
   constructor(w, h){ this.w = w; this.h = h; this.d = new Uint8Array(w * h * 3); }
   set(x, y, c, a = 1){ x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= this.w || y >= this.h) return;
     const i = (y * this.w + x) * 3; for (let k = 0; k < 3; k++) this.d[i + k] = Math.round(this.d[i + k] * (1 - a) + c[k] * a); }
@@ -100,7 +100,7 @@ function drawAvatar(P, img, x, y, d, ring, name){
   if (!img) P.text((name || '?')[0], x + d / 2 + 1, y + d / 2 - 3, [255, 243, 176], { scale: 1, align: 'center' });
   for (let a = 0; a < Math.PI * 2; a += .03) P.set(x + c + Math.cos(a) * (c + 1), y + c + Math.sin(a) * (c + 1), ring);
 }
-function panel(P, x, y, w, h, border){
+export function panel(P, x, y, w, h, border){
   P.rect(x + 1, y + 1, w - 2, h - 2, [18, 12, 42], .92);
   P.rect(x + 2, y, w - 4, 1, border); P.rect(x + 2, y + h - 1, w - 4, 1, border);
   P.rect(x, y + 2, 1, h - 4, border); P.rect(x + w - 1, y + 2, 1, h - 4, border);

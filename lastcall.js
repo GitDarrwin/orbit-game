@@ -126,7 +126,7 @@ async function lcJoinRoom(code, name){
 function lcLobbySend(){ const L = LC.lobby; LC.net && LC.net.send({ t: 'lobby', from: L.me, players: L.players, size: L.size }); }
 function lcLobbyShow(){
   const L = LC.lobby; if (!L) return;
-  const n = Math.max(L.size, L.players.length), link = `${location.origin}${location.pathname}?lc=${L.code}`;
+  const n = Math.max(L.size, L.players.length), link = shareLink('bar', L.code);
   openOv(`<div class="logo"><h1 style="font-size:26px">LAST CALL</h1><div class="sub">ROOM CODE</div></div>
     <div class="lcbig" style="letter-spacing:10px;font-size:34px">${L.code}</div>
     ${window.IN_DISCORD ? '' : '<button class="btn ghost wide" id="lcCopy">COPY INVITE LINK</button>'}
@@ -136,7 +136,7 @@ function lcLobbyShow(){
     ${L.host ? `<div class="sec">TABLE SIZE</div><div class="pick">${[2, 3, 4, 5, 6].map(s => `<button class="btn ${s === L.size ? '' : 'ghost'} lcsz" data-s="${s}">${s}</button>`).join('')}</div>
       <button class="btn wide pink" id="lcStart">OPEN THE BAR</button>` : (L.players.length ? '<div class="mute center" style="margin:12px 0">Waiting for the host to start…</div>' : '')}
     <button class="btn ghost wide" id="lcLeaveL">◀ LEAVE</button>`);
-  const cp = el('lcCopy'); if (cp) cp.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(link); toast('INVITE LINK COPIED'); };
+  const cp = el('lcCopy'); if (cp) cp.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(`Pull up a chair at my Last Call table 🍷\n${link}`); toast('INVITE LINK COPIED'); };
   el('lcLeaveL').onclick = () => lcLeaveLobby();
   if (L.host){
     document.querySelectorAll('.lcsz').forEach(b => b.onclick = () => { L.size = +b.dataset.s; lcLobbySend(); lcLobbyShow(); });

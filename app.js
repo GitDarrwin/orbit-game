@@ -106,6 +106,8 @@ function toast(m){ const t=$('#toast'); t.textContent=m; t.style.display='block'
 const b64e = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d = s => { try { s=s.replace(/-/g,'+').replace(/_/g,'/'); return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch(e){ return null; } };
 // links people share always point at the real site (inside Discord, location is Discord's proxy address)
+// invite + challenge links: play-orbit.fun/party/ABCD etc. unfurl as a picture in chats (netlify/functions/share-link.mjs)
+const shareLink = (kind, v) => /^(localhost|127\.)/.test(location.hostname) || LOCAL_TEST ? baseURL() + '?' + { party: 'room', bar: 'lc', c: 'c' }[kind] + '=' + v + (LOCAL_TEST ? '#localtest' : '') : 'https://play-orbit.fun/' + kind + '/' + v;
 const baseURL = () => window.IN_DISCORD || /discordsays\.com$/.test(location.hostname) ? 'https://play-orbit.fun/' : location.href.split('#')[0].split('?')[0];
 const shade = (hex, f) => { const n=parseInt(hex.slice(1),16); const r=n>>16&255,g=n>>8&255,b=n&255; const m=v=>Math.max(0,Math.min(255,Math.round(f>1?v+(255-v)*(f-1):v*f))); return '#'+((1<<24)|(m(r)<<16)|(m(g)<<8)|m(b)).toString(16).slice(1); };
 const rgba = (hex, a) => { const n=parseInt(hex.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; };
@@ -996,7 +998,7 @@ function results(){
   $('#bChal').onclick = () => { const b = $('#chalBox'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; if (b.style.display === 'block') $('#nm').focus(); };
   $('#bCopyCh').onclick = () => {
     const name = $('#nm').value.trim().slice(0,14); store.set('orbit:name', name);
-    const url = baseURL() + '?c=' + b64e({n:name, w:G.wi, g:G.guesses.map(g=>g.key), t:total});
+    const url = shareLink('c', b64e({n:name, w:G.wi, g:G.guesses.map(g=>g.key), t:total}));
     share(`${name||'I'} scored ${total}/${max} in ORBIT 🪐 ${grid}\nCan you beat me? ${url}`, true);
   };
   $('#bUnl2').onclick = () => unlimited();
@@ -1317,7 +1319,7 @@ function playerOf(id){ return Party.st.players.find(p => p.id === id); }
 function lobby(){
   if (typeof init3D === 'function') init3D();
   if (!G){ $('#inrow').innerHTML = ''; setFB(''); }
-  const st = Party.st, host = Party.isHost, link = baseURL() + '?room=' + st.code + (LOCAL_TEST ? '#localtest' : '');
+  const st = Party.st, host = Party.isHost, link = shareLink('party', st.code);
   const here = st.players.filter(p => !p.gone);
   // already showing this room's lobby: only update the parts that changed (no replayed animations)
   if ($('#lobby') && ov.classList.contains('on') && Party.lobbyCode === st.code){ updateLobby(); return; }

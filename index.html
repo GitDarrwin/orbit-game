@@ -65,7 +65,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ORBIT">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="ORBIT: a daily pixel word game. Launch words into orbit around the core word. The closer in meaning, the more points.">
 <style>
 @font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/press-start-2p-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/vt323-latin-400-normal.woff2) format('woff2')}
@@ -297,6 +296,10 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
   .hud{padding:10px}
   .hud .ttl{font-size:10px}
   .dot,.dot img{width:11px;height:11px}.dots{gap:4px}
+  /* phones: launches get their own row under the title and score, so nothing crowds */
+  .hud{flex-wrap:wrap;row-gap:8px}.hud .ttl,.hud .score{white-space:nowrap}
+  .hud .dots{order:3;flex-basis:100%;justify-content:center}
+  body.inparty .hud{flex-wrap:nowrap} body.inparty .hud .dots{order:0;flex-basis:auto}   /* party: 3 launches fit inline, and the round bar sits below */
   .lbl{font-size:7px}
   .btn{font-size:10px;padding:12px}
   .steps div,.banner{font-size:19px}
@@ -574,17 +577,17 @@ body.home #home{display:block}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=50"></script>
-<script src="app.js?v=50"></script>
-<script src="raceaudio.js?v=50"></script>
-<script src="race3d.js?v=50"></script>
-<script src="race.js?v=50"></script>
-<script src="lastcallaudio.js?v=50"></script>
-<script src="lastcall3d.js?v=50"></script>
-<script src="lastcall.js?v=50"></script>
-<script src="share.js?v=50"></script>
-<script src="home.js?v=50"></script>
-<script src="polish.js?v=50"></script>
-<script src="discord.js?v=50"></script>
+<script src="config.js?v=51"></script>
+<script src="app.js?v=51"></script>
+<script src="raceaudio.js?v=51"></script>
+<script src="race3d.js?v=51"></script>
+<script src="race.js?v=51"></script>
+<script src="lastcallaudio.js?v=51"></script>
+<script src="lastcall3d.js?v=51"></script>
+<script src="lastcall.js?v=51"></script>
+<script src="share.js?v=51"></script>
+<script src="home.js?v=51"></script>
+<script src="polish.js?v=51"></script>
+<script src="discord.js?v=51"></script>
 </body>
 </html>
