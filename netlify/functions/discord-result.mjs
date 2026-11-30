@@ -1,6 +1,6 @@
 // Called by the game (inside Discord) when someone finishes the Daily or Mystery Sun.
 // Saves their result and posts / updates the server's message for the day ("Ana and Kasun were playing").
-import { store, dayNum, discord, json, dayMessage, playersFor, channelCandidates } from '../lib/orbit.mjs';
+import { store, dayNum, discord, json, dayMessage, playersFor, channelCandidates, avatarURL } from '../lib/orbit.mjs';
 
 const GRID = new Set(['🌕', '🌔', '🌓', '🌒', '🔥', '🟠', '🟡', '🔵', '☀️', '🧊', '☀']);
 const int = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+v || 0)));
@@ -33,13 +33,15 @@ export default async (req) => {
   const S = store(), key = `res/${day}/${guild_id}/${me.data.id}`;
   const p = (await S.get(key, { type: 'json' })) || { id: me.data.id };
   const already = !!p[mode];
+  const av = avatarURL(guild_id, me.data.id, member.data, me.data);
   if (!already){
-    p.name = name;
-    p[mode] = mode === 'daily' ? { score: int(b.score, 0, 800), best: int(b.best, 0, 5000), grid } : { won: !!b.won, k: int(b.k, 1, 6), grid };
+    p.name = name; p.av = av;
+    const ranks = Array.isArray(b.ranks) ? b.ranks.slice(0, 12).map(r => int(r, 0, 5000)) : undefined;
+    p[mode] = mode === 'daily' ? { score: int(b.score, 0, 800), best: int(b.best, 0, 5000), grid, ...(ranks ? { ranks } : {}) } : { won: !!b.won, k: int(b.k, 1, 6), grid };
     await S.setJSON(key, p);
-  }
+  } else if (p.av !== av){ p.av = av; await S.setJSON(key, p); }     // picture changed: keep the results card current
 
-  const msg = dayMessage(day, await playersFor(S, day, guild_id));
+  const msg = dayMessage(day, await playersFor(S, day, guild_id), guild_id);
   const mkey = `msg/${day}/${guild_id}`;
   const edit = async m => { const r = await discord(`/channels/${m.channel}/messages/${m.id}`, { method: 'PATCH', body: msg }); return r.ok; };
   let saved = await S.get(mkey, { type: 'json' });

@@ -571,7 +571,7 @@ function finish(){
   if (G.mode === 'daily'){
     store.set('orbit:dp:'+G.day, null);
     store.set('orbit:d:'+G.day, {g:G.guesses.map(g=>g.key), gs:G.guesses.map(g=>({key:g.key,name:g.name,s:g.s,rank:g.rank})), total});
-    if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: G.day, score: total, best: bestRank(G.guesses), grid: G.guesses.map(g => TIER(g.s).em).join('') });
+    if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: G.day, score: total, best: bestRank(G.guesses), grid: G.guesses.map(g => TIER(g.s).em).join(''), ranks: G.guesses.map(g => g.rank || 0) });
     const st = store.get('orbit:stats', {played:0,streak:0,best:0,last:0});
     if (st.last !== G.day){ st.played++; st.streak = st.last === G.day-1 ? st.streak+1 : 1; st.last = G.day; st.best = Math.max(st.best,total); store.set('orbit:stats', st); }
   }
@@ -804,7 +804,7 @@ async function restoreDaily(n, saved){
   const got = new Set(saved.g); G.word.entries.slice(0,10).filter(e=>!got.has(e.key)).slice(0,5).forEach(e => addPlanet(e,{ghost:true,instant:true}));
   renderHUD(); showDock(false); setFB(''); results();
   // inside Discord: make sure today's result is in the channel's post (the server ignores repeats)
-  if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: n, score: saved.total ?? G.guesses.reduce((a, g) => a + ptsOf(g.s), 0), best: bestRank(G.guesses), grid: G.guesses.map(g => TIER(g.s).em).join('') });
+  if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: n, score: saved.total ?? G.guesses.reduce((a, g) => a + ptsOf(g.s), 0), best: bestRank(G.guesses), grid: G.guesses.map(g => TIER(g.s).em).join(''), ranks: G.guesses.map(g => g.rank || 0) });
 }
 
 function results(){

@@ -1,5 +1,8 @@
 // Shared helpers for ORBIT's Discord server functions: day numbers, storage, Discord API, message layout.
 import { getStore } from '@netlify/blobs';
+import { createHmac } from 'node:crypto';
+
+export const SITE = 'https://play-orbit.fun';
 
 export const EPOCH = Date.UTC(2026, 10, 25);                       // must match app.js
 export const dayNum = (t = Date.now()) => Math.floor((t - EPOCH) / 864e5) + 1;
@@ -27,33 +30,56 @@ export function playingLine(names){
   return `${who} ${n.length === 1 ? 'was' : 'were'} playing`;
 }
 
-const byDaily = (a, b) => b.daily.score - a.daily.score;
-const byMystery = (a, b) => (b.mystery.won - a.mystery.won) || (a.mystery.k - b.mystery.k);
+export const byDaily = (a, b) => b.daily.score - a.daily.score;
+export const byMystery = (a, b) => (b.mystery.won - a.mystery.won) || (a.mystery.k - b.mystery.k);
+
+// ---- results pictures (/api/discord-card): signed links, so only links ORBIT made will draw anything
+const sign = s => createHmac('sha256', 'orbit-card:' + (process.env.DISCORD_BOT_TOKEN || 'dev')).update(s).digest('hex').slice(0, 20);
+const hash36 = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
+export function cardURL(day, guild, mode, players){
+  // the version changes whenever a result or picture changes, so Discord fetches the new picture
+  const v = hash36(JSON.stringify(players.filter(p => p[mode]).map(p => [p.id, p[mode], p.av || ''])));
+  const q = `d=${day}&g=${guild}&m=${mode}&v=${v}`;
+  return `${SITE}/api/discord-card?${q}&s=${sign(q)}`;
+}
+export function cardOK(sp){
+  const q = `d=${sp.get('d')}&g=${sp.get('g')}&m=${sp.get('m')}&v=${sp.get('v')}`;
+  return /^\d{1,6}$/.test(sp.get('d') || '') && /^\d{5,25}$/.test(sp.get('g') || '') && ['daily', 'mystery'].includes(sp.get('m')) && sp.get('s') === sign(q);
+}
+// a player's profile picture: their server one if they set it, else their account one, else Discord's default
+export function avatarURL(guild, id, member = {}, user = {}){
+  if (member.avatar) return `https://cdn.discordapp.com/guilds/${guild}/users/${id}/avatars/${member.avatar}.png?size=64`;
+  if (user.avatar) return `https://cdn.discordapp.com/avatars/${id}/${user.avatar}.png?size=64`;
+  let n = 0; try { n = user.discriminator && user.discriminator !== '0' ? +user.discriminator % 5 : Number((BigInt(id) >> 22n) % 6n); } catch (e) {}
+  return `https://cdn.discordapp.com/embed/avatars/${n}.png`;
+}
 
 // score bar: 10 blocks, full at 400 pts (a strong daily; the max is 800)
 const bar = score => { const n = Math.max(0, Math.min(10, Math.round(score / 40))); return '▰'.repeat(n) + '▱'.repeat(10 - n); };
 
 // the one message per server per day, edited as more people finish
-export function dayMessage(day, players){
+export function dayMessage(day, players, guild){
   const embeds = [];
   const d = players.filter(p => p.daily).sort(byDaily);
   if (d.length){
     const top = d[0].daily.score;
     embeds.push({ title: `🪐 ORBIT #${day}`, color: 0xffb627,
-      description: d.map(p => `${p.daily.score === top ? '👑' : '▫️'} <@${p.id}>\n\`${bar(p.daily.score)}\`  **${p.daily.score} pts**${p.daily.best ? ` · closest #${p.daily.best}` : ''}`).join('\n\n') });
+      description: d.map(p => `${p.daily.score === top ? '👑' : '▫️'} <@${p.id}> · **${p.daily.score} pts**${p.daily.best ? ` · closest #${p.daily.best}` : ''}`).join('\n'),
+      ...(guild ? { image: { url: cardURL(day, guild, 'daily', players) } } : {}) });
   }
   const m = players.filter(p => p.mystery).sort(byMystery);
   if (m.length){
     const best = m[0].mystery;
     embeds.push({ title: `☀️ Mystery Sun #${day}`, color: 0xc79bff,
-      description: m.map(p => `${p.mystery.won && best.won && p.mystery.k === best.k ? '👑' : '▫️'} <@${p.id}> · **${p.mystery.won ? `solved in ${p.mystery.k}/6` : 'not solved'}**`).join('\n\n') });
+      description: m.map(p => `${p.mystery.won && best.won && p.mystery.k === best.k ? '👑' : '▫️'} <@${p.id}> · **${p.mystery.won ? `solved in ${p.mystery.k}/6` : 'not solved'}**`).join('\n'),
+      ...(guild ? { image: { url: cardURL(day, guild, 'mystery', players) } } : {}) });
   }
   const names = [...new Map(players.map(p => [p.id, p.name])).values()];
   return { content: `**${playingLine(names)}**`, embeds, components: playButton(), allowed_mentions: NO_PINGS };
 }
 
 // the morning recap for one channel
-export function recapMessage(streak, players){
+export function recapMessage(streak, players, guild, day){
   const lines = [];
   const d = players.filter(p => p.daily).sort(byDaily);
   if (d.length){
@@ -69,7 +95,8 @@ export function recapMessage(streak, players){
     lines.push(`☀️ Mystery Sun: ${parts.join(' · ')}`);
   }
   const head = streak > 1 ? `**Your group is on a ${streak} day streak!** 🔥 Here are yesterday's results:` : `**Here are yesterday's ORBIT results:**`;
-  return { content: [head, ...lines].join('\n'), components: playButton(), allowed_mentions: NO_PINGS };
+  const embeds = guild && day ? ['daily', 'mystery'].filter(k => players.some(p => p[k])).map(k => ({ color: k === 'daily' ? 0xffb627 : 0xc79bff, image: { url: cardURL(day, guild, k, players) } })) : [];
+  return { content: [head, ...lines].join('\n'), embeds, components: playButton(), allowed_mentions: NO_PINGS };
 }
 
 // results are kept per server ("guild"): res/<day>/<guild>/<user>

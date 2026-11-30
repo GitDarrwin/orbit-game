@@ -15,7 +15,7 @@ export default async () => {
     const ch = msg.channel || home.channel; if (!ch) continue;                          // results never made it into a channel
     const streak = meta.lastDay === y - 1 ? meta.streak + 1 : 1;
     await S.setJSON(`meta/${g}`, { streak, lastDay: y });
-    await discord(`/channels/${ch}/messages`, { method: 'POST', body: recapMessage(streak, players) });
+    await discord(`/channels/${ch}/messages`, { method: 'POST', body: recapMessage(streak, players, g, y) });
   }
 };
 
