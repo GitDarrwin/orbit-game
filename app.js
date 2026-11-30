@@ -43,7 +43,9 @@ function norm(s){
 function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 function find(W, input){
   const raw = input.trim().toLowerCase().replace(/\s+/g, ' ');
-  const tryKey = k => { if (!k) return null; k = DATA.aliases[k] ? norm(DATA.aliases[k]) : k;
+  const tryKey = k => { if (!k) return null;
+    if (W.byKey.has(k)) return W.byKey.get(k);                 // a real word on this list always counts as itself
+    if (DATA.aliases[k]) k = norm(DATA.aliases[k]);            // otherwise British/slang variants map to the main word
     if (W.byKey.has(k)) return W.byKey.get(k);
     if (DATA.vocab.has(k)) return {name: k, key: k, rank: null, s: FAR_S, far: true};
     return null; };
@@ -1102,7 +1104,7 @@ async function onState(st){
         await startRace({ core: st.round.core, solo: false, players, meId: Party.me.id, goIn: st.goLeft, packName: (DATA.packs[st.settings.pack] || DATA.packs.all).name.toUpperCase() + ' · ROUND ' + st.round.n + '/' + st.settings.rounds });
         if (!ids.includes(Party.me.id)){ RACE.me.fin = 0; setFB("You joined mid-race. You're in from the next one!", true); }
       } }
-    if (window.RACE_ON && RACE.phase !== 'count'){ const ne = performance.now() + (st.left || 0); if (ne < RACE.endAt - 500){ RACE.endAt = ne; if (RACE.me && RACE.me.fin === null){ $('#raceCount').innerHTML = '<span class="pop" style="font-size:.4em">15s TO FINISH!</span>'; tone(660,.2,'square',.05); setTimeout(() => { if (RACE.me && RACE.me.fin === null && RACE.phase === 'go') $('#raceCount').textContent = ''; }, 1800); } } }
+    if (window.RACE_ON && RACE.phase !== 'count'){ const ne = performance.now() + (st.left || 0); if (ne < RACE.endAt - 500){ RACE.endAt = ne; if (RACE.me && RACE.me.fin === null && Object.keys(st.fin || {}).length){ $('#raceCount').innerHTML = '<span class="pop" style="font-size:.4em">15s TO FINISH!</span>'; tone(660,.2,'square',.05); setTimeout(() => { if (RACE.me && RACE.me.fin === null && RACE.phase === 'go') $('#raceCount').textContent = ''; }, 1800); } } }
     // late fins from others: mark finished
     Object.entries(st.fin || {}).forEach(([id, f]) => { const c = RACE.cars.find(x => x.id === id); if (c && c !== RACE.me && c.fin === null){ c.fin = f.time; c.d = Math.max(c.d, R_LEN); } });
     return;

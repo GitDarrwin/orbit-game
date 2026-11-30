@@ -252,7 +252,7 @@ async function lcHRoundEnd(){
 async function lcHTurn(p){
   const H = LC.H; H.cur = p.id; H.turnLeft = LC_TURN_MS; lcSync();
   lcEmit({ k: 'turn', pid: p.id });
-  if (p.bot){ await lcHThink(1800 + Math.random() * 2600); await lcHIdle(); if (p.alive && H.cur === p.id) await lcBotPlay(p); }
+  if (p.bot){ await lcHThink(1800 + Math.random() * 2600); await lcHIdle(); if (p.alive && H.cur === p.id && lcHAlive().length > 1) await lcBotPlay(p); }
   else await new Promise(res => {
     H.turnDone = r => { clearInterval(H.tIv); H.turnDone = null; res(r); };
     let last = performance.now(), n = 0;
@@ -261,7 +261,7 @@ async function lcHTurn(p){
       if (!hinted && hintAt > 0 && H.turnLeft < hintAt && !H.busy){ hinted = true; const h = lcHint(); if (h) lcEmit({ k: 'hint', name: h }, p.id); }
       if (++n % 25 === 0) lcSync();                                         // keep guests' clocks honest
       if (!LC.on){ H.turnDone('abort'); return; }
-      if (!p.alive){ H.turnDone('dead'); return; }
+      if (!p.alive || lcHAlive().length <= 1){ H.turnDone('dead'); return; }   // last one standing: no more guessing, straight to the winner
       if (p.bot){ H.turnDone('bot'); lcBotPlay(p); return; }                // they left mid-turn
       if (H.turnLeft <= 0){ H.turnDone('timeout'); lcHFumble(p, 'time'); } }, 100);
   });
