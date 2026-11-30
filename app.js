@@ -1058,7 +1058,8 @@ async function makeNet(code, onMsg, race){
     return { send: m => bc.postMessage(m), close: () => bc.close() };
   }
   await loadSupabase();
-  const sb = race ? window.supabase.createClient(CFG.raceSupabaseUrl, CFG.raceSupabaseKey) : window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
+  // the races client is made once per party and reused every round (a new client per round would pile up sockets)
+  const sb = race ? (Party.raceSb || (Party.raceSb = window.supabase.createClient(CFG.raceSupabaseUrl, CFG.raceSupabaseKey))) : window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
   const ch = sb.channel('orbit-' + code, { config: { broadcast: { self: false, ack: false } } });
   ch.on('broadcast', { event: 'm' }, ({ payload }) => onMsg(payload));
   try {
@@ -1066,23 +1067,34 @@ async function makeNet(code, onMsg, race){
       const to = setTimeout(() => rej(new Error('timeout')), race ? 5000 : 10000);
       ch.subscribe(s => { if (s === 'SUBSCRIBED'){ clearTimeout(to); res(); } else if (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT'){ clearTimeout(to); rej(new Error(s)); } });
     });
-  } catch (e){ try { sb.removeChannel(ch); sb.realtime.disconnect(); } catch (_){} throw e; }   // don't leave a socket retrying in the background
+  } catch (e){ try { sb.removeChannel(ch); sb.realtime.disconnect(); } catch (_){} if (race) Party.raceSb = null; throw e; }   // don't leave a socket retrying in the background
   return { send: m => ch.send({ type: 'broadcast', event: 'm', payload: m }), close: () => sb.removeChannel(ch) };
 }
 function send(m){ if (Party.net){ Party.net.send({ ...m, from: Party.me.id }); Party.lastSend = performance.now(); } }
 // party races: positions go over their own channel (on the races project when there is one) so they can't crowd out the room
 // (inside Discord it needs a "/supabase-race" URL mapping in the Developer Portal first: set raceInDiscord once that's added)
 const RACE_PROJECT = () => !!(CFG.raceSupabaseUrl && CFG.raceSupabaseKey) && (!window.IN_DISCORD || !!CFG.raceInDiscord);
-function sendRace(m){ if (Party.raceNet) Party.raceNet.send({ ...m, from: Party.me.id }); else send(m); }
+// Positions only move to the race channel once EVERY racer this round has confirmed they're on it (the host lists them in
+// st.rok). Until then, or if anyone can't reach it (a VPN, a blocked network), they go over the room channel as before,
+// so nobody ever ends up sending where someone else isn't listening. Everyone listens on both.
+function raceChannelReady(){
+  const st = Party.st; if (!Party.raceNet || !st || !st.round) return false;
+  const ok = st.rok || {}; return st.round.ids.every(id => { const p = playerOf(id); return !p || p.gone || ok[id] === st.round.n; });
+}
+function sendRace(m){ if (raceChannelReady()) Party.raceNet.send({ ...m, from: Party.me.id }); else send(m); }
 async function openRaceNet(){
-  closeRaceNet(); if (!RACE_PROJECT() || LOCAL_TEST) return;        // no races project: positions use the room channel, same as before
-  const want = Party.code + '-' + (Party.st && Party.st.round ? Party.st.round.n : 0), tag = Party.raceTag = want;
+  closeRaceNet(); if (!RACE_PROJECT() || (LOCAL_TEST && !location.hash.includes('race'))) return;   // no races project: positions use the room channel
+  const n = Party.st && Party.st.round ? Party.st.round.n : 0, want = Party.code + '-' + n, tag = Party.raceTag = want;
   try {
     const net = await makeNet('race-' + want, onMsg, true);
-    if (Party.raceTag === tag && Party.net) Party.raceNet = net; else net.close();
-  } catch (e){ console.warn('[orbit] race channel unavailable, using the room channel', e); }   // positions just go over the room channel instead
+    if (Party.raceTag !== tag || !Party.net){ net.close(); return; }
+    Party.raceNet = net;
+    if (Party.isHost){ const st = Party.st; if (st && st.round && st.round.n === n){ st.rok = st.rok || {}; st.rok[Party.me.id] = n; hostBroadcast(); } }
+    else send({ t: 'rok', n });
+  } catch (e){ console.warn('[orbit] race channel unavailable, using the room channel', e); }
 }
-function closeRaceNet(){ Party.raceTag = null; if (Party.raceNet){ try { Party.raceNet.close(); } catch (e){} Party.raceNet = null; } }
+function closeRaceNet(all){ Party.raceTag = null; if (Party.raceNet){ try { Party.raceNet.close(); } catch (e){} Party.raceNet = null; }
+  if (all && Party.raceSb){ try { Party.raceSb.realtime.disconnect(); } catch (e){} Party.raceSb = null; } }
 
 /* ---------------- entry screens ---------------- */
 function partyMenu(prefill){
@@ -1150,7 +1162,7 @@ async function joinRoom(name, code){
 function leaveParty(silent){
   try { send({ t: 'bye' }); } catch(e){}
   clearInterval(Party.pingT); clearTimeout(Party.joinT); Party.timers.forEach(clearTimeout); Party.timers = [];
-  closeRaceNet(); Party.pending = null;
+  closeRaceNet(true); Party.pending = null;
   if (Party.net) Party.net.close();
   document.body.classList.remove('inparty', 'phost'); $('#endMenu').classList.remove('on');
   Party.net = null; Party.st = null; Party.isHost = false; Party.shownRound = 0; Party.shownPhase = ''; Party.seen = new Set();
@@ -1198,7 +1210,7 @@ function hostStartRound(){
   const n = st.round ? st.round.n + 1 : 1, mode = st.settings.mode || 'orbit';
   if (mode === 'race'){ const go = Date.now() + 4200; st.round = { n, core, mode, go, ends: go + R_LIMIT * 1000, ids: st.players.filter(p => !p.gone).map(p => p.id) }; }
   else st.round = { n, core, mode, ends: Date.now() + st.settings.secs * 1000, ids: st.players.filter(p => !p.gone).map(p => p.id) };
-  st.guesses = {}; st.fin = {}; st.dist = {}; st.words = {}; st.phase = 'round';
+  st.guesses = {}; st.fin = {}; st.dist = {}; st.words = {}; st.rok = {}; st.phase = 'round';
   hostBroadcast();
 }
 function hostReveal(quiet){
@@ -1266,6 +1278,7 @@ function onMsg(m){
     else if (m.t === 'pos'){ hostRacePos(m.from, +m.d || 0); if (window.RACE_ON) onRacePos(m.from, m); }
     else if (m.t === 'fin') hostRaceFin(m.from, +m.time, Array.isArray(m.words) ? m.words : []);
     else if (m.t === 'w' && Array.isArray(m.words)) hostRaceWords(m.from, m.words);
+    else if (m.t === 'rok' && st.round && +m.n === st.round.n){ st.rok = st.rok || {}; st.rok[m.from] = st.round.n; Party.hostSeen[m.from] = performance.now(); hostBroadcast(); }
   } else if (m.t === 'bye' && Party.st && m.from === Party.st.host){ toast('THE HOST LEFT'); leaveParty();
   } else if (m.t === 'pos'){ if (window.RACE_ON) onRacePos(m.from, m);
   } else if (m.t === 'state' && m.st && m.st.code === Party.code){
