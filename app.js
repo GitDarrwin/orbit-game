@@ -86,6 +86,17 @@ function track(m){ try {
   const body = JSON.stringify({ id, m, src }), url = (window.IN_DISCORD ? '/.proxy' : '') + '/api/hit';
   if (!(navigator.sendBeacon && navigator.sendBeacon(url, body))) fetch(url, { method: 'POST', body, keepalive: true }).catch(() => {});
 } catch (e) {} }
+// "still here" ping for the live player count on the private stats page: about once a minute, only while the game is on screen
+function beat(){ try {
+  const now = Date.now(); if (document.visibilityState !== 'visible' || now - (beat.last || 0) < 50000) return; beat.last = now;
+  if (/^(localhost|127\.)/.test(location.hostname) || location.hash === '#localtest') return;
+  const id = localStorage.getItem('orbit:sid'); if (!id) return;                     // set by track() on the first play
+  const w = window.RACE_ON ? (RACE.solo ? 'race' : 'partyrace') : (typeof LC !== 'undefined' && LC.on) ? 'lastcall' : (typeof Party !== 'undefined' && Party.net) ? 'party' : G && G.mode ? G.mode : 'menu';
+  const src = window.IN_DISCORD ? 'discord' : (matchMedia('(display-mode: standalone)').matches || navigator.standalone) ? 'app' : 'web';
+  const body = JSON.stringify({ id, w, src }), url = (window.IN_DISCORD ? '/.proxy' : '') + '/api/beat';
+  if (!(navigator.sendBeacon && navigator.sendBeacon(url, body))) fetch(url, { method: 'POST', body, keepalive: true }).catch(() => {});
+} catch (e) {} }
+setInterval(beat, 15000); document.addEventListener('visibilitychange', beat); setTimeout(beat, 3000);
 const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} } };
 const EPOCH = Date.UTC(2026,10,25);
 const dayNum = () => Math.floor((Date.now()-EPOCH)/864e5) + 1;
