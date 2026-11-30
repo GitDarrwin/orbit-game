@@ -698,18 +698,27 @@ function lcRender(){
     const rep = mine && (w.status === 'busted' || w.gotAway) && !(LC.reported && LC.reported.has(V.q + '|' + lcKey(w.name)))
       ? `<button class="lcrep" data-r="${esc(w.name)}">It's real? Report</button>` : '';
     return `<div class="lcw ${w.status}${w.gotAway ? ' away' : ''}" style="--oc:${o.color}"><div class="who">${esc(o.name)}</div><div class="wd">${esc(w.name.toUpperCase())}</div><div class="tr" style="color:${t.c}">${t.nm}</div>${st}${rep}</div>`;
-  }).join('') : '<div class="lcw empty">No answers yet this round.</div>');
+  }).join('') : '');
   document.querySelectorAll('#lcTable .lcrep').forEach(b => b.onclick = () => lcReport(b.dataset.r));
   document.querySelectorAll('#lcTable .liar').forEach(b => b.onclick = () => { b.disabled = true; lcAct({ k: 'liar', wid: b.dataset.w }); });
   if (LC.picking && !lcMyTurn()){ LC.picking = false; lcModal(null); }
   if (!lcMyTurn()) el('lcHint').classList.remove('on');
   const dock = el('lcDock'), cur = lcP(V.cur);
   if (lcMyTurn()){
-    if (!el('lcIn')){ dock.innerHTML = `<div id="lcMsg" class="lcmsg">${innerWidth < 700 ? 'Your turn. Real, or make one up.' : `Your turn. ${esc(V.q)}: a real one, or make one up.`}</div>
+    if (!el('lcIn')){ dock.innerHTML = `<div id="lcMsg" class="lcmsg">${esc(lcTurnMsg(V))}</div>
       <div class="row"><input id="lcIn" type="text" maxlength="30" placeholder="your answer…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="btn" id="lcGo">SAY IT</button><button class="btn ghost" id="lcPassB" title="Pass and load a bullet">PASS</button></div><div class="tbar"><i id="lcTime"></i></div>`;
       el('lcIn').onkeydown = e => { if (e.key === 'Enter') lcSubmit(); }; el('lcGo').onclick = lcSubmit; el('lcPassB').onclick = lcPass; }
+    else el('lcMsg').textContent = lcTurnMsg(V);
   } else dock.innerHTML = `<div class="lcmsg">${!me.alive ? "You're out. Watching the table." : V.busy ? 'Call-out in progress…' : cur ? `${esc(cur.name)} is thinking…` : V.lastCall ? 'Any objections? Call LIAR now or never.' : ''}</div>`;
+  lcFitTable();
 }
+function lcTurnMsg(V){ return innerWidth < 700 ? 'Your turn. Real, or make one up.' : `Your turn. ${V.q}: a real one, or make one up.`; }
+// keep the answer cards clear of the dock, however tall the dock gets (wrapped message, phone keyboard, odd window sizes)
+function lcFitTable(){ const t = el('lcTable'), d = el('lcDock'); if (!t || !d) return; t.style.bottom = '';
+  const tr = t.getBoundingClientRect(), dr = d.getBoundingClientRect();
+  if (!dr.height || tr.right <= dr.left || dr.right <= tr.left || tr.bottom <= dr.top - 8) return;
+  const cb = (t.offsetParent || document.body).getBoundingClientRect(); t.style.bottom = Math.round(cb.bottom - dr.top + 8) + 'px'; }
+addEventListener('resize', () => { if (typeof LC !== 'undefined' && LC.on && LC.V) lcRender(); });
 function lcTimerLoop(){ const g = LC.g; const f = () => { if (g !== LC.g || !LC.on) return; const b = el('lcTime');
   if (b && LC.V){ const left = LC.V.busy ? LC.V.turnLeft : LC.V.turnLeft - (performance.now() - LC.V.recv); b.style.width = Math.max(0, Math.min(1, left / LC_TURN_MS)) * 100 + '%';
     const sec = Math.ceil(left / 1000); if (sec <= 5 && sec > 0 && sec !== LC.lastTick){ LC.lastTick = sec; lcSfx.tick(); } }
