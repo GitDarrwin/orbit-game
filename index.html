@@ -255,7 +255,7 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 #lc3d{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 #lcPlates.hide .lcp:not(.me){display:none}
 .lcrep{background:none;border:0;color:#9a93d6;font-family:'VT323',monospace;font-size:18px;text-decoration:underline dashed;cursor:pointer;padding:4px 0;display:block;margin:6px auto 0}
-.lcw .lcrep{grid-column:1/-1;margin:2px 0 0;font-size:16px;text-align:left}
+.lcw .lcrep{grid-area:rep;margin:2px 0 0;font-size:16px;text-align:left}
 .lcrep:disabled{text-decoration:none;cursor:default;color:#3ee6c4}
 #lcRoom{position:absolute;left:12px;top:64px;z-index:3;font-family:'Press Start 2P',monospace;font-size:8px;color:#9a93d6;text-shadow:2px 2px 0 #000}
 .lcw.away{border-left-color:#ff3d5a;background:rgba(40,4,14,.9)}
@@ -278,7 +278,7 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 .lcp.me{left:12px!important;top:auto!important;bottom:112px;transform:none;font-size:9px}
 .rev{display:inline-flex;gap:2px}.rev i{width:7px;height:7px;background:#2a2340;box-shadow:inset 0 0 0 1px #000}.rev i.b{background:#ff3d5a}
 #lcTable{position:absolute;right:12px;top:110px;bottom:120px;width:min(290px,42vw);overflow-y:auto;z-index:2;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin}
-.lcw{background:rgba(8,4,12,.84);border-left:4px solid var(--oc);padding:6px 8px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"who st" "wd st" "tr st";column-gap:8px;box-shadow:0 0 0 2px #000}
+.lcw{background:rgba(8,4,12,.84);border-left:4px solid var(--oc);padding:6px 8px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"who st" "wd st" "tr st" "rep rep";column-gap:8px;box-shadow:0 0 0 2px #000}
 .lcw.empty{display:block;color:#8a80a8;border-left-color:#444}
 .lcw .who{grid-area:who;font-family:'Press Start 2P',monospace;font-size:7px;color:var(--oc)}
 .lcw .wd{grid-area:wd;font-size:24px;line-height:1.05;color:var(--cream);overflow-wrap:break-word;word-break:normal}
@@ -379,7 +379,7 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 @media (max-width:700px){
   #lcTable{left:6px;right:6px;width:auto;top:auto;bottom:136px;height:auto;max-height:none;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px;scrollbar-width:none;padding:3px}
   #lcTable::-webkit-scrollbar{display:none}
-  .lcw{flex:0 0 auto;min-width:118px;max-width:170px;padding:5px 7px;grid-template-columns:1fr;grid-template-areas:"who" "wd" "tr" "st"}
+  .lcw{flex:0 0 auto;min-width:118px;max-width:170px;padding:5px 7px;grid-template-columns:1fr;grid-template-areas:"who" "wd" "tr" "st" "rep"}
   .lcw .wd{font-size:19px;word-break:break-word} .lcw>button,.lcw>span{justify-self:start;margin-top:4px}
   .lcw .liar{font-size:9px;padding:9px 10px;width:100%}
   .lcw.empty{min-width:100%} .lcl{flex:0 0 auto;align-self:center}
@@ -436,14 +436,14 @@ body.racing .hud{justify-content:flex-end;top:auto;bottom:86px;padding:0 14px}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=17"></script>
-<script src="app.js?v=17"></script>
-<script src="raceaudio.js?v=17"></script>
-<script src="race3d.js?v=17"></script>
-<script src="race.js?v=17"></script>
-<script src="lastcallaudio.js?v=17"></script>
-<script src="lastcall3d.js?v=17"></script>
-<script src="lastcall.js?v=17"></script>
-<script src="discord.js?v=17"></script>
+<script src="config.js?v=18"></script>
+<script src="app.js?v=18"></script>
+<script src="raceaudio.js?v=18"></script>
+<script src="race3d.js?v=18"></script>
+<script src="race.js?v=18"></script>
+<script src="lastcallaudio.js?v=18"></script>
+<script src="lastcall3d.js?v=18"></script>
+<script src="lastcall.js?v=18"></script>
+<script src="discord.js?v=18"></script>
 </body>
 </html>

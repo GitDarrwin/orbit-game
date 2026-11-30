@@ -217,12 +217,14 @@ const lcHP = id => LC.H.players.find(p => p.id === id);
 const lcHAlive = () => LC.H.players.filter(p => p.alive);
 async function lcHostRun(){
   const H = LC.H; await lcSleep(900);
+  const first = Math.floor(Math.random() * H.players.length);   // whoever opens is random, then it moves one seat each round
   for (H.round = 1; H.round <= LC_ROUNDS && lcHAlive().length > 1; H.round++){
     let pool = LC.cats.map((c, i) => i).filter(i => !H.catsUsed.has(i)); if (!pool.length){ H.catsUsed.clear(); pool = LC.cats.map((c, i) => i); }
     H.cat = pick(pool); H.catsUsed.add(H.cat); H.used = new Set(); H.lap = 0; H.phase = 'play';
     lcSync(); await lcEmit({ k: 'prompt', round: H.round, q: LC.cats[H.cat].q });
     for (H.lap = 0; H.lap < LC_LAPS && lcHAlive().length > 1; H.lap++)
-      for (const p of H.players){
+      for (let k = 0, n = H.players.length; k < n; k++){
+        const p = H.players[(first + H.round - 1 + k) % n];
         if (!p.alive || lcHAlive().length <= 1) continue;
         await lcHIdle(); lcHLockOwn(p); await lcHTurn(p); await lcHIdle();
       }
@@ -405,7 +407,7 @@ function lcEnterBar(st){
 }
 function lcExit(){
   const wasHost = LC.isHost;
-  LC.on = false; LC.g++; clearInterval(LC.hbIv); if (LC.H) clearInterval(LC.H.tIv);
+  LC.on = false; LC.g++; clearInterval(LC.hbIv); if (LC.H) clearInterval(LC.H.tIv); cancelAnimationFrame(LC.trigRaf); LC.trigDone && LC.trigDone();
   if (LC.net){ LC.net.send({ t: wasHost ? 'over' : 'bye', from: LC.me }); LC.net.close(); }
   LC.net = null; LC.H = null; LC.V = null; LC.guest = false; LC.early = null;
   lc3Stop(); lcaStop(); el('lc').style.display = 'none'; document.body.classList.remove('lcgame'); lcModal(null);
@@ -615,7 +617,7 @@ function lcVerdict(real, w){ const v = el('lcVerdict');
     : real === 'away' ? `<div class="vs">${esc(w.who)} said</div><div class="vw">"${esc(w.name.toUpperCase())}"</div><div class="stamp no">GOT AWAY WITH IT</div>`
     : `<div class="vw">"${esc(w.name.toUpperCase())}"</div><div class="stamp ${real ? 'ok' : 'no'}">${real ? 'ON THE LIST' : 'NOT ON THE LIST'}</div>`;
   v.classList.add('on'); }
-function lcPullText(who, odds, mine, onPull){ const e = el('lcPull'); cancelAnimationFrame(LC.trigRaf); if (!who){ e.classList.remove('on'); return; }
+function lcPullText(who, odds, mine, onPull){ const e = el('lcPull'); cancelAnimationFrame(LC.trigRaf); LC.trigDone && LC.trigDone(); if (!who){ e.classList.remove('on'); return; }
   e.innerHTML = `<div class="who">${esc(who)} ${who === 'YOU' ? 'PULL' : 'PULLS'} THE TRIGGER</div><div class="odds">${odds}</div>${mine ? lcGunSvg() : ''}`; e.classList.add('on');
   if (mine) lcTrigger(onPull); }
 // a side-on revolver: press and hold to squeeze; the hammer cocks back as the trigger moves,
@@ -635,9 +637,13 @@ function lcTrigger(onFire){
   const box = el('lcTrig'); let prog = 0, hold = false, last = performance.now(), fired = false, notch = 0;
   const down = e => { e.preventDefault(); hold = true; box.classList.add('hold'); }, up = () => { hold = false; box.classList.remove('hold'); };
   box.addEventListener('pointerdown', down); addEventListener('pointerup', up); addEventListener('pointercancel', up);
-  const kd = e => { if (e.code === 'Space'){ e.preventDefault(); hold = true; box.classList.add('hold'); } }, ku = e => { if (e.code === 'Space') up(); };
+  // Space squeezes too, but never while someone is typing (a leftover listener here used to eat spaces on phones)
+  const typing = e => { const t = e.target; return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable); };
+  const isSpace = e => e.code === 'Space' || e.key === ' ';
+  const kd = e => { if (isSpace(e) && !typing(e)){ e.preventDefault(); hold = true; box.classList.add('hold'); } }, ku = e => { if (isSpace(e) && !typing(e)) up(); };
   addEventListener('keydown', kd); addEventListener('keyup', ku);
-  const done = () => { removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('keydown', kd); removeEventListener('keyup', ku); };
+  const done = () => { removeEventListener('pointerup', up); removeEventListener('pointercancel', up); removeEventListener('keydown', kd); removeEventListener('keyup', ku); if (LC.trigDone === done) LC.trigDone = null; };
+  LC.trigDone && LC.trigDone(); LC.trigDone = done;
   const f = now => {
     if (!document.body.contains(box)){ done(); return; }
     const dt = Math.min(.05, (now - last) / 1000); last = now;
