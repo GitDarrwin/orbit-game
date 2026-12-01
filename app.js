@@ -373,7 +373,12 @@ function frame(t){
   g = gx.createRadialGradient(0,0,0,0,0,gr*4.5); g.addColorStop(0, `rgba(255,220,150,${.28+sunBoost*.3})`); g.addColorStop(1, 'rgba(255,160,80,0)');
   gx.fillStyle = g; gx.beginPath(); gx.arc(0,0,gr*4.5,0,Math.PI*2); gx.fill(); gx.restore();
   // planet glows
-  planets.forEach(p => { if (p.ghost || (LITE && p.owner && p !== hoverP)) return; const px = (p.x+ox)*S, py = (p.y+oy)*S, rr = p.pr*p.scale*S*(p.moon ? 5.2 + Math.sin(performance.now()*.003)*.6 : 3.2), a = p.moon ? (p.depth < 0 ? .35 : .6) : p.depth < 0 ? .16 : .3;
+  // Blue Moon glows are softer than they were, more so for other players' (a few of them near the sun used to white it out),
+  // and they share the brightness when several are up at once
+  const moonN = planets.reduce((n, p) => n + (p.moon && !p.ghost ? 1 : 0), 0), moonK = 1 / Math.sqrt(Math.max(1, moonN));
+  planets.forEach(p => { if (p.ghost || (LITE && p.owner && p !== hoverP)) return; const px = (p.x+ox)*S, py = (p.y+oy)*S;
+    const rr = p.pr*p.scale*S*(p.moon ? (p.owner ? 3.4 : 4.2 + Math.sin(performance.now()*.003)*.4) : 3.2);
+    const a = p.moon ? (p.owner ? (p.depth < 0 ? .14 : .24) : (p.depth < 0 ? .26 : .42)) * moonK : p.depth < 0 ? .16 : .3;
     const gg = gx.createRadialGradient(px,py,0,px,py,rr); gg.addColorStop(0, rgba(p.c, a)); gg.addColorStop(1, rgba(p.c, 0)); gx.fillStyle = gg; gx.fillRect(px-rr,py-rr,rr*2,rr*2); });
   // vignette
   gx.globalCompositeOperation = 'source-over';
@@ -434,7 +439,7 @@ function addPlanet(e, opts={}){
   const moon = e.rank === 1 && !opts.ghost && !opts.friend && (!opts.color || opts.party) && !(G && G.mode === 'mystery');   // the #1 word: a glowing blue moon (main ORBIT + other players' in party; never Mystery Sun)
   const s = e.s, tr = TIER(s), col = moon ? '#9fd4ff' : opts.color || (opts.friend ? '#c79bff' : tr.c), seed = Math.random()*10, kind = moon ? 2 : Math.floor(Math.random()*3);
   const p = { e, s, c: col, r: orbitR(s), ang: opts.ang ?? Math.random()*Math.PI*2,
-    pr: moon ? 6.4 : s>=76 ? 5.5 : s>=58 ? 4.5 : s>=39 ? 3.6 : 2.8, ringed: !moon && !!e.rank && e.rank <= 3 && !opts.ghost, moon, ghost: !!opts.ghost, friend: !!opts.friend,
+    pr: moon ? (opts.party ? 5.4 : 6.4) : s>=76 ? 5.5 : s>=58 ? 4.5 : s>=39 ? 3.6 : 2.8, ringed: !moon && !!e.rank && e.rank <= 3 && !opts.ghost, moon, ghost: !!opts.ghost, friend: !!opts.friend,
     quiet: !!opts.quiet, noPts: !!opts.noPts, state: opts.instant ? 'orbit' : 'fly', t0: performance.now(), fx: opts.from === 'edge' ? (Math.random() < .5 ? -8 : W + 8) : CX, fy: opts.from === 'edge' ? Math.random()*H*.6 : H + 8, bend: (Math.random()-.5)*90, x: CX, y: H, scale: 1, depth: 0,
     pal: moon ? ['#2a4fa8', '#4a86e0', '#6fbcff', '#a8dbff', '#dcefff', '#ffffff'] : [shade(col,.18), shade(col,.38), shade(col,.62), col, shade(col,1.3), shade(col,1.65)],
     tex: kind === 0 ? (nx,ny,nz,t) => Math.sin(ny*7 + seed)*.13                                                   // gas bands
