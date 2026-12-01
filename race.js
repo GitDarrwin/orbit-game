@@ -39,11 +39,13 @@ async function startRace(opts){
   // road or water: solo races take turns, party races pick from the round's word so every player gets the same course
   const sea = opts.sea != null ? !!opts.sea : [...String(opts.core)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) | 0, 7) & 1;
   Object.assign(RACE, { word, used: new Set(), words: [], phase: 'count', solo: !!opts.solo, round: opts.round ?? null, wordsAt: 0, shake: 0, skyOff: 0, sea: !!sea && !R3.failed,
-    goAt: performance.now() + (opts.goIn ?? 3600), finishedShown: false, packName: opts.packName || '' });
+    goAt: performance.now() + (opts.goIn ?? 3600), finishedShown: false, winCounted: false, packName: opts.packName || '' });
   RACE.endAt = RACE.goAt + R_LIMIT * 1000;
-  RACE.cars = opts.players.map((p, i) => ({ id: p.id, name: p.name, color: p.color, bot: !!p.bot, skill: p.skill || 1,
-    d: 0, gridOff: i >= 4 ? -9 : 0, v: 0, lane: R_LANES[[1, 2, 0, 3][i % 4]], x: 0, style: i % 3,
-    fin: null, flame: 0, nitro: 0, nextBot: 0, at: performance.now() }));
+  RACE.cars = opts.players.map((p, i) => { const look = p.look || (p.lk && typeof LOOK !== 'undefined' ? LOOK.dec(p.lk) : null), car = look && look.car && look.car.set ? look.car : null;
+    return { id: p.id, name: p.name, color: p.color, bot: !!p.bot, skill: p.skill || 1, look,
+      paint: car && car.paint !== 'auto' ? car.paint : p.color,                  // (the 2D fallback road uses this)
+      d: 0, gridOff: i >= 4 ? -9 : 0, v: 0, lane: R_LANES[[1, 2, 0, 3][i % 4]], x: 0, style: car ? ['gt', 'super', 'hyper', 'muscle', 'proto'].indexOf(car.body) % 3 : i % 3,
+      fin: null, flame: 0, nitro: 0, nextBot: 0, at: performance.now() }; });
   RACE.cars.forEach(c => { c.x = c.lane; });
   RACE.me = RACE.cars.find(c => c.id === opts.meId);
   RACE.cars.forEach(c => { if (c !== RACE.me){ const l = document.createElement('div'); l.className = 'lbl'; l.textContent = c.name.toUpperCase(); l.style.color = c.color; labels.appendChild(l); c.lbl = l; } });
@@ -72,9 +74,10 @@ async function startSoloRace(packId){
   if (typeof loveNote === 'function') await loveNote();
   const pack = DATA.packs[packId] || DATA.packs.all, pool = pack.cores;
   const core = pool[Math.floor(Math.random() * pool.length)];
-  const me = { id: 'me', name: store.get('orbit:name', '') || 'YOU', color: '#3ee6c4' };
+  const me = { id: 'me', name: store.get('orbit:name', '') || 'YOU', color: '#3ee6c4', look: typeof LOOK !== 'undefined' ? LOOK.get() : null };
   const names = [...BOT_NAMES].sort(() => Math.random() - .5);
-  const bots = [0, 1, 2].map(i => ({ id: 'bot' + i, name: names[i], color: ['#ff5d8f','#ffe066','#c79bff'][i], bot: true, skill: [0.82, 1, 1.15][i] }));
+  // the bots get their own looks (the same one every time for the same bot), so the grid isn't three copies of the stock car
+  const bots = [0, 1, 2].map(i => ({ id: 'bot' + i, name: names[i], color: ['#ff5d8f','#ffe066','#c79bff'][i], bot: true, skill: [0.82, 1, 1.15][i], look: typeof LOOK !== 'undefined' ? LOOK.botLook(names[i]) : null }));
   RACE.soloPack = packId;
   const sea = !store.get('orbit:rsea', false); store.set('orbit:rsea', sea);   // alternate: road, water, road…
   startRace({ core, solo: true, sea, players: [me, ...bots], meId: 'me', packName: pack.name.toUpperCase() });
@@ -217,6 +220,7 @@ function myFinish(){
   const place = 1 + RACE.cars.filter(c => c !== me && c.fin !== null && c.fin < me.fin).length;
   $('#raceCount').innerHTML = `<span class="pop">${place === 1 ? ic('trophy', 'style="height:.9em;vertical-align:-.1em"') + ' ' : ''}${PLACE(place).toUpperCase()}!</span>`;
   raFinish(place === 1);
+  if (place === 1 && !RACE.winCounted && typeof LOOK !== 'undefined'){ RACE.winCounted = true; LOOK.bump('rw'); }   // race wins unlock customization
   if (typeof r3Fireworks === 'function') r3Fireworks();
   $('#inp') && ($('#inp').disabled = true);
   setFB(`Finished in ${me.fin.toFixed(1)}s with ${RACE.words.length} words!`, true);
@@ -257,11 +261,13 @@ function soloEnd(){
       ${closestBlock(RACE.word, new Set(words.map(g => g.key)))}
       <button class="btn pink wide" id="rAgain" style="margin-top:14px">${ic('play')}RACE AGAIN</button>
       <button class="btn alt wide" id="rShare">${ic('share')}SHARE</button>
+      ${typeof customize === 'function' ? `<button class="btn ghost wide czbtn" id="rCz">CUSTOMIZE MY ${RACE.sea ? 'BOAT' : 'CAR'}</button>` : ''}
       <button class="btn ghost wide" id="rHome">HOME</button>`);
     const myPlace = order.indexOf(RACE.me) + 1;
     $('#rAgain').onclick = () => startSoloRace(RACE.soloPack);
     $('#rShare').onclick = () => typeof shareRaceCard === 'function' ? shareRaceCard(myPlace, order.length, words, RACE.me.fin) : share(`ORBIT RACE 🏎️ ${PLACE(myPlace)} place on "${RACE.word.w.toUpperCase()}"${RACE.me.fin !== null ? ' in ' + RACE.me.fin.toFixed(1) + 's' : ''} with ${words.length} words ${words.slice(0, 5).map(g => TIER(g.s).em).join('')}\n${baseURL()}`);
     $('#rHome').onclick = goHome;
+    const cz = $('#rCz'); if (cz){ const sea = RACE.sea, pack = RACE.soloPack; cz.onclick = () => { goHome(); customize(sea ? 'boat' : 'car', () => startSoloRace(pack)); }; }
   }, 1400);
 }
 
@@ -383,7 +389,7 @@ function drawCar(c, x, gy, sc, z, t){
   const T = (y0, y1, w0, w1, col, col2) => { const top = Math.round(gy - y1 * u), bot = Math.round(gy - y0 * u);
     for (let py = top; py < bot; py++){ const f = (bot - py) / Math.max(1, bot - top), hw = (w0 + (w1 - w0) * f) * u;
       cx.fillStyle = col2 && f > .55 ? col2 : col; cx.fillRect(Math.round(x - hw), py, Math.max(1, Math.round(hw * 2)), 1); } };
-  const body = c.color, dark = shade(body, .42), mid = shade(body, .72), lite = shade(body, 1.3), hi = shade(body, 1.6);
+  const body = c.paint || c.color, dark = shade(body, .42), mid = shade(body, .72), lite = shade(body, 1.3), hi = shade(body, 1.6);
   const W2 = c.style === 1 ? 10.5 : 9.8, cab = c.style === 2 ? 7.6 : 7, roofH = c.style === 2 ? 14.2 : c.style === 1 ? 12 : 12.6;
   // underglow + light on the road
   gx.save(); gx.translate(x * S, gy * S); gx.scale(1, .3);

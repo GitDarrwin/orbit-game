@@ -252,7 +252,8 @@ function proj(ang, r){
   return {x: CX + x3*k, y: CY + z3*cam.pitch*k, z: z3, x3, k};
 }
 /* lit pixel sphere: real lambert lighting from the sun, quantised + bayer dithered */
-function sphere(px, py, r, pal, L, tex, t){
+function sphere(px, py, r, pal, L, tex, t, ctx){
+  const cx2 = ctx || cx;
   px = Math.round(px); py = Math.round(py); const ir = Math.ceil(r);
   for (let dy=-ir; dy<=ir; dy++) for (let dx=-ir; dx<=ir; dx++){
     const nx = dx/r, ny = dy/r, d = nx*nx + ny*ny; if (d > 1) continue;
@@ -261,7 +262,69 @@ function sphere(px, py, r, pal, L, tex, t){
     if (tex) b *= 1 + tex(nx, ny, nz, t);
     b += Math.pow(1-nz, 3) * .25 * Math.max(0, -(nx*L[0]+ny*L[1])); // rim light
     const k = Math.max(0, Math.min(pal.length-1, Math.floor(b*(pal.length-.01) + bayer(px+dx, py+dy)*.85)));
-    cx.fillStyle = pal[k]; cx.fillRect(px+dx, py+dy, 1, 1);
+    cx2.fillStyle = pal[k]; cx2.fillRect(px+dx, py+dy, 1, 1);
+  }
+}
+/* ---------------- planet looks (look.js): surface, rings, launch trail, impact ----------------
+   Your own planets keep their closeness colours (red = core ... blue = far): your look changes the surface pattern,
+   the rings on the #2/#3 planets, the trail behind a launch and the burst when it lands. */
+const PSURF = {
+  bands:   (sd) => (nx,ny,nz,t) => Math.sin(ny*7 + sd)*.13,
+  cont:    (sd) => (nx,ny,nz,t) => { const lon = Math.atan2(nx,nz) + t*.0006; return Math.sin(lon*3+sd)*Math.sin(ny*4+sd)*.16; },
+  craters: (sd) => (nx,ny,nz,t) => { const lon = Math.atan2(nx,nz) + t*.0004; return (Math.sin(lon*6+sd)*Math.cos(ny*5) > .55 ? -.22 : 0); },
+  ice:     (sd) => (nx,ny,nz,t) => { const lon = Math.atan2(nx,nz) + t*.0003, v = Math.abs(Math.sin(lon*5 + sd + ny*9) * Math.cos(ny*6 - lon*2)); return .1 + (v < .09 ? .32 : 0) + (Math.abs(ny) > .78 ? .3 : 0); },
+  lava:    (sd) => (nx,ny,nz,t) => { const lon = Math.atan2(nx,nz) + t*.0003, v = Math.abs(Math.sin(lon*4 + sd + Math.sin(ny*5)*1.5) + Math.sin(ny*7 - lon*3 + t*.0012)*.6); return v < .2 ? .55 : -.3; },
+  storm:   (sd) => (nx,ny,nz,t) => { const lon = Math.atan2(nx,nz) + t*.0005, dl = Math.atan2(Math.sin(lon - sd), Math.cos(lon - sd)), d = Math.hypot(dl*.9, (ny - .28)*2.2);
+             return Math.sin(ny*9 + sd)*.1 + (d < .45 ? (d < .2 ? .3 : -.22) : 0); },
+  swirl:   (sd) => (nx,ny,nz,t) => Math.sin(Math.atan2(nx,nz)*2 + ny*10 + t*.0015 + sd)*.2,
+  zebra:   (sd) => (nx,ny,nz,t) => Math.sin((Math.atan2(nx,nz) + t*.0004)*6 + ny*4 + sd) > 0 ? .2 : -.24,
+  crystal: (sd) => (nx,ny,nz,t) => { const lon = Math.atan2(nx,nz) + t*.0003, q = Math.floor((lon + 3.2)*2.2)*7 + Math.floor((ny + 1)*3.2)*13, h = Math.abs(Math.sin(q*12.9898 + sd)*43758.5) % 1;
+             return h*.5 - .18 + (h > .93 && Math.sin(t*.006 + q) > .6 ? .5 : 0); },
+  plasma:  (sd) => (nx,ny,nz,t) => { const lon = Math.atan2(nx,nz); return Math.sin(lon*3 + t*.003)*Math.sin(ny*5 - t*.002 + sd)*.3 + Math.sin((lon + ny)*7 + t*.004)*.1; },
+};
+const PSURF_AUTO = ['bands', 'cont', 'craters'];
+// your planet look (or another party player's): null = the plain old look
+const myPlanetLook = () => typeof LOOK !== 'undefined' ? LOOK.part('planet') : null;
+function ringDraw(p, r, front, ctx){
+  const g = ctx || cx, L = p.look, kind = L ? L.ring : 'classic', rc = L && L.ringC !== 'auto' ? L.ringC : null;
+  const c1 = kind === 'ice' ? '#9fd4ff' : kind === 'neon' ? (rc || '#7dfcff') : rc ? shade(rc, .72) : '#c9a86a', c2 = kind === 'ice' ? '#ffffff' : kind === 'neon' ? shade(rc || '#7dfcff', 1.35) : rc || '#fff3b0';
+  const band = (k, every, ca, cb) => { const n = Math.floor(r*14*k/2); for (let i=0;i<n;i++){ if (every && i % every) continue; const a = i/n*Math.PI*2, ry = Math.sin(a); if ((ry >= 0) !== front) continue;
+    const rx = Math.cos(a)*r*k, yy = ry*r*.55*k/2, x = Math.round(p.x + rx), y = Math.round(p.y + yy - rx*.18);
+    g.fillStyle = (i%3===0) ? ca : cb; g.fillRect(x, y, 1, 1); } };
+  if (kind === 'dotted') band(2, 3, c2, c2);
+  else if (kind === 'double'){ band(1.85, 0, c1, c2); band(2.45, 0, c1, c2); }
+  else if (kind === 'thick'){ [1.7, 1.85, 2, 2.15].forEach((k, i) => band(k, 0, i % 2 ? c1 : c2, i % 2 ? c2 : c1)); }
+  else if (kind === 'ice'){ band(2, 0, c1, Math.random() < .5 ? c2 : c1); band(2.12, 2, c2, c2); }
+  else if (kind === 'neon'){ band(2, 0, c2, c2); band(2.08, 0, c1, c1); }
+  else band(2, 0, c1, c2);
+}
+// one frame of launch trail behind a flying planet
+function trailEmit(p, t, push){
+  const L = p.look, kind = L ? L.trail : 'spark', rnd = Math.random, lite = LITE;
+  if (kind === 'none') return;
+  const P2 = o => push({x:p.x, y:p.y, vx:(rnd()-.5)*.02, vy:(rnd()-.5)*.02, l:550, ...o});
+  if (kind === 'spark'){ if (rnd() < (lite ? .3 : .95)) P2({c: rnd()<.5 ? p.c : '#fff3d6'}); return; }
+  if (kind === 'comet'){ if (rnd() < (lite ? .4 : 1)) P2({vx:(rnd()-.5)*.006, vy:(rnd()-.5)*.006, l:950, c: rnd()<.6 ? p.c : '#ffffff'}); if (!lite) P2({vx:0, vy:0, l:700, c: shade(p.c, 1.4)}); return; }
+  if (kind === 'dust'){ if (rnd() < (lite ? .2 : .55)) P2({vx:(rnd()-.5)*.03, vy:(rnd()-.5)*.03, l:1200, tw:1, c: ['#fff3b0', '#ffffff', '#c79bff', p.c][rnd()*4|0]}); return; }
+  if (kind === 'bubbles'){ if (rnd() < (lite ? .15 : .35)) P2({vx:(rnd()-.5)*.01, vy:-.02 - rnd()*.02, l:900, sh:'o', c: shade(p.c, 1.5)}); return; }
+  if (kind === 'fire'){ if (rnd() < (lite ? .3 : .95)) P2({vx:(rnd()-.5)*.015, vy:-.015 - rnd()*.02, l:520, cs:['#5a1a08', '#ff5a36', '#ff8c1a', '#ffd23f', '#fff3b0']}); return; }
+  if (kind === 'hearts'){ if (rnd() < (lite ? .08 : .2)) P2({vx:(rnd()-.5)*.01, vy:-.012, l:950, sh:'heart', c: rnd()<.5 ? '#ff5d8f' : '#ffb3cb'}); return; }
+  if (kind === 'rainbow'){ if (rnd() < (lite ? .3 : .95)) P2({l:700, c: (typeof LOOK !== 'undefined' ? LOOK.hsl2hex((t*.4 + p.seed*40) % 360, 1, .62) : p.c)}); return; }
+}
+// the landing: burst + shockwave, in your style. q = how big (quiet planets: smaller)
+function impactFx(p, big, q, push, wave){
+  const L = p.look, kind = L ? L.impact : 'burst', rnd = Math.random, n = Math.round((big ? 44 : 26) * q), x = p.x, y = p.y, now = performance.now();
+  const ring = (c, max, d) => wave({x, y, t0: now + (d || 0), c, max: max * q});
+  const spray = (cnt, sp, o) => { for (let i=0;i<cnt;i++){ const a = rnd()*Math.PI*2, v = sp*(.4+rnd()); push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v*.8, l:400+rnd()*500, c: rnd()<.3 ? '#fff3d6' : p.c, ...(typeof o === 'function' ? o(i) : o)}); } };
+  switch (kind){
+    case 'wave': ring(p.c, big ? 34 : 20); ring(shade(p.c, 1.4), big ? 26 : 15, 110); ring('#fff3d6', big ? 18 : 10, 220); spray(n * .3 | 0, .05); break;
+    case 'nova': spray(n * 1.3 | 0, big ? .17 : .12, i => ({ c: i % 3 ? '#ffffff' : p.c, l: 250 + rnd()*300 })); ring('#ffffff', big ? 40 : 24); ring(p.c, big ? 30 : 18, 90); break;
+    case 'confetti': spray(n, big ? .11 : .08, () => ({ g: .00012, sh: 'sq', l: 700 + rnd()*600, c: ['#ff5d8f', '#ffd23f', '#3ee6c4', '#5ab0ff', '#c79bff', '#7dff9a'][rnd()*6|0] })); ring(p.c, big ? 22 : 14); break;
+    case 'shatter': spray(n * .6 | 0, big ? .1 : .07, () => ({ g: .00016, sh: 'sq', l: 600 + rnd()*400, c: rnd()<.5 ? p.c : shade(p.c, 1.5) })); ring(shade(p.c, .7), big ? 26 : 16); break;
+    case 'fireworks': [0, 170, 340].forEach((d, k) => setTimeout(() => { const cc = ['#ff5d8f', '#ffd23f', '#3ee6c4', '#c79bff', '#5ab0ff'][(rnd()*5)|0], ox = (rnd()-.5)*14*q, oy = -6*q - rnd()*10*q;
+        for (let i=0;i<Math.round(n*.7);i++){ const a = i/(n*.7)*Math.PI*2, v = (big ? .09 : .07)*(.8+rnd()*.4); push({x: x+ox, y: y+oy, vx:Math.cos(a)*v, vy:Math.sin(a)*v, g:.00008, l:600+rnd()*300, c: rnd()<.25 ? '#fff3d6' : cc}); } }, d));
+      ring(p.c, big ? 20 : 12); break;
+    default: spray(n, big ? .12 : .08); ring(p.c, big ? 30 : 18);
   }
 }
 const SUNPAL = ['#a3300a','#d9510f','#ff8c1a','#ffb627','#ffd23f','#ffeb8a','#fff8d8'];
@@ -340,7 +403,7 @@ function frame(t){
       p.y = (1-e)*(1-e)*p.fy + 2*(1-e)*e*my + e*e*q.y;
       p.scale = 2.6 + (q.k - 2.6) * e;            // starts close to the camera, shrinks into depth
       p.depth = 9999 * (1-k) + q.z * k;
-      if (Math.random() < (LITE ? .3 : .95)) parts.push({x:p.x, y:p.y, vx:(Math.random()-.5)*.02, vy:(Math.random()-.5)*.02, l:550, c: Math.random()<.5 ? p.c : '#fff3d6'});
+      trailEmit(p, t, q => parts.push(q));
       if (k >= 1){ p.state = 'orbit'; arrive(p); }
     } else { p.x = q.x; p.y = q.y; p.scale = q.k; p.depth = q.z; }
   });
@@ -361,12 +424,15 @@ function frame(t){
 
   // shockwaves on the orbital plane
   waves = waves.filter(w => (t - w.t0) < 750);
-  waves.forEach(w => { const k = Math.max(0, (t - w.t0)/750), r = Math.max(1, 2 + k*w.max), n = Math.floor(2*Math.PI*r/1.4);
+  waves.forEach(w => { if (t < w.t0) return; const k = Math.max(0, (t - w.t0)/750), r = Math.max(1, 2 + k*w.max), n = Math.floor(2*Math.PI*r/1.4);
     cx.fillStyle = w.c; for (let i=0;i<n;i++){ if (((i*7)%10)/10 > 1-k) continue; const a=i/n*Math.PI*2; cx.fillRect(Math.round(w.x+Math.cos(a)*r), Math.round(w.y+Math.sin(a)*r*cam.pitch), 1, 1); }
     gx.strokeStyle = rgba(w.c, .5*(1-k)); gx.lineWidth = 3*S*(1-k)+1; gx.beginPath(); gx.ellipse((w.x+ox)*S, (w.y+oy)*S, r*S, r*S*cam.pitch, 0, 0, Math.PI*2); gx.stroke(); });
   // particles
   parts = parts.filter(q => (q.l -= dt) > 0);
-  parts.forEach(q => { q.x += q.vx*dt; q.y += q.vy*dt; q.vy += 0.00002*dt; P(q.x, q.y, q.l < 150 && (q.x|0)%2 ? '#3a3478' : q.c); });
+  parts.forEach(q => { q.x += q.vx*dt; q.y += q.vy*dt; q.vy += (q.g || 0.00002)*dt;
+    if (q.tw && Math.sin(t*.02 + q.x) < -.3) return;                                   // stardust twinkles
+    const c = q.cs ? q.cs[Math.min(q.cs.length - 1, Math.floor(q.l / 130))] : q.l < 150 && (q.x|0)%2 ? '#3a3478' : q.c;
+    if (q.sh) partShape(cx, q.x, q.y, q.sh, c); else P(q.x, q.y, c); });
   cx.restore();
 
   // ---- smooth glow: sun bloom + anamorphic lens streak
@@ -420,12 +486,9 @@ function drawPlanet(p, t){
     return;
   }
   const q = p.q, L = lightFor(q.x3, q.z);
-  const ring = (front) => { const n = Math.floor(r*14); for (let i=0;i<n;i++){ const a = i/n*Math.PI*2, ry = Math.sin(a); if ((ry >= 0) !== front) continue;
-      const rx = Math.cos(a)*r*2, yy = ry*r*.55, x = Math.round(p.x + rx), y = Math.round(p.y + yy - rx*.18);
-      cx.fillStyle = (i%3===0) ? '#c9a86a' : '#fff3b0'; cx.fillRect(x, y, 1, 1); } };
-  if (p.ringed) ring(false);
+  if (p.ringed) ringDraw(p, r, false);
   sphere(p.x, p.y, r, p.pal, L, p.tex, t);
-  if (p.ringed) ring(true);
+  if (p.ringed) ringDraw(p, r, true);
   if (p.moon){                                                     // four sparkles orbiting the moon, each twinkling in turn
     for (let k = 0; k < 4; k++){
       const a = t * .0009 + k * Math.PI / 2, d = r + 3.5 + Math.sin(t * .004 + k) * 1.2, tw = Math.sin(t * .006 + k * 1.7);
@@ -437,19 +500,26 @@ function drawPlanet(p, t){
   }
 }
 
+// small pixel shapes for particles: 'sq' 2x2, 'o' a bubble, 'heart'
+function partShape(g, x, y, sh, c){ x = Math.round(x); y = Math.round(y); g.fillStyle = c;
+  if (sh === 'sq') g.fillRect(x, y, 2, 2);
+  else if (sh === 'o'){ g.fillRect(x, y - 1, 1, 1); g.fillRect(x - 1, y, 1, 1); g.fillRect(x + 1, y, 1, 1); g.fillRect(x, y + 1, 1, 1); }
+  else if (sh === 'heart'){ g.fillRect(x - 1, y - 1, 1, 1); g.fillRect(x + 1, y - 1, 1, 1); g.fillRect(x - 1, y, 3, 1); g.fillRect(x, y + 1, 1, 1); }
+  else g.fillRect(x, y, 1, 1); }
 function burst(x, y, c, n=26, sp=.09){ for (let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=sp*(.4+Math.random()); parts.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v*.8, l:400+Math.random()*500, c: Math.random()<.3?'#fff3d6':c}); } }
 function floatText(x, y, txt, c){ const d=document.createElement('div'); d.className='float'; d.textContent=txt; d.style.color=c; d.style.left=(x*S)+'px'; d.style.top=(y*S-30)+'px'; $('#stage').appendChild(d); setTimeout(()=>d.remove(),1150); }
 
 function addPlanet(e, opts={}){
   const moon = e.rank === 1 && !opts.ghost && !opts.friend && (!opts.color || opts.party) && !(G && G.mode === 'mystery');   // the #1 word: a glowing blue moon (main ORBIT + other players' in party; never Mystery Sun)
   const s = e.s, tr = TIER(s), col = moon ? '#9fd4ff' : opts.color || (opts.friend ? '#c79bff' : tr.c), seed = Math.random()*10, kind = moon ? 2 : Math.floor(Math.random()*3);
+  // whose look: yours for your own launches, the owner's for other players' (party), none for ghosts / clue planets
+  const look = opts.ghost || opts.friend ? null : opts.look !== undefined ? opts.look : !opts.color ? myPlanetLook() : null;
+  const surf = !moon && look && look.surface !== 'auto' && PSURF[look.surface] ? PSURF[look.surface](seed) : null;
   const p = { e, s, c: col, r: orbitR(s), ang: opts.ang ?? Math.random()*Math.PI*2,
     pr: moon ? (opts.party ? 5.4 : 6.4) : s>=76 ? 5.5 : s>=58 ? 4.5 : s>=39 ? 3.6 : 2.8, ringed: !moon && !!e.rank && e.rank <= 3 && !opts.ghost, moon, ghost: !!opts.ghost, friend: !!opts.friend,
     quiet: !!opts.quiet, noPts: !!opts.noPts, state: opts.instant ? 'orbit' : 'fly', t0: performance.now(), fx: opts.from === 'edge' ? (Math.random() < .5 ? -8 : W + 8) : CX, fy: opts.from === 'edge' ? Math.random()*H*.6 : H + 8, bend: (Math.random()-.5)*90, x: CX, y: H, scale: 1, depth: 0,
-    pal: moon ? ['#2a4fa8', '#4a86e0', '#6fbcff', '#a8dbff', '#dcefff', '#ffffff'] : [shade(col,.18), shade(col,.38), shade(col,.62), col, shade(col,1.3), shade(col,1.65)],
-    tex: kind === 0 ? (nx,ny,nz,t) => Math.sin(ny*7 + seed)*.13                                                   // gas bands
-       : kind === 1 ? (nx,ny,nz,t) => { const lon = Math.atan2(nx,nz) + t*.0006; return Math.sin(lon*3+seed)*Math.sin(ny*4+seed)*.16; } // rotating continents
-       :              (nx,ny,nz,t) => { const lon = Math.atan2(nx,nz) + t*.0004; return (Math.sin(lon*6+seed)*Math.cos(ny*5) > .55 ? -.22 : 0); } };   // craters
+    pal: moon ? ['#2a4fa8', '#4a86e0', '#6fbcff', '#a8dbff', '#dcefff', '#ffffff'] : [shade(col,.18), shade(col,.38), shade(col,.62), col, shade(col,1.3), shade(col,1.65)], look, seed,
+    tex: surf || PSURF[PSURF_AUTO[kind]](seed) };
   p.spd = (0.00026 + Math.random()*0.00008) * Math.sqrt(R / p.r) * (opts.ghost ? 0.7 : 1);
   p.q = proj(p.ang, p.r);          // so a planet added mid-frame (e.g. a new clue) can be drawn straight away
   if (!opts.noLabel){
@@ -460,10 +530,10 @@ function addPlanet(e, opts={}){
   return p;
 }
 function arrive(p){
-  if (p.quiet){ burst(p.x, p.y, p.c, 16, .07); waves.push({x:p.x, y:p.y, t0:performance.now(), c:p.c, max:12}); tone(300 + p.s*4, .08, 'triangle', .03); return; }
+  const push = q => parts.push(q), wave = w => waves.push(w);
+  if (p.quiet){ if (p.look) impactFx(p, false, .55, push, wave); else { burst(p.x, p.y, p.c, 16, .07); waves.push({x:p.x, y:p.y, t0:performance.now(), c:p.c, max:12}); } tone(300 + p.s*4, .08, 'triangle', .03); return; }
   p.landT = performance.now(); lastLanded = p;
-  burst(p.x, p.y, p.c, p.s>=76 ? 44 : 26, p.s>=76 ? .12 : .08);
-  waves.push({x:p.x, y:p.y, t0:performance.now(), c:p.c, max: p.s>=76 ? 30 : 18});
+  impactFx(p, p.s >= 76, LITE ? .6 : 1, push, wave);
   if (!p.noPts) floatText(p.x, p.y - p.pr*p.scale - 4, `+${ptsOf(p.s)}`, p.c);
   sfx.land(p.s);
   sunBoost = p.s >= 85 ? 1 : .5;
@@ -610,6 +680,7 @@ function bigMoon(){
 }
 function blueMoon(sub){
   store.set('orbit:bm', (store.get('orbit:bm', 0) || 0) + 1);
+  if (typeof LOOK !== 'undefined') setTimeout(() => LOOK.checkUnlocks(), 3400);       // after the moon moment
   let el = document.getElementById('bmoon'); if (!el){ el = document.createElement('div'); el.id = 'bmoon'; document.body.appendChild(el); }
   el.innerHTML = `<div class="bm"><img src="${bigMoon()}" alt=""><b>BLUE MOON</b><span>${esc(sub)}</span></div>`;
   el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
@@ -736,7 +807,8 @@ function finish(){
     store.set('orbit:d:'+G.day, {g:G.guesses.map(g=>g.key), gs:G.guesses.map(g=>({key:g.key,name:g.name,s:g.s,rank:g.rank})), total});
     if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: G.day, score: total, best: bestRank(G.guesses), grid: G.guesses.map(g => TIERG(g).em).join(''), ranks: G.guesses.map(g => g.rank || 0) });
     const st = store.get('orbit:stats', {played:0,streak:0,best:0,last:0});
-    if (st.last !== G.day){ st.played++; st.streak = st.last === G.day-1 ? st.streak+1 : 1; st.last = G.day; st.best = Math.max(st.best,total); store.set('orbit:stats', st); }
+    if (st.last !== G.day){ st.played++; st.streak = st.last === G.day-1 ? st.streak+1 : 1; st.last = G.day; st.best = Math.max(st.best,total); store.set('orbit:stats', st);
+      if (typeof LOOK !== 'undefined') LOOK.best('bs', st.streak); }
 
     G.rarityP = rarity(G.day, G.guesses.filter(g => g.rank).map(g => g.key), true, total);
   }
@@ -746,7 +818,9 @@ function finish(){
     if (G.challenge) G.challenge.g.forEach(k => { const e = G.word.byKey.get(k) || (DATA.vocab.has(k) ? {key:k,name:k,s:FAR_S,rank:null} : null); if (e && !got.has(e.key)) addPlanet(e, {ghost:true, friend:true, instant:true}); });
     sfx.win(); sunBoost = 1.5; waves.push({x:CX, y:CY, t0:performance.now(), c:'#ffd23f', max:R*1.1});
   }, 500);
-  setTimeout(results, 1800);
+  // the results open by themselves once the finale has played, unless you already opened them (SEE RESULTS):
+  // then this timer is cancelled, so the panel doesn't open a second time over the one you're reading
+  const g0 = G; G.resT = setTimeout(() => { if (G === g0) results(); }, 1800);
 }
 
 function goHome(){
@@ -761,6 +835,7 @@ const ov = $('#ov'), card = $('#card');
 const OV_BACK = '#xBack,#pkBack,#pBack,#lcBackM,#lcLeaveL,#pLeave,#bMHome,#bRHome,#rHome,#bOk';
 function openOv(html, back){
   if (typeof hideHome === 'function') hideHome();
+  card.classList.remove('cz');
   card.innerHTML = html; card.style.transform = ''; ov.classList.add('on'); card.scrollTop = 0;
   if (back === false || card.querySelector('#bDaily') || /Couldn't load the word data/.test(html)) return;   // main menu / load error: nowhere to go back to
   const b = document.createElement('button'); b.className = 'ovback'; b.title = 'Back'; b.setAttribute('aria-label', 'Back'); b.textContent = '◀';
@@ -797,6 +872,7 @@ async function intro(){
     <button class="btn alt wide" id="bUnl">${ic('inf')}UNLIMITED · CATEGORIES · RACE</button>
     <button class="btn pink wide" id="bParty">${ic('swordsInk')}PARTY · PLAY WITH FRIENDS</button>
     <button class="btn ghost wide" id="bExtras">EXTRAS<span class="new">NEW</span></button>
+    <button class="btn ghost wide czbtn" id="bCz">CUSTOMIZE${czDot()}</button>
     <div class="center mute small" style="margin-top:12px"><span class="nw">Played ${st.played}</span> · <span class="nw">Streak ${st.streak}</span> · <span class="nw">Best ${st.best}</span>${store.get('orbit:bm', 0) ? `<br><span class="nw" style="color:#9fd4ff"><img class="pi" src="${BM_ICON()}" alt="" style="height:1em;vertical-align:-2px;margin-right:4px">${store.get('orbit:bm', 0)} Blue Moon${store.get('orbit:bm', 0) > 1 ? 's' : ''}</span>` : ''}<br>Next daily in <span id="cd">${untilMidnight()}</span></div>
     ${window.IN_DISCORD ? `<div class="center small" id="dcLine" style="margin-top:10px;color:var(--teal)">${window.DISCORD && DISCORD.line ? esc(DISCORD.line()) : 'Signing in to Discord…'}</div>` : ''}
     <div class="center mute small" style="margin-top:8px">${window.IN_DISCORD ? '' : `<a href="${RATE_URL}" target="_blank" rel="noopener" class="rate" onclick="store.set('orbit:rated', true)">★ Rate ORBIT</a> · <a href="${KOFI_URL}" target="_blank" rel="noopener" class="kofi">☕ Support</a> · `}<a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a></div>`);
@@ -811,6 +887,7 @@ async function intro(){
   on('bMys', () => startMystery());
   on('bExtras', extrasMenu);
   on('bParty', () => partyMenu());
+  on('bCz', () => customize());
   if (ROOM_LINK){ const c = ROOM_LINK; ROOM_LINK = null; partyMenu(c); }
   else if (typeof LC_LINK !== 'undefined' && LC_LINK){ const c = LC_LINK; LC_LINK = null; lastCall(c, () => partyMenu()); }
   else if (GO_LINK){ const g = GO_LINK; GO_LINK = null; history.replaceState(null, '', location.pathname);   // home-screen shortcuts
@@ -923,6 +1000,7 @@ function afterMiss(msg){
 function mysteryEnd(won){
   showDock(false);
   const k = G.guesses.length, n = G.day;
+  if (won && !store.get('orbit:m:' + n, null) && typeof LOOK !== 'undefined') LOOK.bump('mw');
   if (won){ store.set('orbit:m:' + n, { won: true, score: G.score, gs: G.guesses.map(g => ({ key: g.key, name: g.name, s: g.s, rank: g.rank, hit: !!g.hit, far: !!g.far })) }); store.set('orbit:mp:' + n, null); }
   const em = G.guesses.map(g => g.hit ? '☀️' : g.far ? '🧊' : TIER(g.s).em).join('');
   if (!G.reported && window.DISCORD && DISCORD.report){ G.reported = true; DISCORD.report({ mode: 'mystery', day: n, won, k, grid: em }); }
@@ -990,7 +1068,10 @@ async function restoreDaily(n, saved){
 }
 
 function results(){
+  clearTimeout(G.resT); G.resT = 0;
   const total = G.guesses.reduce((a,g)=>a+ptsOf(g.s),0), max = bestPossible();
+  if (total >= max && !G.pfDone && typeof LOOK !== 'undefined'){ G.pfDone = true; const k = G.mode === 'daily' ? 'orbit:pf:' + G.day : null;   // a perfect game (once per daily)
+    if (!k || !store.get(k, false)){ if (k) store.set(k, true); LOOK.bump('pf'); } }
   const got = new Set(G.guesses.map(g=>g.key));
   const top = G.word.entries.slice(0,10);
   const label = G.mode === 'daily' ? `ORBIT #${G.day}` : 'ORBIT';
@@ -1033,12 +1114,12 @@ function results(){
       ${ch ? '<div class="sec">THEIR WORDS</div>' + vs.split('<div class="sec">THEIR WORDS</div>')[1] : ''}
     </div>
     <div class="tabp" data-p="m">
-      <button class="btn alt wide" id="bUnl2">${ic('inf')}PLAY UNLIMITED</button>
       ${daily ? `<div class="center mute small" style="margin-top:10px">Next daily in <span id="cd">${untilMidnight()}</span></div>` : ''}
       ${rateLine()}${kofiLine()}
     </div>
-    <button class="btn ghost wide" id="bView" style="margin-top:14px">${ic('ringed')}VIEW MY ORBIT</button>
-    <button class="btn alt wide" id="bRHome">${ic('play')}BACK TO MENU</button>`);
+    <button class="btn alt wide" id="bAgain" style="margin-top:14px">${ic('inf')}${G.mode === 'unlimited' ? 'PLAY AGAIN' : 'PLAY PRACTICE'}</button>
+    <button class="btn ghost wide" id="bView">${ic('ringed')}VIEW MY ORBIT</button>
+    <button class="btn ghost wide" id="bRHome">${ic('play')}BACK TO MENU</button>`);
   wireTabs();
   tickCD();
   if (G.mode === 'daily'){ const g0 = G; (G.rarityP || (G.rarityP = rarity(G.day, G.guesses.filter(g => g.rank).map(g => g.key), true, G.guesses.reduce((a, g) => a + ptsOf(g.s), 0)))).then(R => G === g0 && fillRarity(R)); }
@@ -1050,7 +1131,7 @@ function results(){
     const url = shareLink('c', b64e({n:name, w:G.wi, g:G.guesses.map(g=>g.key), t:total}));
     share(`${name||'I'} scored ${total}/${max} in ORBIT 🪐 ${grid}\nCan you beat me? ${url}`, true);
   };
-  $('#bUnl2').onclick = () => unlimited();
+  $('#bAgain').onclick = () => unlimited();   // a new word from the same category (unlimited remembers it)
   $('#bView').onclick = closeOv;
   $('#bRHome').onclick = goHome;
 }
@@ -1068,6 +1149,7 @@ function help(){
       <div>${ic('pClose')}<span>Every word is ranked by closeness in meaning, from #1 to #5,000. Closer words orbit tighter and score far more. Words too far away (or made up) drift off and <b>don't use a launch</b>.</span></div>
       <div>${ic('star')}<span><b>How is closeness measured?</b> By how words are used: words that turn up in the same kinds of sentences across millions of pages sit close together (<i>coffee</i> and <i>tea</i>), then the top words are hand-checked so they're the ones people would actually say. Every rank is fixed: same word, same rank, for everyone.</span></div>
       <div>${ic('bmoonIc')}<span>The #1 closest word is a <b style="color:#d9ecff">Blue Moon</b>. The #2 and #3 words get ringed planets.</span></div>
+      <div>${ic('star')}<span><b>Make it yours:</b> CUSTOMIZE (on the menu) has your car, boat, planets and avatar. Win races, find Blue Moons and keep streaks to unlock special items.</span></div>
     </div>
     <div class="miss" style="justify-content:center;margin:6px 0 12px">
       <span class="chip" style="color:#ff5a36">${ic('fire')}Core · top 10</span><span class="chip" style="color:#ffb627">${ic('pClose')}Close · top 60</span>
@@ -1200,7 +1282,7 @@ async function createRoom(name){
   $('#pCreate').disabled = true;
   if (!await connect(code)) { $('#pCreate').disabled = false; return; }
   Party.st = { code, host: Party.me.id, phase: 'lobby', settings: { rounds: 5, secs: 60, mode: 'orbit', pack: 'all' }, players: [], round: null, guesses: {}, used: [] };
-  hostAddPlayer(Party.me.id, name);
+  hostAddPlayer(Party.me.id, name, myLk());
   hostBroadcast();
 }
 async function joinRoom(name, code){
@@ -1211,7 +1293,7 @@ async function joinRoom(name, code){
   $('#pJoin').disabled = true; $('#pErr').textContent = 'Connecting…';
   if (!await connect(code)) { $('#pJoin').disabled = false; return; }
   Party.lastHostMsg = performance.now();
-  send({ t: 'hello', name });
+  send({ t: 'hello', name, lk: myLk() });
   Party.joinT = setTimeout(() => { if (!Party.st){ const er = $('#pErr'); if (er){ er.textContent = `No room "${code}" found. Check the code with your host.`; $('#pJoin').disabled = false; } leaveParty(true); } }, 6000);
 }
 function leaveParty(silent){
@@ -1227,13 +1309,20 @@ function leaveParty(silent){
 }
 
 /* ---------------- host logic ---------------- */
-function hostAddPlayer(id, name){
+function hostAddPlayer(id, name, lk){
   const st = Party.st; let p = st.players.find(x => x.id === id);
-  if (p){ p.name = name; p.gone = false; }
+  lk = typeof lk === 'string' && lk.length <= 600 ? lk : '';
+  if (p){ p.name = name; p.gone = false;
+    if (lk && lk !== p.lk){ p.lk = lk;   // a new look from the lobby: take the new party colour too, if it's free
+      const want = typeof LOOK !== 'undefined' ? LOOK.dec(lk).planet.color : 'auto', mine = want !== 'auto' ? LOOK.bright(want) : null;
+      if (mine && !st.players.some(x => x !== p && !x.gone && LOOK.colDist(x.color, mine) < 90)) p.color = mine; } }
   else {
     if (st.players.filter(x => !x.gone).length >= P_MAX_PLAYERS) return;
-    const used = new Set(st.players.map(x => x.color));
-    p = { id, name, color: P_COLORS.find(c => !used.has(c)) || P_COLORS[st.players.length % 8], total: 0, last: 0, wins: 0 };
+    // your own party colour if you picked one (look.js) and nobody here already has one too close to it; otherwise a free one, as before
+    const used = st.players.filter(x => !x.gone).map(x => x.color), want = typeof LOOK !== 'undefined' && lk ? LOOK.dec(lk).planet.color : 'auto';
+    const mine = want !== 'auto' ? LOOK.bright(want) : null;
+    const color = mine && !used.some(c => LOOK.colDist(c, mine) < 90) ? mine : P_COLORS.find(c => !used.some(u => LOOK.colDist ? LOOK.colDist(u, c) < 90 : u === c)) || P_COLORS[st.players.length % 8];
+    p = { id, name, color, total: 0, last: 0, wins: 0, ...(lk ? { lk } : {}) };
     st.players.push(p);
   }
   Party.hostSeen[id] = performance.now();
@@ -1327,7 +1416,7 @@ function onMsg(m){
   if (!m || !Party.me || m.from === Party.me.id) return;
   if (Party.isHost){
     const st = Party.st; if (!st) return;
-    if (m.t === 'hello'){ hostAddPlayer(m.from, String(m.name || 'Player').slice(0, 12)); hostBroadcast(); }
+    if (m.t === 'hello'){ hostAddPlayer(m.from, String(m.name || 'Player').slice(0, 12), m.lk); hostBroadcast(); }
     else if (m.t === 'ping'){ if (st.players.some(p => p.id === m.from)) { const p = st.players.find(x => x.id === m.from); Party.hostSeen[m.from] = performance.now(); if (p.gone){ p.gone = false; hostBroadcast(); } } }
     else if (m.t === 'bye'){ const p = st.players.find(x => x.id === m.from); if (p){ p.gone = true; hostBroadcast(); } }
     else if (m.t === 'guess') hostRecordGuess(m.from, m.g || {});
@@ -1355,7 +1444,7 @@ async function onState(st){
   const meIn = st.players.find(p => p.id === Party.me.id);
   if (!meIn && !Party.isHost){
     if (st.players.filter(p => !p.gone).length >= P_MAX_PLAYERS){ toast('ROOM IS FULL'); leaveParty(); return; }
-    send({ t: 'hello', name: Party.me.name }); return;   // host hasn't added us yet
+    send({ t: 'hello', name: Party.me.name, lk: myLk() }); return;   // host hasn't added us yet
   }
   document.body.classList.toggle('phost', Party.isHost && (st.phase === 'round' || st.phase === 'reveal'));
   if (!document.body.classList.contains('phost')) $('#endMenu').classList.remove('on');
@@ -1365,7 +1454,7 @@ async function onState(st){
     if (Party.shownRound !== st.round.n){ Party.shownRound = st.round.n; Party.shownPhase = 'round';
       const ids = st.round.ids;
       {
-        const players = ids.map(id => playerOf(id)).filter(Boolean).map(p => ({ id: p.id, name: p.name, color: p.color }));
+        const players = ids.map(id => playerOf(id)).filter(Boolean).map(p => ({ id: p.id, name: p.name, color: p.color, lk: p.lk }));
         if (!ids.includes(Party.me.id)) players.push({ id: Party.me.id, name: Party.me.name, color: '#6b6699' });
         await startRace({ core: st.round.core, solo: false, round: st.round.n, players, meId: Party.me.id, goIn: st.goLeft, packName: (DATA.packs[st.settings.pack] || DATA.packs.all).name.toUpperCase() + ' · ROUND ' + st.round.n + '/' + st.settings.rounds });
         if (!ids.includes(Party.me.id)){ RACE.me.fin = 0; setFB("You joined mid-race. You're in from the next one!", true); }
@@ -1402,14 +1491,16 @@ function lobby(){
     <div class="code3d">${st.code.split('').map(c => `<span>${c}</span>`).join('')}</div>
     <button class="btn alt wide" id="pCopy">${ic('share')}COPY INVITE LINK</button>
     <div id="lbBody"></div>
+    <button class="btn ghost wide czbtn" id="pCz">MY LOOK</button>
     <button class="btn ghost wide" id="pLeave">LEAVE ROOM</button>`);
+  $('#pCz').onclick = () => customize(Party.st && Party.st.settings.mode === 'race' ? 'car' : 'planet', () => { Party.lobbyCode = null; if (Party.st && Party.st.phase === 'lobby') lobby(); });
   $('#pCopy').onclick = () => share(`Join my ORBIT party! Room ${st.code} 🪐\n${link}`, true);
   $('#pLeave').onclick = () => leaveParty();
   updateLobby();
 }
 function updateLobby(){
   const st = Party.st, host = Party.isHost, here = st.players.filter(p => !p.gone);
-  const sig = JSON.stringify([here.map(p => [p.id, p.name, p.color]), st.settings, st.host]);
+  const sig = JSON.stringify([here.map(p => [p.id, p.name, p.color, p.lk || '']), st.settings, st.host]);
   if (sig === Party.lobbySig) return;            // nothing changed: leave the DOM alone
   Party.lobbySig = sig;
   const lab = (k, v) => k === 'secs' ? v + 's' : k === 'pack' ? esc(DATA.packs[v].name.toUpperCase()) : k === 'mode' ? (v === 'race' ? 'RACE' : 'ORBIT') : v;
@@ -1417,7 +1508,7 @@ function updateLobby(){
   $('#lbBody').innerHTML = `
     <div class="sec">PLAYERS · ${here.length}/${P_MAX_PLAYERS}</div>
     <div class="plist">${here.map(p => { const fresh = !Party.lobbySeen.has(p.id); Party.lobbySeen.add(p.id);
-      return `<div class="pl" style="--pc:${p.color};${fresh ? '' : 'animation:none'}"><img class="pi" src="${planetIcon(p.color)}" alt=""><span>${esc(p.name)}</span>${p.id === st.host ? ic('star') : ''}${p.id === Party.me.id ? '<em>YOU</em>' : ''}</div>`; }).join('')}</div>
+      return `<div class="pl" style="--pc:${p.color};${fresh ? '' : 'animation:none'}">${pIcon(p)}<span>${esc(p.name)}</span>${p.id === st.host ? ic('star') : ''}${p.id === Party.me.id ? '<em>YOU</em>' : ''}</div>`; }).join('')}</div>
     <div class="sec">GAME</div><div>${['orbit','race'].map(v => opt('mode', v, st.settings.mode || 'orbit')).join('')}</div>
     <div class="sec">CATEGORY</div><div>${Object.keys(DATA.packs).map(v => opt('pack', v, st.settings.pack || 'all')).join('')}</div>
     <div class="sec">ROUNDS</div><div>${[3,5,7].map(v => opt('rounds', v, st.settings.rounds)).join('')}</div>
@@ -1429,7 +1520,18 @@ function updateLobby(){
     const s2 = $('#pStart'); if (s2) s2.onclick = () => { if (st.players.filter(p => !p.gone).length >= 2) hostStartRound(); };
   }
 }
+// a little blinking dot on CUSTOMIZE when something new has unlocked
+const czDot = () => typeof LOOK !== 'undefined' && LOOK.sget('orbit:czNew', false) ? '<i class="newdot"></i>' : '';
+// back from CUSTOMIZE while in a party room: tell the room your new look (and take your new colour if it's free)
+function czAfter(){ if (!Party.st || !Party.me) return; if (Party.isHost){ hostAddPlayer(Party.me.id, Party.me.name, myLk()); hostBroadcast(); } else send({ t: 'hello', name: Party.me.name, lk: myLk() }); }
 const planetIconCache = {};
+// look.js: your look as the short string other players get, and another player's look (parts unset = their old automatic look)
+const myLk = () => typeof LOOK !== 'undefined' ? LOOK.enc() : '';
+const LOOKS = new Map();
+function lookOf(p, part){ if (!p || !p.lk || typeof LOOK === 'undefined') return null; let L = LOOKS.get(p.lk); if (!L){ if (LOOKS.size > 64) LOOKS.clear(); L = LOOK.dec(p.lk); LOOKS.set(p.lk, L); }
+  const x = L[part]; return x && x.set ? x : null; }
+// a player's icon: their avatar if they've made one, else their planet
+function pIcon(p, h){ const av = lookOf(p, 'av'); return av ? `<img class="pi av" src="${LOOK.portrait(av)}" alt="" style="--pc:${p.color}${h ? ';height:' + h + 'px' : ''}">` : `<img class="pi" src="${planetIcon(p.color)}" alt=""${h ? ` style="height:${h}px"` : ''}>`; }
 function planetIcon(c){ return planetIconCache[c] || (planetIconCache[c] = sphereIcon(c)); }
 
 async function startPartyRound(st, silentReveal){
@@ -1449,7 +1551,7 @@ function syncMystery(st){
     const pl = playerOf(id); if (!pl) return;
     gs.forEach(g => {
       const k = id + ':' + g.key; if (Party.seen.has(k)) return; Party.seen.add(k);
-      const p = addPlanet({ name: g.name, key: g.key, s: g.s, rank: g.rank }, { color: pl.color, label: pl.name.toUpperCase(), quiet: true, from: 'edge', party: true });
+      const p = addPlanet({ name: g.name, key: g.key, s: g.s, rank: g.rank }, { color: pl.color, label: pl.name.toUpperCase(), quiet: true, from: 'edge', party: true, look: lookOf(pl, 'planet') });
       p.owner = id; p.word = g.name;
       if (g.rank === 1) setTimeout(() => { if (!G || G.mode !== 'party') return;      // someone else found the #1 word: everyone hears about it
         toast(`${pl.name.toUpperCase()} FOUND A BLUE MOON!`); [784, 988, 1319].forEach((f, i) => tone(f, .18, 'triangle', .04, 0, i * .09)); shakeT = 200; }, 1050);
@@ -1530,7 +1632,7 @@ function revealCard(st){
     <div class="center" style="font-family:'Press Start 2P',monospace;font-size:18px;color:#ffd23f;margin:12px 0 4px;text-shadow:2px 2px 0 #c2410c,4px 4px 0 var(--ink)">${ic('sun','style="height:20px;vertical-align:-3px;margin-right:8px"')}${esc(st.round.core.toUpperCase())}</div>
     <div class="verdict" style="margin:10px 0;color:var(--amber)">${winners.length ? ic('trophy') + winners.map(w => esc(w.name.toUpperCase())).join(' & ') + (winners.length > 1 ? ' TIE!' : ' WINS!') : 'NO POINTS THIS ROUND'}</div>
     <div class="rtab">${rows.map((p, i) => `<div class="rr" style="--pc:${p.color}">
-        <div class="rh"><img class="pi" src="${planetIcon(p.color)}" alt=""><b>${esc(p.name)}</b><span class="rs">+${p.last}</span></div>
+        <div class="rh">${pIcon(p)}<b>${esc(p.name)}</b><span class="rs">+${p.last}</span></div>
         <div class="miss">${(st.guesses[p.id] || []).sort((a,b) => b.s - a.s).map(g => g.rank === 1 ? `<span class="chip" style="color:#d9ecff;border-color:#6fbcff">${ic('bmoonIc')}${esc(cap(g.name))} <span style="color:#9fd4ff">BLUE MOON</span> ${ptsOf(g.s)}</span>`
                                                          : `<span class="chip" style="color:${TIER(g.s).c}">${ic(TIER(g.s).ic)}${esc(cap(g.name))} <span class="mute">${rankTxt(g)}</span> ${ptsOf(g.s)}</span>`).join('') || '<span class="mute small">no launches</span>'}</div>
       </div>`).join('')}</div>
@@ -1548,7 +1650,7 @@ function raceRevealCard(st, rows){
     <div class="center" style="font-family:'Press Start 2P',monospace;font-size:18px;color:#ffd23f;margin:12px 0 4px;text-shadow:2px 2px 0 #c2410c,4px 4px 0 var(--ink)">${esc(st.round.core.toUpperCase())}</div>
     <div class="verdict" style="margin:10px 0;color:var(--amber)">${ic('trophy')}${esc((win ? win.name : '?').toUpperCase())} WINS THE RACE!</div>
     <div class="rtab">${res.map(r => { const p = playerOf(r.id); if (!p) return ''; const gs = st.guesses[p.id] || [];
-      return `<div class="rr" style="--pc:${p.color}"><div class="rh"><span class="rplace">${r.place === 1 ? ic('trophy') : ''}${PLACE(r.place).toUpperCase()}</span><img class="pi" src="${planetIcon(p.color)}" alt=""><b>${esc(p.name)}</b><span class="mute small">${r.time !== null ? r.time.toFixed(1) + 's' : 'DNF ' + r.pct + '%'}</span><span class="rs">+${p.last}</span></div>
+      return `<div class="rr" style="--pc:${p.color}"><div class="rh"><span class="rplace">${r.place === 1 ? ic('trophy') : ''}${PLACE(r.place).toUpperCase()}</span>${pIcon(p)}<b>${esc(p.name)}</b><span class="mute small">${r.time !== null ? r.time.toFixed(1) + 's' : 'DNF ' + r.pct + '%'}</span><span class="rs">+${p.last}</span></div>
         <div class="miss">${gs.map(g => `<span class="chip" style="color:${TIER(g.s).c}">${ic(TIER(g.s).ic)}${esc(cap(g.name))} <span class="mute">${rankTxt(g)}</span></span>`).join('') || '<span class="mute small">no words</span>'}</div></div>`; }).join('')}</div>
     ${closestBlock(RACE.word && RACE.word.w === st.round.core ? RACE.word : null, new Set(Object.values(st.guesses || {}).flat().map(g => g.key)))}
     ${Party.isHost ? `<button class="btn pink wide" id="pNext" style="margin-top:14px">${ic('play')}${last ? 'FINAL RESULTS' : 'NEXT RACE'}</button>` : `<p class="center mute" style="margin:14px 0 4px">Waiting for the host…</p>`}
@@ -1562,12 +1664,15 @@ function podium(st){
   const rows = st.players.filter(p => !p.gone || p.total > 0).sort((a,b) => b.total - a.total || b.wins - a.wins);
   const top = rows.slice(0, 3), order = [top[1], top[0], top[2]];
   sfx.win(); sunBoost = 2;
+  // you won the whole game (top score; a tie counts): unlocks customization. Once per game.
+  const tok = st.code + ':' + rows.map(p => p.id + p.total).join(',');
+  if (rows[0] && Party.me && rows.some(p => p.id === Party.me.id && p.total === rows[0].total && p.total > 0) && Party.wonTok !== tok && typeof LOOK !== 'undefined'){ Party.wonTok = tok; LOOK.bump('pw'); }
   openOv(`
     <div class="logo"><h1 style="font-size:34px">FINAL</h1></div>
     <div class="podium">${order.map((p, i) => p ? `<div class="pod p${[2,1,3][i]}" style="--pc:${p.color}">
-        ${[2,1,3][i] === 1 ? ic('trophy','style="height:30px"') : ''}<img class="pi" src="${planetIcon(p.color)}" alt="" style="height:${[2,1,3][i] === 1 ? 34 : 26}px">
+        ${[2,1,3][i] === 1 ? ic('trophy','style="height:30px"') : ''}${pIcon(p, [2,1,3][i] === 1 ? 34 : 26)}
         <b>${esc(p.name)}</b><span>${p.total}</span><div class="step">${[2,1,3][i]}</div></div>` : '<div></div>').join('')}</div>
-    ${rows.length > 3 ? `<div class="rtab">${rows.slice(3).map((p, i) => `<div class="rh" style="--pc:${p.color}"><span class="mute">${i + 4}.</span><img class="pi" src="${planetIcon(p.color)}" alt=""><b>${esc(p.name)}</b><span class="rs">${p.total}</span></div>`).join('')}</div>` : ''}
+    ${rows.length > 3 ? `<div class="rtab">${rows.slice(3).map((p, i) => `<div class="rh" style="--pc:${p.color}"><span class="mute">${i + 4}.</span>${pIcon(p)}<b>${esc(p.name)}</b><span class="rs">${p.total}</span></div>`).join('')}</div>` : ''}
     <div class="center mute small" style="margin-top:8px">${rows.map(p => `${esc(p.name)}: ${p.wins} round win${p.wins === 1 ? '' : 's'}`).join(' · ')}</div>
     ${Party.isHost ? `<button class="btn pink wide" id="pAgain" style="margin-top:14px">${ic('play')}PLAY AGAIN</button>` : `<p class="center mute">The host can start another game.</p>`}
     <button class="btn alt wide" id="pShareRes">${ic('share')}SHARE RESULT</button>

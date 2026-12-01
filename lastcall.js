@@ -87,7 +87,7 @@ function lastCall(prefill, back){
     <button class="btn ghost wide" id="lcBackM">◀ BACK</button>`);
   const nm = () => { const v = el('lcName').value.trim().slice(0, 12); if (v) store.set('orbit:name', v); return (v || 'YOU').toUpperCase(); };
   el('lcBackM').onclick = () => (LC.back || intro)();
-  el('lcSolo').onclick = async () => { const n = nm(); if (!(await lcPrep(el('lcSolo')))) return; lcHostStart([{ id: 'me', name: n, bot: false }], 4, null); };
+  el('lcSolo').onclick = async () => { const n = nm(); if (!(await lcPrep(el('lcSolo')))) return; lcHostStart([{ id: 'me', name: n, bot: false, lk: lcLk() }], 4, null); };
   if (PARTY_OK){
     el('lcCreate').onclick = () => lcCreateRoom(nm());
     el('lcJoin').onclick = () => { const c = el('lcCode').value.trim().toUpperCase(); if (!/^[A-Z]{4}$/.test(c)) return toast('ENTER A 4-LETTER CODE'); lcJoinRoom(c, nm()); };
@@ -103,9 +103,12 @@ async function lcPrep(btn){
   if (!LC3.ok){ toast('LAST CALL NEEDS WEBGL'); lastCall(); return false; }
   return true;
 }
+// your look for the table (look.js): sent with your name, so the others see your own avatar in your seat
+const lcLk = () => typeof LOOK !== 'undefined' ? LOOK.enc() : '';
+const lcPortrait = p => { if (typeof LOOK === 'undefined') return ''; const av = p && p.lk ? LOOK.dec(p.lk).av : null; return av && av.set ? `<img class="pi av" src="${LOOK.portrait(av)}" alt="">` : ''; };
 const lcCode = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join('');
 async function lcCreateRoom(name){
-  const code = lcCode(), me = { id: pid(), name, bot: false };
+  const code = lcCode(), me = { id: pid(), name, bot: false, lk: lcLk() };
   LC.lobby = { host: true, code, me: me.id, players: [me], size: 4, seen: {} };
   try { LC.net = await makeNet('lc-' + code, lcOnNet); } catch (e){ toast('COULD NOT CONNECT'); return lastCall(); }
   lcLobbyShow(); clearInterval(LC.lobbyIv);
@@ -114,7 +117,7 @@ async function lcCreateRoom(name){
     lcLobbySend(); if (L.players.length !== before) lcLobbyShow(); }, 2000);
 }
 async function lcJoinRoom(code, name){
-  const me = { id: pid(), name, bot: false };
+  const me = { id: pid(), name, bot: false, lk: lcLk() };
   LC.lobby = { host: false, code, me: me.id, players: [], size: 4, lastHost: Date.now() };
   try { LC.net = await makeNet('lc-' + code, lcOnNet); } catch (e){ toast('COULD NOT CONNECT'); return lastCall(); }
   lcLobbyShow(); clearInterval(LC.lobbyIv);
@@ -131,7 +134,7 @@ function lcLobbyShow(){
     <div class="lcbig" style="letter-spacing:10px;font-size:34px">${L.code}</div>
     ${window.IN_DISCORD ? '' : '<button class="btn ghost wide" id="lcCopy">COPY INVITE LINK</button>'}
     <div class="sec">AT THE TABLE · ${L.players.length || '…'} ${L.players.length === 1 ? 'PLAYER' : 'PLAYERS'}</div>
-    <div class="lcrank">${L.players.map((p, i) => `<div style="color:${LC_HCOLORS[i % 6]}"><span>${esc(p.name)}${p.id === L.me ? ' (YOU)' : ''}</span><span>${i === 0 ? 'HOST' : ''}</span></div>`).join('')}
+    <div class="lcrank">${L.players.map((p, i) => `<div style="color:${LC_HCOLORS[i % 6]}"><span>${lcPortrait(p)}${esc(p.name)}${p.id === L.me ? ' (YOU)' : ''}</span><span>${i === 0 ? 'HOST' : ''}</span></div>`).join('')}
       ${L.players.length ? Array.from({ length: Math.max(0, n - L.players.length) }, () => '<div style="color:#8a80a8"><span>A REGULAR (BOT)</span><span></span></div>').join('') : '<div class="mute">Finding the room…</div>'}</div>
     ${L.host ? `<div class="sec">TABLE SIZE</div><div class="pick">${[2, 3, 4, 5, 6].map(s => `<button class="btn ${s === L.size ? '' : 'ghost'} lcsz" data-s="${s}">${s}</button>`).join('')}</div>
       <button class="btn wide pink" id="lcStart">OPEN THE BAR</button>` : (L.players.length ? '<div class="mute center" style="margin:12px 0">Waiting for the host to start…</div>' : '')}
@@ -153,7 +156,7 @@ function lcOnNet(m){
   if (!m || !m.t) return;
   const L = LC.lobby, H = LC.H;
   if (L && L.host){
-    if (m.t === 'hello' && m.p){ L.seen[m.from] = Date.now(); if (!L.players.some(p => p.id === m.from) && L.players.length < LC_MAX){ L.players.push({ id: m.from, name: String(m.p.name || 'GUEST').slice(0, 12).toUpperCase(), bot: false }); lcLobbyShow(); } lcLobbySend(); }
+    if (m.t === 'hello' && m.p){ L.seen[m.from] = Date.now(); if (!L.players.some(p => p.id === m.from) && L.players.length < LC_MAX){ L.players.push({ id: m.from, name: String(m.p.name || 'GUEST').slice(0, 12).toUpperCase(), bot: false, lk: typeof m.p.lk === 'string' ? m.p.lk.slice(0, 600) : '' }); lcLobbyShow(); } lcLobbySend(); }
     if (m.t === 'bye'){ L.players = L.players.filter(p => p.id !== m.from); lcLobbyShow(); lcLobbySend(); }
     return;
   }
@@ -185,8 +188,10 @@ function lcHostStart(humans, size, net, code){
   const n = Math.min(LC_MAX, Math.max(size, humans.length, 2));
   const names = new Set(humans.map(p => p.name));
   const crew = [...LC_CREW].filter(c => !names.has(c.name)).sort(() => Math.random() - .5);
-  const players = humans.map((p, i) => ({ id: p.id, name: p.name, bot: false, color: LC_HCOLORS[i % 6],
-    look: { ...LC_CREW[(i + 2) % 6].look, shirt: parseInt(LC_HCOLORS[i % 6].slice(1), 16) } }));
+  // players who customized their avatar sit down as it; everyone else gets a regular's look in their seat colour, as before
+  const players = humans.map((p, i) => { const av = p.lk && typeof LOOK !== 'undefined' ? LOOK.dec(p.lk).av : null;
+    return { id: p.id, name: p.name, bot: false, color: LC_HCOLORS[i % 6], lk: p.lk || '',
+      look: av && av.set ? LOOK.av3d(av) : { ...LC_CREW[(i + 2) % 6].look, shirt: parseInt(LC_HCOLORS[i % 6].slice(1), 16) } }; });
   while (players.length < n){ const c = crew.shift(); players.push({ id: 'bot-' + c.name, name: c.name, bot: true, color: c.color, look: c.look, bluff: c.bluff, bold: c.bold, skill: c.skill }); }
   // everyone after the host sits in a random order, so friends and regulars mix
   const order = [players[0], ...players.slice(1).sort(() => Math.random() - .5)];
@@ -401,7 +406,7 @@ async function lcGuestStart(m){
     if (Date.now() - LC.lastHost > (LC.V && LC.V.phase === 'end' ? 180000 : 45000)){ LC.on = false; lcModal(`<div class="lcbig">CLOSING TIME</div><div class="mute center">Lost the host. The game is over.</div><button class="btn wide" id="lcBye">BACK TO MENU</button>`); el('lcBye').onclick = lcExit; } }, 3000);
 }
 function lcEnterBar(st){
-  LC.g++; LC.on = true; LC.q = []; LC.qBusy = false; LC.outShown = false; LC.picking = false; LC.endShown = false;
+  LC.g++; LC.on = true; LC.q = []; LC.qBusy = false; LC.outShown = false; LC.picking = false; LC.endShown = false; LC.winCounted = false;
   closeOv(); lcModal(null); document.body.classList.add('lcgame'); el('lc').style.display = 'block'; el('lc').classList.remove('dead');
   lcSetView(st);
   lc3Seat(st.players.map(p => ({ ...p, seat: lcSeat(p.id) })), Math.max(4, st.players.length)); lc3Cam('table'); lc3Start(); lcaStart();
@@ -516,6 +521,7 @@ function lcEndScreen(ev){
   const P = id => lcP(id) || { name: '?', color: '#888' }, win = P(ev.win), me = LC.me;
   const s = lcSeat(ev.win); lc3Cam(s > 0 ? { close: s } : 'table'); if (s > 0) lc3Mode(s, 'gloat');
   (ev.win === me ? lcSfx.stamp(true) : lcSfx.err());
+  if (ev.win === me && !LC.winCounted && typeof LOOK !== 'undefined'){ LC.winCounted = true; LOOK.bump('lw'); }   // (unlocks the crown)
   lcModal(`<div class="sec">CLOSING TIME</div>
     <div class="lcbig" style="color:${win.color}">${ev.win === me ? 'YOU WIN' : esc(win.name) + ' WINS'}</div>
     <div class="mute center">${ev.last ? 'Last one standing.' : 'Best score at closing time.'}</div>
@@ -528,7 +534,7 @@ function lcEndScreen(ev){
   el('lcShare').onclick = () => typeof shareLastCallCard === 'function' && shareLastCallCard(ev);
   el('lcAgain').onclick = () => {
     if (!LC.isHost){ lcAct({ k: 'again' }); el('lcAgain').disabled = true; el('lcAgain').textContent = 'WAITING FOR THE HOST…'; return; }
-    const H = LC.H, humans = H.players.filter(p => !p.id.startsWith('bot-') && !p.gone).map(p => ({ id: p.id, name: p.name, bot: false }));
+    const H = LC.H, humans = H.players.filter(p => !p.id.startsWith('bot-') && !p.gone).map(p => ({ id: p.id, name: p.name, bot: false, lk: p.lk }));
     const i0 = humans.findIndex(p => p.id === LC.me); if (i0 > 0) humans.unshift(humans.splice(i0, 1)[0]);
     lcModal(null); lcHostStart(humans, H.players.length, LC.net, H.code); };
   el('lcMenu').onclick = lcExit;
@@ -688,7 +694,7 @@ function lcRender(){
   el('lcPrompt').innerHTML = V.q ? `<small>ROUND ${Math.min(V.round, V.rounds)}/${V.rounds}</small><b>${esc(V.q.toUpperCase())}</b>` : '<small>LAST CALL</small><b>…</b>';
   el('lcRoom').textContent = V.code ? 'ROOM ' + V.code : '';
   el('lcPlates').innerHTML = V.players.map(p => { const s = lcSeat(p.id); return `<div class="lcp${p.id === V.cur ? ' cur' : ''}${p.alive ? '' : ' out'}${s === 0 ? ' me' : ''}" id="lcp${s}" style="--pc:${p.color}">
-    <div class="pn">${esc(p.name)}${p.id === LC.me && p.name !== 'YOU' ? ' (YOU)' : ''}${p.alive ? '' : ' · OUT'}${p.gone ? ' · BOT' : ''}</div><div class="ps">${p.score} PTS ${lcRev(p.bullets)}</div>${p.caught ? `<div class="plie">LIED ${p.caught}×</div>` : ''}</div>`; }).join('');
+    <div class="pn">${s === 0 && typeof LOOK !== 'undefined' && LOOK.part('av').set ? `<img class="pi av" src="${LOOK.portrait(LOOK.part('av'))}" alt="" style="margin-right:6px">` : ''}${esc(p.name)}${p.id === LC.me && p.name !== 'YOU' ? ' (YOU)' : ''}${p.alive ? '' : ' · OUT'}${p.gone ? ' · BOT' : ''}</div><div class="ps">${p.score} PTS ${lcRev(p.bullets)}</div>${p.caught ? `<div class="plie">LIED ${p.caught}×</div>` : ''}</div>`; }).join('');
   lcPlacePlates();
   el('lcStrip').innerHTML = V.players.map(p => `<div class="chip${p.id === V.cur ? ' cur' : ''}${p.alive ? '' : ' out'}" id="lcc${lcSeat(p.id)}" style="--pc:${p.color}">
       <b>${esc(p.id === LC.me ? 'YOU' : p.name.slice(0, 7))}</b><span>${p.score}</span>${lcRev(p.bullets)}${p.caught ? `<em>${p.caught}✗</em>` : ''}</div>`).join('')

@@ -128,6 +128,7 @@ function homeIntro({ n, done, st, ch }){
     <div class="htop">
       ${streak ? `<div class="hpill" data-tip="${streak}-day streak. Play the daily every day to keep it going." aria-label="${streak} day streak"><img src="${ICONS.fire}" alt="">${streak} DAY${streak > 1 ? 'S' : ''}</div>` : ''}
       ${bm ? `<div class="hpill moon" data-tip="${bm} Blue Moon${bm > 1 ? 's' : ''}: the times you found the #1 closest word." aria-label="${bm} Blue Moons"><img src="${BM_ICON()}" alt="">${bm}</div>` : ''}
+      <button class="hpill hcz czbtn" id="hCz" data-tip="Your car, boat, planets and avatar">CUSTOMIZE${typeof czDot === 'function' ? czDot() : ''}</button>
       <button class="icon" id="hMute" aria-label="Sound">${ic(muted ? 'noteOff' : 'note')}</button><button class="icon" id="hHelp" aria-label="How to play">?</button>
     </div>
     ${pl('mystery', 'MYSTERY SUN', mysDone ? 'see your result' : 'guess the hidden word', '#e3cfff')}
@@ -157,5 +158,6 @@ function homeIntro({ n, done, st, ch }){
   go('hp-lastcall', () => lastCall('', intro));
   go('hMute', () => { $('#bMute').click(); document.getElementById('hMute').innerHTML = ic(muted ? 'noteOff' : 'note'); });
   go('hHelp', help); go('hHow', help);
+  go('hCz', () => customize());
   return true;
 }

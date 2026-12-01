@@ -92,6 +92,54 @@ function faceTex(skin, kind, talk){
   });
 }
 
+// a customized face (look.js avatars): eyes, mouth, facial hair and marks on the same 16x16 face plane
+function faceTex2(look, talk){
+  const X = look.hex || {}, ok = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v : null;   // (another player's look: only real colours get through)
+  const sk = ok(X.skin) || '#c68a62', hc = ok(X.hair) || '#2b1a10', ec = ok(X.eye) || '#120806', ac = ok(X.acc) || '#ffd23f';
+  const sh = (hex, f) => { const n = parseInt(hex.slice(1), 16), m = v => Math.max(0, Math.min(255, Math.round(f > 1 ? v + (255 - v) * (f - 1) : v * f))); return `rgb(${m(n >> 16 & 255)},${m(n >> 8 & 255)},${m(n & 255)})`; };
+  return pxTex(16, 16, (g) => {
+    g.clearRect(0, 0, 16, 16);
+    const R = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); }, ink = '#120806';
+    // marks + facial hair first (the eyes and mouth go on top)
+    if (look.marks === 'freckles') [[3, 9], [4, 10], [11, 10], [12, 9]].forEach(([x, y]) => R(x, y, 1, 1, sh(sk, .7)));
+    else if (look.marks === 'blush'){ R(2, 9, 3, 1, '#ff8fae'); R(11, 9, 3, 1, '#ff8fae'); }
+    else if (look.marks === 'scar') [[11, 3], [11, 4], [12, 5], [12, 6], [12, 7]].forEach(([x, y]) => R(x, y, 1, 1, '#a04838'));
+    else if (look.marks === 'mole') R(11, 11, 1, 1, '#4a2418');
+    else if (look.marks === 'paint'){ R(2, 9, 4, 1, ac); R(10, 9, 4, 1, ac); }
+    if (look.beard === 'full'){ R(2, 9, 12, 7, hc); R(1, 6, 1, 6, hc); R(14, 6, 1, 6, hc); R(5, 11, 6, 2, sh(sk, .85)); }
+    else if (look.beard === 'goatee') R(6, 13, 4, 3, hc);
+    else if (look.beard === 'stubble'){ g.fillStyle = 'rgba(40,20,10,.35)'; for (let y = 9; y < 16; y++) for (let x = 2; x < 14; x++) if ((x * 3 + y * 5) % 3 === 0) g.fillRect(x, y, 1, 1); }
+    if (look.beard === 'stache' || look.beard === 'handle' || look.beard === 'full'){ R(4, 10, 8, 1, hc); if (look.beard !== 'full'){ R(3, 11, 2, 1, hc); R(11, 11, 2, 1, hc); } if (look.beard === 'handle'){ R(3, 12, 1, 1, hc); R(12, 12, 1, 1, hc); } }
+    // brows + eyes
+    const brow = look.hair === 'bald' ? sh(sk, .7) : hc;
+    if (look.eyes !== 'shades' && look.eyes !== 'visor'){ R(3, 4, 3, 1, brow); R(10, 4, 3, 1, brow); }
+    const dot = x => { R(x, 6, 2, 2, ec); }, arc = x => { R(x, 7, 1, 1, ink); R(x + 1, 6, 1, 1, ink); R(x + 2, 7, 1, 1, ink); };
+    switch (look.eyes){
+      case 'wide': [3, 10].forEach(x => { R(x, 5, 3, 3, '#f4f2ff'); R(x + 1, 6, 2, 2, ec); }); break;
+      case 'sleepy': [3, 10].forEach(x => { R(x, 7, 3, 1, ink); R(x, 6, 3, 1, sh(sk, .75)); }); break;
+      case 'happy': arc(3); arc(10); break;
+      case 'wink': dot(4); R(10, 7, 3, 1, ink); break;
+      case 'shades': R(2, 5, 12, 1, '#101014'); R(2, 6, 5, 2, '#101014'); R(9, 6, 5, 2, '#101014'); break;
+      case 'round': dot(4); dot(10); g.strokeStyle = '#2a2a34'; g.lineWidth = 1; g.strokeRect(2.5, 4.5, 5, 4); g.strokeRect(8.5, 4.5, 5, 4); break;
+      case 'visor': R(1, 5, 14, 3, ac); break;
+      case 'monocle': dot(4); dot(10); g.strokeStyle = '#ffd23f'; g.strokeRect(8.5, 4.5, 5, 4); break;
+      default: dot(4); dot(10);
+    }
+    // mouth (open when talking)
+    const mc = look.mouth === 'lips' ? '#a3123a' : '#3a1208';
+    if (talk) R(6, 11, 4, 3, mc);
+    else switch (look.mouth){
+      case 'grin': R(5, 11, 6, 2, '#f4f2ff'); R(5, 13, 6, 1, mc); break;
+      case 'flat': R(6, 12, 4, 1, mc); break;
+      case 'smirk': R(6, 12, 4, 1, mc); R(10, 11, 1, 1, mc); break;
+      case 'o': R(7, 11, 2, 2, mc); break;
+      case 'lips': R(6, 11, 4, 1, '#c2185b'); R(6, 12, 4, 1, mc); break;
+      case 'tongue': R(5, 11, 1, 1, mc); R(6, 12, 4, 1, mc); R(10, 11, 1, 1, mc); R(7, 13, 2, 1, '#ff5d8f'); break;
+      default: R(5, 11, 1, 1, mc); R(6, 12, 4, 1, mc); R(10, 11, 1, 1, mc);
+    }
+  });
+}
+
 /* ---------------- geometry helpers ---------------- */
 function lcBox(w, h, d, mat, x = 0, y = 0, z = 0, parent){ const m = new LC3.T.Mesh(new LC3.T.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); parent && parent.add(m); return m; }
 function lcCyl(rt, rb, h, seg, mat, x = 0, y = 0, z = 0, parent){ const m = new LC3.T.Mesh(new LC3.T.CylinderGeometry(rt, rb, h, seg), mat); m.position.set(x, y, z); parent && parent.add(m); return m; }
@@ -126,6 +174,7 @@ function lcRevolver(){
 function lcPerson(look){
   const T = LC3.T, P = { look, root: new T.Group(), talkT: 0, mode: 'idle', modeT: 0, lookAt: null };
   const skin = lam(look.skin), shirt = lam(look.shirt), jacket = look.jacket ? lam(look.jacket) : shirt, dark = lam(0x1a1414);
+  const armM = look.v2 && look.outer === 'vest' ? shirt : jacket;      // a vest leaves the shirt sleeves showing
   // chair
   const chair = new T.Group(), cw = lam(0x2b140a);
   lcBox(.46, .05, .44, cw, 0, .47, -.02, chair); lcBox(.46, .55, .05, cw, 0, .76, -.24, chair);
@@ -134,17 +183,20 @@ function lcPerson(look){
   // body pivots at the hips so it can lean or slump
   const body = P.body = new T.Group(); body.position.set(0, .52, -.04); P.root.add(body);
   const torso = lcCyl(.2, .25, .55, 6, jacket, 0, .3, 0, body); torso.scale.z = .72;
-  if (look.jacket) lcBox(.1, .4, .02, shirt, 0, .34, .14, body);           // shirt showing under the jacket
+  if (look.jacket && !(look.v2 && (look.outer === 'hoodie' || look.outer === 'track'))) lcBox(.1, .4, .02, shirt, 0, .34, .14, body);           // shirt showing under the jacket
+  if (look.v2 && look.outer === 'hoodie'){ const hood = new T.Mesh(new T.SphereGeometry(.17, 6, 4, 0, Math.PI * 2, 0, Math.PI / 2), jacket); hood.position.set(0, .58, -.1); hood.rotation.x = -1.2; body.add(hood); }
+  if (look.v2 && look.outer === 'track') lcBox(.012, .4, .02, lam(0xc9c9d6), 0, .34, .145, body);
   lcBox(.42, .14, .38, dark, 0, -.02, .12, body);                          // lap
   lcBox(.16, .1, .42, dark, -.1, -.05, .3, body); lcBox(.16, .1, .42, dark, .1, -.05, .3, body);
   const neck = lcCyl(.05, .06, .08, 5, skin, 0, .6, 0, body);
   const head = P.head = new T.Group(); head.position.set(0, .74, .01); body.add(head);
   const skull = new T.Mesh(new T.SphereGeometry(.13, 6, 5), skin); skull.scale.set(1, 1.12, 1); head.add(skull);
-  P.faceA = faceTex(look.skin, look.face, false); P.faceB = faceTex(look.skin, look.face, true);
+  P.faceA = look.v2 ? faceTex2(look, false) : faceTex(look.skin, look.face, false); P.faceB = look.v2 ? faceTex2(look, true) : faceTex(look.skin, look.face, true);
   P.face = new T.Mesh(new T.PlaneGeometry(.2, .2), unlit({ map: P.faceA, transparent: true })); P.face.position.set(0, -.005, .134); head.add(P.face);
   const nose = lcBox(.03, .05, .04, skin, 0, -.012, .145, head);
   const hm = lam(look.hairC || 0x1a0f08);
-  if (look.hat === 'fedora'){ const hat = lam(look.hatC); lcCyl(.2, .2, .015, 8, hat, 0, .11, 0, head); lcCyl(.12, .14, .12, 7, hat, 0, .17, 0, head); lcCyl(.141, .141, .025, 7, lam(0x111111), 0, .125, 0, head); }
+  if (look.v2) lcLook2(look, head, body, hm, skin, T);
+  else if (look.hat === 'fedora'){ const hat = lam(look.hatC); lcCyl(.2, .2, .015, 8, hat, 0, .11, 0, head); lcCyl(.12, .14, .12, 7, hat, 0, .17, 0, head); lcCyl(.141, .141, .025, 7, lam(0x111111), 0, .125, 0, head); }
   else if (look.hat === 'cap'){ const hat = lam(look.hatC); lcCyl(.135, .14, .07, 7, hat, 0, .1, 0, head); lcBox(.16, .015, .1, hat, 0, .07, .14, head); }
   else if (look.hat === 'bob'){ const h = new T.Mesh(new T.SphereGeometry(.15, 6, 5, 0, Math.PI * 2, 0, Math.PI * .42), hm); h.position.y = .03; h.scale.set(1.05, 1.1, 1.05); head.add(h); lcBox(.32, .22, .12, hm, 0, -.04, -.07, head); lcBox(.2, .04, .04, hm, 0, .1, .1, head); }
   else { const h = new T.Mesh(new T.SphereGeometry(.14, 6, 4, 0, Math.PI * 2, 0, Math.PI * .45), hm); h.position.y = .03; head.add(h); }
@@ -152,15 +204,62 @@ function lcPerson(look){
   // arms: shoulder -> elbow pivots so they can rest, point, or lift the revolver
   P.arms = [-1, 1].map(side => {
     const sh = new T.Group(); sh.position.set(side * .25, .52, 0); body.add(sh);
-    lcBox(.1, .3, .1, jacket, 0, -.15, 0, sh);
+    lcBox(.1, .3, .1, armM, 0, -.15, 0, sh);
+    if (look.v2 && look.outer === 'track') lcBox(.02, .3, .102, lam(0xf4f2ff), side * .045, -.15, 0, sh);
     const el = new T.Group(); el.position.set(0, -.3, 0); sh.add(el);
-    lcBox(.09, .28, .09, jacket, 0, -.14, 0, el);
+    lcBox(.09, .28, .09, armM, 0, -.14, 0, el);
     const hand = new T.Group(); hand.position.set(0, -.3, 0); el.add(hand);
     lcBox(.08, .08, .06, skin, 0, 0, 0, hand);
     return { sh, el, hand, side };
   });
   P.rest = { sx: -.42, sz: 0, el: -1.05 };
   return P;
+}
+
+// customized hair, hats and accessories (look.js avatars)
+function lcLook2(look, head, body, hm, skin, T){
+  const cap = (r = .14, th = .45) => { const h = new T.Mesh(new T.SphereGeometry(r, 6, 4, 0, Math.PI * 2, 0, Math.PI * th), hm); h.position.y = .03; head.add(h); return h; };
+  const ball = (r, x, y, z, m) => { const b = new T.Mesh(new T.SphereGeometry(r, 5, 4), m || hm); b.position.set(x, y, z); head.add(b); return b; };
+  switch (look.hair){
+    case 'bald': break;
+    case 'buzz': cap(.135, .42); break;
+    case 'bob': { const h = cap(.15, .42); h.scale.set(1.05, 1.1, 1.05); lcBox(.32, .22, .12, hm, 0, -.04, -.07, head); lcBox(.2, .04, .04, hm, 0, .1, .1, head); break; }
+    case 'long': cap(.15, .45); lcBox(.3, .42, .1, hm, 0, -.12, -.08, head); [-1, 1].forEach(sd => lcBox(.05, .3, .08, hm, sd * .135, -.08, .01, head)); break;
+    case 'bun': cap(); ball(.065, 0, .16, -.07); break;
+    case 'pony': { cap(); const p = lcBox(.06, .28, .06, hm, 0, -.04, -.17, head); p.rotation.x = .35; break; }
+    case 'afro': { const a = ball(.19, 0, .07, -.05); a.scale.set(1.08, 1, 1); break; }
+    case 'curly': cap(); [[-.1, .1, .02], [.1, .1, .02], [0, .14, -.02], [-.08, .12, -.09], [.08, .12, -.09], [0, .08, .09]].forEach(([x, y, z]) => ball(.05, x, y, z)); break;
+    case 'mohawk': lcBox(.05, .12, .28, hm, 0, .13, -.01, head); break;
+    case 'spiky': cap(); [[-.07, .14, .03], [0, .16, .0], [.07, .14, .03], [-.04, .14, -.07], [.04, .14, -.07]].forEach(([x, y, z]) => { const c = new T.Mesh(new T.ConeGeometry(.035, .1, 4), hm); c.position.set(x, y + .03, z); head.add(c); }); break;
+    case 'side': { cap(); const f = lcBox(.16, .04, .05, hm, -.03, .09, .1, head); f.rotation.z = .25; break; }
+    case 'braids': cap(); [-1, 1].forEach(sd => lcBox(.04, .3, .04, hm, sd * .12, -.13, -.02, head)); break;
+    default: cap();
+  }
+  const hat = lam(look.hatC || 0x3a2a1a), dark = lam(0x111111);
+  switch (look.hat){
+    case 'fedora': lcCyl(.2, .2, .015, 8, hat, 0, .11, 0, head); lcCyl(.12, .14, .12, 7, hat, 0, .17, 0, head); lcCyl(.141, .141, .025, 7, dark, 0, .125, 0, head); break;
+    case 'cap': lcCyl(.135, .14, .07, 7, hat, 0, .1, 0, head); lcBox(.16, .015, .1, hat, 0, .07, .14, head); break;
+    case 'beanie': { lcCyl(.145, .15, .1, 7, hat, 0, .1, 0, head); const t = new T.Mesh(new T.SphereGeometry(.145, 7, 3, 0, Math.PI * 2, 0, Math.PI / 2), hat); t.position.y = .15; head.add(t); ball(.035, 0, .3, 0, hat); break; }
+    case 'beret': { const b = new T.Mesh(new T.SphereGeometry(.16, 7, 4), hat); b.scale.set(1, .3, 1); b.position.set(-.02, .14, 0); b.rotation.z = .2; head.add(b); break; }
+    case 'cowboy': lcCyl(.27, .27, .012, 9, hat, 0, .1, 0, head); lcCyl(.11, .13, .14, 7, hat, 0, .18, 0, head); lcCyl(.131, .131, .02, 7, lam(0x5a3416), 0, .12, 0, head); break;
+    case 'bucket': lcCyl(.12, .18, .12, 8, hat, 0, .12, 0, head); break;
+    case 'phones': { const band = new T.Mesh(new T.TorusGeometry(.155, .015, 3, 10, Math.PI), hat); band.position.y = .0; head.add(band);
+      [-1, 1].forEach(sd => { const c = lcCyl(.05, .05, .04, 7, hat, sd * .15, -.01, 0, head); c.rotation.z = Math.PI / 2; }); break; }
+    case 'band': lcCyl(.143, .143, .035, 7, hat, 0, .07, 0, head); break;
+    case 'tophat': lcCyl(.2, .2, .012, 8, dark, 0, .11, 0, head); lcCyl(.11, .11, .24, 7, dark, 0, .23, 0, head); lcCyl(.112, .112, .04, 7, hat, 0, .14, 0, head); break;
+    case 'crown': { const gold = lam(0xffd23f, { emissive: 0x553300 }); lcCyl(.12, .12, .07, 7, gold, 0, .15, 0, head);
+      for (let k = 0; k < 6; k++){ const a = k / 6 * Math.PI * 2, c = new T.Mesh(new T.ConeGeometry(.025, .07, 3), gold); c.position.set(Math.sin(a) * .11, .21, Math.cos(a) * .11); head.add(c); } break; }
+    case 'halo': { const h = new T.Mesh(new T.TorusGeometry(.12, .012, 4, 16), unlit({ color: 0xffe9a0 })); h.rotation.x = Math.PI / 2; h.position.y = .29; head.add(h); break; }
+  }
+  const acc = lam(look.accC || 0xffd23f);
+  switch (look.acc){
+    case 'bowtie': lcBox(.05, .05, .02, acc, -.035, .56, .16, body); lcBox(.05, .05, .02, acc, .035, .56, .16, body); break;
+    case 'tie': lcBox(.05, .3, .02, acc, 0, .38, .155, body); break;
+    case 'scarf': lcCyl(.085, .09, .06, 7, acc, 0, .58, 0, body); lcBox(.05, .16, .02, acc, .04, .48, .15, body); break;
+    case 'chain': case 'pearls': { const t = new T.Mesh(new T.TorusGeometry(.085, .009, 3, 12), look.acc === 'chain' ? lam(0xffd23f, { emissive: 0x442200 }) : lam(0xf4f2ff)); t.position.set(0, .5, .1); t.rotation.x = 1.25; body.add(t); break; }
+    case 'earring': [-1, 1].forEach(sd => ball(.014, sd * .132, -.06, .0, acc)); break;
+    case 'medal': { const m = lcCyl(.035, .035, .01, 8, lam(0xffd23f, { emissive: 0x442200 }), 0, .34, .16, body); m.rotation.x = Math.PI / 2; lcBox(.03, .12, .01, lam(0x2f5bff), 0, .44, .155, body); break; }
+  }
 }
 
 /* ---------------- the room ---------------- */
