@@ -1416,7 +1416,9 @@ function onMsg(m){
   if (!m || !Party.me || m.from === Party.me.id) return;
   if (Party.isHost){
     const st = Party.st; if (!st) return;
-    if (m.t === 'hello'){ hostAddPlayer(m.from, String(m.name || 'Player').slice(0, 12), m.lk); hostBroadcast(); }
+    if (m.t === 'hello'){ hostAddPlayer(m.from, String(m.name || 'Player').slice(0, 12), m.lk);
+      if (!st.players.some(p => p.id === m.from)) send({ t: 'full', to: m.from });   // the room already has 8: say so (they used to wait, then hear "no room found")
+      hostBroadcast(); }
     else if (m.t === 'ping'){ if (st.players.some(p => p.id === m.from)) { const p = st.players.find(x => x.id === m.from); Party.hostSeen[m.from] = performance.now(); if (p.gone){ p.gone = false; hostBroadcast(); } } }
     else if (m.t === 'bye'){ const p = st.players.find(x => x.id === m.from); if (p){ p.gone = true; hostBroadcast(); } }
     else if (m.t === 'guess') hostRecordGuess(m.from, m.g || {});
@@ -1424,6 +1426,7 @@ function onMsg(m){
     else if (m.t === 'fin'){ if (m.n == null || (st.round && +m.n === st.round.n)) hostRaceFin(m.from, +m.time, Array.isArray(m.words) ? m.words : []); }
     else if (m.t === 'w' && Array.isArray(m.words)){ if (m.n == null || (st.round && +m.n === st.round.n)) hostRaceWords(m.from, m.words); }
     else if (m.t === 'rok' && st.round && +m.n === st.round.n){ st.rok = st.rok || {}; st.rok[m.from] = st.round.n; Party.hostSeen[m.from] = performance.now(); hostBroadcast(); }
+  } else if (m.t === 'full' && m.to === Party.me.id && !Party.st){ clearTimeout(Party.joinT); const er = $('#pErr'); if (er){ er.textContent = `That room is full (${P_MAX_PLAYERS} players).`; $('#pJoin').disabled = false; } leaveParty(true);
   } else if (m.t === 'bye' && Party.st && m.from === Party.st.host){ toast('THE HOST LEFT'); leaveParty();
   } else if (m.t === 'pos'){ if (window.RACE_ON) onRacePos(m.from, m);
   } else if (m.t === 'state' && m.st && m.st.code === Party.code){
