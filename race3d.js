@@ -710,25 +710,29 @@ function makeBoat(color, style){
 }
 
 // tyre smoke (cars) / white water mist (boats) at the start: soft sprites that billow, drift and fade
-function r3Puff(x, y, z, vx, vy, vz, size, col, life){
-  const T = R3.T; if (!R3.puffs){ R3.puffs = Array.from({ length: 70 }, () => { const sp = new T.Sprite(new T.SpriteMaterial({ map: R3.glowTex, transparent: true, depthWrite: false, opacity: 0 }));
+function r3PuffPool(){
+  const T = R3.T; if (!R3.puffs){ R3.puffs = Array.from({ length: 28 }, () => { const sp = new T.Sprite(new T.SpriteMaterial({ map: R3.glowTex, transparent: true, depthWrite: false, opacity: 0 }));
     sp.visible = false; R3.scene.add(sp); return { sp, life: 0 }; }); R3.puffI = 0; }
+}
+function r3Puff(x, y, z, vx, vy, vz, size, col, life){
+  r3PuffPool();
   const q = R3.puffs[R3.puffI = (R3.puffI + 1) % R3.puffs.length];
   q.sp.position.set(x, y, z); q.v = [vx, vy, vz]; q.size = size; q.life = q.max = life; q.sp.material.color.set(col); q.sp.visible = true;
 }
 function r3Puffs(s){ (R3.puffs || []).forEach(q => { if (q.life <= 0) return; q.life -= s; if (q.life <= 0){ q.sp.visible = false; return; }
   const k = 1 - q.life / q.max; q.sp.position.x += q.v[0] * s; q.sp.position.y += q.v[1] * s; q.sp.position.z += q.v[2] * s; q.v[0] *= .96; q.v[2] *= .96;
   q.sp.scale.setScalar(q.size * (.6 + k * 1.8)); q.sp.material.opacity = (k < .15 ? k / .15 : 1 - (k - .15) / .85) * .55; }); }
-function r3LaunchPuffs(m, f, launch, boat){
-  const p = m.car.position;
+function r3LaunchPuffs(m, f, launch, boat, mine){
+  const now = performance.now(); if (now - (m.puffT || 0) < (mine ? 70 : 140)) return; m.puffT = now;   // a puff every few frames, not every frame
+  const p = m.car.position, sz = mine ? .75 : 1;                                     // your own is right under the camera: keep it smaller
   [-1, 1].forEach(sd => { if (Math.random() > launch * .9) return;
     if (boat){
       const x = p.x - f.fx * 2.7 + f.rx * sd * .7, z = p.z - f.fz * 2.7 + f.rz * sd * .7;
-      r3Puff(x, .3, z, -f.fx * 3 + f.rx * sd * 1.5, 1 + Math.random(), -f.fz * 3 + f.rz * sd * 1.5, 2.2 + Math.random(), 0xd8f0ff, 1 + Math.random() * .5);
-      for (let k = 0; k < 3; k++) sparkEmit(x, .2, z, -f.fx * (2 + Math.random() * 5) + f.rx * sd * Math.random() * 3, 2.5 + Math.random() * 4.5, -f.fz * (2 + Math.random() * 5) + f.rz * sd * Math.random() * 3, 1.3, 1.6, 2, .5 + Math.random() * .4);
+      r3Puff(x, .3, z, -f.fx * 3 + f.rx * sd * 1.5, 1 + Math.random(), -f.fz * 3 + f.rz * sd * 1.5, (2 + Math.random()) * sz, 0xd8f0ff, 1 + Math.random() * .5);
+      for (let k = 0; k < 2; k++) sparkEmit(x, .2, z, -f.fx * (2 + Math.random() * 5) + f.rx * sd * Math.random() * 3, 2.5 + Math.random() * 4.5, -f.fz * (2 + Math.random() * 5) + f.rz * sd * Math.random() * 3, 1.3, 1.6, 2, .5 + Math.random() * .4);
     } else {
       const x = p.x - f.fx * 1.42 + f.rx * sd * .9, z = p.z - f.fz * 1.42 + f.rz * sd * .9;
-      r3Puff(x, p.y + .35, z, -f.fx * 2 + f.rx * sd * 1.2, .5 + Math.random() * .6, -f.fz * 2 + f.rz * sd * 1.2, 1.6 + Math.random() * .8, 0x9c96b4, 1.1 + Math.random() * .6);
+      r3Puff(x, p.y + .35, z, -f.fx * 2 + f.rx * sd * 1.2, .5 + Math.random() * .6, -f.fz * 2 + f.rz * sd * 1.2, (1.5 + Math.random() * .7) * sz, 0x9c96b4, 1.1 + Math.random() * .6);
       if (Math.random() < .5) sparkEmit(x, p.y + .1, z, -f.fx * 4 + (Math.random() - .5) * 2, .4 + Math.random(), -f.fz * 4 + (Math.random() - .5) * 2, 2.4, 1.5, .6, .25 + Math.random() * .2);
     }
   });
@@ -767,6 +771,13 @@ async function setupRace3D(){
   R3.signTex.needsUpdate = true;
   r3Reset(); drawBoards();
   R3.camPos = null; R3.fovKick = 0; R3.goT = 0; (R3.puffs || []).forEach(q => { q.life = 0; q.sp.visible = false; });
+  // compile every shader this race will need now, during the countdown, instead of the moment it's first seen
+  // (the smoke at GO and the first boost flames used to stall a frame or two, badly in Discord)
+  try { r3PuffPool(); const hidden = [];
+    R3.puffs.forEach(q => { hidden.push(q.sp); q.sp.visible = true; });
+    R3.cars.forEach(m => m.flames.forEach(fm => { hidden.push(fm); fm.visible = true; }));
+    R3.renderer.compile(R3.scene, R3.camera); hidden.forEach(o => o.visible = false);
+  } catch (e){ console.warn('[orbit] precompile', e); }
   R3.active = true; document.body.classList.add('racing3d');
   R3.resize();
 }
@@ -816,7 +827,7 @@ function render3D(t, dt){
     if (launch){ m.car.position.y += launch * .03; m.car.position.x += (Math.random() - .5) * .05 * launch; m.car.position.z += (Math.random() - .5) * .05 * launch; }   // squat + shudder
     }
     m.wheels.forEach(w => w.rotation.z -= (c.v + launch * 40) * s / .38);                 // wheelspin off the line
-    if (launch > .08 && Math.abs(VD(c) - VD(me)) < 80) r3LaunchPuffs(m, f, launch, !!m.boat);
+    if (launch > .08 && Math.abs(VD(c) - VD(me)) < 45) r3LaunchPuffs(m, f, launch, !!m.boat, c === me);
     const fl = c.flame;
     m.flames.forEach(fm => { fm.visible = fl > .04; fm.scale.set(.35 + fl * (c.nitro ? .55 : .4) * (.75 + Math.random() * .5), .7 + fl * .35, .7 + fl * .35); });
     if (fl > .04){ if (m.boat) m.flameMat.color.setRGB(c.nitro ? .9 : 1.3, c.nitro ? 1.2 : 1.5, c.nitro ? 2.6 : 1.8);      // rooster tail of spray

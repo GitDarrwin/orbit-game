@@ -1116,7 +1116,13 @@ function raceChannelReady(){
   const st = Party.st; if (!Party.raceNet || !st || !st.round) return false;
   const ok = st.rok || {}; return st.round.ids.every(id => { const p = playerOf(id); return !p || p.gone || ok[id] === st.round.n; });
 }
-function sendRace(m){ if (raceChannelReady()) Party.raceNet.send({ ...m, from: Party.me.id }); else send(m); }
+// On the race channel, every 4th update and every boost also go over the room channel: if the race channel quietly
+// dies mid-race (it can behind Discord's proxy), the others still see you move instead of you jumping to the line at the end.
+function sendRace(m, important){
+  if (!raceChannelReady()) return send(m);
+  Party.raceNet.send({ ...m, from: Party.me.id });
+  Party.posN = (Party.posN || 0) + 1; if (important || Party.posN % 4 === 0) send(m);
+}
 async function openRaceNet(){
   closeRaceNet(); if (!RACE_PROJECT() || (LOCAL_TEST && !location.hash.includes('race'))) return;   // no races project: positions use the room channel
   const n = Party.st && Party.st.round ? Party.st.round.n : 0, want = Party.code + '-' + n, tag = Party.raceTag = want;
@@ -1351,6 +1357,10 @@ async function onState(st){
         if (!ids.includes(Party.me.id)){ RACE.me.fin = 0; setFB("You joined mid-race. You're in from the next one!", true); }
       } }
     if (window.RACE_ON && RACE.phase !== 'count'){ const ne = performance.now() + (st.left || 0); if (ne < RACE.endAt - 500){ RACE.endAt = ne; if (RACE.me && RACE.me.fin === null && Object.keys(st.fin || {}).length){ $('#raceCount').innerHTML = `<span class="pop" style="font-size:.4em">${Math.round((st.left || 15000) / 1000)}s TO FINISH!</span>`; tone(660,.2,'square',.05); setTimeout(() => { if (RACE.me && RACE.me.fin === null && RACE.phase === 'go') $('#raceCount').textContent = ''; }, 1800); } } }
+    // the host's record of how far everyone has got (comes with every state, ~every 3 s): if our picture of someone is
+    // well behind it, catch them up smoothly, so nobody sits still on your progress line and then jumps to the finish
+    if (window.RACE_ON && RACE.round === st.round.n && RACE.phase === 'go') Object.entries(st.dist || {}).forEach(([id, d]) => { const c = RACE.cars.find(x => x.id === id); if (!c || c === RACE.me || c.fin !== null) return;
+      const gap = d - c.d; if (gap > 60) c.d = d; else if (gap > 12) c.corr = Math.max(c.corr || 0, gap); });
     // late fins from others: mark finished
     Object.entries(st.fin || {}).forEach(([id, f]) => { const c = RACE.cars.find(x => x.id === id); if (c && c !== RACE.me && c.fin === null){ c.fin = f.time; c.d = Math.max(c.d, R_LEN); } });
     return;

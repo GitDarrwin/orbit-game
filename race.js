@@ -230,7 +230,7 @@ function sendPos(force){
   if (now - RACE.lastSend < (force ? 150 : gap)) return;
   RACE.lastSend = now;
   const m = { t: 'pos', d: +RACE.me.d.toFixed(2), v: +RACE.me.v.toFixed(2), fl: RACE.me.flame > .3 ? 1 : 0, n: RACE.round };   // n: which round, so a late message from the last race is ignored
-  sendRace(m);
+  sendRace(m, force);
   if (Party.isHost) hostRacePos(Party.me.id, m.d);
 }
 function onRacePos(id, m){
