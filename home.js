@@ -6,7 +6,7 @@
    each frame only copies it and a few pre-drawn planet sprites.
    ===================================================================== */
 const HOME = { on: false, raf: 0, t0: 0, L: 4 };
-const homeWide = () => innerWidth >= 850 && innerHeight >= 470;   // PC browsers and the Discord desktop activity window (often ~880x500 at 150% Windows scaling); phones get the classic menu
+const homeWide = () => innerWidth >= 780 && innerHeight >= 440;   // PC browsers and the Discord desktop activity window (often ~880x500 at 150% Windows scaling); phones get the classic menu
 // the window grew while the classic menu was up (e.g. the Discord activity panel started small, or was popped out): switch to the solar-system home
 addEventListener('resize', () => { clearTimeout(HOME.growT); HOME.growT = setTimeout(() => {
   if (!HOME.on && homeWide() && !window.RACE_ON && document.querySelector('#ov.on #bExtras') && typeof intro === 'function') intro(); }, 300); });
@@ -35,9 +35,9 @@ function homeSprite(kind, r){
 function homeLayout(){
   const L = HOME.L, lw = Math.ceil(innerWidth / L), lh = Math.ceil(innerHeight / L), cv = document.getElementById('homeCv');
   cv.width = lw; cv.height = lh;
-  const sr = Math.max(16, Math.min(30, Math.min(lw, lh * 1.6) * .065)), cx = lw / 2, cy = lh * .42;
+  const sr = Math.max(innerWidth < 900 ? 12 : 16, Math.min(30, Math.min(lw, lh * 1.6) * .065)), cx = lw / 2, cy = lh * .42;   // (a smaller sun in small windows)
   // on shorter screens the sun shrinks but the labels don't, so stretch the outer ring sideways into the spare width
-  const rox = Math.max(sr * 5.5, Math.min(lw * .39, sr * 7.5));
+  const rox = Math.min(Math.max(sr * 5.5, Math.min(lw * .39, sr * 7.5)), (innerWidth / 2 - 72) / L);   // ...but never so wide a label falls off the edge
   const rin = [sr * 3.8, sr * 1.08], rout = [rox, sr * 1.75];
   // the background, once: deep space, sparse stars, the two orbit rings, the sun's glow
   const bg = document.createElement('canvas'); bg.width = lw; bg.height = lh; const g = bg.getContext('2d');
