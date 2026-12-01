@@ -70,6 +70,9 @@ def apply_themes(core, top, theme, blocked):
     """Lift hand-written associations into their tier: a word already ranked inside (or above) its band stays put,
     anything ranked lower (or missing) is moved into the band, spread evenly in the order listed."""
     if not theme: return top
+    # drop: words the vectors rank high only because of an unrelated meaning (Shogun Rua the UFC fighter, for shogun)
+    drops = {normalise(w) for w in theme.get("drop", [])}
+    if drops: top = [t for t in top if normalise(t) not in drops]
     ck = normalise(core); stem = ck[:-1] if ck.endswith("e") and len(ck) > 3 else ck
     def ok(w):
         k = normalise(w)
