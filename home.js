@@ -6,7 +6,10 @@
    each frame only copies it and a few pre-drawn planet sprites.
    ===================================================================== */
 const HOME = { on: false, raf: 0, t0: 0, L: 4 };
-const homeWide = () => innerWidth >= 920 && innerHeight >= 510;   // PC browsers and the Discord desktop activity window (often ~960x540); phones get the classic menu
+const homeWide = () => innerWidth >= 850 && innerHeight >= 470;   // PC browsers and the Discord desktop activity window (often ~880x500 at 150% Windows scaling); phones get the classic menu
+// the window grew while the classic menu was up (e.g. the Discord activity panel started small, or was popped out): switch to the solar-system home
+addEventListener('resize', () => { clearTimeout(HOME.growT); HOME.growT = setTimeout(() => {
+  if (!HOME.on && homeWide() && !window.RACE_ON && document.querySelector('#ov.on #bExtras') && typeof intro === 'function') intro(); }, 300); });
 
 function hideHome(){ if (!HOME.on) return; HOME.on = false; document.body.classList.remove('home'); cancelAnimationFrame(HOME.raf); HOME.raf = 0; }
 
@@ -64,6 +67,7 @@ function homeLayout(){
   const gl = document.getElementById('hGlow'); gl.style.left = cx * L + 'px'; gl.style.top = cy * L + 'px'; gl.style.width = gl.style.height = sr * L * 4.6 + 'px';
   document.getElementById('hCenter').style.top = (cy + rout[1] + 10) * L + 'px';
   document.getElementById('home').classList.toggle('hsmall', innerWidth < 1180);
+  document.getElementById('home').classList.toggle('htiny', innerWidth < 960 || innerHeight < 560);
 }
 function homeFrame(t){
   if (!HOME.on) return;
@@ -87,7 +91,7 @@ function homeFrame(t){
         px(S.x - f * 1.2, S.y + f * .55, i < 2 ? '#ffffff' : i < 5 ? '#fff3b0' : i < 9 ? '#ffd23f' : '#5c5590'); }
       x.globalAlpha = 1; } }
   const calm = HOME.calm ?? (HOME.calm = matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const ak = innerWidth < 980 ? .45 : 1;          // narrow windows (e.g. the Discord activity panel): smaller swings so labels stay apart
+  const ak = innerWidth < 940 ? .3 : innerWidth < 980 ? .45 : 1;          // narrow windows (e.g. the Discord activity panel): smaller swings so labels stay apart
   const pos = P.map(p => { const a = (p.a + p.amp * ak * Math.sin(sec * p.sp * (calm ? .25 : 1) + p.ph)) * Math.PI / 180; return { p, x: cx + Math.cos(a) * p.ring[0], y: cy + Math.sin(a) * p.ring[1], back: Math.sin(a) < 0 }; });
   const draw = q => {
     if (q.p.k === HOME.hover){ const r = q.p.r + 4 + Math.sin(sec * 6) * .8; for (let i = 0; i < 28; i += 2){ const a = i / 28 * 6.28 + sec; px(q.x + Math.cos(a) * r, q.y + Math.sin(a) * r, '#fff3b0'); } }
