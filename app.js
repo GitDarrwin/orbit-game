@@ -100,6 +100,9 @@ const TIER = s => s>=76 ? {ic:'fire',  em:'🔥', c:'#ff5a36', nm:'CORE'}
                : s>=58 ? {ic:'pClose',em:'🟠', c:'#ffb627', nm:'CLOSE'}
                : s>=39 ? {ic:'pWarm', em:'🟡', c:'#ffe066', nm:'WARM'}
                :         {ic:'pFar',  em:'🔵', c:'#5ab0ff', nm:'FAR'};
+// a guess's tier, but the #1 closest word shows as a Blue Moon (not in Mystery Sun, where #1 is the sun itself)
+const MOON_T = {ic:'bmoonIc', em:'🌕', c:'#9fd4ff', nm:'BLUE MOON'};
+const TIERG = g => g.rank === 1 && !g.hit && !(G && G.mode === 'mystery') ? MOON_T : TIER(g.s);
 // anonymous play counter: a random device id and which mode started, nothing else. Fire and forget, never waited on.
 function track(m){ try {
   const now = Date.now(); track.last = track.last || {}; if (now - (track.last[m] || 0) < 20000) return; track.last[m] = now;
@@ -505,7 +508,7 @@ function renderHUD(){
   $('#hTitle').textContent = G ? (G.mode === 'daily' ? `ORBIT #${G.day}` : G.mode === 'mystery' ? `MYSTERY #${G.day}` : G.mode === 'challenge' ? 'ORBIT VS' : G.mode === 'party' ? 'PARTY' : 'ORBIT ∞') : 'ORBIT';
   const dots = $('#dots'); dots.innerHTML = '';
   for (let i=0;i<(G ? maxG() : 0);i++){ const d=document.createElement('div'); d.className='dot'; const g = G && G.guesses[i];
-    if (g && (G.done || i < G.landed)){ d.classList.add('full'); d.innerHTML = `<img src="${ICONS[TIER(g.s).ic]}" alt="">`; if (i !== G.landed-1 || G.done) d.style.animation = 'none'; }
+    if (g && (G.done || i < G.landed)){ d.classList.add('full'); d.innerHTML = `<img src="${ICONS[TIERG(g).ic]}" alt="">`; if (i !== G.landed-1 || G.done) d.style.animation = 'none'; }
     else if (G && !G.done && i === G.guesses.length) d.classList.add('next');
     dots.appendChild(d); }
   const landed = G ? G.guesses.slice(0, G.done ? G.guesses.length : G.landed) : [];
@@ -513,7 +516,7 @@ function renderHUD(){
   countUp($('#hScore'), total);
   const list = $('#glist');
   if (!landed.length){ list.innerHTML = '<div class="empty">Launch a word to begin…</div>'; return; }
-  list.innerHTML = [...landed].sort((a,b)=>b.s-a.s).map(g => { const tr = TIER(g.s);
+  list.innerHTML = [...landed].sort((a,b)=>b.s-a.s).map(g => { const tr = TIERG(g);
     return `<div class="gi" style="${g.fresh?'':'animation:none'}"><span class="w" style="color:${g.hit ? 'var(--amber)' : tr.c}">${ic(g.hit ? 'sun' : tr.ic)} ${esc(cap(g.name))}</span><span class="rk">${g.hit ? 'THE SUN' : rankTxt(g)}</span><span class="p" style="color:${tr.c}">${G.mode === 'mystery' ? (g.hit ? ic('check') : '') : ptsOf(g.s)}</span><div class="bar"><i style="width:${g.s}%;background:${tr.c}"></i></div></div>`; }).join('');
   landed.forEach(g => g.fresh = false);
 }
@@ -729,7 +732,7 @@ function finish(){
   if (G.mode === 'daily'){
     store.set('orbit:dp:'+G.day, null);
     store.set('orbit:d:'+G.day, {g:G.guesses.map(g=>g.key), gs:G.guesses.map(g=>({key:g.key,name:g.name,s:g.s,rank:g.rank})), total});
-    if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: G.day, score: total, best: bestRank(G.guesses), grid: G.guesses.map(g => TIER(g.s).em).join(''), ranks: G.guesses.map(g => g.rank || 0) });
+    if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: G.day, score: total, best: bestRank(G.guesses), grid: G.guesses.map(g => TIERG(g).em).join(''), ranks: G.guesses.map(g => g.rank || 0) });
     const st = store.get('orbit:stats', {played:0,streak:0,best:0,last:0});
     if (st.last !== G.day){ st.played++; st.streak = st.last === G.day-1 ? st.streak+1 : 1; st.last = G.day; st.best = Math.max(st.best,total); store.set('orbit:stats', st); }
 
@@ -981,7 +984,7 @@ async function restoreDaily(n, saved){
   const got = new Set(saved.g); G.word.entries.slice(0,10).filter(e=>!got.has(e.key)).slice(0,5).forEach(e => addPlanet(e,{ghost:true,instant:true}));
   renderHUD(); showDock(false); setFB(''); results();
   // inside Discord: make sure today's result is in the channel's post (the server ignores repeats)
-  if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: n, score: saved.total ?? G.guesses.reduce((a, g) => a + ptsOf(g.s), 0), best: bestRank(G.guesses), grid: G.guesses.map(g => TIER(g.s).em).join(''), ranks: G.guesses.map(g => g.rank || 0) });
+  if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: n, score: saved.total ?? G.guesses.reduce((a, g) => a + ptsOf(g.s), 0), best: bestRank(G.guesses), grid: G.guesses.map(g => TIERG(g).em).join(''), ranks: G.guesses.map(g => g.rank || 0) });
 }
 
 function results(){
@@ -1036,7 +1039,7 @@ function results(){
   wireTabs();
   tickCD();
   if (G.mode === 'daily'){ const g0 = G; (G.rarityP || (G.rarityP = rarity(G.day, G.guesses.filter(g => g.rank).map(g => g.key), true, G.guesses.reduce((a, g) => a + ptsOf(g.s), 0)))).then(R => G === g0 && fillRarity(R)); }
-  const grid = G.guesses.map(g => TIER(g.s).em).join('');   // real emoji in share text so it works in any chat
+  const grid = G.guesses.map(g => TIERG(g).em).join('');   // real emoji in share text so it works in any chat
   $('#bShare').onclick = () => typeof shareOrbitCard === 'function' ? shareOrbitCard() : share(`${label} 🪐 ${total}/${max}\n${grid}\n${baseURL()}`);
   $('#bChal').onclick = () => { const b = $('#chalBox'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; if (b.style.display === 'block') $('#nm').focus(); };
   $('#bCopyCh').onclick = () => {
