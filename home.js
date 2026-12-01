@@ -6,7 +6,7 @@
    each frame only copies it and a few pre-drawn planet sprites.
    ===================================================================== */
 const HOME = { on: false, raf: 0, t0: 0, L: 4 };
-const homeWide = () => innerWidth >= 1000 && innerHeight >= 600;
+const homeWide = () => innerWidth >= 920 && innerHeight >= 510;   // PC browsers and the Discord desktop activity window (often ~960x540); phones get the classic menu
 
 function hideHome(){ if (!HOME.on) return; HOME.on = false; document.body.classList.remove('home'); cancelAnimationFrame(HOME.raf); HOME.raf = 0; }
 
@@ -87,7 +87,8 @@ function homeFrame(t){
         px(S.x - f * 1.2, S.y + f * .55, i < 2 ? '#ffffff' : i < 5 ? '#fff3b0' : i < 9 ? '#ffd23f' : '#5c5590'); }
       x.globalAlpha = 1; } }
   const calm = HOME.calm ?? (HOME.calm = matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const pos = P.map(p => { const a = (p.a + p.amp * Math.sin(sec * p.sp * (calm ? .25 : 1) + p.ph)) * Math.PI / 180; return { p, x: cx + Math.cos(a) * p.ring[0], y: cy + Math.sin(a) * p.ring[1], back: Math.sin(a) < 0 }; });
+  const ak = innerWidth < 980 ? .45 : 1;          // narrow windows (e.g. the Discord activity panel): smaller swings so labels stay apart
+  const pos = P.map(p => { const a = (p.a + p.amp * ak * Math.sin(sec * p.sp * (calm ? .25 : 1) + p.ph)) * Math.PI / 180; return { p, x: cx + Math.cos(a) * p.ring[0], y: cy + Math.sin(a) * p.ring[1], back: Math.sin(a) < 0 }; });
   const draw = q => {
     if (q.p.k === HOME.hover){ const r = q.p.r + 4 + Math.sin(sec * 6) * .8; for (let i = 0; i < 28; i += 2){ const a = i / 28 * 6.28 + sec; px(q.x + Math.cos(a) * r, q.y + Math.sin(a) * r, '#fff3b0'); } }
     x.drawImage(q.p.spr, Math.round(q.x - q.p.spr.width / 2), Math.round(q.y - q.p.spr.height / 2));
