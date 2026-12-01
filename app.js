@@ -610,9 +610,11 @@ function rareFind(guesses, R){
   return good.length ? { g: good[0], p: pct(R.found[good[0].key], R.players), n: R.players } : null;
 }
 // "Enjoying ORBIT? Rate it on Dle Hunt": not inside Discord, and not again once tapped
-const RATE_URL = 'https://dlehunt.com/game/orbit';
+const RATE_URL = 'https://dlehunt.com/game/orbit', KOFI_URL = 'https://ko-fi.com/akashdarwinbowse';   // (neither shows inside Discord)
 const rateLine = () => window.IN_DISCORD || store.get('orbit:rated', false) ? '' :
   `<div class="center small" style="margin-top:10px"><a class="rate" href="${RATE_URL}" target="_blank" rel="noopener" onclick="store.set('orbit:rated', true)">★ Enjoying ORBIT? Rate it on Dle Hunt</a></div>`;
+const kofiLine = () => window.IN_DISCORD ? '' :
+  `<div class="center small" style="margin-top:8px"><a class="kofi" href="${KOFI_URL}" target="_blank" rel="noopener">☕ ORBIT is free and ad-free. Buy me a coffee on Ko-fi</a></div>`;
 // share of today's other players you outscored (null until there are enough of them)
 const beatPct = R => R && R.of >= RARE_MIN - 1 && R.beat != null ? Math.round(R.beat / R.of * 100) : null;
 // the per-launch breakdown on the results screen: the list (WORDS tab) and the summary (STATS tab)
@@ -764,7 +766,7 @@ async function intro(){
     <button class="btn ghost wide" id="bExtras">EXTRAS<span class="new">NEW</span></button>
     <div class="center mute small" style="margin-top:12px"><span class="nw">Played ${st.played}</span> · <span class="nw">Streak ${st.streak}</span> · <span class="nw">Best ${st.best}</span>${store.get('orbit:bm', 0) ? `<br><span class="nw" style="color:#9fd4ff"><img class="pi" src="${BM_ICON()}" alt="" style="height:1em;vertical-align:-2px;margin-right:4px">${store.get('orbit:bm', 0)} Blue Moon${store.get('orbit:bm', 0) > 1 ? 's' : ''}</span>` : ''}<br>Next daily in <span id="cd">${untilMidnight()}</span></div>
     ${window.IN_DISCORD ? `<div class="center small" id="dcLine" style="margin-top:10px;color:var(--teal)">${window.DISCORD && DISCORD.line ? esc(DISCORD.line()) : 'Signing in to Discord…'}</div>` : ''}
-    <div class="center mute small" style="margin-top:8px">${window.IN_DISCORD ? '' : `<a href="${RATE_URL}" target="_blank" rel="noopener" class="rate" onclick="store.set('orbit:rated', true)">★ Rate ORBIT</a> · `}<a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a></div>`);
+    <div class="center mute small" style="margin-top:8px">${window.IN_DISCORD ? '' : `<a href="${RATE_URL}" target="_blank" rel="noopener" class="rate" onclick="store.set('orbit:rated', true)">★ Rate ORBIT</a> · <a href="${KOFI_URL}" target="_blank" rel="noopener" class="kofi">☕ Support</a> · `}<a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a></div>`);
   tickCD();
   const on = (id, fn) => { const b = $('#' + id); if (b) b.onclick = fn; };
   if (ch) on('bCh', () => start('challenge', ch.w, ch));
@@ -996,7 +998,7 @@ function results(){
     <div class="tabp" data-p="m">
       <button class="btn alt wide" id="bUnl2">${ic('inf')}PLAY UNLIMITED</button>
       ${daily ? `<div class="center mute small" style="margin-top:10px">Next daily in <span id="cd">${untilMidnight()}</span></div>` : ''}
-      ${rateLine()}
+      ${rateLine()}${kofiLine()}
     </div>
     <button class="btn ghost wide" id="bView" style="margin-top:14px">${ic('ringed')}VIEW MY ORBIT</button>
     <button class="btn alt wide" id="bRHome">${ic('play')}BACK TO MENU</button>`);
