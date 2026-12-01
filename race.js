@@ -38,7 +38,7 @@ async function startRace(opts){
   G = null; renderHUD();
   // road or water: solo races take turns, party races pick from the round's word so every player gets the same course
   const sea = opts.sea != null ? !!opts.sea : [...String(opts.core)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) | 0, 7) & 1;
-  Object.assign(RACE, { word, used: new Set(), words: [], phase: 'count', solo: !!opts.solo, shake: 0, skyOff: 0, sea: !!sea && !R3.failed,
+  Object.assign(RACE, { word, used: new Set(), words: [], phase: 'count', solo: !!opts.solo, round: opts.round ?? null, wordsAt: 0, shake: 0, skyOff: 0, sea: !!sea && !R3.failed,
     goAt: performance.now() + (opts.goIn ?? 3600), finishedShown: false, packName: opts.packName || '' });
   RACE.endAt = RACE.goAt + R_LIMIT * 1000;
   RACE.cars = opts.players.map((p, i) => ({ id: p.id, name: p.name, color: p.color, bot: !!p.bot, skill: p.skill || 1,
@@ -97,7 +97,14 @@ function raceWord(){
   applyBoost(RACE.me, b);
   if (typeof r3Word === 'function') r3Word(e, b);
   setFB(`${ic(TIER(e.s).ic)} <b style="color:${b.col}">${b.nm}!</b> ${esc(cap(e.name))} · ${rankTxt(e)}`, true);
-  if (!RACE.solo){ sendPos(true); const ws = RACE.words.slice(-60); send({ t: 'w', words: ws }); if (Party.isHost) hostRaceWords(Party.me.id, ws); }
+  if (!RACE.solo){ sendPos(true); sendWords(false); }
+}
+// party: your word list goes to the host for the results screen. Not after every word (that was most of a big race's
+// traffic): at most every 8 s, and once more when time runs out. Finishers send theirs with the finish.
+function sendWords(final){
+  const now = performance.now(); if (!final && now - (RACE.wordsAt || 0) < 8000) return; RACE.wordsAt = now;
+  const ws = RACE.words.slice(-60); if (Party.isHost) return hostRaceWords(Party.me.id, ws);
+  send({ t: 'w', words: ws, n: RACE.round });
 }
 function applyBoost(c, b){
   c.v = Math.min(R_VMAX, c.v + b.dv); c.flame = 1 + b.nitro * .8; c.nitro = b.nitro;
@@ -213,19 +220,21 @@ function myFinish(){
   if (typeof r3Fireworks === 'function') r3Fireworks();
   $('#inp') && ($('#inp').disabled = true);
   setFB(`Finished in ${me.fin.toFixed(1)}s with ${RACE.words.length} words!`, true);
-  if (!RACE.solo){ Party.finAt = performance.now(); send({ t: 'fin', time: me.fin, words: RACE.words.slice() }); Party.isHost && hostRaceFin(Party.me.id, me.fin, RACE.words); }
+  if (!RACE.solo){ Party.finAt = performance.now(); Party.finRound = Party.st && Party.st.round ? Party.st.round.n : 0; send({ t: 'fin', time: me.fin, words: RACE.words.slice(), n: RACE.round }); Party.isHost && hostRaceFin(Party.me.id, me.fin, RACE.words); }
 }
 function sendPos(force){
   const now = performance.now();
   // bigger rooms send less often: everyone's game already moves the other racers between updates, and boosts are sent instantly
-  const n = RACE.cars.length, gap = n <= 3 ? 250 : n === 4 ? 333 : n <= 6 ? 500 : 1000;
-  if (!force && now - RACE.lastSend < gap) return;
+  // (a boost is sent straight away, but never more than ~6 times a second)
+  const n = RACE.cars.length, gap = n <= 3 ? 250 : n === 4 ? 400 : n <= 6 ? 700 : 1000;
+  if (now - RACE.lastSend < (force ? 150 : gap)) return;
   RACE.lastSend = now;
-  const m = { t: 'pos', d: +RACE.me.d.toFixed(2), v: +RACE.me.v.toFixed(2), fl: RACE.me.flame > .3 ? 1 : 0 };
+  const m = { t: 'pos', d: +RACE.me.d.toFixed(2), v: +RACE.me.v.toFixed(2), fl: RACE.me.flame > .3 ? 1 : 0, n: RACE.round };   // n: which round, so a late message from the last race is ignored
   sendRace(m);
   if (Party.isHost) hostRacePos(Party.me.id, m.d);
 }
 function onRacePos(id, m){
+  if (m.n != null && m.n !== RACE.round) return;                 // from another round's race
   const c = RACE.cars.find(x => x.id === id); if (!c || c === RACE.me) return;
   const d = +m.d || 0, v = +m.v || 0;
   if (m.fl && c.flame < .5) c.flame = 1;
@@ -277,7 +286,7 @@ function raceFrame(t, dt){
     if (me.fin === null){ $('#raceCount').innerHTML = `<span class="pop">TIME!</span>`; $('#inp') && ($('#inp').disabled = true); raFinish(false); }
     soloEnd();
   }
-  if (!RACE.solo && RACE.phase === 'go' && now > RACE.endAt && me.fin === null){ RACE.phase = 'done'; $('#raceCount').innerHTML = `<span class="pop">TIME!</span>`; $('#inp') && ($('#inp').disabled = true); raFinish(false); }
+  if (!RACE.solo && RACE.phase === 'go' && now > RACE.endAt && me.fin === null){ RACE.phase = 'done'; $('#raceCount').innerHTML = `<span class="pop">TIME!</span>`; $('#inp') && ($('#inp').disabled = true); raFinish(false); sendWords(true); }
 
   if (R3.active){ render3D(t, dt); if (now - rLastHud > 90){ rLastHud = now; raceHud(now); } return; }
   if (document.body.classList.contains('raceload')) return;     // 3D still loading: draw nothing

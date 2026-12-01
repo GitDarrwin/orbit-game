@@ -389,7 +389,7 @@ function build3D(THREE, PP){
   composer.addPass(R3.fx); composer.addPass(new PP.OutputPass());
 
   R3.resize = () => {
-    const mobile = innerWidth < 700, scale = Math.min(devicePixelRatio || 1, 2) * (mobile ? .5 : .55);
+    const mobile = innerWidth < 700, scale = Math.min(devicePixelRatio || 1, 2) * (mobile ? .5 : .55) * (R3.qual || 1);
     renderer.setPixelRatio(scale); renderer.setSize(innerWidth, innerHeight, false);
     composer.setPixelRatio(scale); composer.setSize(innerWidth, innerHeight);
     camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
@@ -733,6 +733,11 @@ function r3LaunchPuffs(m, f, launch, boat){
     }
   });
 }
+function r3Dispose(o){
+  const keep = new Set([R3.glowTex, R3.wakeTex]);
+  o.traverse(x => { if (x.geometry) x.geometry.dispose();
+    (Array.isArray(x.material) ? x.material : x.material ? [x.material] : []).forEach(mt => { ['map', 'emissiveMap', 'roughnessMap', 'normalMap'].forEach(k => { if (mt[k] && !keep.has(mt[k])) mt[k].dispose(); }); mt.dispose(); }); });
+}
 function newStreak(L, z){
   let a; do { a = Math.random() * 6.283; } while (a > 4.2 && a < 5.2);          // not straight below the camera, where your car is
   L.a = a; L.r = 2.2 + Math.random() * 3.4; L.z = z; L.w = .03 + Math.random() * .06; L.len = .6 + Math.random() * .9;
@@ -744,8 +749,12 @@ async function setupRace3D(){
   const T = R3.T, scene = R3.scene;
   // road or water: same route, different world (the sea course is flat)
   R3.flatOn = !!RACE.sea; R3.roadW.visible = !RACE.sea; R3.seaW.visible = !!RACE.sea; R3.bloom.threshold = RACE.sea ? .92 : .82;
-  R3.cars.forEach(c => { scene.remove(c.car); c.wake && scene.remove(c.wake); }); R3.cars.clear();
-  RACE.cars.forEach((c, i) => { const m = RACE.sea ? makeBoat(c.color, c.style) : makeCar(c.color, c.style); scene.add(m.car); m.wake && scene.add(m.wake); R3.cars.set(c.id, m); });
+  R3.cars.forEach(c => { scene.remove(c.car); c.wake && scene.remove(c.wake); r3Dispose(c.car); c.wake && r3Dispose(c.wake); }); R3.cars.clear();   // free last race's cars on the GPU
+  RACE.cars.forEach((c, i) => { const m = RACE.sea ? makeBoat(c.color, c.style) : makeCar(c.color, c.style); scene.add(m.car); m.wake && scene.add(m.wake);
+    // only your own car carries a real light: every extra light makes every lit pixel cost more, and 6-8 of them tanked big party races.
+    // Everyone else's underglow is the glow decal underneath, which looks the same from behind.
+    if (c !== RACE.me && m.light){ m.car.remove(m.light); m.light.dispose(); m.light = null; }
+    R3.cars.set(c.id, m); });
   // sign texture: the core word in neon
   try { await document.fonts.load('80px "Press Start 2P"'); } catch(e){}
   const cv2 = R3.signTex.image, g = cv2.getContext('2d'), w = cv2.width, h = cv2.height, word = RACE.word.w.toUpperCase();
@@ -812,7 +821,7 @@ function render3D(t, dt){
     m.flames.forEach(fm => { fm.visible = fl > .04; fm.scale.set(.35 + fl * (c.nitro ? .55 : .4) * (.75 + Math.random() * .5), .7 + fl * .35, .7 + fl * .35); });
     if (fl > .04){ if (m.boat) m.flameMat.color.setRGB(c.nitro ? .9 : 1.3, c.nitro ? 1.2 : 1.5, c.nitro ? 2.6 : 1.8);      // rooster tail of spray
       else m.flameMat.color.setRGB(c.nitro ? .5 : 1.6, c.nitro ? .28 : .6, c.nitro ? 1.5 : .15); }
-    m.light.intensity = 6 + fl * 5;
+    if (m.light) m.light.intensity = 6 + fl * 5;
   });
   // chase camera
   const cf = frameAt(VD(me) - 7.4), lf = frameAt(VD(me) + 12);
@@ -851,6 +860,9 @@ function render3D(t, dt){
   U.uCA.value = .0008 + Math.min(.0022, sp / 25000) + R3.fovKick * .00012;
   R3.bloom.strength = (RACE.sea ? .36 : .6) + (me.nitro ? me.flame * .18 : 0);           // calmer bloom on the water: neon + spray already glow
   r3Puffs(s);
+  // can't keep up (a big party race on an older laptop)? render fewer pixels, in steps, until it can. Pixel art hides it well.
+  if (dt < 200){ R3.pfAcc = (R3.pfAcc || 0) + dt; R3.pfN = (R3.pfN || 0) + 1;
+    if (R3.pfAcc > 2500){ const avg = R3.pfAcc / R3.pfN; R3.pfAcc = 0; R3.pfN = 0; if (avg > 26 && (R3.qual || 1) > .6){ R3.qual = Math.max(.6, (R3.qual || 1) - .15); R3.resize(); } } }
   renderFX(t, s, me, cam);
   R3.composer.render(s);
   // name tags

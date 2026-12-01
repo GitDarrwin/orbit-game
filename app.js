@@ -196,6 +196,7 @@ const cv = $('#c'), cx = cv.getContext('2d'), gl = $('#glow'), gx = gl.getContex
 let S = 3, W = 0, H = 0, CX = 0, CY = 0, R = 60, RMIN = 20, sunR = 14;
 let stars = [], planets = [], parts = [], waves = [], comets = [], shakeT = 0, sunBoost = 0, lastT = 0;
 let hoverP = null, lastLanded = null;
+const NEB = { c: null, shift: 1e9, t: -1e9 }, PERF = { acc: 0, n: 0 }; let LITE = false;
 const cam = {yaw:0, pitch:.64, tYaw:0, tPitch:.64, lastMove:-1e9};
 const PITCH_MAX = .8, PERSP = 3.2;
 function layout(){
@@ -266,11 +267,20 @@ function frame(t){
 
   // ---- background
   cx.fillStyle = '#04051a'; cx.fillRect(0,0,W,H);
-  const nebShift = cam.yaw*30;
-  for (let y=0;y<H;y+=2) for (let x=(y/2)%2;x<W;x+=2){
-    const X = x + nebShift, n = Math.sin(X*0.03+t*0.00004)*Math.cos(y*0.045-0.6)+Math.sin((X+y)*0.018);
-    if (n > 1.45) P(x,y,'#160d40'); else if (n > 1.25 && (x+y)%4===0) P(x,y,'#100a32');
+  // the nebula drifts very slowly, so it's painted into its own layer and only repainted when it has visibly moved
+  // (it used to be tens of thousands of pixels every frame)
+  const nebShift = Math.round(cam.yaw*30);
+  if (!NEB.c || NEB.c.width !== W || NEB.c.height !== H || NEB.shift !== nebShift || t - NEB.t > 900){
+    NEB.c = NEB.c || document.createElement('canvas'); if (NEB.c.width !== W || NEB.c.height !== H){ NEB.c.width = W; NEB.c.height = H; }
+    const nx = NEB.c.getContext('2d'); nx.clearRect(0,0,W,H); NEB.shift = nebShift; NEB.t = t;
+    for (let y=0;y<H;y+=2) for (let x=(y/2)%2;x<W;x+=2){
+      const X = x + nebShift, n = Math.sin(X*0.03+t*0.00004)*Math.cos(y*0.045-0.6)+Math.sin((X+y)*0.018);
+      if (n > 1.45){ nx.fillStyle = '#160d40'; nx.fillRect(x,y,1,1); } else if (n > 1.25 && (x+y)%4===0){ nx.fillStyle = '#100a32'; nx.fillRect(x,y,1,1); }
+    }
   }
+  cx.drawImage(NEB.c, 0, 0);
+  // slow device (e.g. a busy party in Discord on an older laptop): drop the extras, keep the game
+  PERF.acc += rawDt; PERF.n++; if (PERF.acc > 2500){ const avg = PERF.acc / PERF.n; PERF.acc = 0; PERF.n = 0; if (rawDt < 200) LITE = avg > 26 ? true : avg < 18 ? false : LITE; }
   // 3D starfield, slowly flying forward, with camera parallax
   stars.forEach(s => {
     s.z -= dt*0.000012; if (s.z < .05) { s.z += .95; }
@@ -302,7 +312,7 @@ function frame(t){
       p.y = (1-e)*(1-e)*p.fy + 2*(1-e)*e*my + e*e*q.y;
       p.scale = 2.6 + (q.k - 2.6) * e;            // starts close to the camera, shrinks into depth
       p.depth = 9999 * (1-k) + q.z * k;
-      if (Math.random() < .95) parts.push({x:p.x, y:p.y, vx:(Math.random()-.5)*.02, vy:(Math.random()-.5)*.02, l:550, c: Math.random()<.5 ? p.c : '#fff3d6'});
+      if (Math.random() < (LITE ? .3 : .95)) parts.push({x:p.x, y:p.y, vx:(Math.random()-.5)*.02, vy:(Math.random()-.5)*.02, l:550, c: Math.random()<.5 ? p.c : '#fff3d6'});
       if (k >= 1){ p.state = 'orbit'; arrive(p); }
     } else { p.x = q.x; p.y = q.y; p.scale = q.k; p.depth = q.z; }
   });
@@ -340,7 +350,7 @@ function frame(t){
   g = gx.createRadialGradient(0,0,0,0,0,gr*4.5); g.addColorStop(0, `rgba(255,220,150,${.28+sunBoost*.3})`); g.addColorStop(1, 'rgba(255,160,80,0)');
   gx.fillStyle = g; gx.beginPath(); gx.arc(0,0,gr*4.5,0,Math.PI*2); gx.fill(); gx.restore();
   // planet glows
-  planets.forEach(p => { if (p.ghost) return; const px = (p.x+ox)*S, py = (p.y+oy)*S, rr = p.pr*p.scale*S*(p.moon ? 5.2 + Math.sin(performance.now()*.003)*.6 : 3.2), a = p.moon ? (p.depth < 0 ? .35 : .6) : p.depth < 0 ? .16 : .3;
+  planets.forEach(p => { if (p.ghost || (LITE && p.owner && p !== hoverP)) return; const px = (p.x+ox)*S, py = (p.y+oy)*S, rr = p.pr*p.scale*S*(p.moon ? 5.2 + Math.sin(performance.now()*.003)*.6 : 3.2), a = p.moon ? (p.depth < 0 ? .35 : .6) : p.depth < 0 ? .16 : .3;
     const gg = gx.createRadialGradient(px,py,0,px,py,rr); gg.addColorStop(0, rgba(p.c, a)); gg.addColorStop(1, rgba(p.c, 0)); gx.fillStyle = gg; gx.fillRect(px-rr,py-rr,rr*2,rr*2); });
   // vignette
   gx.globalCompositeOperation = 'source-over';
@@ -1262,7 +1272,8 @@ const cleanWords = words => words.slice(0, 60).map(g => ({ key: String(g.key).sl
 function hostRaceWords(id, words){ const st = Party.st; if (!st || st.phase !== 'round' || st.round.mode !== 'race' || !st.round.ids.includes(id)) return; st.words = st.words || {}; st.words[id] = cleanWords(words); }
 function hostRaceFin(id, time, words){
   const st = Party.st; if (!st || st.phase !== 'round' || st.round.mode !== 'race' || !st.round.ids.includes(id) || st.fin[id]) return;
-  if (!Object.keys(st.fin).length) st.round.ends = Math.min(st.round.ends, Date.now() + 15000);   // first finisher: 15 s for everyone else
+  if (+time > (Date.now() - st.round.go) / 1000 + 3) return;              // a finish time longer than this race has run can't be from this race
+  if (!Object.keys(st.fin).length) st.round.ends = Math.min(st.round.ends, Date.now() + (st.round.ids.length >= 4 ? 20000 : 15000));   // first finisher: 15 s for everyone else (20 s in bigger races)
   st.fin[id] = { time: Math.max(1, Math.min(R_LIMIT + 5, +time || R_LIMIT)), words: cleanWords(words) };
   hostBroadcast();
 }
@@ -1275,9 +1286,9 @@ function onMsg(m){
     else if (m.t === 'ping'){ if (st.players.some(p => p.id === m.from)) { const p = st.players.find(x => x.id === m.from); Party.hostSeen[m.from] = performance.now(); if (p.gone){ p.gone = false; hostBroadcast(); } } }
     else if (m.t === 'bye'){ const p = st.players.find(x => x.id === m.from); if (p){ p.gone = true; hostBroadcast(); } }
     else if (m.t === 'guess') hostRecordGuess(m.from, m.g || {});
-    else if (m.t === 'pos'){ hostRacePos(m.from, +m.d || 0); if (window.RACE_ON) onRacePos(m.from, m); }
-    else if (m.t === 'fin') hostRaceFin(m.from, +m.time, Array.isArray(m.words) ? m.words : []);
-    else if (m.t === 'w' && Array.isArray(m.words)) hostRaceWords(m.from, m.words);
+    else if (m.t === 'pos'){ if (m.n == null || (st.round && +m.n === st.round.n)) hostRacePos(m.from, +m.d || 0); if (window.RACE_ON) onRacePos(m.from, m); }
+    else if (m.t === 'fin'){ if (m.n == null || (st.round && +m.n === st.round.n)) hostRaceFin(m.from, +m.time, Array.isArray(m.words) ? m.words : []); }
+    else if (m.t === 'w' && Array.isArray(m.words)){ if (m.n == null || (st.round && +m.n === st.round.n)) hostRaceWords(m.from, m.words); }
     else if (m.t === 'rok' && st.round && +m.n === st.round.n){ st.rok = st.rok || {}; st.rok[m.from] = st.round.n; Party.hostSeen[m.from] = performance.now(); hostBroadcast(); }
   } else if (m.t === 'bye' && Party.st && m.from === Party.st.host){ toast('THE HOST LEFT'); leaveParty();
   } else if (m.t === 'pos'){ if (window.RACE_ON) onRacePos(m.from, m);
@@ -1311,10 +1322,10 @@ async function onState(st){
       {
         const players = ids.map(id => playerOf(id)).filter(Boolean).map(p => ({ id: p.id, name: p.name, color: p.color }));
         if (!ids.includes(Party.me.id)) players.push({ id: Party.me.id, name: Party.me.name, color: '#6b6699' });
-        await startRace({ core: st.round.core, solo: false, players, meId: Party.me.id, goIn: st.goLeft, packName: (DATA.packs[st.settings.pack] || DATA.packs.all).name.toUpperCase() + ' · ROUND ' + st.round.n + '/' + st.settings.rounds });
+        await startRace({ core: st.round.core, solo: false, round: st.round.n, players, meId: Party.me.id, goIn: st.goLeft, packName: (DATA.packs[st.settings.pack] || DATA.packs.all).name.toUpperCase() + ' · ROUND ' + st.round.n + '/' + st.settings.rounds });
         if (!ids.includes(Party.me.id)){ RACE.me.fin = 0; setFB("You joined mid-race. You're in from the next one!", true); }
       } }
-    if (window.RACE_ON && RACE.phase !== 'count'){ const ne = performance.now() + (st.left || 0); if (ne < RACE.endAt - 500){ RACE.endAt = ne; if (RACE.me && RACE.me.fin === null && Object.keys(st.fin || {}).length){ $('#raceCount').innerHTML = '<span class="pop" style="font-size:.4em">15s TO FINISH!</span>'; tone(660,.2,'square',.05); setTimeout(() => { if (RACE.me && RACE.me.fin === null && RACE.phase === 'go') $('#raceCount').textContent = ''; }, 1800); } } }
+    if (window.RACE_ON && RACE.phase !== 'count'){ const ne = performance.now() + (st.left || 0); if (ne < RACE.endAt - 500){ RACE.endAt = ne; if (RACE.me && RACE.me.fin === null && Object.keys(st.fin || {}).length){ $('#raceCount').innerHTML = `<span class="pop" style="font-size:.4em">${Math.round((st.left || 15000) / 1000)}s TO FINISH!</span>`; tone(660,.2,'square',.05); setTimeout(() => { if (RACE.me && RACE.me.fin === null && RACE.phase === 'go') $('#raceCount').textContent = ''; }, 1800); } } }
     // late fins from others: mark finished
     Object.entries(st.fin || {}).forEach(([id, f]) => { const c = RACE.cars.find(x => x.id === id); if (c && c !== RACE.me && c.fin === null){ c.fin = f.time; c.d = Math.max(c.d, R_LEN); } });
     return;
@@ -1403,8 +1414,9 @@ function partyResend(st){
   const P = Party.pending;
   if (P && P.n === st.round.n && now - P.at > 2500){ const have = st.guesses && st.guesses[me] || [];
     const miss = P.gs.filter(g => !have.some(x => x.key === g.key)); if (miss.length){ P.at = now; miss.forEach(g => send({ t: 'guess', g })); } }
-  if (st.round.mode === 'race' && window.RACE_ON && RACE.me && RACE.me.fin != null && st.fin && !st.fin[me] && now - (Party.finAt || 0) > 2500){
-    Party.finAt = now; send({ t: 'fin', time: RACE.me.fin, words: RACE.words.slice() }); }
+  // only a finish from THIS round: when the next round's first state arrives, RACE still holds the last race's finish
+  if (st.round.mode === 'race' && Party.finRound === st.round.n && window.RACE_ON && RACE.me && RACE.me.fin != null && st.fin && !st.fin[me] && now - (Party.finAt || 0) > 2500){
+    Party.finAt = now; send({ t: 'fin', time: RACE.me.fin, words: RACE.words.slice(), n: st.round.n }); }
 }
 function partyDone(){ setFB(`${ic('check')} All 3 launched! Waiting for the others…`, true); showDock(false); $('#inrow').innerHTML = ''; }
 
