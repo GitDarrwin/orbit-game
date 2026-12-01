@@ -267,7 +267,7 @@ function scStreak(){ const st = typeof store !== 'undefined' ? store.get('orbit:
   return st && st.streak >= 2 && (st.last === n || st.last === n - 1) ? st.streak : 0; }
 
 function shareOrbitCard(){
-  const total = G.guesses.reduce((a, g) => a + ptsOf(g.s), 0), max = maxG() * 100, daily = G.mode === 'daily', ranks = G.guesses.filter(g => g.rank).map(g => g.rank);
+  const total = G.guesses.reduce((a, g) => a + ptsOf(g.s), 0), max = bestPossible(), daily = G.mode === 'daily', ranks = G.guesses.filter(g => g.rank).map(g => g.rank);
   const best = ranks.length ? Math.min(...ranks) : null, cores = G.guesses.filter(g => g.s >= 76).length, streak = daily ? scStreak() : 0;
   const bm = best === 1, rare = daily && typeof rareFind === 'function' ? rareFind(G.guesses, G.rarity) : null;
   const grid = G.guesses.map(g => TIERG(g).em).join('');

@@ -54,7 +54,7 @@ export function avatarURL(guild, id, member = {}, user = {}){
   return `https://cdn.discordapp.com/embed/avatars/${n}.png`;
 }
 
-// score bar: 10 blocks, full at 400 pts (a strong daily; the max is 800)
+// score bar: 10 blocks, full at 400 pts (a strong daily; the best possible is 603)
 const bar = score => { const n = Math.max(0, Math.min(10, Math.round(score / 40))); return '▰'.repeat(n) + '▱'.repeat(10 - n); };
 
 // the one message per server per day, edited as more people finish

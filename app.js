@@ -95,6 +95,8 @@ function closestBlock(W, gotKeys, n = 10){
     <div class="miss">${W.entries.slice(0, n).map(e => `<span class="chip ${gotKeys.has(e.key) ? 'got' : ''}">${gotKeys.has(e.key) ? ic('check') : ''}${esc(cap(e.name))}</span>`).join('')}</div>`;
 }
 const ptsOf = s => Math.max(1, Math.round(s*s/100));
+// the best score you can actually get: the top N words on the list (8 launches → 603). Not N×100: only one word is #1.
+const bestPossible = (n = maxG()) => { let t = 0; for (let r = 1; r <= n; r++) t += ptsOf(sOf(r)); return t; };
 const bestRank = gs => Math.min(...gs.map(g => g.rank || 1e9)) % 1e9 || 0;   // closest word's rank, 0 if none landed
 const TIER = s => s>=76 ? {ic:'fire',  em:'🔥', c:'#ff5a36', nm:'CORE'}
                : s>=58 ? {ic:'pClose',em:'🟠', c:'#ffb627', nm:'CLOSE'}
@@ -988,7 +990,7 @@ async function restoreDaily(n, saved){
 }
 
 function results(){
-  const total = G.guesses.reduce((a,g)=>a+ptsOf(g.s),0), max = maxG()*100;
+  const total = G.guesses.reduce((a,g)=>a+ptsOf(g.s),0), max = bestPossible();
   const got = new Set(G.guesses.map(g=>g.key));
   const top = G.word.entries.slice(0,10);
   const label = G.mode === 'daily' ? `ORBIT #${G.day}` : 'ORBIT';
@@ -1007,6 +1009,7 @@ function results(){
     <div class="center rsword">${ic('sun','style="height:20px;vertical-align:-4px;margin-right:8px"')}${esc(G.word.w.toUpperCase())}</div>
     <div class="big">${total}<small> / ${max}</small></div>
     <div class="grid">${G.guesses.map((g,i) => ic(g.rank === 1 ? 'bmoonIc' : TIER(g.s).ic, `style="animation-delay:${.15+i*.09}s"`)).join('')}</div>
+    ${total >= max ? `<div class="bmline" style="color:var(--amber)">${ic('star')}PERFECT · THE TOP ${maxG()} WORDS</div>` : ''}
     ${G.guesses.some(g => g.rank === 1) ? `<div class="bmline"><img class="pi" src="${BM_ICON()}" alt="">BLUE MOON · YOU FOUND THE #1 WORD</div>` : ''}
     ${daily ? '<div id="rhead" class="rhead"><span class="mute">Checking how you did against everyone…</span></div>' : ''}
     ${ch ? vs.split('<div class="sec">THEIR WORDS</div>')[0] : ''}

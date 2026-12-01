@@ -1,7 +1,7 @@
 // Invite and challenge links that unfurl as a picture in Discord, WhatsApp, iMessage, X...
 //   /party/ABCD  -> party room ABCD          (opens /?room=ABCD)
 //   /bar/ABCD    -> Last Call table ABCD     (opens /?lc=ABCD)
-//   /c/<data>    -> a challenge: "NAME scored 519/800, beat it?"   (opens /?c=<data>)
+//   /c/<data>    -> a challenge: "NAME scored 519/603, beat it?"   (opens /?c=<data>)
 //   /api/og?...  -> the 1200x630 picture for those links: the ORBIT art with a pixel banner across the bottom
 // Link-preview bots read the <meta> tags; people get sent straight on to the game.
 import { PNG } from 'pngjs';
@@ -12,10 +12,12 @@ const CODE = /^[A-Z]{4}$/;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 // names on the picture: letters, digits and spaces only (the pixel font has nothing else), max 12
 const cleanName = s => String(s || '').toUpperCase().replace(/[^A-Z0-9 ]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
+// best score you can actually get with n launches: the top n words (same curve as app.js sOf/ptsOf). 8 → 603
+const bestPossible = n => { let t = 0; for (let r = 1; r <= n; r++){ const sc = Math.max(1, 100 * (1 - Math.log(r) / Math.log(20000))); t += Math.max(1, Math.round(sc * sc / 100)); } return t; };
 function readChallenge(p){
   try { const o = JSON.parse(Buffer.from(p.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8'));
     const t = Math.max(0, Math.min(9999, Math.round(+o.t || 0))), n = cleanName(o.n);
-    return { n, name: String(o.n || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 14), t, max: Array.isArray(o.g) && o.g.length > 8 ? o.g.length * 100 : 800 };
+    return { n, name: String(o.n || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 14), t, max: bestPossible(Array.isArray(o.g) ? Math.max(8, o.g.length) : 8) };
   } catch (e){ return null; }
 }
 
@@ -74,7 +76,7 @@ async function picture(sp){
     line([['JOIN MY PARTY', '#3ee6c4'], ['-', '#8a80a8'], ['ROOM', '#e8dff5'], [c, '#ffd23f']], by + 13, 2); }
   else if (k === 'bar'){ const c = String(sp.get('c') || '').toUpperCase(); if (!CODE.test(c)) return null;
     line([['LAST CALL', '#ff8fae'], ['-', '#8a80a8'], ['TABLE', '#e8dff5'], [c, '#ffd23f']], by + 13, 2); }
-  else if (k === 'c'){ const n = cleanName(sp.get('n')) || 'A FRIEND', t = Math.max(0, Math.min(9999, +sp.get('t') || 0)), m = Math.max(100, Math.min(9999, +sp.get('m') || 800));
+  else if (k === 'c'){ const n = cleanName(sp.get('n')) || 'A FRIEND', t = Math.max(0, Math.min(9999, +sp.get('t') || 0)), m = Math.max(100, Math.min(9999, +sp.get('m') || 603));
     line([[n, '#e8dff5'], ['SCORED', '#8a80a8'], [`${t}/${m}`, '#ffd23f']], by + 7, 2);
     line([['CAN YOU BEAT IT?', '#3ee6c4']], by + 26, 1); }
   else return null;
