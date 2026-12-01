@@ -408,7 +408,7 @@ function burst(x, y, c, n=26, sp=.09){ for (let i=0;i<n;i++){ const a=Math.rando
 function floatText(x, y, txt, c){ const d=document.createElement('div'); d.className='float'; d.textContent=txt; d.style.color=c; d.style.left=(x*S)+'px'; d.style.top=(y*S-30)+'px'; $('#stage').appendChild(d); setTimeout(()=>d.remove(),1150); }
 
 function addPlanet(e, opts={}){
-  const moon = e.rank === 1 && !opts.ghost && !opts.friend && !opts.color && !(G && G.mode === 'mystery');   // the #1 word: a glowing blue moon (main ORBIT only, never Mystery Sun)
+  const moon = e.rank === 1 && !opts.ghost && !opts.friend && (!opts.color || opts.party) && !(G && G.mode === 'mystery');   // the #1 word: a glowing blue moon (main ORBIT + other players' in party; never Mystery Sun)
   const s = e.s, tr = TIER(s), col = moon ? '#9fd4ff' : opts.color || (opts.friend ? '#c79bff' : tr.c), seed = Math.random()*10, kind = moon ? 2 : Math.floor(Math.random()*3);
   const p = { e, s, c: col, r: orbitR(s), ang: opts.ang ?? Math.random()*Math.PI*2,
     pr: moon ? 6.4 : s>=76 ? 5.5 : s>=58 ? 4.5 : s>=39 ? 3.6 : 2.8, ringed: !moon && !!e.rank && e.rank <= 3 && !opts.ghost, moon, ghost: !!opts.ghost, friend: !!opts.friend,
@@ -421,7 +421,7 @@ function addPlanet(e, opts={}){
   p.q = proj(p.ang, p.r);          // so a planet added mid-frame (e.g. a new clue) can be drawn straight away
   if (!opts.noLabel){
     const l = document.createElement('div'); l.className = 'lbl' + (p.ghost ? ' ghost' : '');
-    l.textContent = opts.label || e.name.toUpperCase(); l.style.color = p.ghost && !p.friend ? '#8f88c9' : moon ? '#d9ecff' : col; if (moon) l.classList.add('moonlbl'); labels.appendChild(l); p.lbl = l;
+    l.textContent = opts.label || e.name.toUpperCase(); l.style.color = p.ghost && !p.friend ? '#8f88c9' : opts.party && opts.color ? opts.color : moon ? '#d9ecff' : col; if (moon) l.classList.add('moonlbl'); labels.appendChild(l); p.lbl = l;   // (party: the label keeps the player's colour)
   }
   planets.push(p);
   return p;
@@ -1402,8 +1402,10 @@ function syncMystery(st){
     const pl = playerOf(id); if (!pl) return;
     gs.forEach(g => {
       const k = id + ':' + g.key; if (Party.seen.has(k)) return; Party.seen.add(k);
-      const p = addPlanet({ name: g.name, key: g.key, s: g.s, rank: g.rank }, { color: pl.color, label: pl.name.toUpperCase(), quiet: true, from: 'edge' });
+      const p = addPlanet({ name: g.name, key: g.key, s: g.s, rank: g.rank }, { color: pl.color, label: pl.name.toUpperCase(), quiet: true, from: 'edge', party: true });
       p.owner = id; p.word = g.name;
+      if (g.rank === 1) setTimeout(() => { if (!G || G.mode !== 'party') return;      // someone else found the #1 word: everyone hears about it
+        toast(`${pl.name.toUpperCase()} FOUND A BLUE MOON!`); [784, 988, 1319].forEach((f, i) => tone(f, .18, 'triangle', .04, 0, i * .09)); shakeT = 200; }, 1050);
     });
   });
 }
@@ -1482,7 +1484,8 @@ function revealCard(st){
     <div class="verdict" style="margin:10px 0;color:var(--amber)">${winners.length ? ic('trophy') + winners.map(w => esc(w.name.toUpperCase())).join(' & ') + (winners.length > 1 ? ' TIE!' : ' WINS!') : 'NO POINTS THIS ROUND'}</div>
     <div class="rtab">${rows.map((p, i) => `<div class="rr" style="--pc:${p.color}">
         <div class="rh"><img class="pi" src="${planetIcon(p.color)}" alt=""><b>${esc(p.name)}</b><span class="rs">+${p.last}</span></div>
-        <div class="miss">${(st.guesses[p.id] || []).sort((a,b) => b.s - a.s).map(g => `<span class="chip" style="color:${TIER(g.s).c}">${ic(TIER(g.s).ic)}${esc(cap(g.name))} <span class="mute">${rankTxt(g)}</span> ${ptsOf(g.s)}</span>`).join('') || '<span class="mute small">no launches</span>'}</div>
+        <div class="miss">${(st.guesses[p.id] || []).sort((a,b) => b.s - a.s).map(g => g.rank === 1 ? `<span class="chip" style="color:#d9ecff;border-color:#6fbcff">${ic('bmoonIc')}${esc(cap(g.name))} <span style="color:#9fd4ff">BLUE MOON</span> ${ptsOf(g.s)}</span>`
+                                                         : `<span class="chip" style="color:${TIER(g.s).c}">${ic(TIER(g.s).ic)}${esc(cap(g.name))} <span class="mute">${rankTxt(g)}</span> ${ptsOf(g.s)}</span>`).join('') || '<span class="mute small">no launches</span>'}</div>
       </div>`).join('')}</div>
     ${G && G.word ? closestBlock(G.word, new Set(Object.values(st.guesses || {}).flat().map(g => g.key))) : ''}
     ${Party.isHost ? `<button class="btn pink wide" id="pNext" style="margin-top:14px">${ic('play')}${last ? 'FINAL RESULTS' : 'NEXT ROUND'}</button>`
