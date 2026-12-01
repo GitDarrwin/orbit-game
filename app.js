@@ -791,7 +791,10 @@ async function intro(){
     ${window.IN_DISCORD ? `<div class="center small" id="dcLine" style="margin-top:10px;color:var(--teal)">${window.DISCORD && DISCORD.line ? esc(DISCORD.line()) : 'Signing in to Discord…'}</div>` : ''}
     <div class="center mute small" style="margin-top:8px">${window.IN_DISCORD ? '' : `<a href="${RATE_URL}" target="_blank" rel="noopener" class="rate" onclick="store.set('orbit:rated', true)">★ Rate ORBIT</a> · <a href="${KOFI_URL}" target="_blank" rel="noopener" class="kofi">☕ Support</a> · `}<a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a></div>`);
   tickCD();
-  const on = (id, fn) => { const b = $('#' + id); if (b) b.onclick = fn; };
+  // wire the buttons of the menu that's actually showing: the hidden classic card can still hold an old #bDaily,
+  // and binding that one left the home's SEE RESULTS / PLAY dead until another menu replaced the card
+  const root = typeof HOME !== 'undefined' && HOME.on ? document.getElementById('home') : $('#card');
+  const on = (id, fn) => { const b = root && root.querySelector('#' + id); if (b) b.onclick = fn; };
   if (ch) on('bCh', () => start('challenge', ch.w, ch));
   on('bDaily', () => done ? restoreDaily(n, done) : start('daily', dailyWord(n)));
   on('bUnl', picker);
@@ -801,7 +804,7 @@ async function intro(){
   if (ROOM_LINK){ const c = ROOM_LINK; ROOM_LINK = null; partyMenu(c); }
   else if (typeof LC_LINK !== 'undefined' && LC_LINK){ const c = LC_LINK; LC_LINK = null; lastCall(c, () => partyMenu()); }
   else if (GO_LINK){ const g = GO_LINK; GO_LINK = null; history.replaceState(null, '', location.pathname);   // home-screen shortcuts
-    if (g === 'daily') $('#bDaily').click(); else if (g === 'mystery') startMystery(); else if (g === 'lastcall') lastCall('', intro); }
+    if (g === 'daily') { const b = root && root.querySelector('#bDaily'); b && b.click(); } else if (g === 'mystery') startMystery(); else if (g === 'lastcall') lastCall('', intro); }
 }
 // side games that aren't ORBIT itself
 function extrasMenu(){

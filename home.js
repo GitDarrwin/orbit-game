@@ -111,7 +111,7 @@ function homeFrame(t){
 // returns true when it drew the home screen (wide screens), false to fall back to the classic menu
 function homeIntro({ n, done, st, ch }){
   if (!homeWide()) { hideHome(); return false; }
-  closeOv();
+  closeOv(); const card = document.getElementById('card'); if (card) card.innerHTML = '';   // no stale menu buttons left behind it
   let el = document.getElementById('home');
   if (!el){ el = document.createElement('div'); el.id = 'home'; document.body.appendChild(el);
     addEventListener('resize', () => { if (!HOME.on) return; if (!homeWide()) { hideHome(); intro(); } else homeLayout(); });
