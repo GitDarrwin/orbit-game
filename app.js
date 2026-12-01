@@ -23,7 +23,15 @@ async function loadWord(core){
   if (DATA.cache.has(core)) return DATA.cache.get(core);
   const j = await fetch(`data/words/${encodeURIComponent(core)}.json`).then(r => { if (!r.ok) throw new Error('missing'); return r.json(); });
   const W = { w: j.w, core: norm(j.w), entries: [], byKey: new Map() };
-  j.top.forEach((name, i) => { const key = norm(name); if (W.byKey.has(key)) return; const e = {name, key, rank: i+1, s: sOf(i+1)}; W.entries.push(e); W.byKey.set(key, e); });
+  j.top.forEach((name, i) => { const key = norm(name); if (W.byKey.has(key)) return;
+    // singular and plural are one word: if "movie" is already on the list, "movies" lower down just points to it
+    const dup = formsOf(name).find(k => W.byKey.has(k)); if (dup){ W.byKey.set(key, W.byKey.get(dup)); return; }
+    const e = {name, key, rank: i+1, s: sOf(i+1)}; W.entries.push(e); W.byKey.set(key, e); });
+  // a distinctive word from a name on the list counts too ("prime" for "amazon prime", "squid" for "squid game"),
+  // a little further out than the full name. Only for words that aren't on the list themselves.
+  W.entries.forEach(e => { if (e.rank > 1500 || !e.name.includes(' ')) return;
+    e.name.split(' ').forEach(part => { const k = norm(part); if (k.length < 4 || NAME_PART_SKIP.has(k) || k === W.core || W.byKey.has(k)) return;
+      const r = Math.min(4999, e.rank * 3); W.byKey.set(k, { name: part, key: k, rank: r, s: sOf(r), of: e.name }); }); });
   DATA.cache.set(core, W);
   return W;
 }
@@ -40,17 +48,32 @@ function norm(s){
   else if (s.length > 3 && s.endsWith('s') && !s.endsWith('ss') && !s.endsWith('us')) s = s.slice(0,-1);
   return s;
 }
+// other spellings of the same word's number: movies -> movie, boxes -> box, knives -> knife, and the plural of a singular
+function formsOf(raw){
+  const c = raw.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim().replace(/^(the|a|an)\s+/,'').replace(/[^a-z0-9]/g,'');
+  const out = new Set([norm(c)]);
+  if (c.length > 4 && c.endsWith('ies')) out.add(norm(c.slice(0, -1)));            // movies -> movie (cities -> city is norm's own)
+  if (c.length > 4 && /(s|x|z|ch|sh|o)es$/.test(c)) out.add(norm(c.slice(0, -2)));   // boxes -> box, potatoes -> potato (not modes -> mod)
+  if (c.length > 4 && c.endsWith('ves')){ out.add(norm(c.slice(0, -3) + 'fe')); out.add(norm(c.slice(0, -1))); }   // knives -> knife, waves -> wave
+  if (!/s$/.test(c)){ out.add(norm(c + 's')); if (/(x|z|ch|sh|o)$/.test(c)) out.add(norm(c + 'es')); }   // movie -> "movies", potato -> "potatoes" on the list
+  return [...out].filter(Boolean);
+}
+// parts of names that are too generic to stand in for the whole name ("game" from "squid game")
+const NAME_PART_SKIP = new Set(['game','show','thing','house','city','world','time','life','night','park','street','island','house','star','king','queen','line','land','team','club','band','book','movie','film','song','story','party','music','water','fire','black','white','great','little','super','first','new','old','big','real','last','along']);
 function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 function find(W, input){
   const raw = input.trim().toLowerCase().replace(/\s+/g, ' ');
   const tryKey = k => { if (!k) return null;
     if (W.byKey.has(k)) return W.byKey.get(k);                 // a real word on this list always counts as itself
-    if (DATA.aliases[k]) k = norm(DATA.aliases[k]);            // otherwise British/slang variants map to the main word
-    if (W.byKey.has(k)) return W.byKey.get(k);
+    const ka = DATA.aliases[k] ? norm(DATA.aliases[k]) : null; // otherwise British/slang variants map to the main word
+    if (ka && W.byKey.has(ka)) return W.byKey.get(ka);
     if (DATA.vocab.has(k)) return {name: k, key: k, rank: null, s: FAR_S, far: true};
+    if (ka && DATA.vocab.has(ka)) return {name: ka, key: ka, rank: null, s: FAR_S, far: true};
     return null; };
+  // singular/plural: whichever form is on the list (the closer one if both are)
+  const byForm = str => { let best = null; for (const k of formsOf(str)){ const x = W.byKey.get(k); if (x && (!best || x.rank < best.rank)) best = x; } return best; };
   // exact (also "ice cream" -> "icecream"), then the last word of a phrase ("hot chocolate" -> chocolate)
-  let e = tryKey(norm(raw));
+  let e = byForm(raw) || tryKey(norm(raw));
   if (!e && raw.includes(' ')){ const parts = raw.split(' ');
     // "xbox game pass" -> "game pass", then "pass"
     if (parts.length > 2){ e = tryKey(norm(parts.slice(-2).join(''))); if (e && e.far) e = null; }
