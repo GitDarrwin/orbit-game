@@ -10,7 +10,7 @@ window.ORBIT_CONFIG = {
   // affect party rooms or Last Call. Leave empty to use the project above for everything.
   raceSupabaseUrl: 'https://btszylmdjbaeddqdcafp.supabase.co',
   raceSupabaseKey: 'sb_publishable_vmhix_mwk8Z7jyyz1XDDuw_8cJwDf0U',
-  raceInDiscord: false,   // set true after adding the "/supabase-race" URL mapping in the Discord Developer Portal
+  raceInDiscord: true,    // set true after adding the "/supabase-race" URL mapping in the Discord Developer Portal
   // Discord Activity: the Application ID from discord.com/developers (public, safe to commit).
   // The client SECRET never goes here: it lives in Netlify's environment variables.
   discordClientId: '1576583208005279835'
