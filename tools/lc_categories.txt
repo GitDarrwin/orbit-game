@@ -346,7 +346,7 @@ skateboarding, surfing, sport climbing/climbing, breaking/breakdancing, karate, 
 trampoline, bmx, mountain biking, marathon swimming, alpine skiing/skiing, cross-country skiing, ski jumping, biathlon, snowboarding,
 figure skating, speed skating, short track, bobsleigh/bobsled, luge, skeleton, curling, freestyle skiing, nordic combined, cricket,
 lacrosse, squash, flag football, ski mountaineering, marathon, decathlon, heptathlon, pole vault/pole vaulting, javelin/javelin throw/javelin throwing,
-discus/discus throw/discus throwing/disc throw/disk throw, shot put/shotput/shot putting, hammer throw/hammer/hammer throwing
+discus/discus throw/discus throwing, shot put/shotput/shot putting, hammer throw/hammer/hammer throwing
 
 Q Name a phobia
 arachnophobia, claustrophobia, acrophobia, agoraphobia, aerophobia, ophidiophobia, trypophobia, nyctophobia, coulrophobia, glossophobia,
