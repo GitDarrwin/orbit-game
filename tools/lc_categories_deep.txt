@@ -605,7 +605,7 @@ pisiform?, sesamoid?, cervical vertebra, thoracic vertebra, lumbar vertebra, os 
 
 
 Q Name an Olympic sport
-artistic gymnastics, rhythmic gymnastics, track cycling, road cycling, keirin, omnium, madison, kayak slalom, canoe sprint, sprint, hurdles, relay,
+artistic gymnastics, rhythmic gymnastics, track cycling, road cycling, keirin, omnium, madison, kayak slalom, canoe sprint, sprint/sprinting/100m/100 metres/100 meters, hurdles, relay/relay race,
 long jump, high jump, triple jump, race walking, steeplechase, 3x3 basketball, golf?, kitesurfing, windsurfing, laser?, dressage, show jumping,
 eventing, greco-roman wrestling, freestyle wrestling, trap shooting, skeet shooting, rapid fire pistol, air rifle, sabre, epee, foil, synchronized diving,
 10m platform, springboard, moguls, aerials, slopestyle, halfpipe, big air, ski cross, snowboard cross, giant slalom, slalom, super-g, downhill,

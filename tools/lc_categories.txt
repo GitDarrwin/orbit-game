@@ -340,12 +340,13 @@ clippers/la clippers/los angeles clippers
 
 Q Name an Olympic sport
 athletics/track and field, swimming, gymnastics, football/soccer, basketball, tennis, boxing, cycling, rowing, sailing, archery, fencing,
-judo, taekwondo, wrestling, weightlifting, shooting, equestrian, volleyball, beach volleyball, handball, field hockey/hockey, ice hockey,
+judo, taekwondo, wrestling, weightlifting, shooting, equestrian/horse riding/equestrianism, volleyball, beach volleyball, handball, field hockey/hockey, ice hockey,
 golf, rugby sevens/rugby, table tennis/ping pong, badminton, diving, water polo, canoeing/kayaking/canoe, triathlon, modern pentathlon,
 skateboarding, surfing, sport climbing/climbing, breaking/breakdancing, karate, baseball, softball, artistic swimming/synchronized swimming,
 trampoline, bmx, mountain biking, marathon swimming, alpine skiing/skiing, cross-country skiing, ski jumping, biathlon, snowboarding,
 figure skating, speed skating, short track, bobsleigh/bobsled, luge, skeleton, curling, freestyle skiing, nordic combined, cricket,
-lacrosse, squash, flag football, ski mountaineering, marathon, decathlon, heptathlon, pole vault, javelin, discus, shot put, hammer throw
+lacrosse, squash, flag football, ski mountaineering, marathon, decathlon, heptathlon, pole vault/pole vaulting, javelin/javelin throw/javelin throwing,
+discus/discus throw/discus throwing/disc throw/disk throw, shot put/shotput/shot putting, hammer throw/hammer/hammer throwing
 
 Q Name a phobia
 arachnophobia, claustrophobia, acrophobia, agoraphobia, aerophobia, ophidiophobia, trypophobia, nyctophobia, coulrophobia, glossophobia,
