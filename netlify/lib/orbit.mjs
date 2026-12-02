@@ -105,21 +105,33 @@ export async function playersFor(S, day, guild){
   return (await Promise.all(blobs.map(b => S.get(b.key, { type: 'json' })))).filter(Boolean);
 }
 
-// Where a server's results go, best first: the channel used before, the channel ORBIT was launched from
-// (if it's a text channel), then #general, the server's welcome channel, and any other text channel.
-// Voice-channel launches end up in #general, like Wordle.
+// Where a server's results go, best first: a channel the server made for ORBIT (any text channel with "orbit" in its
+// name, e.g. #orbit), then the channel used before, the channel ORBIT was launched from (if it's a text channel),
+// then #general, the server's welcome channel, and any other text channel. Voice-channel launches end up in
+// #orbit if there is one, else #general, like Wordle.
 const TEXTY = new Set([0, 5, 10, 11, 12]);            // text, announcement, threads
+const isOrbitChannel = c => c.type === 0 && /orbit/i.test(c.name || '');
 export async function channelCandidates(S, guild, launch){
   const out = [], add = id => id && !out.includes(id) && out.push(id);
   const meta = (await S.get(`guild/${guild}`, { type: 'json' })) || {};
-  add(meta.channel);
-  const lc = await discord(`/channels/${launch}`);
-  if (lc.ok && TEXTY.has(lc.data.type)) add(launch);
-  const [g, chans] = await Promise.all([discord(`/guilds/${guild}`), discord(`/guilds/${guild}/channels`)]);
+  const [g, chans, lc] = await Promise.all([discord(`/guilds/${guild}`), discord(`/guilds/${guild}/channels`), discord(`/channels/${launch}`)]);
   const text = chans.ok && Array.isArray(chans.data) ? chans.data.filter(c => c.type === 0).sort((a, b) => a.position - b.position) : [];
+  text.filter(isOrbitChannel).forEach(c => add(c.id));
+  add(meta.channel);
+  if (lc.ok && TEXTY.has(lc.data.type)) add(launch);
   text.filter(c => c.name === 'general').forEach(c => add(c.id));
   if (g.ok) add(g.data.system_channel_id);
   text.filter(c => /general|chat|lounge|main/.test(c.name)).forEach(c => add(c.id));
   text.forEach(c => add(c.id));
   return out.slice(0, 8);
+}
+// the server's own ORBIT channel, if it has one (looked up at most every 10 minutes, kept with the server's info)
+export async function orbitChannel(S, guild){
+  const meta = (await S.get(`guild/${guild}`, { type: 'json' })) || {};
+  if (meta.ot && Date.now() - meta.ot < 10 * 60 * 1000) return meta.orbit || null;
+  const chans = await discord(`/guilds/${guild}/channels`);
+  if (!chans.ok || !Array.isArray(chans.data)) return meta.orbit || null;
+  const c = chans.data.filter(isOrbitChannel).sort((a, b) => a.position - b.position)[0];
+  await S.setJSON(`guild/${guild}`, { ...meta, orbit: c ? c.id : null, ot: Date.now() });
+  return c ? c.id : null;
 }

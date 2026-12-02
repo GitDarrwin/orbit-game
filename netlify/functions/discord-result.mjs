@@ -1,6 +1,6 @@
 // Called by the game (inside Discord) when someone finishes the Daily or Mystery Sun.
 // Saves their result and posts / updates the server's message for the day ("Ana and Kasun were playing").
-import { store, dayNum, discord, json, dayMessage, playersFor, channelCandidates, avatarURL } from '../lib/orbit.mjs';
+import { store, dayNum, discord, json, dayMessage, playersFor, channelCandidates, orbitChannel, avatarURL } from '../lib/orbit.mjs';
 
 const GRID = new Set(['🌕', '🌔', '🌓', '🌒', '🔥', '🟠', '🟡', '🔵', '☀️', '🧊', '☀']);
 const int = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+v || 0)));
@@ -47,7 +47,21 @@ export default async (req) => {
   let saved = await S.get(mkey, { type: 'json' });
   // someone else is posting the first message right now: wait for it, then edit it
   if (saved && !saved.id && Date.now() - saved.t < 8000) for (let i = 0; i < 6 && saved && !saved.id; i++){ await sleep(700); saved = await S.get(mkey, { type: 'json' }); }
-  if (saved && saved.id){ if (await edit(saved)) return json({ ok: true, edited: true, already }); console.log('[discord-result] editing failed, posting a new message'); }
+  if (saved && saved.id){
+    // the server has made an ORBIT channel since today's message went up somewhere else: move the message there
+    const home = await orbitChannel(S, guild_id);
+    if (home && home !== saved.channel){
+      const r = await discord(`/channels/${home}/messages`, { method: 'POST', body: msg });
+      if (r.ok){
+        console.log(`[discord-result] moved today's message to the server's ORBIT channel ${home}`);
+        await discord(`/channels/${saved.channel}/messages/${saved.id}`, { method: 'DELETE' }).catch(() => {});   // (the bot's own message)
+        await S.setJSON(mkey, { id: r.data.id, channel: home, t: Date.now() });
+        const gm = (await S.get(`guild/${guild_id}`, { type: 'json' })) || {}; await S.setJSON(`guild/${guild_id}`, { ...gm, channel: home });
+        return json({ ok: true, posted: true, moved: true, already });
+      }
+      console.log(`[discord-result] can't post in the ORBIT channel ${home}: ${r.status}`);
+    }
+    if (await edit(saved)) return json({ ok: true, edited: true, already }); console.log('[discord-result] editing failed, posting a new message'); }
   else if (!saved){
     const claim = await S.setJSON(mkey, { id: null, t: Date.now() }, { onlyIfNew: true });
     if (!claim.modified){ await sleep(1500); saved = await S.get(mkey, { type: 'json' }); if (saved && saved.id && await edit(saved)) return json({ ok: true, edited: true, already }); }
@@ -60,7 +74,7 @@ export default async (req) => {
     if (r.ok){
       console.log(`[discord-result] posted message ${r.data.id} in channel ${ch}`);
       await S.setJSON(mkey, { id: r.data.id, channel: ch, t: Date.now() });
-      await S.setJSON(`guild/${guild_id}`, { channel: ch });
+      const gm = (await S.get(`guild/${guild_id}`, { type: 'json' })) || {}; await S.setJSON(`guild/${guild_id}`, { ...gm, channel: ch });
       return json({ ok: true, posted: true, already });
     }
     last = r; console.log(`[discord-result] can't post in ${ch}: ${r.status} ${r.data && r.data.message}`);
