@@ -37,7 +37,7 @@ def pick(core, top):
     return None
 
 TOPICS = json.loads((Path(__file__).resolve().parent / "sun_topics.json").read_text())
-HAND = TOPICS.get("_hint", {})
+HAND = TOPICS.get("_hint", {}); HAND2 = TOPICS.get("_hint2", {})
 
 def pick_topic(core, top, tk, cores):
     pool = set(TOPICS[tk]["words"].split()) | set(cores)
@@ -46,14 +46,28 @@ def pick_topic(core, top, tk, cores):
         if w in pool and w != core and core not in w and w not in core and w[:4] != stem and w not in NAMEISH: return w
     return None
 
+def pick_close(core, top, tk, cores, avoid):
+    """the second, warmer hint: a word from #5-11 (same topic first, then any familiar word)"""
+    pool = set(TOPICS[tk]["words"].split()) | set(cores); stem = core[:4]
+    ok = lambda w: re.fullmatch(r"[a-z]+", w) and w != avoid and core not in w and w not in core and w[:4] != stem and w not in STOP_WORDS and w not in NAMEISH and len(w) >= 3
+    for w in top[4:11]:
+        if ok(w) and w in pool: return w
+    for w in top[4:11]:
+        if ok(w) and zipf_frequency(w, "en") >= 3.0: return w
+    for w in top[4:14]:
+        if ok(w): return w
+    return None
+
 def main(report=False):
     S = json.loads((OUT / "sun.json").read_text())
     for tk, t in S.items():
-        t["hints"] = {}
+        t["hints"] = {}; t["hints2"] = {}
         for c in t["cores"]:
             top = json.loads((OUT / "words" / f"{c}.json").read_text())["top"]
             w = HAND.get(c) or pick_topic(c, top, tk, t["cores"]) or pick(c, top)
             if w: t["hints"][c] = w
+            w2 = HAND2.get(c) or pick_close(c, top, tk, t["cores"], w)
+            if w2: t.setdefault("hints2", {})[c] = w2
         if report: print(tk, {c: t["hints"].get(c) for c in t["cores"][:10]})
     (OUT / "sun.json").write_text(json.dumps(S, separators=(",", ":")))
     print("hints:", sum(len(t["hints"]) for t in S.values()), "of", sum(len(t["cores"]) for t in S.values()))

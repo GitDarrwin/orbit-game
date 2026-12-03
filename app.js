@@ -1273,20 +1273,21 @@ const sunHide = w => btoa(w.split('').reverse().map(c => String.fromCharCode(c.c
 const sunShow = x => { try { return atob(x).split('').map(c => String.fromCharCode(c.charCodeAt(0) ^ 7)).reverse().join(''); } catch (e){ return ''; } };
 const sunUsed = st => (st.sunUsed || []).map(sunShow);   // words already used as suns this game (scrambled too: the state goes to everyone)
 const coreOf = st => st.round.core || (st.round.cx ? sunShow(st.round.cx) : '');
-// three hints drop during the round: a warm word from the secret word's list (~#40-90), its letter count, its first letter
+// three hints drop during the round, each a step warmer: a word to think about (#12-45), a warmer one (#5-11), then the
+// letter count with the first letter. Both words are picked per secret word in data/sun.json (tools/sun_hints.py).
 const SUN_HINT_AT = [.25, .5, .75];
 function sunHints(word, topic){
-  const ck = word.core, w = String(word.w || ck).toLowerCase();
-  // the warm word is hand-checked per secret word in data/sun.json (a familiar word from its #12-45, see tools/sun_hints.py)
-  const pre = DATA.sun && DATA.sun[topic] && DATA.sun[topic].hints && DATA.sun[topic].hints[ck];
-  const preE = pre && (word.byKey.get(norm(pre)) || null);
-  let h = 0; for (const c of ck) h = (h * 31 + c.charCodeAt(0)) >>> 0;   // the same pick on every player's screen
-  const ok = e => e && e.rank >= 35 && !/\s/.test(e.name) && !e.key.includes(ck) && !ck.includes(e.key) && e.key.slice(0, 4) !== ck.slice(0, 4);
-  let warm = preE; for (let k = 0; k < 120 && !warm; k++){ const e = word.entries[40 + (h + k) % 55]; if (ok(e)) warm = e; }
-  const letters = w.replace(/[^a-z]/g, '');
-  return [warm ? { k: 'warm', html: `warm word <b>${esc(warm.name.toUpperCase())}</b> <span class="mute">#${warm.rank}</span>`, plain: `warm word ${warm.name.toUpperCase()} (#${warm.rank})` } : null,
-          { k: 'len', html: `<b>${letters.length}</b> letters`, plain: `${letters.length} letters` },
-          { k: 'first', html: `starts with <b>${esc(letters[0].toUpperCase())}</b>`, plain: `starts with ${letters[0].toUpperCase()}` }].filter(Boolean);
+  const ck = word.core, w = String(word.w || ck).toLowerCase(), T = DATA.sun && DATA.sun[topic] || {};
+  const find = x => x ? word.byKey.get(norm(x)) || null : null;
+  let h = 0; for (const c of ck) h = (h * 31 + c.charCodeAt(0)) >>> 0;   // fallback pick, the same on every screen
+  const ok = e => e && !/\s/.test(e.name) && !e.key.includes(ck) && !ck.includes(e.key) && e.key.slice(0, 4) !== ck.slice(0, 4);
+  const near = (lo, n, not) => { for (let k = 0; k < n * 2; k++){ const e = word.entries[lo + (h + k) % n]; if (ok(e) && e !== not) return e; } return null; };
+  const w1 = find(T.hints && T.hints[ck]) || near(12, 34), w2 = find(T.hints2 && T.hints2[ck]) || near(4, 7, w1);
+  const letters = w.replace(/[^a-z]/g, ''), cap = e => esc(e.name.toUpperCase());
+  return [w1 ? { html: `${ic('ringed')}think about <b>${cap(w1)}</b>`, plain: `think about ${w1.name}`, say: `Hint: think about <b>${cap(w1)}</b>` } : null,
+          w2 ? { html: `${ic('fire')}warmer: <b>${cap(w2)}</b>`, plain: `warmer: ${w2.name}`, say: `Warmer: <b>${cap(w2)}</b> is really close` } : null,
+          { html: `${ic('star')}<b>${letters.length}</b> letters, starts with <b>${esc(letters[0].toUpperCase())}</b>`, plain: `${letters.length} letters, starts with ${letters[0].toUpperCase()}`,
+            say: `Last hint: <b>${letters.length} letters</b>, starts with <b>${esc(letters[0].toUpperCase())}</b>` }].filter(Boolean);
 }
 function sunHintTick(st, left){
   if (!G || !G.sun || !G.hints) return;
@@ -1296,7 +1297,8 @@ function sunHintTick(st, left){
   G.hintN = n; const h = G.hints[n - 1];
   if (G.amSun) toast(`HINT FOR THEM: ${h.plain.toUpperCase()}`);
   else if (!G.done){ [880, 1175].forEach((f, i) => tone(f, .1, 'triangle', .04, 0, i * .07)); }
-  if (el && !G.amSun && !G.done){ el.innerHTML = `${ic('star')}<span>HINTS</span>` + G.hints.slice(0, n).map((x, i) => `<i class="${i === n - 1 ? 'new' : ''}">${x.html}</i>`).join(''); el.hidden = false; }
+  if (el && !G.amSun && !G.done){ el.innerHTML = G.hints.slice(0, n).map((x, i) => `<i class="${i === n - 1 ? 'new' : ''}">${x.html}</i>`).join(''); el.hidden = false;
+    if (!G.busy) setFB(`${ic('star')} ${h.say}`, true); }
 }
 const sunScore = gs => gs.some(g => g.hit) ? SUN_HIT : gs.reduce((a, g) => Math.max(a, ptsOf(g.s)), 0);
 async function loadSun(){ if (!DATA.sun) DATA.sun = await fetch('data/sun.json').then(r => { if (!r.ok) throw new Error('sun'); return r.json(); }); return DATA.sun; }
