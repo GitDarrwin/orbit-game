@@ -67,15 +67,6 @@
  "_drop": [
   "piccolo",
   "bleach",
-  "eren",
-  "levi",
-  "armin",
-  "gojo",
-  "megumi",
-  "deku",
-  "saitama",
-  "jojo",
-  "anya",
   "tesla",
   "tacoma",
   "drift",
@@ -86,13 +77,9 @@
   "rocky",
   "predator",
   "dexter",
-  "elsa",
-  "olaf",
   "dumbo",
   "bambi",
   "minions",
-  "sonic",
-  "pacman",
   "doom",
   "steam",
   "twitch",
@@ -137,6 +124,249 @@
   "darwin",
   "bat",
   "worm",
-  "iceberg"
+  "iceberg",
+  "anya"
+ ],
+ "_proxy": {
+  "tanjiro": [
+   "demon",
+   "slayer",
+   "swordsman",
+   "anime",
+   "naruto",
+   "ichigo"
+  ],
+  "nezuko": [
+   "demon",
+   "anime",
+   "sister",
+   "sakura",
+   "hinata",
+   "slayer"
+  ],
+  "zenitsu": [
+   "demon",
+   "slayer",
+   "anime",
+   "thunder",
+   "coward",
+   "swordsman"
+  ],
+  "inosuke": [
+   "demon",
+   "slayer",
+   "anime",
+   "boar",
+   "swordsman"
+  ],
+  "rengoku": [
+   "demon",
+   "slayer",
+   "anime",
+   "flame",
+   "swordsman"
+  ],
+  "sukuna": [
+   "jujutsu",
+   "curse",
+   "demon",
+   "anime",
+   "villain",
+   "itachi"
+  ],
+  "gojo": [
+   "jujutsu",
+   "sorcerer",
+   "anime",
+   "kakashi",
+   "blindfold"
+  ],
+  "megumi": [
+   "jujutsu",
+   "sorcerer",
+   "anime",
+   "shadow",
+   "sasuke"
+  ],
+  "bakugo": [
+   "anime",
+   "hero",
+   "explosion",
+   "vegeta",
+   "rival"
+  ],
+  "todoroki": [
+   "anime",
+   "hero",
+   "ice",
+   "fire",
+   "sasuke"
+  ],
+  "deku": [
+   "anime",
+   "hero",
+   "superhero",
+   "naruto",
+   "quirk"
+  ],
+  "frieren": [
+   "anime",
+   "elf",
+   "mage",
+   "fantasy",
+   "sorceress"
+  ],
+  "denji": [
+   "anime",
+   "chainsaw",
+   "devil",
+   "hunter"
+  ],
+  "makima": [
+   "anime",
+   "devil",
+   "villain",
+   "chainsaw"
+  ],
+  "isekai": [
+   "anime",
+   "fantasy",
+   "reincarnation",
+   "manga",
+   "otherworld"
+  ],
+  "eren": [
+   "anime",
+   "titan",
+   "titans",
+   "mikasa",
+   "naruto"
+  ],
+  "levi": [
+   "anime",
+   "titan",
+   "captain",
+   "kakashi",
+   "mikasa"
+  ],
+  "armin": [
+   "anime",
+   "titan",
+   "titans",
+   "mikasa"
+  ],
+  "saitama": [
+   "anime",
+   "hero",
+   "superhero",
+   "bald",
+   "punch"
+  ],
+  "jojo": [
+   "anime",
+   "manga",
+   "bizarre",
+   "adventure",
+   "dio"
+  ],
+  "kottu": [
+   "roti",
+   "curry",
+   "lankan",
+   "chopped",
+   "flatbread"
+  ],
+  "mbappe": [
+   "footballer",
+   "striker",
+   "ronaldo",
+   "messi",
+   "neymar",
+   "psg"
+  ],
+  "fortnite": [
+   "videogame",
+   "multiplayer",
+   "shooter",
+   "minecraft",
+   "roblox",
+   "royale"
+  ],
+  "valorant": [
+   "shooter",
+   "multiplayer",
+   "counterstrike",
+   "overwatch",
+   "esports"
+  ],
+  "pubg": [
+   "shooter",
+   "multiplayer",
+   "battle",
+   "survival",
+   "royale"
+  ],
+  "undertale": [
+   "indie",
+   "rpg",
+   "videogame",
+   "pixel"
+  ],
+  "cuphead": [
+   "indie",
+   "videogame",
+   "platformer",
+   "cartoon",
+   "boss"
+  ],
+  "genshin": [
+   "rpg",
+   "anime",
+   "videogame",
+   "gacha",
+   "fantasy"
+  ],
+  "blackpink": [
+   "kpop",
+   "korean",
+   "idol",
+   "bts",
+   "pop"
+  ],
+  "sonic": [
+   "hedgehog",
+   "sega",
+   "mario",
+   "videogame"
+  ],
+  "pacman": [
+   "arcade",
+   "videogame",
+   "ghosts",
+   "maze",
+   "atari"
+  ],
+  "elsa": [
+   "frozen",
+   "disney",
+   "princess",
+   "queen",
+   "snow"
+  ],
+  "olaf": [
+   "frozen",
+   "disney",
+   "snowman"
+  ],
+  "kandy": [
+   "colombo",
+   "galle",
+   "lanka",
+   "temple",
+   "hills"
+  ]
+ },
+ "_keep": [
+  "samosa"
  ]
 }
