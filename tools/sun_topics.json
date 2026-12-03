@@ -1,0 +1,142 @@
+{
+ "_about": "Sun Swap topics: the secret words the sun player can pick from, per topic. Single words only (the word vectors work per word). build_sun.py builds a ranked list for each and drops words whose main meaning isn't the topic. _drop: words checked by hand whose list is about another meaning (piccolo = the flute, mars = the month).",
+ "anime": {
+  "name": "Anime",
+  "words": "naruto sasuke kakashi itachi hinata sakura gaara jiraiya madara goku vegeta gohan frieza piccolo luffy zoro sanji nami usopp chopper ace shanks pikachu charizard eevee mewtwo jigglypuff bulbasaur squirtle gengar snorlax pokemon digimon totoro ghibli ponyo gundam evangelion ichigo rukia bleach eren mikasa levi armin gojo sukuna megumi tanjiro nezuko zenitsu inosuke rengoku deku bakugo todoroki saitama genos ryuk lelouch alucard jojo kirito asuna frieren anya denji makima killua gon hisoka inuyasha kagome doraemon akatsuki hokage chakra bankai shinigami kaiju otaku senpai kawaii manga mecha isekai shonen chibi waifu cosplay kunai katana ninja samurai sensei dojo yugioh beyblade tamagotchi"
+ },
+ "animals": {
+  "name": "Animals",
+  "words": "lion tiger elephant giraffe zebra hippo rhino cheetah leopard panther wolf fox bear panda koala kangaroo monkey gorilla chimpanzee orangutan sloth lemur camel llama alpaca deer moose bison buffalo horse donkey cow pig sheep goat chicken duck goose turkey owl eagle hawk falcon parrot penguin flamingo peacock swan crow pigeon ostrich shark whale dolphin octopus squid jellyfish crab lobster turtle tortoise frog snake crocodile alligator lizard chameleon iguana bat squirrel rabbit hedgehog raccoon skunk beaver otter seal walrus butterfly bee ant spider scorpion ladybug mosquito snail worm hyena meerkat"
+ },
+ "pets": {
+  "name": "Pets",
+  "words": "dog cat puppy kitten hamster goldfish labrador poodle beagle bulldog chihuahua husky corgi dachshund pug rottweiler dalmatian terrier retriever collie greyhound doberman pomeranian maltese schnauzer siamese persian tabby ragdoll sphynx gerbil ferret chinchilla rabbit budgie canary cockatoo guppy axolotl tortoise gecko leash collar kennel aquarium litter catnip vet groomer fetch purr bark meow paw whiskers fur bone kibble adopt shelter fluffy cuddle"
+ },
+ "cars": {
+  "name": "Cars",
+  "words": "ferrari lamborghini porsche bugatti mclaren maserati bentley bmw mercedes audi volkswagen toyota honda nissan mazda subaru mitsubishi hyundai kia ford chevrolet chevy dodge jeep cadillac buick tesla volvo fiat peugeot renault citroen skoda lexus acura corolla camry prius mustang corvette camaro wrangler tacoma hilux supra jetta passat carrera huracan aventador veyron chiron sedan hatchback suv convertible coupe pickup minivan limousine roadster turbo engine gearbox tyre steering brakes horsepower drift rally nascar garage mechanic petrol diesel hybrid speedometer dashboard exhaust"
+ },
+ "food": {
+  "name": "Food",
+  "words": "pizza burger sushi ramen pasta spaghetti lasagna taco burrito nachos curry biryani kebab falafel hummus dumpling noodles rice bread croissant bagel pancake waffle donut cake cookie brownie cupcake muffin pie cheesecake chocolate gelato candy popcorn fries steak chicken bacon sausage salad soup sandwich toast cheese egg omelette avocado banana apple mango strawberry watermelon pineapple coconut lemon grape cherry peach potato tomato carrot onion garlic chili mushroom broccoli corn honey butter yogurt milkshake coffee tea smoothie lemonade kottu samosa paneer tofu"
+ },
+ "sports": {
+  "name": "Sports",
+  "words": "football soccer basketball cricket tennis golf rugby baseball hockey volleyball badminton boxing wrestling karate judo swimming cycling marathon skiing surfing skateboarding snowboarding climbing archery fencing rowing sailing diving gymnastics bowling darts snooker chess nascar olympics messi ronaldo neymar mbappe lebron kobe federer nadal djokovic phelps tyson dhoni kohli sachin goal referee stadium trophy medal coach captain penalty offside dunk touchdown wicket racket helmet jersey whistle champion league"
+ },
+ "movies": {
+  "name": "Movies & TV",
+  "words": "batman superman spiderman ironman hulk thor avengers marvel joker vader yoda jedi skywalker hogwarts potter voldemort gandalf frodo hobbit shrek disney pixar simpsons netflix titanic jaws rocky rambo terminator matrix inception godzilla dracula zombie alien predator jurassic dinosaur barbie sherlock dexter sitcom cinema popcorn oscar hollywood bollywood director actor sequel trailer villain superhero cartoon minions nemo simba elsa olaf moana mulan aladdin cinderella rapunzel pinocchio dumbo bambi pikachu scooby spongebob"
+ },
+ "gaming": {
+  "name": "Gaming",
+  "words": "minecraft fortnite roblox mario luigi zelda pokemon sonic pacman tetris halo doom skyrim valorant overwatch dota pubg warzone fifa playstation xbox nintendo gameboy steam twitch streamer controller joystick console arcade pixel boss respawn speedrun noob lag quest dungeon loot sword potion creeper kirby yoshi bowser pikachu sims tekken terraria undertale cuphead genshin rpg mmorpg esports headset keyboard gamer"
+ },
+ "music": {
+  "name": "Music",
+  "words": "guitar piano drums violin trumpet saxophone flute cello bass ukulele harp microphone concert festival album song lyrics chorus melody rhythm beat dj rapper singer band orchestra choir opera jazz blues rock pop hiphop rap kpop reggae metal punk country edm techno disco karaoke spotify playlist headphones vinyl radio beyonce drake rihanna eminem adele bts blackpink beatles elvis madonna shakira weeknd bieber ariana coldplay nirvana metallica mozart beethoven bach"
+ },
+ "travel": {
+  "name": "Travel",
+  "words": "paris london tokyo dubai rome venice sydney bali maldives egypt india japan china france italy spain greece brazil mexico canada australia thailand korea colombo kandy everest sahara beach island mountain volcano desert jungle passport airport airplane hotel suitcase luggage tourist cruise train map compass vacation holiday souvenir camera backpack hostel visa safari castle pyramid temple museum"
+ },
+ "jobs": {
+  "name": "Jobs",
+  "words": "doctor nurse teacher chef pilot firefighter police lawyer judge engineer scientist astronaut farmer artist actor singer dancer writer journalist photographer programmer designer architect dentist vet pharmacist mechanic plumber electrician carpenter builder soldier sailor fisherman baker butcher waiter cashier barber hairdresser model athlete coach banker accountant cleaner janitor driver postman librarian professor student president king queen detective spy pirate magician clown youtuber influencer manager receptionist"
+ },
+ "nature": {
+  "name": "Nature & Weather",
+  "words": "sun moon star cloud rain snow storm thunder lightning rainbow wind tornado hurricane flood earthquake volcano ocean sea river lake waterfall mountain forest jungle desert beach island cave canyon glacier iceberg tree flower rose sunflower grass leaf mushroom cactus bamboo palm oak autumn winter summer fog sunset sunrise sky earth fire rock sand crystal diamond"
+ },
+ "space": {
+  "name": "Space & Science",
+  "words": "planet galaxy rocket astronaut alien ufo moon mars jupiter saturn venus pluto comet asteroid meteor nebula telescope satellite nasa gravity orbit atom molecule dna cell virus bacteria robot laser magnet electricity energy dinosaur fossil microscope chemistry physics biology experiment laboratory einstein newton darwin oxygen hydrogen carbon plasma quantum eclipse supernova wormhole spaceship rover"
+ },
+ "home": {
+  "name": "Home & Everyday",
+  "words": "bed pillow blanket sofa chair table lamp mirror door window kitchen fridge oven microwave kettle toaster spoon fork knife plate cup mug bottle toothbrush shower bath towel soap shampoo toilet broom vacuum laundry iron clock alarm phone laptop television remote charger wifi key wallet umbrella backpack shoes socks jacket hat glasses watch candle garden garage stairs balcony roof"
+ },
+ "school": {
+  "name": "School",
+  "words": "teacher student homework exam classroom blackboard chalk pencil pen eraser ruler notebook textbook backpack library principal math science history geography english art music recess lunch uniform desk calculator graduation diploma university college lecture essay grade detention bully friend crush locker bus scholarship semester timetable quiz assignment project presentation debate tuition"
+ },
+ "fantasy": {
+  "name": "Fantasy & Myth",
+  "words": "dragon wizard witch elf dwarf giant troll goblin orc fairy mermaid unicorn phoenix griffin vampire werewolf zombie ghost demon angel god zeus thor odin loki poseidon hades medusa minotaur cyclops pegasus kraken centaur sphinx genie knight princess prince king queen castle sword shield magic spell potion wand curse crown treasure quest prophecy merlin excalibur hobbit narnia hogwarts"
+ },
+ "_drop": [
+  "piccolo",
+  "bleach",
+  "eren",
+  "levi",
+  "armin",
+  "gojo",
+  "megumi",
+  "deku",
+  "saitama",
+  "jojo",
+  "anya",
+  "tesla",
+  "tacoma",
+  "drift",
+  "dashboard",
+  "ironman",
+  "titanic",
+  "jaws",
+  "rocky",
+  "predator",
+  "dexter",
+  "elsa",
+  "olaf",
+  "dumbo",
+  "bambi",
+  "minions",
+  "sonic",
+  "pacman",
+  "doom",
+  "steam",
+  "twitch",
+  "pixel",
+  "warzone",
+  "beat",
+  "metal",
+  "country",
+  "vinyl",
+  "sloth",
+  "llama",
+  "corgi",
+  "persian",
+  "collar",
+  "bark",
+  "adopt",
+  "canary",
+  "cherry",
+  "fencing",
+  "goal",
+  "jersey",
+  "rock",
+  "mars",
+  "saturn",
+  "cell",
+  "plasma",
+  "nasa",
+  "iron",
+  "watch",
+  "remote",
+  "notebook",
+  "principal",
+  "recess",
+  "project",
+  "crush",
+  "troll",
+  "phoenix",
+  "griffin",
+  "excalibur",
+  "fetch",
+  "supra",
+  "darwin",
+  "bat",
+  "worm",
+  "iceberg"
+ ]
+}
