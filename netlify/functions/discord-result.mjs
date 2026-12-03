@@ -1,6 +1,6 @@
 // Called by the game (inside Discord) when someone finishes the Daily or Mystery Sun.
 // Saves their result and posts / updates the server's message for the day ("Ana and Kasun were playing").
-import { store, dayNum, discord, json, dayMessage, playersFor, channelCandidates, orbitChannel, avatarURL } from '../lib/orbit.mjs';
+import { store, dayNum, discord, json, dayMessage, playersFor, channelCandidates, orbitChannel, avatarURL, SILENT } from '../lib/orbit.mjs';
 
 const GRID = new Set(['🌕', '🌔', '🌓', '🌒', '🔥', '🟠', '🟡', '🔵', '☀️', '🧊', '☀']);
 const int = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+v || 0)));
@@ -41,6 +41,7 @@ export default async (req) => {
     await S.setJSON(key, p);
   } else if (p.av !== av){ p.av = av; await S.setJSON(key, p); }     // picture changed: keep the results card current
 
+  // (the day's message is posted silently: the tags show as names but nobody's phone buzzes; edits never notify)
   const msg = dayMessage(day, await playersFor(S, day, guild_id), guild_id);
   const mkey = `msg/${day}/${guild_id}`;
   const edit = async m => { const r = await discord(`/channels/${m.channel}/messages/${m.id}`, { method: 'PATCH', body: msg }); return r.ok; };
@@ -51,7 +52,7 @@ export default async (req) => {
     // the server has made an ORBIT channel since today's message went up somewhere else: move the message there
     const home = await orbitChannel(S, guild_id);
     if (home && home !== saved.channel){
-      const r = await discord(`/channels/${home}/messages`, { method: 'POST', body: msg });
+      const r = await discord(`/channels/${home}/messages`, { method: 'POST', body: { ...msg, flags: SILENT } });
       if (r.ok){
         console.log(`[discord-result] moved today's message to the server's ORBIT channel ${home}`);
         await discord(`/channels/${saved.channel}/messages/${saved.id}`, { method: 'DELETE' }).catch(() => {});   // (the bot's own message)
@@ -70,7 +71,7 @@ export default async (req) => {
   // post in the first channel that lets the bot in
   let last;
   for (const ch of await channelCandidates(S, guild_id, channel_id)){
-    const r = await discord(`/channels/${ch}/messages`, { method: 'POST', body: msg });
+    const r = await discord(`/channels/${ch}/messages`, { method: 'POST', body: { ...msg, flags: SILENT } });
     if (r.ok){
       console.log(`[discord-result] posted message ${r.data.id} in channel ${ch}`);
       await S.setJSON(mkey, { id: r.data.id, channel: ch, t: Date.now() });

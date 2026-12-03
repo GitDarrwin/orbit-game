@@ -1,6 +1,6 @@
 // Runs every day just after the daily resets (00:05 UTC): posts yesterday's results and the group streak
 // in every server where someone played ("Your group is on a 12 day streak! 🔥").
-import { store, dayNum, discord, recapMessage, playersFor, orbitChannel } from '../lib/orbit.mjs';
+import { store, dayNum, discord, recapMessage, playersFor, orbitChannel, SILENT } from '../lib/orbit.mjs';
 
 export default async () => {
   if (!process.env.DISCORD_BOT_TOKEN) return;
@@ -17,7 +17,8 @@ export default async () => {
     if (!chans.length) continue;                                                        // results never made it into a channel
     const streak = meta.lastDay === y - 1 ? meta.streak + 1 : 1;
     await S.setJSON(`meta/${g}`, { streak, lastDay: y });
-    for (const ch of chans){ const r = await discord(`/channels/${ch}/messages`, { method: 'POST', body: recapMessage(streak, players, g, y) }); if (r.ok) break; }
+    // posted silently: the tags show as names, but nobody's phone buzzes at 5:35am
+    for (const ch of chans){ const r = await discord(`/channels/${ch}/messages`, { method: 'POST', body: { ...recapMessage(streak, players, g, y), flags: SILENT } }); if (r.ok) break; }
   }
 };
 
