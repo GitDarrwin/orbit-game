@@ -656,6 +656,17 @@ function meleSprite(){
   g.putImageData(new ImageData(out, W, H), 0, 0);
   return meleSprite.url = c.toDataURL();
 }
+// the Tongan flag, pixel by pixel (red, with a white canton holding a red cross); as an image for the big waving one
+function tongaFlag(){
+  if (tongaFlag.url) return tongaFlag.url;
+  const W = 24, H = 12, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#c10000'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 10, 6);
+  g.fillStyle = '#c10000'; g.fillRect(4, 1, 2, 4); g.fillRect(3, 2, 4, 2);
+  return tongaFlag.url = c.toDataURL();
+}
+// a small one inline in text
+const tongaFlagSvg = h => `<svg class="mflag" height="${h}" viewBox="0 0 24 12" shape-rendering="crispEdges" style="width:${h * 2}px"><rect width="24" height="12" fill="#c10000"/><rect width="10" height="6" fill="#fff"/><rect x="4" y="1" width="2" height="4" fill="#c10000"/><rect x="3" y="2" width="4" height="2" fill="#c10000"/></svg>`;
 function meleUnlock(){
   if (document.getElementById('mele')) return;
   const el = document.createElement('div'); el.id = 'mele';
@@ -663,10 +674,11 @@ function meleUnlock(){
   let boom = ''; for (let i = 0; i < 18; i++) boom += `<i style="left:${10 + Math.random() * 80}%;top:${10 + Math.random() * 80}%;animation-delay:${.35 + Math.random() * 1.6}s;--s:${.6 + Math.random() * 1.2};background:${['#d4202a', '#f4f2ff', '#ffd23f'][i % 3]}"></i>`;
   el.className = 'm' + side;
   el.innerHTML = `<div class="mrays"></div><div class="mstripe"></div>${boom}
+    <div class="mbig"><b class="mpole"></b>${Array.from({ length: 24 }, (_, k) => `<span style="background-image:url(${tongaFlag()});background-position:${(k / 23 * 100).toFixed(3)}% 0;animation-delay:${-k * .07}s"></span>`).join('')}</div>
     <div class="mtop">NEW BRO UNLOCKED!</div>
     <img class="mbro" src="${meleSprite()}" alt="Mele">
     <div class="mname">MELE</div>
-    <div class="mcry">MATE MA'A TONGA!</div><div class="mcry2">TONGA 'E! 🇹🇴</div>
+    <div class="mcry">MATE MA'A TONGA!</div><div class="mcry2">TONGA 'E! ${tongaFlagSvg(22)}</div>
     <div class="mtap">tap to carry on</div>`;
   document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
   // the sound: a whoosh, the slam, a fanfare, and the cry
