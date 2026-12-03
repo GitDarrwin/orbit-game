@@ -240,6 +240,36 @@ input[type=text].czin{font-size:24px;padding:4px 10px;width:100%;box-shadow:0 0 
 #unlk i{display:block;font-style:normal;font-family:'Press Start 2P',monospace;font-size:7px;color:var(--mute);margin-top:6px}
 .hpill.hcz{cursor:pointer;color:var(--cream);border:0;font-family:'Press Start 2P',monospace}.hpill.hcz:hover{box-shadow:0 0 0 2px var(--amber)}
 .czbtn .newdot{display:inline-block;width:8px;height:8px;background:var(--pink);margin-left:8px;box-shadow:0 0 0 2px var(--ink);vertical-align:1px;animation:blink 1s steps(2) infinite}
+/* easter egg for Mele (app.js meleUnlock) */
+#mele{position:fixed;inset:0;z-index:70;overflow:hidden;background:#12060a;opacity:0;transition:opacity .2s;cursor:pointer;image-rendering:pixelated}
+#mele.on{opacity:1}#mele.off{opacity:0;transition:opacity .4s}
+#mele .mrays{position:absolute;left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;background:repeating-conic-gradient(#d4202a 0 9deg,#2a0a10 9deg 18deg);animation:mspin 6s linear infinite;opacity:.85}
+#mele .mstripe{position:absolute;left:-10%;right:-10%;top:50%;height:34%;transform:translateY(-50%) rotate(-8deg);background:linear-gradient(#f4f2ff 0 12%,#d4202a 12% 88%,#f4f2ff 88%);box-shadow:0 0 0 6px #05041a;animation:mstripe .35s cubic-bezier(.2,1.4,.4,1) both}
+#mele .mbro{position:absolute;bottom:4%;height:min(78vh,120vw);width:auto;filter:drop-shadow(8px 8px 0 #05041a);animation:mslideL .55s cubic-bezier(.15,1.5,.4,1) .15s both,mbob .6s steps(2) 1s infinite}
+#mele.ml .mbro{left:4%}
+#mele.mr .mbro{right:4%;transform:scaleX(-1);animation-name:mslideR,mbob}
+#mele .mtop,#mele .mname,#mele .mcry,#mele .mcry2,#mele .mtap{position:absolute;font-family:'Press Start 2P',monospace;text-align:center;width:60%}
+#mele.ml .mtop,#mele.ml .mname,#mele.ml .mcry,#mele.ml .mcry2,#mele.ml .mtap{right:3%}
+#mele.mr .mtop,#mele.mr .mname,#mele.mr .mcry,#mele.mr .mcry2,#mele.mr .mtap{left:3%}
+#mele .mtop{top:9%;font-size:clamp(12px,2.6vw,22px);color:#ffd23f;text-shadow:3px 3px 0 #05041a;animation:mblink .5s steps(2) .5s 4,mpop .3s .25s both}
+#mele .mname{top:30%;font-size:clamp(46px,13vw,150px);color:#f4f2ff;-webkit-text-stroke:3px #05041a;text-shadow:6px 6px 0 #d4202a,12px 12px 0 #05041a;animation:mslam .45s cubic-bezier(.2,1.6,.4,1) .45s both}
+#mele .mcry{top:58%;font-size:clamp(16px,4.2vw,42px);color:#ffd23f;-webkit-text-stroke:1px #05041a;text-shadow:4px 4px 0 #05041a;animation:mslam .4s cubic-bezier(.2,1.6,.4,1) .95s both}
+#mele .mcry2{top:70%;font-size:clamp(14px,3vw,28px);color:#f4f2ff;text-shadow:3px 3px 0 #d4202a;animation:mpop .3s 1.35s both}
+#mele .mtap{bottom:4%;font-size:9px;color:#ffc2c8;opacity:.8;animation:mpop .3s 2s both}
+#mele i{position:absolute;width:22px;height:22px;transform:scale(0);box-shadow:0 0 0 4px #05041a;animation:mboom .6s ease-out both}
+#mele.mr i{animation-name:mboom}
+@media (max-aspect-ratio:1/1){ #mele .mbro{height:min(52vh,92vw);bottom:3%} #mele .mtop,#mele .mname,#mele .mcry,#mele .mcry2,#mele .mtap{width:94%;left:3%;right:3%} #mele .mname{top:16%} #mele .mcry{top:34%} #mele .mcry2{top:43%} #mele .mtop{top:5%} }
+@keyframes mspin{to{transform:rotate(360deg)}}
+@keyframes mbob{50%{translate:0 -1.2%}}
+@keyframes mstripe{from{transform:translateY(-50%) rotate(-8deg) scaleX(0)}}
+@keyframes mslideL{from{transform:translateX(-130vw) rotate(-14deg)}}
+@keyframes mslideR{from{transform:translateX(130vw) scaleX(-1) rotate(14deg)}to{transform:scaleX(-1)}}
+@keyframes mslam{from{transform:scale(3.2) rotate(-6deg);opacity:0}}
+@keyframes mpop{from{transform:scale(0);opacity:0}}
+@keyframes mblink{50%{opacity:.2}}
+@keyframes mboom{0%{transform:scale(0) rotate(0)}40%{transform:scale(var(--s)) rotate(45deg)}100%{transform:scale(0) rotate(90deg);opacity:0}}
+.mshake{animation:mshk .45s steps(6)}
+@keyframes mshk{0%,100%{transform:none}20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,5px)}}
 /* love note for Nattie (temporary) */
 #love{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#3a1450 0%,#160a2a 70%);overflow:hidden;opacity:0;transition:opacity .5s}
 #love.on{opacity:1}
@@ -634,19 +664,19 @@ body.home #home{display:block}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=68"></script>
-<script src="look.js?v=68"></script>
-<script src="app.js?v=68"></script>
-<script src="raceaudio.js?v=68"></script>
-<script src="race3d.js?v=68"></script>
-<script src="race.js?v=68"></script>
-<script src="lastcallaudio.js?v=68"></script>
-<script src="lastcall3d.js?v=68"></script>
-<script src="lastcall.js?v=68"></script>
-<script src="customize.js?v=68"></script>
-<script src="share.js?v=68"></script>
-<script src="home.js?v=68"></script>
-<script src="polish.js?v=68"></script>
-<script src="discord.js?v=68"></script>
+<script src="config.js?v=69"></script>
+<script src="look.js?v=69"></script>
+<script src="app.js?v=69"></script>
+<script src="raceaudio.js?v=69"></script>
+<script src="race3d.js?v=69"></script>
+<script src="race.js?v=69"></script>
+<script src="lastcallaudio.js?v=69"></script>
+<script src="lastcall3d.js?v=69"></script>
+<script src="lastcall.js?v=69"></script>
+<script src="customize.js?v=69"></script>
+<script src="share.js?v=69"></script>
+<script src="home.js?v=69"></script>
+<script src="polish.js?v=69"></script>
+<script src="discord.js?v=69"></script>
 </body>
 </html>

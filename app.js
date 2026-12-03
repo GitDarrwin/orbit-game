@@ -622,6 +622,62 @@ function loveNote(){
 }
 (() => { const f = new URLSearchParams(location.search).get('for'); if (f && f.toLowerCase() === 'nattie') store.set('orbit:name', 'Nattie'); })();
 
+// ---- easter egg for Mele: launch the word "mele" and she's unlocked, Broforce style ----
+// A pixel-art Tongan supporter (drawn here, not a photo) slams in over a red-and-white starburst with
+// "MATE MA'A TONGA!" (give your all for Tonga, the rugby league cry). Tap to skip. Doesn't use a launch.
+// To remove: delete this block, the #mele CSS, and the meleUnlock() line in launch().
+function meleSprite(){
+  if (meleSprite.url) return meleSprite.url;
+  const W = 32, H = 48, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  const E = (cx, cy, rx, ry, col) => { for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++)
+    if (((x + .5 - cx) / rx) ** 2 + ((y + .5 - cy) / ry) ** 2 <= 1) R(x, y, 1, 1, typeof col === 'function' ? col(x, y) : col); };
+  const hair = '#1a0f0a', hairL = '#3a2418', skin = '#8a5a3c', skinD = '#6e4630', red = '#d4202a', redD = '#9a1018', white = '#f4f2ff', black = '#16161e';
+  R(9, 4, 13, 18, hair); R(10, 21, 11, 3, hair);                                   // long hair behind
+  R(7, 17, 3, 5, red); R(6, 21, 3, 4, skin); R(8, 24, 3, 2, skin);                  // arm on her hip
+  R(9, 16, 13, 14, red); R(18, 16, 4, 14, redD);                                    // jersey
+  R(13, 16, 5, 2, white); R(14, 18, 3, 1, white);                                   // collar
+  R(10, 19, 5, 5, white); R(12, 19, 1, 5, red); R(10, 21, 5, 1, red);               // Tonga flag canton on the chest
+  R(21, 17, 4, 4, red); R(24, 18, 6, 2, skin); R(30, 18, 2, 1, skin); R(28, 17, 1, 1, skinD);   // the pointing arm
+  R(9, 30, 13, 6, black); R(9, 30, 13, 1, '#2a2a34');                               // skirt
+  R(11, 36, 3, 6, skin); R(17, 36, 3, 6, skinD); R(11, 41, 3, 3, white); R(17, 41, 3, 3, white);   // legs + socks
+  R(10, 44, 5, 2, black); R(17, 44, 5, 2, black);                                   // shoes
+  R(13, 13, 5, 4, skinD);                                                           // neck
+  E(15.5, 9, 5.6, 6.2, (x, y) => x >= 19 ? skinD : skin);                           // face
+  E(15.5, 6, 6.2, 4, (x, y) => (x < 13 && y < 5) ? hairL : hair); R(9, 6, 2, 9, hair); R(20, 6, 2, 7, hair);   // hair on top
+  R(20, 4, 3, 3, '#ff2f4f'); R(21, 5, 1, 1, '#ffd23f'); R(19, 5, 1, 1, '#ff2f4f'); R(23, 5, 1, 1, '#ff2f4f');   // a red flower by her ear
+  R(12, 8, 2, 1, hair); R(17, 8, 2, 1, hair); R(12, 9, 2, 2, '#120806'); R(17, 9, 2, 2, '#120806');            // brows + eyes
+  R(12, 9, 1, 1, '#f4f2ff'); R(17, 9, 1, 1, '#f4f2ff');
+  R(13, 12, 1, 1, '#5a1a10'); R(14, 13, 3, 1, '#5a1a10'); R(17, 12, 1, 1, '#5a1a10');                          // big grin
+  // 1px ink outline
+  const img = g.getImageData(0, 0, W, H), d = img.data, out = new Uint8ClampedArray(d);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){ const o = (y * W + x) * 4; if (d[o + 3]) continue;
+    if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const X = x + a, Y = y + b; return X >= 0 && Y >= 0 && X < W && Y < H && d[(Y * W + X) * 4 + 3]; })){ out[o] = 5; out[o + 1] = 4; out[o + 2] = 26; out[o + 3] = 255; } }
+  g.putImageData(new ImageData(out, W, H), 0, 0);
+  return meleSprite.url = c.toDataURL();
+}
+function meleUnlock(){
+  if (document.getElementById('mele')) return;
+  const el = document.createElement('div'); el.id = 'mele';
+  const side = Math.random() < .5 ? 'l' : 'r';                                      // she comes in from either side
+  let boom = ''; for (let i = 0; i < 18; i++) boom += `<i style="left:${10 + Math.random() * 80}%;top:${10 + Math.random() * 80}%;animation-delay:${.35 + Math.random() * 1.6}s;--s:${.6 + Math.random() * 1.2};background:${['#d4202a', '#f4f2ff', '#ffd23f'][i % 3]}"></i>`;
+  el.className = 'm' + side;
+  el.innerHTML = `<div class="mrays"></div><div class="mstripe"></div>${boom}
+    <div class="mtop">NEW BRO UNLOCKED!</div>
+    <img class="mbro" src="${meleSprite()}" alt="Mele">
+    <div class="mname">MELE</div>
+    <div class="mcry">MATE MA'A TONGA!</div><div class="mcry2">TONGA 'E! 🇹🇴</div>
+    <div class="mtap">tap to carry on</div>`;
+  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
+  // the sound: a whoosh, the slam, a fanfare, and the cry
+  tone(180, .35, 'sawtooth', .05, 900); tone(90, .3, 'square', .07, 40, .32);
+  [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, k) => tone(f, .16, 'square', .045, 0, .55 + k * .11));
+  [0, .5, 1, 1.5].forEach(t => tone(70, .25, 'triangle', .07, 30, .4 + t));
+  const shake = document.getElementById('app') || document.body; shake.classList.add('mshake'); setTimeout(() => shake.classList.remove('mshake'), 500);
+  const close = () => { if (!el.isConnected || el.classList.contains('off')) return; el.classList.add('off'); setTimeout(() => el.remove(), 450); };
+  el.onclick = close; setTimeout(close, 4600);
+}
+
 async function start(mode, core, challenge){
   await loveNote();
   stopRace();
@@ -759,6 +815,7 @@ function fillRarity(R){
 }
 
 function launch(){
+  { const iv = $('#inp'); if (iv && !window.RACE_ON && iv.value.trim().toLowerCase() === 'mele'){ iv.value = ''; meleUnlock(); return; } }   // easter egg
   if (window.RACE_ON) return raceWord();
   if (!G || G.done || G.busy) return;
   if (G.mode === 'mystery') return mysteryGuess();
