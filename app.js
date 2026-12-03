@@ -845,7 +845,7 @@ function fillRarity(R){
 }
 
 function launch(){
-  { const iv = $('#inp'); if (iv && !window.RACE_ON && iv.value.trim().toLowerCase() === 'mele'){ iv.value = ''; meleUnlock(); return; } }   // easter egg
+  { const iv = $('#inp'); if (iv && !window.RACE_ON && /^grape\s*juice$/.test(iv.value.trim().toLowerCase())){ iv.value = ''; meleUnlock(); return; } }   // easter egg: "grape juice" brings in Mele
   if (window.RACE_ON) return raceWord();
   if (!G || G.done || G.busy) return;
   if (G.mode === 'mystery') return mysteryGuess();
