@@ -21,7 +21,10 @@ export async function discord(path, { method = 'GET', body, token } = {}){
 
 export const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } });
 export const playButton = () => [{ type: 1, components: [{ type: 2, style: 1, label: 'Play now!', custom_id: 'orbit_play' }] }];
-export const NO_PINGS = { parse: [] };                             // show names, never notify anyone
+export const NO_PINGS = { parse: [] };                             // never notify anyone
+// a player's name as plain text. (Not a <@mention>: Discord only turns a mention into a name when the phone already
+// knows that member, so in busy servers people showed up as <@644323212884443148>.)
+export const who = p => String((p && p.name) || 'player').replace(/[\\*_~`|>#\[\]()<@:]/g, c => '\\' + c).slice(0, 40);
 
 // "Ana and Kasun were playing", "Ana, Kasun and Maya…", "Ana, Kasun and 3 others…"
 export function playingLine(names){
@@ -64,14 +67,14 @@ export function dayMessage(day, players, guild){
   if (d.length){
     const top = d[0].daily.score;
     embeds.push({ title: `🪐 ORBIT #${day}`, color: 0xffb627,
-      description: d.map(p => `${p.daily.score === top ? '👑' : '▫️'} <@${p.id}> · **${p.daily.score} pts**${p.daily.best === 1 ? ' · 🌕 **Blue Moon!**' : p.daily.best ? ` · closest #${p.daily.best}` : ''}`).join('\n'),
+      description: d.map(p => `${p.daily.score === top ? '👑' : '▫️'} ${who(p)} · **${p.daily.score} pts**${p.daily.best === 1 ? ' · 🌕 **Blue Moon!**' : p.daily.best ? ` · closest #${p.daily.best}` : ''}`).join('\n'),
       ...(guild ? { image: { url: cardURL(day, guild, 'daily', players) } } : {}) });
   }
   const m = players.filter(p => p.mystery).sort(byMystery);
   if (m.length){
     const best = m[0].mystery;
     embeds.push({ title: `☀️ Mystery Sun #${day}`, color: 0xc79bff,
-      description: m.map(p => `${p.mystery.won && best.won && p.mystery.k === best.k ? '👑' : '▫️'} <@${p.id}> · **${p.mystery.won ? `solved in ${p.mystery.k}/6` : 'not solved'}**`).join('\n'),
+      description: m.map(p => `${p.mystery.won && best.won && p.mystery.k === best.k ? '👑' : '▫️'} ${who(p)} · **${p.mystery.won ? `solved in ${p.mystery.k}/6` : 'not solved'}**`).join('\n'),
       ...(guild ? { image: { url: cardURL(day, guild, 'mystery', players) } } : {}) });
   }
   const names = [...new Map(players.map(p => [p.id, p.name])).values()];
@@ -85,13 +88,13 @@ export function recapMessage(streak, players, guild, day){
   if (d.length){
     const groups = new Map(); d.forEach(p => { const k = p.daily.score; groups.set(k, [...(groups.get(k) || []), p]); });
     let first = true;
-    for (const [score, ps] of groups){ lines.push(`${first ? '👑 ' : ''}${score} pts: ${ps.map(p => `<@${p.id}>`).join(' / ')}`); first = false; }
+    for (const [score, ps] of groups){ lines.push(`${first ? '👑 ' : ''}${score} pts: ${ps.map(p => `${who(p)}`).join(' / ')}`); first = false; }
   }
   const m = players.filter(p => p.mystery).sort(byMystery);
   if (m.length){
     const groups = new Map(); m.forEach(p => { const k = p.mystery.won ? `${p.mystery.k}/6` : 'X/6'; groups.set(k, [...(groups.get(k) || []), p]); });
     let first = true; const parts = [];
-    for (const [k, ps] of groups){ parts.push(`${first && k !== 'X/6' ? '👑 ' : ''}${k}: ${ps.map(p => `<@${p.id}>`).join(' / ')}`); first = false; }
+    for (const [k, ps] of groups){ parts.push(`${first && k !== 'X/6' ? '👑 ' : ''}${k}: ${ps.map(p => `${who(p)}`).join(' / ')}`); first = false; }
     lines.push(`☀️ Mystery Sun: ${parts.join(' · ')}`);
   }
   const head = streak > 1 ? `**Your group is on a ${streak} day streak!** 🔥 Here are yesterday's results:` : `**Here are yesterday's ORBIT results:**`;
