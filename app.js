@@ -668,6 +668,21 @@ function tongaFlag(){
 }
 // a small one inline in text
 const tongaFlagSvg = h => `<svg class="mflag" height="${h}" viewBox="0 0 24 12" shape-rendering="crispEdges" style="width:${h * 2}px"><rect width="24" height="12" fill="#c10000"/><rect width="10" height="6" fill="#fff"/><rect x="4" y="1" width="2" height="4" fill="#c10000"/><rect x="3" y="2" width="4" height="2" fill="#c10000"/></svg>`;
+// a short original siren-jam sting for the Mele moment: dancehall siren wails over a bouncy island beat (made with the game's own synth)
+function meleJam(at){
+  const s16 = .15, T = i => at + i * s16;
+  for (let bar = 0; bar < 2; bar++){ const b = bar * 16;
+    [0, 4, 8, 12].forEach(i => tone(62, .22, 'sine', .11, 38, T(b + i)));                          // kick
+    [3, 6, 11, 14].forEach(i => { tone(210, .09, 'triangle', .05, 120, T(b + i)); tone(1900, .04, 'square', .012, 0, T(b + i)); });   // snare
+    [2, 6, 10, 14].forEach(i => tone(5200, .03, 'square', .008, 0, T(b + i)));                    // off-beat hats
+    const bass = bar ? [[0, 146.8], [6, 130.8], [8, 116.5], [14, 98]] : [[0, 98], [6, 98], [8, 116.5], [14, 130.8]];
+    bass.forEach(([i, f]) => tone(f, .26, 'triangle', .085, 0, T(b + i)));
+  }
+  // the siren: up-and-down wails, then a quick wee-woo
+  [[0, 460, 1250], [4, 1250, 460], [8, 460, 1250], [12, 1250, 460]].forEach(([i, a, b]) => tone(a, .58, 'sawtooth', .022, b, T(i)));
+  [16, 18, 20, 22].forEach((i, k) => tone(k % 2 ? 900 : 1300, .28, 'square', .018, k % 2 ? 1300 : 900, T(i)));
+  [392, 494, 587, 784].forEach(f => tone(f, .5, 'square', .03, 0, T(27)));                         // last stab
+}
 function meleUnlock(){
   if (document.getElementById('mele')) return;
   const el = document.createElement('div'); el.id = 'mele';
@@ -684,8 +699,7 @@ function meleUnlock(){
   document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
   // the sound: a whoosh, the slam, a fanfare, and the cry
   tone(180, .35, 'sawtooth', .05, 900); tone(90, .3, 'square', .07, 40, .32);
-  [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, k) => tone(f, .16, 'square', .045, 0, .55 + k * .11));
-  [0, .5, 1, 1.5].forEach(t => tone(70, .25, 'triangle', .07, 30, .4 + t));
+  meleJam(.45);
   const shake = document.getElementById('app') || document.body; shake.classList.add('mshake'); setTimeout(() => shake.classList.remove('mshake'), 500);
   const close = () => { if (!el.isConnected || el.classList.contains('off')) return; el.classList.add('off'); setTimeout(() => el.remove(), 450); };
   el.onclick = close; setTimeout(close, 4600);
