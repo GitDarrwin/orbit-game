@@ -86,7 +86,9 @@ def main():
     for w in REF: prof += np.sort(M @ M[index[w]])[::-1]
     prof /= len(REF)
     mapped = np.zeros((len(pidx), len(words)), dtype=np.float32)
-    for r, i in enumerate(pidx): o = np.argsort(-(M @ M[i])); mapped[r, o] = prof
+    prank = np.zeros((len(pidx), len(words)), dtype=np.int32)
+    for r, i in enumerate(pidx): o = np.argsort(-(M @ M[i])); mapped[r, o] = prof; prank[r, o] = np.arange(len(words))
+    LIVE_FAR = 3   # in an existing (live) list a stand-in is placed as if 3x further down its own neighbour list: stays modest
     prow = {int(i): r for r, i in enumerate(pidx)}
     print("stand-in closeness from real names:", ", ".join(REF))
     rebuild = set()
@@ -152,12 +154,17 @@ def main():
                 # a live list (a daily/category word): don't reshuffle it, just slot the stand-ins in where they'd rank
                 j = json.loads(p.read_text()); top = j["top"]; have = {normalise(x) for x in top}; ck = normalise(c)
                 tv = np.array([float(M[index[x]] @ qs[c]) if x in index else 1.0 for x in top]); added = []
+                tw = {normalise(x) for b in ("core", "close", "warm") for x in themes.get(c, {}).get(b, [])}
+                lifted = np.array([normalise(x) in tw for x in top])
                 for w in proxy:
                     if w not in index or ptopic.get(w) != tk or normalise(w) in have or normalise(w) == ck: continue
-                    sw = float(mapped[prow[index[w]], index[c]]) if c in index else -1
-                    pos = int((tv >= sw).sum())   # where it would sit by closeness (themed words keep their lifted spots)
+                    sw = float(prof[min(len(prof) - 1, LIVE_FAR * int(prank[prow[index[w]], index[c]]) + 1)]) if c in index else -1
+                    # where it would sit by closeness among the list's own words; hand-placed (themed) words don't count,
+                    # they keep their lifted spots ahead of it, so it lands after as many of them as sit above it
+                    n_above = int((tv[~lifted] >= sw).sum()) if (~lifted).any() else 0
+                    own = np.flatnonzero(~lifted); pos = int(own[n_above - 1]) + 1 if n_above else (int(own[0]) if len(own) else 0)
                     if pos >= TOP_N: continue
-                    top.insert(pos, w); tv = np.insert(tv, pos, sw); added.append(f"{w}#{pos + 1}")
+                    top.insert(pos, w); tv = np.insert(tv, pos, sw); lifted = np.insert(lifted, pos, False); added.append(f"{w}#{pos + 1}")
                 if added:
                     j["top"] = top[:TOP_N]; p.write_text(json.dumps(j, separators=(",", ":"))); patched.append(f"{c}: " + " ".join(a for a in added if int(a.split('#')[1]) <= 300))
             if report: print(f"  {tk:8s} {c:14s} → {', '.join(json.loads(p.read_text())['top'][:10])}")

@@ -46,7 +46,14 @@
    "itachi",
    "scroll",
    "jutsu",
-   "dojo"
+   "dojo",
+   "gaara",
+   "hinata",
+   "boruto",
+   "akatsuki",
+   "rasengan",
+   "sharingan",
+   "shippuden"
   ]
  },
  "samurai": {
@@ -92,7 +99,13 @@
    "helmet",
    "bow",
    "warlord",
-   "afro"
+   "afro",
+   "rurouni kenshin",
+   "afro samurai",
+   "zoro",
+   "tanjiro",
+   "rengoku",
+   "demon slayer"
   ]
  },
  "titan": {
@@ -191,7 +204,13 @@
    "possessed",
    "exorcism",
    "sin",
-   "soul"
+   "soul",
+   "sukuna",
+   "gojo",
+   "makima",
+   "jujutsu kaisen",
+   "blue exorcist",
+   "devil may cry"
   ]
  },
  "mecha": {
@@ -308,7 +327,14 @@
    "forge",
    "smith",
    "anime",
-   "kitana"
+   "kitana",
+   "nichirin",
+   "rengoku",
+   "zenitsu",
+   "ichigo",
+   "kenshin",
+   "kirito",
+   "demon slayer"
   ]
  },
  "manga": {
@@ -356,7 +382,13 @@
    "cartoon",
    "drawing",
    "graphic novel",
-   "light novel"
+   "light novel",
+   "frieren",
+   "isekai",
+   "one punch man",
+   "jojo",
+   "solo leveling",
+   "haikyuu"
   ]
  },
  "otaku": {
@@ -397,7 +429,13 @@
    "shopping",
    "merch",
    "binge",
-   "otaku coffee"
+   "otaku coffee",
+   "isekai",
+   "crunchyroll",
+   "light novel",
+   "gacha",
+   "genshin",
+   "anime convention"
   ]
  },
  "sakura": {
@@ -528,7 +566,12 @@
    "hero academia",
    "boku no hero",
    "quest",
-   "chosen one"
+   "chosen one",
+   "todoroki",
+   "bakugo",
+   "quirk",
+   "plus ultra",
+   "isekai"
   ]
  },
  "villain": {
@@ -576,7 +619,14 @@
    "bully",
    "witch",
    "anti hero",
-   "boss"
+   "boss",
+   "sukuna",
+   "muzan",
+   "makima",
+   "all for one",
+   "akatsuki",
+   "light yagami",
+   "death note"
   ]
  },
  "dragon": {
@@ -627,7 +677,13 @@
    "year of the dragon",
    "red",
    "gold",
-   "puff"
+   "puff",
+   "natsu",
+   "fairy tail",
+   "dragon slayer",
+   "kobayashi",
+   "dragon ball z",
+   "isekai"
   ]
  },
  "pirate": {
@@ -677,7 +733,15 @@
    "kraken",
    "plank",
    "flag",
-   "somali"
+   "somali",
+   "nami",
+   "sanji",
+   "usopp",
+   "chopper",
+   "shanks",
+   "whitebeard",
+   "devil fruit",
+   "gol d roger"
   ]
  },
  "robot": {
@@ -724,7 +788,13 @@
    "bender",
    "vacuum",
    "roomba",
-   "chatbot"
+   "chatbot",
+   "evangelion",
+   "pacific rim",
+   "gurren lagann",
+   "code geass",
+   "mobile suit",
+   "voltron"
   ]
  },
  "ghost": {
@@ -771,7 +841,16 @@
    "vampire",
    "demon",
    "pac man",
-   "ghosting"
+   "ghosting",
+   "ghost in the shell",
+   "spirited away",
+   "mob psycho",
+   "yokai",
+   "shinigami",
+   "soul reaper",
+   "ichigo",
+   "jujutsu kaisen",
+   "hollow"
   ]
  },
  "sword": {
@@ -801,7 +880,12 @@
    "scimitar",
    "broadsword",
    "dagger",
-   "battle"
+   "battle",
+   "tanjiro",
+   "demon slayer",
+   "kirito",
+   "sword art online",
+   "ichigo"
   ],
   "warm": [
    "king arthur",
@@ -818,7 +902,15 @@
    "pirate",
    "gladiator",
    "legend",
-   "link"
+   "link",
+   "nichirin",
+   "rengoku",
+   "zenitsu",
+   "inuyasha",
+   "guts",
+   "berserk",
+   "zangetsu",
+   "kenshin"
   ]
  },
  "magic": {
@@ -849,7 +941,13 @@
    "fairy",
    "jujutsu",
    "alchemy",
-   "witchcraft"
+   "witchcraft",
+   "isekai",
+   "frieren",
+   "fairy tail",
+   "black clover",
+   "jujutsu kaisen",
+   "magical girl"
   ],
   "warm": [
    "fantasy",
@@ -866,7 +964,19 @@
    "magic johnson",
    "magic school bus",
    "show",
-   "secret"
+   "secret",
+   "asta",
+   "natsu",
+   "cursed energy",
+   "gojo",
+   "sukuna",
+   "fullmetal alchemist",
+   "chakra",
+   "sailor moon",
+   "madoka",
+   "quirk",
+   "nen",
+   "grimoire"
   ]
  },
  "tokyo": {
@@ -914,7 +1024,12 @@
    "sony",
    "nintendo",
    "tokyo drift",
-   "fast and furious"
+   "fast and furious",
+   "your name",
+   "jujutsu kaisen",
+   "chainsaw man",
+   "akira",
+   "shibuya incident"
   ]
  },
  "ramen": {
@@ -960,7 +1075,10 @@
    "hot",
    "steam",
    "restaurant",
-   "shop"
+   "shop",
+   "ponyo",
+   "food wars",
+   "studio ghibli"
   ]
  },
  "superhero": {
@@ -6701,7 +6819,22 @@
    "villain",
    "power",
    "sword",
-   "ramen"
+   "ramen",
+   "isekai",
+   "frieren",
+   "jujutsu kaisen",
+   "chainsaw man",
+   "my hero academia",
+   "spy x family",
+   "one punch man",
+   "jojo",
+   "bleach",
+   "death note",
+   "mappa",
+   "shonen jump",
+   "tanjiro",
+   "gojo",
+   "luffy"
   ]
  },
  "cosplay": {
@@ -6741,7 +6874,13 @@
    "design",
    "sew",
    "cartoon",
-   "photo"
+   "photo",
+   "naruto",
+   "tanjiro",
+   "nezuko",
+   "gojo",
+   "sailor moon",
+   "demon slayer"
   ]
  },
  "sensei": {
@@ -6836,7 +6975,11 @@
    "colorful",
    "red",
    "wedding",
-   "temple"
+   "temple",
+   "nezuko",
+   "haori",
+   "tanjiro",
+   "demon slayer"
   ]
  },
  "shogun": {

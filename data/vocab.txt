@@ -1972,6 +1972,7 @@ alleviation
 alley
 alleycat
 alleyway
+allforone
 allgemeine
 allgood
 alli
@@ -2843,6 +2844,7 @@ animator
 animatrix
 animatronic
 anime
+animeconvention
 animi
 animism
 animist
@@ -7939,6 +7941,7 @@ blackburn
 blackbutt
 blackcap
 blackcat
+blackclover
 blackcomb
 blackcurrant
 blacken
@@ -8376,6 +8379,7 @@ bluebook
 bluebottle
 bluecoat
 bluecollar
+blueexorcist
 bluefin
 bluefish
 bluegill
@@ -17961,6 +17965,7 @@ currywurst
 cursa
 curse
 cursed
+cursedenergy
 curser
 cursive
 cursor
@@ -20224,10 +20229,12 @@ devil
 devildriver
 deviled
 devilfish
+devilfruit
 devilish
 devilishly
 devilled
 devilman
+devilmaycry
 devilry
 devious
 deviously
@@ -26364,6 +26371,7 @@ fairweather
 fairy
 fairygodmother
 fairyland
+fairytail
 fairytale
 faisal
 faisalabad
@@ -28352,6 +28360,7 @@ foodie
 foodless
 foodservice
 foodstuff
+foodwar
 foody
 foofighter
 fool
@@ -29394,6 +29403,7 @@ fullhouse
 fulling
 fullish
 fullmetal
+fullmetalalchemist
 fullmoon
 fullname
 fullness
@@ -31368,6 +31378,7 @@ goldish
 goldman
 goldmedal
 goldmine
+goldroger
 goldsmith
 goldsmithing
 goldstein
@@ -32628,6 +32639,7 @@ gurney
 gurp
 gurr
 gurren
+gurrenlagann
 gurt
 guru
 guruji
@@ -43428,6 +43440,7 @@ lightspeed
 lightstick
 lightweight
 lighty
+lightyagami
 lightyear
 ligne
 lignin
@@ -45066,6 +45079,7 @@ maghrib
 magi
 magic
 magical
+magicalgirl
 magically
 magician
 magicjack
@@ -45789,6 +45803,7 @@ maplewood
 mapmaker
 mapmaking
 mapo
+mappa
 mappable
 mapped
 mapper
@@ -48516,6 +48531,7 @@ mob
 mobile
 mobileme
 mobilephone
+mobilesuit
 mobilisation
 mobilise
 mobilised
@@ -48529,6 +48545,7 @@ mobius
 moble
 mobley
 mobocracy
+mobpsycho
 mobster
 mobydick
 moccasin
@@ -50837,6 +50854,7 @@ nembutal
 nemese
 nemesi
 nemo
+nen
 nendo
 nendoroid
 neo
@@ -51213,6 +51231,7 @@ nicest
 nicety
 niche
 niched
+nichirin
 nichkhun
 nichol
 nichola
@@ -57905,6 +57924,7 @@ pluse
 plush
 plushie
 plushy
+plusultra
 plutarch
 plutarchy
 pluto
@@ -65720,6 +65740,7 @@ rural
 rurale
 rurally
 rurouni
+rurounikenshin
 ruru
 rus
 rusa
@@ -68758,6 +68779,7 @@ shibari
 shibata
 shibboleth
 shibuya
+shibuyaincident
 shide
 shied
 shiel
@@ -71015,6 +71037,7 @@ soliton
 solitude
 solo
 soloist
+sololeveling
 solomon
 solon
 solstice
@@ -71267,6 +71290,7 @@ soulless
 soullessly
 soullessness
 soulmate
+soulreaper
 soulsilver
 soulwax
 souly
@@ -86854,6 +86878,7 @@ youni
 younker
 younus
 your
+yourname
 yoursel
 yourself
 yousaf
