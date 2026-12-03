@@ -1,4 +1,7 @@
-"""Sun Swap hint words: for each secret word, a familiar word from its list around #25-90 ("warm word" hint).
+"""Sun Swap hint words: for each secret word, a "warm word" from its list around #12-60.
+
+First choice: a word from the same topic (Spiderman -> WOLVERINE or MARVEL, not HALLOWEEN). Otherwise a familiar word
+that points back at the secret word. Hand fixes go in sun_topics.json "_hint": {core: word}.
 
 Run after build_sun.py:  /tmp/wv/bin/python tools/sun_hints.py
 Adds  hints: {core: word}  to every topic in data/sun.json. The client looks up the word's rank in the list itself.
@@ -33,12 +36,23 @@ def pick(core, top):
             if zipf_frequency(w, "en") >= z_min and (not mutual or points_back(w, core)): return w
     return None
 
+TOPICS = json.loads((Path(__file__).resolve().parent / "sun_topics.json").read_text())
+HAND = TOPICS.get("_hint", {})
+
+def pick_topic(core, top, tk, cores):
+    pool = set(TOPICS[tk]["words"].split()) | set(cores)
+    stem = core[:4]
+    for w in top[11:60]:
+        if w in pool and w != core and core not in w and w not in core and w[:4] != stem and w not in NAMEISH: return w
+    return None
+
 def main(report=False):
     S = json.loads((OUT / "sun.json").read_text())
     for tk, t in S.items():
         t["hints"] = {}
         for c in t["cores"]:
-            w = pick(c, json.loads((OUT / "words" / f"{c}.json").read_text())["top"])
+            top = json.loads((OUT / "words" / f"{c}.json").read_text())["top"]
+            w = HAND.get(c) or pick_topic(c, top, tk, t["cores"]) or pick(c, top)
             if w: t["hints"][c] = w
         if report: print(tk, {c: t["hints"].get(c) for c in t["cores"][:10]})
     (OUT / "sun.json").write_text(json.dumps(S, separators=(",", ":")))
