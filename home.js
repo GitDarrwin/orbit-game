@@ -153,7 +153,7 @@ function homeIntro({ n, done, st, ch }){
   homeLayout(); cancelAnimationFrame(HOME.raf); HOME.raf = requestAnimationFrame(homeFrame);
   const go = (id, fn) => { const b = document.getElementById(id); if (b) b.onclick = e => { e.preventDefault(); fn(); }; };
   go('hp-mystery', () => startMystery());
-  go('hp-race', () => typeof startSoloRace === 'function' ? startSoloRace(store.get('orbit:pack', 'all')) : picker());
+  go('hp-race', () => typeof startSoloRace === 'function' ? startSoloRace('all') : picker());   // the quick race on the home screen is always Everything (a category you once picked under PLAY stays there)
   go('hp-party', () => partyMenu());
   go('hp-lastcall', () => lastCall('', intro));
   go('hMute', () => { $('#bMute').click(); document.getElementById('hMute').innerHTML = ic(muted ? 'noteOff' : 'note'); });

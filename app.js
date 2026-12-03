@@ -1115,7 +1115,7 @@ function picker(){
     <div class="logo"><h1 style="font-size:34px">PLAY</h1><div class="sub">PICK A CATEGORY AND A MODE</div></div>
     <div class="sec">CATEGORY</div>
     <div class="pick">${Object.entries(DATA.packs).map(([k, p]) => `<button class="btn ${k === cur ? '' : 'ghost'} pk" data-k="${k}">${esc(p.name.toUpperCase())}</button>`).join('')}</div>
-    <div class="sec">MODE</div>
+    <div class="sec">MODE · ${esc((DATA.packs[cur] || DATA.packs.all).name.toUpperCase())}</div>
     <button class="btn alt wide" id="pkOrbit">${ic('inf')}ORBIT · 8 LAUNCHES</button>
     <button class="btn pink wide" id="pkRace">${ic('rocket')}RACE · VS 3 BOTS</button>
     <button class="btn ghost wide" id="pkBack">◀ BACK</button>`);
