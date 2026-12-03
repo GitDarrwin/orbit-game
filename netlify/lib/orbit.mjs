@@ -22,26 +22,15 @@ export async function discord(path, { method = 'GET', body, token } = {}){
 export const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } });
 export const playButton = () => [{ type: 1, components: [{ type: 2, style: 1, label: 'Play now!', custom_id: 'orbit_play' }] }];
 export const NO_PINGS = { parse: [] };                             // never notify anyone
-// Players are tagged (<@id>). Discord only turns a tag into a name on someone's phone if the member is already
-// known to that phone, OR the message lists them as mentioned, which needs the tag allowed in allowed_mentions.
-// So the tags are allowed (only the players in the message, never @everyone / roles) and every phone shows names
-// instead of <@644323212884443148>. Whether that buzzes: see SILENT.
-export const tagsFor = players => ({ parse: [], users: [...new Set(players.map(p => p.id))].filter(id => /^\d{5,25}$/.test(id)).slice(0, 100) });
-export const SILENT = 4096;                                        // message flag: tags show, but no push notification
+// a player's name as plain text. (Not a <@mention>: Discord only turns a mention into a name when the phone already
+// knows that member, so in busy servers people showed up as <@644323212884443148>.)
+export const who = p => String((p && p.name) || 'player').replace(/[\\*_~`|>#\[\]()<@:]/g, c => '\\' + c).slice(0, 40);
 
 // "Ana and Kasun were playing", "Ana, Kasun and Maya…", "Ana, Kasun and 3 others…"
 export function playingLine(names){
   const n = names.map(s => s.replace(/[*_`~|>]/g, ''));
   const who = n.length === 1 ? n[0] : n.length === 2 ? `${n[0]} and ${n[1]}` : n.length <= 4 ? `${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}` : `${n.slice(0, 2).join(', ')} and ${n.length - 2} others`;
   return `${who} ${n.length === 1 ? 'was' : 'were'} playing`;
-}
-
-// the same line with everyone tagged ("@Ana, @Kasun and @Maya were playing"). Tagging them all in the message text
-// (not just in the embed, where Discord doesn't count tags) is what lets every phone show their names.
-export function playingTags(players){
-  const t = [...new Set(players.map(p => p.id))].filter(id => /^\d{5,25}$/.test(id)).slice(0, 60).map(id => `<@${id}>`);
-  if (!t.length) return 'Someone was playing';
-  return `${t.length === 1 ? t[0] : `${t.slice(0, -1).join(', ')} and ${t[t.length - 1]}`} ${t.length === 1 ? 'was' : 'were'} playing`;
 }
 
 export const byDaily = (a, b) => b.daily.score - a.daily.score;
@@ -78,17 +67,18 @@ export function dayMessage(day, players, guild){
   if (d.length){
     const top = d[0].daily.score;
     embeds.push({ title: `🪐 ORBIT #${day}`, color: 0xffb627,
-      description: d.map(p => `${p.daily.score === top ? '👑' : '▫️'} <@${p.id}> · **${p.daily.score} pts**${p.daily.best === 1 ? ' · 🌕 **Blue Moon!**' : p.daily.best ? ` · closest #${p.daily.best}` : ''}`).join('\n'),
+      description: d.map(p => `${p.daily.score === top ? '👑' : '▫️'} ${who(p)} · **${p.daily.score} pts**${p.daily.best === 1 ? ' · 🌕 **Blue Moon!**' : p.daily.best ? ` · closest #${p.daily.best}` : ''}`).join('\n'),
       ...(guild ? { image: { url: cardURL(day, guild, 'daily', players) } } : {}) });
   }
   const m = players.filter(p => p.mystery).sort(byMystery);
   if (m.length){
     const best = m[0].mystery;
     embeds.push({ title: `☀️ Mystery Sun #${day}`, color: 0xc79bff,
-      description: m.map(p => `${p.mystery.won && best.won && p.mystery.k === best.k ? '👑' : '▫️'} <@${p.id}> · **${p.mystery.won ? `solved in ${p.mystery.k}/6` : 'not solved'}**`).join('\n'),
+      description: m.map(p => `${p.mystery.won && best.won && p.mystery.k === best.k ? '👑' : '▫️'} ${who(p)} · **${p.mystery.won ? `solved in ${p.mystery.k}/6` : 'not solved'}**`).join('\n'),
       ...(guild ? { image: { url: cardURL(day, guild, 'mystery', players) } } : {}) });
   }
-  return { content: `**${playingTags(players)}**`, embeds, components: playButton(), allowed_mentions: tagsFor(players) };
+  const names = [...new Map(players.map(p => [p.id, p.name])).values()];
+  return { content: `**${playingLine(names)}**`, embeds, components: playButton(), allowed_mentions: NO_PINGS };
 }
 
 // the morning recap for one channel
@@ -98,18 +88,18 @@ export function recapMessage(streak, players, guild, day){
   if (d.length){
     const groups = new Map(); d.forEach(p => { const k = p.daily.score; groups.set(k, [...(groups.get(k) || []), p]); });
     let first = true;
-    for (const [score, ps] of groups){ lines.push(`${first ? '👑 ' : ''}${score} pts: ${ps.map(p => `<@${p.id}>`).join(' / ')}`); first = false; }
+    for (const [score, ps] of groups){ lines.push(`${first ? '👑 ' : ''}${score} pts: ${ps.map(p => `${who(p)}`).join(' / ')}`); first = false; }
   }
   const m = players.filter(p => p.mystery).sort(byMystery);
   if (m.length){
     const groups = new Map(); m.forEach(p => { const k = p.mystery.won ? `${p.mystery.k}/6` : 'X/6'; groups.set(k, [...(groups.get(k) || []), p]); });
     let first = true; const parts = [];
-    for (const [k, ps] of groups){ parts.push(`${first && k !== 'X/6' ? '👑 ' : ''}${k}: ${ps.map(p => `<@${p.id}>`).join(' / ')}`); first = false; }
+    for (const [k, ps] of groups){ parts.push(`${first && k !== 'X/6' ? '👑 ' : ''}${k}: ${ps.map(p => `${who(p)}`).join(' / ')}`); first = false; }
     lines.push(`☀️ Mystery Sun: ${parts.join(' · ')}`);
   }
   const head = streak > 1 ? `**Your group is on a ${streak} day streak!** 🔥 Here are yesterday's results:` : `**Here are yesterday's ORBIT results:**`;
   const embeds = guild && day ? ['daily', 'mystery'].filter(k => players.some(p => p[k])).map(k => ({ color: k === 'daily' ? 0xffb627 : 0xc79bff, image: { url: cardURL(day, guild, k, players) } })) : [];
-  return { content: [head, ...lines].join('\n'), embeds, components: playButton(), allowed_mentions: tagsFor(players) };
+  return { content: [head, ...lines].join('\n'), embeds, components: playButton(), allowed_mentions: NO_PINGS };
 }
 
 // results are kept per server ("guild"): res/<day>/<guild>/<user>
