@@ -1458,8 +1458,39 @@ function leaveParty(silent){
 }
 
 /* ---------------- host logic ---------------- */
+// someone who dropped out and came back with a new id (phone slept, page reopened, Discord reloaded): give them back their
+// old seat (points, colour, guesses, sun turns) instead of a second player with the same name
+function hostReclaim(st, id, name){
+  const nm = String(name || '').trim().toLowerCase(); if (!nm) return null;
+  const now = performance.now();   // gone, or silent for 7s+ (players ping every ~3s): a same-named player who's actually here is left alone
+  const old = st.players.find(x => x.id !== id && x.id !== Party.me.id && String(x.name).trim().toLowerCase() === nm && (x.gone || now - (Party.hostSeen[x.id] || 0) > 7000));
+  if (!old) return null;
+  const was = old.id; old.id = id; old.gone = false;
+  for (const k of ['guesses', 'fin', 'dist', 'words', 'rok']) if (st[k] && was in st[k]){ st[k][id] = st[k][was]; delete st[k][was]; }
+  if (st.sunTurns && was in st.sunTurns){ st.sunTurns[id] = st.sunTurns[was]; delete st.sunTurns[was]; }
+  if (st.round){ if (st.round.ids) st.round.ids = st.round.ids.map(x => x === was ? id : x); if (st.round.sun === was) st.round.sun = id; }
+  delete Party.hostSeen[was];
+  return old;
+}
+// ...and if they were back before the old seat looked dropped, the two seats get merged once the old one goes quiet
+function hostMergeDupes(st){
+  const now = performance.now(), key = x => String(x.name).trim().toLowerCase(), live = x => !x.gone && (x.id === Party.me.id || now - (Party.hostSeen[x.id] || 0) < 7000);
+  let changed = false;
+  for (const old of st.players.slice()){
+    if (old.id === Party.me.id || live(old)) continue;
+    const nw = st.players.find(x => x !== old && key(x) === key(old) && live(x) && st.players.indexOf(x) > st.players.indexOf(old));
+    if (!nw) continue;
+    for (const k of ['guesses', 'fin', 'dist', 'words', 'rok']) if (st[k] && old.id in st[k]){ if (!(nw.id in st[k]) || !(st[k][nw.id] || []).length) st[k][nw.id] = st[k][old.id]; delete st[k][old.id]; }
+    if (st.sunTurns && old.id in st.sunTurns){ st.sunTurns[nw.id] = (st.sunTurns[nw.id] || 0) + st.sunTurns[old.id]; delete st.sunTurns[old.id]; }
+    if (st.round){ if (st.round.ids && st.round.ids.includes(old.id)) st.round.ids = st.round.ids.includes(nw.id) ? st.round.ids.filter(x => x !== old.id) : st.round.ids.map(x => x === old.id ? nw.id : x);
+      if (st.round.sun === old.id) st.round.sun = nw.id; }
+    nw.total += old.total; nw.wins += old.wins; nw.last = nw.last || old.last; nw.color = old.color;
+    st.players.splice(st.players.indexOf(old), 1); delete Party.hostSeen[old.id]; changed = true;
+  }
+  return changed;
+}
 function hostAddPlayer(id, name, lk){
-  const st = Party.st; let p = st.players.find(x => x.id === id);
+  const st = Party.st; let p = st.players.find(x => x.id === id) || hostReclaim(st, id, name);
   lk = typeof lk === 'string' && lk.length <= 600 ? lk : '';
   if (p){ p.name = name; p.gone = false;
     if (lk && lk !== p.lk){ p.lk = lk;   // a new look from the lobby: take the new party colour too, if it's free
@@ -1485,6 +1516,7 @@ function hostTick(){
   const st = Party.st; if (!st) return;
   const now = performance.now(); let changed = false;
   st.players.forEach(p => { if (p.id !== Party.me.id && !p.gone && now - (Party.hostSeen[p.id] || 0) > 15000){ p.gone = true; changed = true; } });
+  if (hostMergeDupes(st)) changed = true;
   if (st.phase === 'pick' && isSunSt(st)){
     const sp = st.players.find(x => x.id === st.round.sun);
     if (!sp || sp.gone){ hostSunTurn(true); return; }                     // the sun left: the next player picks instead
@@ -1629,6 +1661,7 @@ function onMsg(m){
   if (!m || !Party.me || m.from === Party.me.id) return;
   if (Party.isHost){
     const st = Party.st; if (!st) return;
+    if (m.t !== 'bye' && st.players.some(p => p.id === m.from)) Party.hostSeen[m.from] = performance.now();   // any message means they're still here
     if (m.t === 'hello'){ hostAddPlayer(m.from, String(m.name || 'Player').slice(0, 12), m.lk);
       if (!st.players.some(p => p.id === m.from)) send({ t: 'full', to: m.from });   // the room already has 8: say so (they used to wait, then hear "no room found")
       hostBroadcast(); }
