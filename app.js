@@ -104,7 +104,8 @@ const TIER = s => s>=76 ? {ic:'fire',  em:'🔥', c:'#ff5a36', nm:'CORE'}
                :         {ic:'pFar',  em:'🔵', c:'#5ab0ff', nm:'FAR'};
 // a guess's tier, but the #1 closest word shows as a Blue Moon (not in Mystery Sun, where #1 is the sun itself)
 const MOON_T = {ic:'bmoonIc', em:'🌕', c:'#9fd4ff', nm:'BLUE MOON'};
-const TIERG = g => g.rank === 1 && !g.hit && !(G && G.mode === 'mystery') ? MOON_T : TIER(g.s);
+const SUN_T = {ic:'sun', em:'☀️', c:'#ffd23f', nm:'THE SUN'};
+const TIERG = g => g.hit && G && G.sun ? SUN_T : g.rank === 1 && !g.hit && !(G && G.mode === 'mystery') ? MOON_T : TIER(g.s);
 // anonymous play counter: a random device id and which mode started, nothing else. Fire and forget, never waited on.
 function track(m){ try {
   const now = Date.now(); track.last = track.last || {}; if (now - (track.last[m] || 0) < 20000) return; track.last[m] = now;
@@ -119,7 +120,7 @@ function beat(){ try {
   const now = Date.now(); if (document.visibilityState !== 'visible' || now - (beat.last || 0) < 50000) return; beat.last = now;
   if (/^(localhost|127\.)/.test(location.hostname) || location.hash === '#localtest') return;
   const id = localStorage.getItem('orbit:sid'); if (!id) return;                     // set by track() on the first play
-  const w = window.RACE_ON ? (RACE.solo ? 'race' : 'partyrace') : (typeof LC !== 'undefined' && LC.on) ? 'lastcall' : (typeof Party !== 'undefined' && Party.net) ? 'party' : G && G.mode ? G.mode : 'menu';
+  const w = window.RACE_ON ? (RACE.solo ? 'race' : 'partyrace') : (typeof LC !== 'undefined' && LC.on) ? 'lastcall' : (typeof Party !== 'undefined' && Party.net) ? (Party.st && Party.st.settings && Party.st.settings.mode === 'sun' ? 'sunswap' : 'party') : G && G.mode ? G.mode : 'menu';
   const src = window.IN_DISCORD ? 'discord' : (matchMedia('(display-mode: standalone)').matches || navigator.standalone) ? 'app' : 'web';
   const body = JSON.stringify({ id, w, src }), url = (window.IN_DISCORD ? '/.proxy' : '') + '/api/beat';
   if (!(navigator.sendBeacon && navigator.sendBeacon(url, body))) fetch(url, { method: 'POST', body, keepalive: true }).catch(() => {});
@@ -571,25 +572,25 @@ addEventListener('deviceorientation', e => {
 /* =====================================================================
    Game
    ===================================================================== */
-const maxG = () => G && G.mode === 'party' ? 3 : G && G.mode === 'mystery' ? 6 : 8;
+const maxG = () => G && G.mode === 'party' ? (G.sun ? SUN_LAUNCHES : 3) : G && G.mode === 'mystery' ? 6 : 8;
 let G = null;
 const fb = $('#fb');
 
 function setFB(html, ok){ fb.innerHTML = html; fb.className = 'fb' + (ok ? ' ok' : ''); }
 function renderHUD(){
-  $('#hTitle').textContent = G ? (G.mode === 'daily' ? `ORBIT #${G.day}` : G.mode === 'mystery' ? `MYSTERY #${G.day}` : G.mode === 'challenge' ? 'ORBIT VS' : G.mode === 'party' ? 'PARTY' : 'ORBIT ∞') : 'ORBIT';
+  $('#hTitle').textContent = G ? (G.mode === 'daily' ? `ORBIT #${G.day}` : G.mode === 'mystery' ? `MYSTERY #${G.day}` : G.mode === 'challenge' ? 'ORBIT VS' : G.mode === 'party' ? (G.sun ? 'SUN SWAP' : 'PARTY') : 'ORBIT ∞') : 'ORBIT';
   const dots = $('#dots'); dots.innerHTML = '';
   for (let i=0;i<(G ? maxG() : 0);i++){ const d=document.createElement('div'); d.className='dot'; const g = G && G.guesses[i];
     if (g && (G.done || i < G.landed)){ d.classList.add('full'); d.innerHTML = `<img src="${ICONS[TIERG(g).ic]}" alt="">`; if (i !== G.landed-1 || G.done) d.style.animation = 'none'; }
     else if (G && !G.done && i === G.guesses.length) d.classList.add('next');
     dots.appendChild(d); }
   const landed = G ? G.guesses.slice(0, G.done ? G.guesses.length : G.landed) : [];
-  const total = G && G.mode === 'mystery' ? (G.score || 0) : landed.reduce((a,g)=>a+ptsOf(g.s),0);
+  const total = G && G.mode === 'mystery' ? (G.score || 0) : G && G.sun ? sunScore(landed) : landed.reduce((a,g)=>a+ptsOf(g.s),0);
   countUp($('#hScore'), total);
   const list = $('#glist');
   if (!landed.length){ list.innerHTML = '<div class="empty">Launch a word to begin…</div>'; return; }
   list.innerHTML = [...landed].sort((a,b)=>b.s-a.s).map(g => { const tr = TIERG(g);
-    return `<div class="gi" style="${g.fresh?'':'animation:none'}"><span class="w" style="color:${g.hit ? 'var(--amber)' : tr.c}">${ic(g.hit ? 'sun' : tr.ic)} ${esc(cap(g.name))}</span><span class="rk">${g.hit ? 'THE SUN' : rankTxt(g)}</span><span class="p" style="color:${tr.c}">${G.mode === 'mystery' ? (g.hit ? ic('check') : '') : ptsOf(g.s)}</span><div class="bar"><i style="width:${g.s}%;background:${tr.c}"></i></div></div>`; }).join('');
+    return `<div class="gi" style="${g.fresh?'':'animation:none'}"><span class="w" style="color:${g.hit ? 'var(--amber)' : tr.c}">${ic(g.hit ? 'sun' : tr.ic)} ${esc(cap(g.name))}</span><span class="rk">${g.hit ? 'THE SUN' : rankTxt(g)}</span><span class="p" style="color:${tr.c}">${G.mode === 'mystery' ? (g.hit ? ic('check') : '') : g.hit ? SUN_HIT : ptsOf(g.s)}</span><div class="bar"><i style="width:${g.s}%;background:${tr.c}"></i></div></div>`; }).join('');
   landed.forEach(g => g.fresh = false);
 }
 function countUp(el, to){ const from = +el.dataset.v || 0; el.dataset.v = to; const t0 = performance.now();
@@ -835,9 +836,11 @@ function launch(){
   if (!raw) return;
   if (!/^[a-zA-ZÀ-ɏ][a-zA-ZÀ-ɏ '\-]{0,23}$/.test(raw)) return nope('Letters only, please!');
   const n = norm(raw);
+  if (G.sun){ if (sunHitTest(raw)) return sunHit(); }   // Sun Swap: the word is hidden, so saying it (or a form of it) is the jackpot, not a "nope"
+  else {
   if (n === G.word.core || n === norm(G.word.w + 's')) return nope("That's the core word itself!");
   { const ck = G.word.core, stem = ck.endsWith('e') && ck.length > 3 ? ck.slice(0,-1) : ck;
-    if ((n.startsWith(stem) && n.length - stem.length <= 4) || (ck.startsWith(n) && ck.length - n.length <= 2)) return nope("That's just a form of the core word. Try another!"); }
+    if ((n.startsWith(stem) && n.length - stem.length <= 4) || (ck.startsWith(n) && ck.length - n.length <= 2)) return nope("That's just a form of the core word. Try another!"); } }
   const e = find(G.word, raw);
   if (!e){
     comets.push({x:CX, y:H+2, vx:(Math.random()<.5?-1:1)*.12, vy:-.16, l:1400});
@@ -846,7 +849,7 @@ function launch(){
   }
   if (e.far){
     comets.push({x:CX, y:H+2, vx:(Math.random()<.5?-1:1)*.12, vy:-.16, l:1400});
-    sfx.bounce(); setFB(`${esc(cap(e.name))} is too far from ${esc(G.word.w.toUpperCase())}. Try something closer! No launch used.`);
+    sfx.bounce(); setFB(`${esc(cap(e.name))} is too far from ${G.sun ? 'the sun' : esc(G.word.w.toUpperCase())}. Try something closer! No launch used.`);
     i.select(); return;
   }
   if (G.guesses.some(g => g.key === e.key)) return nope(`${esc(cap(e.name))} is already in orbit!`);
@@ -1240,6 +1243,39 @@ const LOCAL_TEST = location.hash.includes('localtest') || (!CFG.supabaseUrl && /
 const PARTY_OK = LOCAL_TEST || !!(CFG.supabaseUrl && CFG.supabaseKey);
 const P_COLORS = ['#3ee6c4','#ff5d8f','#5ab0ff','#c79bff','#ffe066','#7dff9a','#ff9f43','#f2efff'];
 const P_LAUNCHES = 3, P_MAX_PLAYERS = 8;
+/* ---- SUN SWAP: each round one player is the sun and secretly picks a word from a random topic (data/sun.json);
+   everyone else gets 5 launches to find it. A guesser scores their closest launch (the word itself: 150).
+   The sun scores the guessers' average, so a findable word pays and an impossible one doesn't. ---- */
+const SUN_LAUNCHES = 5, SUN_PICK = 30, SUN_HIT = 150;
+const isSunSt = st => !!(st && st.round && st.round.mode === 'sun');
+const launchesOf = st => isSunSt(st) ? SUN_LAUNCHES : P_LAUNCHES;
+const roundsOf = st => st.sunTotal && (isSunSt(st) || st.settings.mode === 'sun') ? st.sunTotal : st.settings.rounds;
+// the secret word travels lightly scrambled, so it isn't sitting in plain text in every message
+const sunHide = w => btoa(w.split('').reverse().map(c => String.fromCharCode(c.charCodeAt(0) ^ 7)).join(''));
+const sunShow = x => { try { return atob(x).split('').map(c => String.fromCharCode(c.charCodeAt(0) ^ 7)).reverse().join(''); } catch (e){ return ''; } };
+const sunUsed = st => (st.sunUsed || []).map(sunShow);   // words already used as suns this game (scrambled too: the state goes to everyone)
+const coreOf = st => st.round.core || (st.round.cx ? sunShow(st.round.cx) : '');
+const sunScore = gs => gs.some(g => g.hit) ? SUN_HIT : gs.reduce((a, g) => Math.max(a, ptsOf(g.s)), 0);
+async function loadSun(){ if (!DATA.sun) DATA.sun = await fetch('data/sun.json').then(r => { if (!r.ok) throw new Error('sun'); return r.json(); }); return DATA.sun; }
+// did they say the hidden word? (plural/singular, a listed alias, or a one-letter typo in a longer word)
+function sunHitTest(raw){
+  const ck = G.word.core, n = norm(raw);
+  if (!n) return false;
+  if (n === ck || formsOf(raw).includes(ck)) return true;
+  if (DATA.aliases[n] && norm(DATA.aliases[n]) === ck) return true;
+  if (G.word.byKey.has(n)) return false;                      // a real word on the list is its own word ("cats" isn't "catch")
+  const stem = ck.endsWith('e') && ck.length > 3 ? ck.slice(0, -1) : ck;
+  if (ck.length >= 5 && n.startsWith(stem) && n.length >= ck.length && n.length - stem.length <= 2) return true;
+  return ck.length >= 6 && Math.abs(n.length - ck.length) <= 1 && lev(n, ck) <= 1;
+}
+function sunHit(){
+  const i = $('#inp'); if (i) i.value = '';
+  const g = { key: G.word.core, name: G.word.w, s: 100, rank: 0, hit: true, fresh: true };
+  G.guesses.push(g); G.landed = G.guesses.length; G.done = true;
+  partyLaunched(g); revealMystery(false); sfx.win();
+  setFB(`${ic('sun')} <b style="color:var(--amber)">${esc(G.word.w.toUpperCase())}</b>! You found the sun: ${SUN_HIT} points!`, true);
+  showDock(false); $('#inrow').innerHTML = ''; renderHUD();
+}
 
 const Party = {
   net: null, me: null, code: '', st: null, isHost: false,
@@ -1317,6 +1353,7 @@ function partyMenu(prefill){
       <div>${ic('swords')}<span>Everyone gets the same core word and <b>3 launches</b>.</span></div>
       <div>${ic('pFriend')}<span>Friends' planets land live in their colour, but their words stay <b>hidden</b> until the reveal.</span></div>
       <div>${ic('trophy')}<span>Most points each round wins it. Most points overall wins the game.</span></div>
+      <div>${ic('sun')}<span><b>New: Sun Swap.</b> Take turns hiding a secret word for everyone else to hunt.</span></div>
     </div>
     <input type="text" class="namein" id="pName" placeholder="your name" maxlength="12" value="${esc(name)}">
     <button class="btn pink wide" id="pCreate">${ic('starInk')}CREATE ROOM</button>
@@ -1350,7 +1387,7 @@ async function createRoom(name){
   Party.me = { id: pid(), name }; Party.isHost = true;
   $('#pCreate').disabled = true;
   if (!await connect(code)) { $('#pCreate').disabled = false; return; }
-  Party.st = { code, host: Party.me.id, phase: 'lobby', settings: { rounds: 5, secs: 60, mode: 'orbit', pack: 'all' }, players: [], round: null, guesses: {}, used: [] };
+  Party.st = { code, host: Party.me.id, phase: 'lobby', settings: { rounds: 5, secs: 60, mode: 'orbit', pack: 'all', laps: 1 }, players: [], round: null, guesses: {}, used: [] };
   hostAddPlayer(Party.me.id, name, myLk());
   hostBroadcast();
 }
@@ -1405,9 +1442,16 @@ function hostTick(){
   const st = Party.st; if (!st) return;
   const now = performance.now(); let changed = false;
   st.players.forEach(p => { if (p.id !== Party.me.id && !p.gone && now - (Party.hostSeen[p.id] || 0) > 15000){ p.gone = true; changed = true; } });
+  if (st.phase === 'pick' && isSunSt(st)){
+    const sp = st.players.find(x => x.id === st.round.sun);
+    if (!sp || sp.gone){ hostSunTurn(true); return; }                     // the sun left: the next player picks instead
+    if (Date.now() > st.round.ends + 1500){                                 // ran out of time: the sun gets a random well-known word
+      const used = sunUsed(st), all = ((DATA.sun || {})[st.round.topic] || { cores: [] }).cores.filter(c => !used.includes(c)), top = all.slice(0, Math.max(12, all.length >> 1));
+      if (top.length) hostSunChose(st.round.sun, st.round.n, top[Math.floor(Math.random() * top.length)]); }
+  }
   if (st.phase === 'round'){
-    const active = st.round.ids.filter(id => { const p = st.players.find(x => x.id === id); return p && !p.gone; });
-    const allDone = st.round.mode === 'race' ? active.every(id => st.fin && st.fin[id]) : active.every(id => (st.guesses[id] || []).length >= P_LAUNCHES);
+    const active = st.round.ids.filter(id => { const p = st.players.find(x => x.id === id); return p && !p.gone; }), L = launchesOf(st);
+    const allDone = st.round.mode === 'race' ? active.every(id => st.fin && st.fin[id]) : active.every(id => { const gs = st.guesses[id] || []; return gs.length >= L || gs.some(g => g.hit); });
     if (allDone && !st.round.ending){ st.round.ending = true; Party.timers.push(setTimeout(hostReveal, 1600)); }
     else if (Date.now() > st.round.ends + 1200 && !st.round.ending){ st.round.ending = true; hostReveal(); }
   }
@@ -1416,6 +1460,7 @@ function hostTick(){
 }
 function hostStartRound(){
   const st = Party.st;
+  if (st.settings.mode === 'sun') return hostSunTurn();
   const today = dailyWord(dayNum()), packCores = (DATA.packs[st.settings.pack] || DATA.packs.all).cores;
   const pool = packCores.filter(w => w !== today && !st.used.includes(w));
   const core = (pool.length ? pool : packCores)[Math.floor(Math.random() * (pool.length || packCores.length))];
@@ -1424,6 +1469,47 @@ function hostStartRound(){
   if (mode === 'race'){ const go = Date.now() + 4200; st.round = { n, core, mode, go, ends: go + R_LIMIT * 1000, ids: st.players.filter(p => !p.gone).map(p => p.id) }; }
   else st.round = { n, core, mode, ends: Date.now() + st.settings.secs * 1000, ids: st.players.filter(p => !p.gone).map(p => p.id) };
   st.guesses = {}; st.fin = {}; st.dist = {}; st.words = {}; st.rok = {}; st.phase = 'round';
+  hostBroadcast();
+}
+// Sun Swap: choose the next sun (fewest turns so far, then join order) and a topic, and give them SUN_PICK seconds to pick
+async function hostSunTurn(redo){
+  const st = Party.st; if (!st || Party.sunBusy) return;
+  Party.sunBusy = true; let S;
+  try { S = await loadSun(); } catch (e){ toast('COULD NOT LOAD TOPICS'); return; } finally { Party.sunBusy = false; }
+  if (Party.st !== st) return;
+  const here = st.players.filter(p => !p.gone);
+  const n = redo && st.round ? st.round.n : st.round ? st.round.n + 1 : 1;
+  if (n === 1 && !redo){ st.sunTotal = Math.min(16, Math.max(2, (st.settings.laps || 1) * here.length)); st.sunTurns = {}; st.topics = []; st.sunUsed = []; }
+  const turns = st.sunTurns = st.sunTurns || {};
+  const sun = here.slice().sort((a, b) => (turns[a.id] || 0) - (turns[b.id] || 0) || st.players.indexOf(a) - st.players.indexOf(b))[0];
+  if (!sun){ st.phase = 'final'; hostBroadcast(); return; }
+  turns[sun.id] = (turns[sun.id] || 0) + 1;
+  const topic = hostSunTopic(S, st);
+  st.round = { n, mode: 'sun', sun: sun.id, topic, tname: S[topic].name, ends: Date.now() + SUN_PICK * 1000, ids: [] };
+  st.guesses = {}; st.fin = {}; st.dist = {}; st.words = {}; st.rok = {}; st.phase = 'pick';
+  hostBroadcast();
+}
+// a topic that hasn't come up lately and still has unused words
+function hostSunTopic(S, st){
+  const keys = Object.keys(S), recent = (st.topics = st.topics || []).slice(-Math.min(keys.length - 1, 6));
+  const used = sunUsed(st), ok = k => S[k].cores.some(c => !used.includes(c));
+  const pool = keys.filter(k => !recent.includes(k) && ok(k)), from = pool.length ? pool : keys.filter(ok).length ? keys.filter(ok) : keys;
+  const k = from[Math.floor(Math.random() * from.length)]; st.topics.push(k); return k;
+}
+function hostSunReroll(id, n){
+  const st = Party.st; if (!st || st.phase !== 'pick' || !isSunSt(st) || st.round.sun !== id || st.round.n !== n || st.round.rr || !DATA.sun) return;
+  const topic = hostSunTopic(DATA.sun, st);
+  Object.assign(st.round, { topic, tname: DATA.sun[topic].name, rr: true, ends: Date.now() + SUN_PICK * 1000 });
+  hostBroadcast();
+}
+function hostSunChose(id, n, core){
+  const st = Party.st; if (!st || st.phase !== 'pick' || !isSunSt(st) || st.round.sun !== id || st.round.n !== n) return;
+  const list = DATA.sun && DATA.sun[st.round.topic] ? DATA.sun[st.round.topic].cores : [];
+  if (typeof core !== 'string' || !list.includes(core)) return;
+  if (sunUsed(st).includes(core)) return;
+  (st.sunUsed = st.sunUsed || []).push(sunHide(core));
+  Object.assign(st.round, { cx: sunHide(core), ends: Date.now() + st.settings.secs * 1000, ids: st.players.filter(p => !p.gone && p.id !== id).map(p => p.id) });
+  st.phase = 'round'; Party.hostSeen[id] = performance.now();
   hostBroadcast();
 }
 function hostReveal(quiet){
@@ -1439,6 +1525,17 @@ function hostReveal(quiet){
     st.round.best = 100;
     if (!quiet) hostBroadcast(); return;
   }
+  if (st.round.mode === 'sun'){
+    st.round.core = coreOf(st);
+    Object.values(st.guesses).forEach(gs => gs.forEach(g => { if (g.hit){ g.key = norm(st.round.core); g.name = st.round.core; } }));
+    let best = -1, sum = 0, cnt = 0;
+    st.players.forEach(p => { const gs = st.guesses[p.id] || []; p.last = 0; if (!st.round.ids.includes(p.id)) return;
+      p.last = sunScore(gs); best = Math.max(best, p.last); if (!p.gone || gs.length){ sum += p.last; cnt++; } });
+    const sp = st.players.find(p => p.id === st.round.sun); if (sp) sp.last = cnt ? Math.round(sum / cnt) : 0;
+    st.players.forEach(p => { p.total += p.last; if (st.round.ids.includes(p.id) && p.last === best && best > 0) p.wins++; });
+    st.round.best = best;
+    if (!quiet) hostBroadcast(); return;
+  }
   let best = -1;
   st.players.forEach(p => { const gs = st.guesses[p.id] || []; p.last = gs.reduce((a, g) => a + ptsOf(g.s), 0); if (st.round.ids.includes(p.id)) best = Math.max(best, p.last); });
   st.players.forEach(p => { p.total += p.last; if (st.round.ids.includes(p.id) && p.last === best && best > 0) p.wins++; });
@@ -1447,17 +1544,17 @@ function hostReveal(quiet){
 }
 function hostNext(){
   const st = Party.st;
-  if (st.round && st.round.n >= st.settings.rounds){ st.phase = 'final'; hostBroadcast(); }
+  if (st.round && st.round.n >= roundsOf(st)){ st.phase = 'final'; hostBroadcast(); }
   else hostStartRound();
 }
 // host ends early: 'round' scores the round as it stands and shows the results, 'party' does that and goes to the podium
 function hostEnd(kind){
   const st = Party.st; if (!Party.isHost || !st) return;
   if (st.phase === 'round'){ st.round.ending = true; hostReveal(kind === 'party'); }
-  if (kind === 'party' && (st.phase === 'reveal' || st.phase === 'round')){ st.phase = 'final'; hostBroadcast(); }
+  if (kind === 'party' && (st.phase === 'reveal' || st.phase === 'round' || st.phase === 'pick')){ st.phase = 'final'; hostBroadcast(); }
 }
 function hostAgain(){
-  const st = Party.st; st.phase = 'lobby'; st.round = null; st.guesses = {}; st.used = [];
+  const st = Party.st; st.phase = 'lobby'; st.round = null; st.guesses = {}; st.used = []; st.sunTotal = null; st.sunTurns = {}; st.topics = []; st.sunUsed = [];
   st.players = st.players.filter(p => !p.gone); st.players.forEach(p => { p.total = 0; p.last = 0; p.wins = 0; });
   hostBroadcast();
 }
@@ -1465,8 +1562,12 @@ function hostAgain(){
 function hostRecordGuess(id, g){
   const st = Party.st; if (!st || st.phase !== 'round' || !st.round.ids.includes(id)) return;
   const gs = st.guesses[id] = st.guesses[id] || [];
-  if (gs.length < P_LAUNCHES && typeof g.key === 'string' && !gs.some(x => x.key === g.key))
-    gs.push({ key: g.key.slice(0, 24), name: String(g.name || g.key).slice(0, 24), s: Math.max(0, Math.min(100, +g.s || 0)), rank: g.rank ? +g.rank : null });
+  if (gs.length < launchesOf(st) && typeof g.key === 'string' && !gs.some(x => x.key === g.key || x.hit)){
+    const hit = isSunSt(st) && g.hit === true && g.key === norm(coreOf(st));   // only the host's own copy of the word decides a hit
+    if (g.hit && !hit) return;
+    gs.push(hit ? { key: '*sun', name: '?', s: 100, rank: 0, hit: true }   // the word itself is filled in at the reveal (the state goes to everyone)
+
+                : { key: g.key.slice(0, 24), name: String(g.name || g.key).slice(0, 24), s: Math.max(0, Math.min(100, +g.s || 0)), rank: g.rank ? +g.rank : null }); }
   Party.hostSeen[id] = performance.now();
   hostBroadcast();
 }
@@ -1491,6 +1592,8 @@ function onMsg(m){
     else if (m.t === 'ping'){ if (st.players.some(p => p.id === m.from)) { const p = st.players.find(x => x.id === m.from); Party.hostSeen[m.from] = performance.now(); if (p.gone){ p.gone = false; hostBroadcast(); } } }
     else if (m.t === 'bye'){ const p = st.players.find(x => x.id === m.from); if (p){ p.gone = true; hostBroadcast(); } }
     else if (m.t === 'guess') hostRecordGuess(m.from, m.g || {});
+    else if (m.t === 'pick') hostSunChose(m.from, +m.n, m.core);
+    else if (m.t === 'reroll') hostSunReroll(m.from, +m.n);
     else if (m.t === 'pos'){ if (m.n == null || (st.round && +m.n === st.round.n)) hostRacePos(m.from, +m.d || 0); if (window.RACE_ON) onRacePos(m.from, m); }
     else if (m.t === 'fin'){ if (m.n == null || (st.round && +m.n === st.round.n)) hostRaceFin(m.from, +m.time, Array.isArray(m.words) ? m.words : []); }
     else if (m.t === 'w' && Array.isArray(m.words)){ if (m.n == null || (st.round && +m.n === st.round.n)) hostRaceWords(m.from, m.words); }
@@ -1518,7 +1621,7 @@ async function onState(st){
     if (st.players.filter(p => !p.gone).length >= P_MAX_PLAYERS){ toast('ROOM IS FULL'); leaveParty(); return; }
     send({ t: 'hello', name: Party.me.name, lk: myLk() }); return;   // host hasn't added us yet
   }
-  document.body.classList.toggle('phost', Party.isHost && (st.phase === 'round' || st.phase === 'reveal'));
+  document.body.classList.toggle('phost', Party.isHost && (st.phase === 'round' || st.phase === 'reveal' || st.phase === 'pick'));
   if (!document.body.classList.contains('phost')) $('#endMenu').classList.remove('on');
   renderPBar();
   if (st.phase === 'lobby'){ if (prevPhase && prevPhase !== 'lobby'){ G = null; clearScene(); renderHUD(); Party.shownRound = 0; } if (prevPhase !== 'lobby' || $('#lobby')) lobby(); Party.shownPhase = 'lobby'; return; }
@@ -1538,6 +1641,11 @@ async function onState(st){
       const gap = d - c.d; if (gap > 60) c.d = d; else if (gap > 12) c.corr = Math.max(c.corr || 0, gap); });
     // late fins from others: mark finished
     Object.entries(st.fin || {}).forEach(([id, f]) => { const c = RACE.cars.find(x => x.id === id); if (c && c !== RACE.me && c.fin === null){ c.fin = f.time; c.d = Math.max(c.d, R_LEN); } });
+    return;
+  }
+  if (st.phase === 'pick'){
+    const key = st.round.n + ':' + st.round.sun + ':' + st.round.topic;
+    if (Party.pickKey !== key){ Party.pickKey = key; Party.shownPhase = 'pick'; await showPick(st); }
     return;
   }
   if (st.phase === 'round'){
@@ -1575,20 +1683,27 @@ function updateLobby(){
   const sig = JSON.stringify([here.map(p => [p.id, p.name, p.color, p.lk || '']), st.settings, st.host]);
   if (sig === Party.lobbySig) return;            // nothing changed: leave the DOM alone
   Party.lobbySig = sig;
-  const lab = (k, v) => k === 'secs' ? v + 's' : k === 'pack' ? esc(DATA.packs[v].name.toUpperCase()) : k === 'mode' ? (v === 'race' ? 'RACE' : 'ORBIT') : v;
+  const lab = (k, v) => k === 'secs' ? v + 's' : k === 'pack' ? esc(DATA.packs[v].name.toUpperCase()) : k === 'mode' ? (v === 'race' ? 'RACE' : v === 'sun' ? 'SUN SWAP' : 'ORBIT') : k === 'laps' ? (v === 1 ? 'EVERYONE ONCE' : 'EVERYONE TWICE') : v;
+  const mode = st.settings.mode || 'orbit';
+  if (mode === 'sun') loadSun().catch(() => {});   // everyone fetches the topics while they wait
   const opt = (k, v, cur) => `<button class="btn ${v === cur ? '' : 'ghost'} popt" data-k="${k}" data-v="${v}" ${host ? '' : 'disabled'} style="margin:4px 2px;padding:10px 12px">${lab(k, v)}</button>`;
   $('#lbBody').innerHTML = `
     <div class="sec">PLAYERS · ${here.length}/${P_MAX_PLAYERS}</div>
     <div class="plist">${here.map(p => { const fresh = !Party.lobbySeen.has(p.id); Party.lobbySeen.add(p.id);
       return `<div class="pl" style="--pc:${p.color};${fresh ? '' : 'animation:none'}">${pIcon(p)}<span>${esc(p.name)}</span>${p.id === st.host ? ic('star') : ''}${p.id === Party.me.id ? '<em>YOU</em>' : ''}</div>`; }).join('')}</div>
-    <div class="sec">GAME</div><div>${['orbit','race'].map(v => opt('mode', v, st.settings.mode || 'orbit')).join('')}</div>
-    <div class="sec">CATEGORY</div><div>${Object.keys(DATA.packs).map(v => opt('pack', v, st.settings.pack || 'all')).join('')}</div>
+    <div class="sec">GAME</div><div>${['orbit','race','sun'].map(v => opt('mode', v, mode)).join('')}</div>
+    ${mode === 'sun' ? `<div class="sec">WHO'S THE SUN</div><div>${[1,2].map(v => opt('laps', v, st.settings.laps || 1)).join('')}</div>
+      <div class="sec">TIME TO GUESS</div><div>${[60,90,120].map(v => opt('secs', v, st.settings.secs)).join('')}</div>
+      <p class="mute small" style="margin:10px 0 0">Sun Swap: each round one player is the sun and secretly picks a word from a random topic (anime, cars, pets…). Everyone else gets ${SUN_LAUNCHES} launches to find it, and your closest one scores. The sun scores everyone's average, so pick something findable!</p>`
+    : `<div class="sec">CATEGORY</div><div>${Object.keys(DATA.packs).map(v => opt('pack', v, st.settings.pack || 'all')).join('')}</div>
     <div class="sec">ROUNDS</div><div>${[3,5,7].map(v => opt('rounds', v, st.settings.rounds)).join('')}</div>
-    ${(st.settings.mode || 'orbit') === 'orbit' ? `<div class="sec">TIME PER ROUND</div><div>${[45,60,90].map(v => opt('secs', v, st.settings.secs)).join('')}</div>` : `<p class="mute small" style="margin:10px 0 0">Race: type words close to the core word to boost your car or boat. First to the finish wins!</p>`}
+    ${mode === 'orbit' ? `<div class="sec">TIME PER ROUND</div><div>${[45,60,90].map(v => opt('secs', v, st.settings.secs)).join('')}</div>` : `<p class="mute small" style="margin:10px 0 0">Race: type words close to the core word to boost your car or boat. First to the finish wins!</p>`}`}
     ${host ? `<button class="btn pink wide" id="pStart" style="margin-top:14px" ${here.length < 2 ? 'disabled' : ''}>${ic('rocket')}${here.length < 2 ? 'WAITING FOR PLAYERS…' : 'START GAME'}</button>`
            : `<p class="center mute" style="margin:14px 0 6px">Waiting for the host to start…</p>`}`;
   if (host){
-    document.querySelectorAll('.popt').forEach(b => b.onclick = () => { const k = b.dataset.k; st.settings[k] = (k === 'rounds' || k === 'secs') ? +b.dataset.v : b.dataset.v; tone(700,.05); hostBroadcast(); });
+    document.querySelectorAll('.popt').forEach(b => b.onclick = () => { const k = b.dataset.k; st.settings[k] = (k === 'rounds' || k === 'secs' || k === 'laps') ? +b.dataset.v : b.dataset.v;
+      if (k === 'mode'){ const ok = st.settings.mode === 'sun' ? [60,90,120] : [45,60,90]; if (!ok.includes(st.settings.secs)) st.settings.secs = st.settings.mode === 'sun' ? 90 : 60; }   // each game has its own time options
+      tone(700,.05); hostBroadcast(); });
     const s2 = $('#pStart'); if (s2) s2.onclick = () => { if (st.players.filter(p => !p.gone).length >= 2) hostStartRound(); };
   }
 }
@@ -1608,13 +1723,20 @@ function planetIcon(c){ return planetIconCache[c] || (planetIconCache[c] = spher
 
 async function startPartyRound(st, silentReveal){
   stopRace();
-  let word; try { word = await loadWord(st.round.core); } catch(e){ toast('COULD NOT LOAD WORD'); return; }
-  clearScene(); Party.seen = new Set(); track('party');
-  const playing = st.round.ids.includes(Party.me.id);
-  G = { mode: 'party', day: dayNum(), wi: st.round.core, word, guesses: [], landed: 0, done: !playing || !!silentReveal, busy: false };
-  layout(); revealCore(); renderHUD(); closeOv();
-  if (playing && !silentReveal){ showDock(true); setFB(`${ic('rocket')} Round ${st.round.n}: 3 launches. Go!`, true); sfx.start(); setTimeout(() => { const i = $('#inp'); i && i.focus(); }, 60); }
-  else { showDock(false); $('#inrow').innerHTML = ''; setFB(playing ? '' : 'You joined mid-round. You\'re in from the next one!', true); }
+  const sunM = isSunSt(st), core = coreOf(st);
+  let word; try { word = await loadWord(core); } catch(e){ toast('COULD NOT LOAD WORD'); return; }
+  clearScene(); Party.seen = new Set(); track(sunM ? 'sunswap' : 'party');
+  const playing = st.round.ids.includes(Party.me.id), amSun = sunM && st.round.sun === Party.me.id, sp = sunM ? playerOf(st.round.sun) : null;
+  G = { mode: 'party', sun: sunM, amSun, day: dayNum(), wi: core, word, guesses: [], landed: 0, done: !playing || !!silentReveal, busy: false };
+  layout();
+  if (sunM && !amSun && !silentReveal){ coreEl.style.fontSize = Math.round(coreFont() * 1.8) + 'px'; coreEl.textContent = '?'; sunBoost = 1.3; burst(CX, CY, '#ffd23f', 50, .15); }   // the word stays hidden
+  else revealCore();
+  renderHUD(); closeOv();
+  if (playing && !silentReveal){ showDock(true);
+    setFB(sunM ? `${ic('sun')} <b>${esc(sp ? sp.name : 'The sun')}</b> hid a word about <b>${esc(st.round.tname.toUpperCase())}</b>. ${SUN_LAUNCHES} launches: find it!` : `${ic('rocket')} Round ${st.round.n}: 3 launches. Go!`, true);
+    sfx.start(); setTimeout(() => { const i = $('#inp'); i && i.focus(); }, 60); }
+  else { showDock(false); $('#inrow').innerHTML = '';
+    setFB(amSun && !silentReveal ? `${ic('sun')} You're the sun! Watch them hunt for <b style="color:var(--amber)">${esc(core.toUpperCase())}</b>. You score their average.` : playing || silentReveal ? '' : 'You joined mid-round. You\'re in from the next one!', true); }
 }
 function syncMystery(st){
   if (!G || G.mode !== 'party') return;
@@ -1623,27 +1745,32 @@ function syncMystery(st){
     const pl = playerOf(id); if (!pl) return;
     gs.forEach(g => {
       const k = id + ':' + g.key; if (Party.seen.has(k)) return; Party.seen.add(k);
-      const p = addPlanet({ name: g.name, key: g.key, s: g.s, rank: g.rank }, { color: pl.color, label: pl.name.toUpperCase(), quiet: true, from: 'edge', party: true, look: lookOf(pl, 'planet') });
+      if (g.hit){ toast(`${pl.name.toUpperCase()} FOUND THE SUN!`); [523, 659, 784, 1047].forEach((f, i) => tone(f, .16, 'triangle', .04, 0, i * .08)); sunBoost = 1.5; burst(CX, CY, pl.color, 40, .12); return; }
+      // the sun watches with the words showing (they already know the answer); guessers only see whose planet it is
+      const p = addPlanet({ name: g.name, key: g.key, s: g.s, rank: g.rank }, { color: pl.color, label: G.amSun ? String(g.name).toUpperCase() : pl.name.toUpperCase(), quiet: true, from: 'edge', party: true, look: lookOf(pl, 'planet') });
       p.owner = id; p.word = g.name;
       if (g.rank === 1) setTimeout(() => { if (!G || G.mode !== 'party') return;      // someone else found the #1 word: everyone hears about it
         toast(`${pl.name.toUpperCase()} FOUND A BLUE MOON!`); [784, 988, 1319].forEach((f, i) => tone(f, .18, 'triangle', .04, 0, i * .09)); shakeT = 200; }, 1050);
     });
   });
 }
-function partyLaunched(g){ const m = { key: g.key, name: g.name, s: g.s, rank: g.rank }; if (Party.isHost) return hostRecordGuess(Party.me.id, m);
+function partyLaunched(g){ const m = { key: g.key, name: g.name, s: g.s, rank: g.rank, ...(g.hit ? { hit: true } : {}) }; if (Party.isHost) return hostRecordGuess(Party.me.id, m);
   const n = Party.st && Party.st.round ? Party.st.round.n : 0; if (!Party.pending || Party.pending.n !== n) Party.pending = { n, gs: [], at: 0 };
   Party.pending.gs.push(m); Party.pending.at = performance.now(); send({ t: 'guess', g: m }); }
 // after a connection blip, anything the host never got is sent again (the host ignores duplicates)
 function partyResend(st){
-  if (Party.isHost || !st || st.phase !== 'round' || !st.round) return; const now = performance.now(), me = Party.me.id;
+  if (Party.isHost || !st || !st.round) return; const now = performance.now(), me = Party.me.id;
+  const MP = Party.myPick;   // Sun Swap: a pick the host hasn't acted on yet goes again
+  if (st.phase === 'pick' && st.round.sun === me && MP && MP.n === st.round.n && now - MP.at > 2500){ MP.at = now; send({ t: 'pick', n: MP.n, core: MP.core }); }
+  if (st.phase !== 'round') return;
   const P = Party.pending;
   if (P && P.n === st.round.n && now - P.at > 2500){ const have = st.guesses && st.guesses[me] || [];
-    const miss = P.gs.filter(g => !have.some(x => x.key === g.key)); if (miss.length){ P.at = now; miss.forEach(g => send({ t: 'guess', g })); } }
+    const miss = P.gs.filter(g => !have.some(x => x.key === g.key || (g.hit && x.hit))); if (miss.length){ P.at = now; miss.forEach(g => send({ t: 'guess', g })); } }
   // only a finish from THIS round: when the next round's first state arrives, RACE still holds the last race's finish
   if (st.round.mode === 'race' && Party.finRound === st.round.n && window.RACE_ON && RACE.me && RACE.me.fin != null && st.fin && !st.fin[me] && now - (Party.finAt || 0) > 2500){
     Party.finAt = now; send({ t: 'fin', time: RACE.me.fin, words: RACE.words.slice(), n: st.round.n }); }
 }
-function partyDone(){ setFB(`${ic('check')} All 3 launched! Waiting for the others…`, true); showDock(false); $('#inrow').innerHTML = ''; }
+function partyDone(){ setFB(`${ic('check')} All ${maxG()} launched! Waiting for the others…`, true); showDock(false); $('#inrow').innerHTML = ''; }
 
 function renderPBar(){
   const st = Party.st, bar = $('#pbar');
@@ -1652,21 +1779,31 @@ function renderPBar(){
   if (!$('#ptFill')){ bar.innerHTML = `<div class="ptime"><i id="ptFill"></i><span id="ptTxt"></span></div><div class="pboard" id="pBoard"></div>`; Party.boardSig = ''; tickPBar(); }
   const ids = st.round ? st.round.ids : [];
   const rows = st.players.filter(p => !p.gone || ids.includes(p.id)).sort((a,b) => b.total - a.total);
-  const sig = JSON.stringify(rows.map(p => [p.id, p.name, p.color, p.gone, p.total, (st.guesses[p.id] || []).length, ids.includes(p.id)]));
+  const L = launchesOf(st), sun = isSunSt(st) ? st.round.sun : null;
+  const sig = JSON.stringify([sun, L, rows.map(p => [p.id, p.name, p.color, p.gone, p.total, (st.guesses[p.id] || []).length, ids.includes(p.id)])]);
   if (sig === Party.boardSig) return;            // nothing changed: leave the DOM alone (no flicker)
   Party.boardSig = sig;
   $('#pBoard').innerHTML = rows.map(p => {
     const n = (st.guesses[p.id] || []).length, inRound = ids.includes(p.id);
     return `<div class="pb ${p.gone ? 'gone' : ''}" style="--pc:${p.color}"><img class="pi" src="${planetIcon(p.color)}" alt=""><span class="nm">${esc(p.name)}</span>
-      <span class="lz">${inRound ? Array.from({length: P_LAUNCHES}, (_, i) => `<b class="${i < n ? 'on' : ''}"></b>`).join('') : ''}</span><span class="tt">${p.total}</span></div>`; }).join('');
+      <span class="lz">${p.id === sun ? ic('sun') : inRound ? Array.from({length: L}, (_, i) => `<b class="${i < n || (st.guesses[p.id] || []).some(g => g.hit) ? 'on' : ''}"></b>`).join('') : ''}</span><span class="tt">${p.total}</span></div>`; }).join('');
 }
 function tickPBar(){
   const st = Party.st; const f = $('#ptFill'), t = $('#ptTxt');
   if (!st || !st.round || !f) return;
+  if (st.phase === 'pick'){
+    const left = Math.max(0, (Party.deadline - performance.now()) / 1000), sp = playerOf(st.round.sun);
+    f.style.width = (left / SUN_PICK * 100) + '%'; f.style.background = '#ffd23f';
+    t.textContent = `${(sp ? sp.name : '?').toUpperCase()} IS PICKING · ${Math.ceil(left)}s`;
+    const w = $('#pkTime'); if (w) w.textContent = Math.ceil(left) + 's';
+    // the sun chose a word but didn't press PICK: it goes in by itself just before the time runs out
+    if (st.round.sun === Party.me.id && left < 1.6 && Party.pickSel && !Party.myPick){ const b = $('#sgGo'); b && b.click(); }
+    return;
+  }
   if (st.phase !== 'round'){ f.style.width = '0%'; t.textContent = st.phase === 'reveal' ? 'REVEAL' : ''; return; }
   const left = Math.max(0, (Party.deadline - performance.now()) / 1000), k = left / st.settings.secs;
   f.style.width = (k * 100) + '%'; f.style.background = left < 10 ? '#ff4848' : '#3ee6c4';
-  t.textContent = `ROUND ${st.round.n}/${st.settings.rounds} · ${Math.ceil(left)}s`;
+  t.textContent = `ROUND ${st.round.n}/${roundsOf(st)}${isSunSt(st) ? ' · ' + st.round.tname.toUpperCase() : ''} · ${Math.ceil(left)}s`;
   if (left <= 0 && G && G.mode === 'party' && !G.done){ G.done = true; partyDone(); setFB("Time's up!", false); }
   if (left > 0 && left < 5.5 && Math.ceil(left) !== tickPBar.last){ tickPBar.last = Math.ceil(left); tone(440, .06, 'square', .03); }
 }
@@ -1680,7 +1817,7 @@ function partyReveal(st){
     if (r && r.place === 1) sfx.win(); else tone(330, .3, 'triangle', .05);
     Party.timers.push(setTimeout(() => revealCard(Party.st), 1800)); return;
   }
-  if (G) { G.done = true; }
+  if (G) { G.done = true; if (G.sun && !G.amSun && coreEl.textContent === '?') revealMystery(false); }
   showDock(false); $('#inrow').innerHTML = `<button class="btn wide" id="bRev" style="margin:0 0 8px">${ic('starInk')}ROUND RESULTS</button>`; $('#bRev').onclick = () => revealCard(Party.st);
   // reveal the hidden words with a little pop, one by one
   const myst = planets.filter(p => p.owner);
@@ -1697,10 +1834,11 @@ function revealCard(st){
   if (!st || st.phase !== 'reveal') return;
   const ids = st.round.ids, rows = st.players.filter(p => ids.includes(p.id)).sort((a,b) => b.last - a.last);
   if (st.round.mode === 'race') return raceRevealCard(st, rows);
+  if (st.round.mode === 'sun') return sunRevealCard(st, rows);
   const winners = rows.filter(p => p.last === st.round.best && st.round.best > 0);
-  const last = st.round.n >= st.settings.rounds;
+  const last = st.round.n >= roundsOf(st);
   openOv(`
-    <div class="center" id="pRev"><span class="tag">ROUND ${st.round.n} OF ${st.settings.rounds}</span></div>
+    <div class="center" id="pRev"><span class="tag">ROUND ${st.round.n} OF ${roundsOf(st)}</span></div>
     <div class="center" style="font-family:'Press Start 2P',monospace;font-size:18px;color:#ffd23f;margin:12px 0 4px;text-shadow:2px 2px 0 #c2410c,4px 4px 0 var(--ink)">${ic('sun','style="height:20px;vertical-align:-3px;margin-right:8px"')}${esc(st.round.core.toUpperCase())}</div>
     <div class="verdict" style="margin:10px 0;color:var(--amber)">${winners.length ? ic('trophy') + winners.map(w => esc(w.name.toUpperCase())).join(' & ') + (winners.length > 1 ? ' TIE!' : ' WINS!') : 'NO POINTS THIS ROUND'}</div>
     <div class="rtab">${rows.map((p, i) => `<div class="rr" style="--pc:${p.color}">
@@ -1714,6 +1852,80 @@ function revealCard(st){
     <button class="btn ghost wide" id="pView">${ic('ringed')}VIEW ORBIT</button>`);
   $('#pView').onclick = closeOv;
   if (Party.isHost) $('#pNext').onclick = hostNext;
+}
+function sunRevealCard(st, rows){
+  const sp = playerOf(st.round.sun), N = roundsOf(st), last = st.round.n >= N;
+  const winners = rows.filter(p => p.last === st.round.best && st.round.best > 0);
+  const chip = g => g.hit ? `<span class="chip" style="color:var(--amber)">${ic('sun')}${esc(cap(g.name))} <span style="color:#ffe9a8">THE SUN</span> ${SUN_HIT}</span>`
+    : g.rank === 1 ? `<span class="chip" style="color:#d9ecff">${ic('bmoonIc')}${esc(cap(g.name))} <span style="color:#9fd4ff">BLUE MOON</span> ${ptsOf(g.s)}</span>`
+    : `<span class="chip" style="color:${TIER(g.s).c}">${ic(TIER(g.s).ic)}${esc(cap(g.name))} <span class="mute">${rankTxt(g)}</span> ${ptsOf(g.s)}</span>`;
+  openOv(`
+    <div class="center" id="pRev"><span class="tag">ROUND ${st.round.n} OF ${N}</span></div>
+    <div class="center" style="font-family:'Press Start 2P',monospace;font-size:18px;color:#ffd23f;margin:12px 0 4px;text-shadow:2px 2px 0 #c2410c,4px 4px 0 var(--ink)">${ic('sun','style="height:20px;vertical-align:-3px;margin-right:8px"')}${esc(st.round.core.toUpperCase())}</div>
+    <div class="center mute small">${esc(sp ? sp.name : 'The sun')}'s word · ${esc(st.round.tname)}</div>
+    <div class="verdict" style="margin:10px 0;color:var(--amber)">${winners.length ? ic('trophy') + winners.map(w => esc(w.name.toUpperCase())).join(' & ') + (winners.length > 1 ? ' TIE!' : ' WINS!') : 'NOBODY GOT CLOSE'}</div>
+    <div class="rtab">
+      ${sp ? `<div class="rr sunrow" style="--pc:${sp.color}"><div class="rh">${pIcon(sp)}<b>${esc(sp.name)}</b><span class="mute small">${ic('sun', 'style="margin-right:6px"')}SUN · THEIR AVERAGE</span><span class="rs">+${sp.last}</span></div></div>` : ''}
+      ${rows.map(p => { const gs = (st.guesses[p.id] || []).slice().sort((a, b) => b.s - a.s);
+        return `<div class="rr" style="--pc:${p.color}"><div class="rh">${pIcon(p)}<b>${esc(p.name)}</b><span class="rs">+${p.last}</span></div>
+          <div class="miss">${gs.map(chip).join('') || '<span class="mute small">no launches</span>'}</div></div>`; }).join('')}</div>
+    <p class="center mute small" style="margin:6px 0 0">Closest launch counts. The sun scores everyone's average.</p>
+    ${G && G.word ? closestBlock(G.word, new Set(Object.values(st.guesses || {}).flat().map(g => g.key))) : ''}
+    ${Party.isHost ? `<button class="btn pink wide" id="pNext" style="margin-top:14px">${ic('play')}${last ? 'FINAL RESULTS' : 'NEXT SUN'}</button>`
+                   : `<p class="center mute" style="margin:14px 0 4px">Waiting for the host…</p>`}
+    <button class="btn ghost wide" id="pView">${ic('ringed')}VIEW ORBIT</button>`);
+  $('#pView').onclick = closeOv;
+  if (Party.isHost) $('#pNext').onclick = hostNext;
+}
+// Sun Swap pick phase: the sun gets the word picker; everyone else sees who's picking and the topic
+async function showPick(st){
+  const r = st.round, me = Party.me.id, sp = playerOf(r.sun), N = roundsOf(st);
+  if (G){ G.done = true; G.busy = false; } showDock(false); $('#inrow').innerHTML = ''; setFB('');
+  Party.pickSel = null; Party.myPick = null;
+  if (r.sun !== me){
+    openOv(`<div class="center" id="pPick"><span class="tag">ROUND ${r.n} OF ${N}</span></div>
+      <div class="sunwho">${sp ? pIcon(sp, 30) : ''}<b style="color:${sp ? sp.color : 'var(--cream)'}">${esc((sp ? sp.name : '?').toUpperCase())}</b> IS THE SUN</div>
+      <p class="center" style="margin:6px 0">They're secretly picking a word about</p>
+      <div class="suntopic">${esc(r.tname.toUpperCase())}</div>
+      <p class="center mute small">Then you get <b>${SUN_LAUNCHES} launches</b> to find it. Your closest launch scores, and the word itself is worth ${SUN_HIT}!</p>
+      <div class="center sgtime" id="pkTime"></div>
+      <button class="btn ghost wide" id="pLeave">LEAVE ROOM</button>`, false);
+    $('#pLeave').onclick = () => leaveParty();
+    return;
+  }
+  let S; try { S = await loadSun(); } catch (e){ toast('COULD NOT LOAD TOPICS'); return; }
+  const cur = Party.st; if (!cur || cur.phase !== 'pick' || cur.round.n !== r.n || cur.round.topic !== r.topic) return;
+  const used = sunUsed(cur), all = ((S[r.topic] || {}).cores || []).filter(c => !used.includes(c));
+  const known = all.slice(0, Math.max(24, Math.round(all.length * .6)));   // ideas lean to the better-known words (lists start with them)
+  const ideas = () => known.slice().sort(() => Math.random() - .5).slice(0, 8);
+  sfx.start();
+  openOv(`<div class="center" id="pPick"><span class="tag">ROUND ${r.n} OF ${N}</span></div>
+    <div class="sunwho">${ic('sun', 'style="height:26px"')}YOU'RE THE SUN</div>
+    <div class="suntopic">${esc(r.tname.toUpperCase())}</div>
+    <p class="center small" style="margin:4px 0 0">Pick a secret word. The others get ${SUN_LAUNCHES} launches to find it, and you score <b>their average</b>: make it findable!</p>
+    <div class="sec sgsec">IDEAS <button class="sgc sgmini" id="sgMore">SHUFFLE</button></div>
+    <div class="sgl" id="sgIdeas"></div>
+    <div class="sec">OR ANY OF THE ${all.length}</div>
+    <input type="text" class="namein sgfind" id="sgFind" placeholder="search…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20">
+    <div class="sgl sgall" id="sgAll"></div>
+    <button class="btn pink wide" id="sgGo" style="margin-top:12px" disabled>CHOOSE A WORD</button>
+    <div class="center sgtime" id="pkTime"></div>
+    ${r.rr ? '' : `<button class="btn ghost wide" id="sgNew">NEW TOPIC (ONCE)</button>`}`, false);
+  const chips = ws => ws.map(w => `<button class="sgc ${w === Party.pickSel ? 'on' : ''}" data-w="${esc(w)}">${esc(w.toUpperCase())}</button>`).join('');
+  const wire = box => box.querySelectorAll('.sgc').forEach(b => b.onclick = () => { if (Party.myPick) return;
+    Party.pickSel = b.dataset.w; tone(700, .05); card.querySelectorAll('.sgl .sgc').forEach(x => x.classList.toggle('on', x.dataset.w === Party.pickSel));
+    const go = $('#sgGo'); go.disabled = false; go.textContent = 'PICK ' + Party.pickSel.toUpperCase(); });
+  const showIdeas = () => { const b = $('#sgIdeas'); b.innerHTML = chips(ideas()); wire(b); };
+  const showAll = () => { const q = norm($('#sgFind').value || ''), b = $('#sgAll');
+    const hit = q ? all.filter(w => norm(w).startsWith(q)).concat(all.filter(w => !norm(w).startsWith(q) && norm(w).includes(q))) : all.slice().sort();
+    b.innerHTML = hit.length ? chips(hit) : '<span class="mute small">nothing on this topic matches</span>'; wire(b); };
+  showIdeas(); showAll();
+  $('#sgMore').onclick = () => { tone(520, .04, 'square', .025); showIdeas(); };
+  $('#sgFind').oninput = showAll;
+  $('#sgGo').onclick = () => { const w = Party.pickSel; if (!w || Party.myPick) return;
+    Party.myPick = { n: r.n, core: w, at: performance.now() }; const go = $('#sgGo'); go.disabled = true; go.textContent = 'LOCKED IN…'; sfx.launch();
+    if (Party.isHost) hostSunChose(me, r.n, w); else send({ t: 'pick', n: r.n, core: w }); };
+  const nb = $('#sgNew'); if (nb) nb.onclick = () => { if (Party.myPick) return; nb.disabled = true; if (Party.isHost) hostSunReroll(me, r.n); else send({ t: 'reroll', n: r.n }); };
 }
 function raceRevealCard(st, rows){
   const last = st.round.n >= st.settings.rounds, res = st.round.result, win = playerOf(res[0].id);

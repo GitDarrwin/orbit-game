@@ -9,7 +9,7 @@
 //          oh/{day}     = busiest moment of each hour that day (players on at once) + the day's peak.
 import { getStore } from '@netlify/blobs';
 
-const MODES = ['open', 'daily', 'mystery', 'practice', 'challenge', 'race', 'party', 'lastcall'];
+const MODES = ['open', 'daily', 'mystery', 'practice', 'challenge', 'race', 'party', 'sunswap', 'lastcall'];
 const SRCS = ['web', 'discord', 'app'];
 const store = () => globalThis.__STATS_STORE || getStore({ name: 'orbit-stats', consistency: 'strong' });
 const dayOf = t => new Date(t).toISOString().slice(0, 10);
@@ -31,7 +31,7 @@ async function hit(req){
 }
 
 // ---- who's on right now: everyone who pinged in the last two minutes
-const WHATS = ['menu', 'daily', 'mystery', 'practice', 'challenge', 'race', 'partyrace', 'party', 'lastcall'];
+const WHATS = ['menu', 'daily', 'mystery', 'practice', 'challenge', 'race', 'partyrace', 'party', 'sunswap', 'lastcall'];
 const minute = t => Math.floor(t / 6e4);
 async function onlineNow(S, withWhat){
   const m = minute(Date.now()), [a, b] = await Promise.all([S.list({ prefix: `o/${m}/` }), S.list({ prefix: `o/${m - 1}/` })]);
@@ -95,8 +95,8 @@ async function stats(req){
   return new Response(page(seen.length, days.map((d, i) => rows[i] || { day: d, players: 0, new: 0, src: {}, plays: {}, players_by_mode: {} }), live, oh, ohY), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
-const LABEL = { open: 'Opened', daily: 'Daily', mystery: 'Mystery Sun', practice: 'Practice', challenge: 'Challenge', race: 'Solo race', party: 'Party rounds', lastcall: 'Last Call' };
-const WLABEL = { menu: 'On the menu', daily: 'Daily', mystery: 'Mystery Sun', practice: 'Unlimited', challenge: 'Challenge', race: 'Solo race', partyrace: 'Party race', party: 'Party room', lastcall: 'Last Call' };
+const LABEL = { open: 'Opened', daily: 'Daily', mystery: 'Mystery Sun', practice: 'Practice', challenge: 'Challenge', race: 'Solo race', party: 'Party rounds', sunswap: 'Sun Swap rounds', lastcall: 'Last Call' };
+const WLABEL = { menu: 'On the menu', daily: 'Daily', mystery: 'Mystery Sun', practice: 'Unlimited', challenge: 'Challenge', race: 'Solo race', partyrace: 'Party race', party: 'Party room', sunswap: 'Sun Swap', lastcall: 'Last Call' };
 function page(allTime, rows, live, oh, ohY){
   live = live || { n: 0, what: {}, src: {} }; oh = oh || { hours: Array(24).fill(0), peak: 0, at: 0 };
   const hmax = Math.max(1, ...oh.hours);
