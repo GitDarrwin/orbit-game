@@ -110,6 +110,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#04051a;color:var(--cr
 .fb{min-height:26px;text-align:center;font-size:20px;color:var(--pink);text-shadow:2px 2px 0 var(--ink);margin-bottom:6px}
 .fb.ok{color:var(--teal)}
 .inrow{display:flex;gap:10px;align-items:stretch}
+.shint{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-bottom:6px;font-size:17px;color:var(--cream)}
+.shint[hidden]{display:none}
+.shint>span{font-family:'Press Start 2P',monospace;font-size:9px;color:#ffd23f;margin-right:2px}
+.shint .pi{height:14px}
+.shint i{font-style:normal;background:rgba(18,15,58,.88);box-shadow:0 0 0 2px var(--ink);padding:2px 8px}
+.shint i b{color:#ffd23f;font-weight:normal}
+.shint i.new{animation:shintIn .45s ease-out}
+@keyframes shintIn{0%{transform:scale(.4);background:#ffd23f}60%{transform:scale(1.12)}100%{transform:none}}
 input[type=text]{flex:1;min-width:0;font-family:'VT323',monospace;font-size:30px;padding:8px 14px;background:rgba(8,6,30,.92);color:var(--cream);border:0;outline:0;
   box-shadow:0 -4px 0 0 var(--teal),0 4px 0 0 var(--teal),-4px 0 0 0 var(--teal),4px 0 0 0 var(--teal),0 0 24px rgba(62,230,196,.25)}
 input[type=text]::placeholder{color:#544c98}
@@ -678,6 +686,7 @@ body.home #home{display:block}
 <aside class="side box" id="side"><h3>YOUR ORBIT</h3><div id="glist"><div class="empty">Launch a word to begin…</div></div></aside>
 
 <div class="dock" id="dock">
+  <div class="shint" id="shint" hidden></div>
   <div class="fb" id="fb"></div>
   <div class="inrow" id="inrow"></div>
 </div>
@@ -690,19 +699,19 @@ body.home #home{display:block}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=72"></script>
-<script src="look.js?v=72"></script>
-<script src="app.js?v=72"></script>
-<script src="raceaudio.js?v=72"></script>
-<script src="race3d.js?v=72"></script>
-<script src="race.js?v=72"></script>
-<script src="lastcallaudio.js?v=72"></script>
-<script src="lastcall3d.js?v=72"></script>
-<script src="lastcall.js?v=72"></script>
-<script src="customize.js?v=72"></script>
-<script src="share.js?v=72"></script>
-<script src="home.js?v=72"></script>
-<script src="polish.js?v=72"></script>
-<script src="discord.js?v=72"></script>
+<script src="config.js?v=73"></script>
+<script src="look.js?v=73"></script>
+<script src="app.js?v=73"></script>
+<script src="raceaudio.js?v=73"></script>
+<script src="race3d.js?v=73"></script>
+<script src="race.js?v=73"></script>
+<script src="lastcallaudio.js?v=73"></script>
+<script src="lastcall3d.js?v=73"></script>
+<script src="lastcall.js?v=73"></script>
+<script src="customize.js?v=73"></script>
+<script src="share.js?v=73"></script>
+<script src="home.js?v=73"></script>
+<script src="polish.js?v=73"></script>
+<script src="discord.js?v=73"></script>
 </body>
 </html>

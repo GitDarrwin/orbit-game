@@ -4,6 +4,7 @@
   /tmp/wv/bin/python tools/build_sun.py            # build, write data/sun.json + any missing data/words/<core>.json
   /tmp/wv/bin/python tools/build_sun.py --report   # also print every kept word's top 10 (for a hand check)
   /tmp/wv/bin/python tools/build_sun.py --rebuild  # rebuild the Sun Swap lists that aren't live yet (not on origin/main)
+  then: /tmp/wv/bin/python tools/sun_hints.py      # re-add the hint words to data/sun.json
 
 Same ranking as build_words.py (same vocabulary, filters, no-freebies rule, themes), but it never touches days.json
 or the existing lists: a core that already has a list (a daily or category word) keeps it.

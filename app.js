@@ -737,6 +737,7 @@ function revealCore(){
 }
 function showDock(on){
   const row = $('#inrow');
+  { const sh = $('#shint'); if (sh && !(on && G && G.sun && !G.amSun && G.hintN)) sh.hidden = true; }   // Sun Swap hints only while you're guessing
   if (on){
     row.innerHTML = `<input type="text" id="inp" placeholder="type a word…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24" enterkeyhint="go"><button class="btn" id="bLaunch">${ic('rocket')}LAUNCH</button>`;
     const i = $('#inp'); i.onkeydown = e => { if (e.key === 'Enter') launch(); else if (e.key.length === 1) sfx.key(); }; $('#bLaunch').onclick = launch;
@@ -1272,6 +1273,31 @@ const sunHide = w => btoa(w.split('').reverse().map(c => String.fromCharCode(c.c
 const sunShow = x => { try { return atob(x).split('').map(c => String.fromCharCode(c.charCodeAt(0) ^ 7)).reverse().join(''); } catch (e){ return ''; } };
 const sunUsed = st => (st.sunUsed || []).map(sunShow);   // words already used as suns this game (scrambled too: the state goes to everyone)
 const coreOf = st => st.round.core || (st.round.cx ? sunShow(st.round.cx) : '');
+// three hints drop during the round: a warm word from the secret word's list (~#40-90), its letter count, its first letter
+const SUN_HINT_AT = [.25, .5, .75];
+function sunHints(word, topic){
+  const ck = word.core, w = String(word.w || ck).toLowerCase();
+  // the warm word is hand-checked per secret word in data/sun.json (a familiar word from its #12-45, see tools/sun_hints.py)
+  const pre = DATA.sun && DATA.sun[topic] && DATA.sun[topic].hints && DATA.sun[topic].hints[ck];
+  const preE = pre && (word.byKey.get(norm(pre)) || null);
+  let h = 0; for (const c of ck) h = (h * 31 + c.charCodeAt(0)) >>> 0;   // the same pick on every player's screen
+  const ok = e => e && e.rank >= 35 && !/\s/.test(e.name) && !e.key.includes(ck) && !ck.includes(e.key) && e.key.slice(0, 4) !== ck.slice(0, 4);
+  let warm = preE; for (let k = 0; k < 120 && !warm; k++){ const e = word.entries[40 + (h + k) % 55]; if (ok(e)) warm = e; }
+  const letters = w.replace(/[^a-z]/g, '');
+  return [warm ? { k: 'warm', html: `warm word <b>${esc(warm.name.toUpperCase())}</b> <span class="mute">#${warm.rank}</span>`, plain: `warm word ${warm.name.toUpperCase()} (#${warm.rank})` } : null,
+          { k: 'len', html: `<b>${letters.length}</b> letters`, plain: `${letters.length} letters` },
+          { k: 'first', html: `starts with <b>${esc(letters[0].toUpperCase())}</b>`, plain: `starts with ${letters[0].toUpperCase()}` }].filter(Boolean);
+}
+function sunHintTick(st, left){
+  if (!G || !G.sun || !G.hints) return;
+  const el = $('#shint'), k = 1 - left / st.settings.secs;
+  let n = SUN_HINT_AT.filter(t => k >= t).length; n = Math.min(n, G.hints.length);
+  if (n <= (G.hintN || 0)) return;
+  G.hintN = n; const h = G.hints[n - 1];
+  if (G.amSun) toast(`HINT FOR THEM: ${h.plain.toUpperCase()}`);
+  else if (!G.done){ [880, 1175].forEach((f, i) => tone(f, .1, 'triangle', .04, 0, i * .07)); }
+  if (el && !G.amSun && !G.done){ el.innerHTML = `${ic('star')}<span>HINTS</span>` + G.hints.slice(0, n).map((x, i) => `<i class="${i === n - 1 ? 'new' : ''}">${x.html}</i>`).join(''); el.hidden = false; }
+}
 const sunScore = gs => gs.some(g => g.hit) ? SUN_HIT : gs.reduce((a, g) => Math.max(a, ptsOf(g.s)), 0);
 async function loadSun(){ if (!DATA.sun) DATA.sun = await fetch('data/sun.json').then(r => { if (!r.ok) throw new Error('sun'); return r.json(); }); return DATA.sun; }
 // did they say the hidden word? (plural/singular, a listed alias, or a one-letter typo in a longer word)
@@ -1571,7 +1597,7 @@ function hostEnd(kind){
   if (kind === 'party' && (st.phase === 'reveal' || st.phase === 'round' || st.phase === 'pick')){ st.phase = 'final'; hostBroadcast(); }
 }
 function hostAgain(){
-  const st = Party.st; st.phase = 'lobby'; st.round = null; st.guesses = {}; st.used = []; st.sunTotal = null; st.sunTurns = {}; st.topics = []; st.sunUsed = [];
+  const st = Party.st; st.phase = 'lobby'; st.round = null; st.guesses = {}; st.used = []; st.gid = Math.random().toString(36).slice(2, 8); st.sunTotal = null; st.sunTurns = {}; st.topics = []; st.sunUsed = [];
   st.players = st.players.filter(p => !p.gone); st.players.forEach(p => { p.total = 0; p.last = 0; p.wins = 0; });
   hostBroadcast();
 }
@@ -1641,7 +1667,7 @@ async function onState(st){
   document.body.classList.toggle('phost', Party.isHost && (st.phase === 'round' || st.phase === 'reveal' || st.phase === 'pick'));
   if (!document.body.classList.contains('phost')) $('#endMenu').classList.remove('on');
   renderPBar();
-  if (st.phase === 'lobby'){ if (prevPhase && prevPhase !== 'lobby'){ G = null; clearScene(); renderHUD(); Party.shownRound = 0; } if (prevPhase !== 'lobby' || $('#lobby')) lobby(); Party.shownPhase = 'lobby'; return; }
+  if (st.phase === 'lobby'){ if (prevPhase && prevPhase !== 'lobby'){ G = null; clearScene(); renderHUD(); Party.shownRound = 0; } Party.pending = null; Party.myPick = null; Party.finRound = 0; if (prevPhase !== 'lobby' || $('#lobby')) lobby(); Party.shownPhase = 'lobby'; return; }
   if (st.phase === 'round' && st.round.mode === 'race'){
     if (Party.shownRound !== st.round.n){ Party.shownRound = st.round.n; Party.shownPhase = 'round';
       const ids = st.round.ids;
@@ -1741,10 +1767,12 @@ function planetIcon(c){ return planetIconCache[c] || (planetIconCache[c] = spher
 async function startPartyRound(st, silentReveal){
   stopRace();
   const sunM = isSunSt(st), core = coreOf(st);
+  if (sunM) await loadSun().catch(() => {});   // for the hint words
   let word; try { word = await loadWord(core); } catch(e){ toast('COULD NOT LOAD WORD'); return; }
   clearScene(); Party.seen = new Set(); track(sunM ? 'sunswap' : 'party');
   const playing = st.round.ids.includes(Party.me.id), amSun = sunM && st.round.sun === Party.me.id, sp = sunM ? playerOf(st.round.sun) : null;
-  G = { mode: 'party', sun: sunM, amSun, day: dayNum(), wi: core, word, guesses: [], landed: 0, done: !playing || !!silentReveal, busy: false };
+  G = { mode: 'party', sun: sunM, amSun, day: dayNum(), wi: core, word, guesses: [], landed: 0, done: !playing || !!silentReveal, busy: false, hints: sunM ? sunHints(word, st.round.topic) : null, hintN: 0 };
+  { const sh = $('#shint'); if (sh){ sh.hidden = true; sh.innerHTML = ''; } }
   layout();
   if (sunM && !amSun && !silentReveal){ coreEl.style.fontSize = Math.round(coreFont() * 1.8) + 'px'; coreEl.textContent = '?'; sunBoost = 1.3; burst(CX, CY, '#ffd23f', 50, .15); }   // the word stays hidden
   else revealCore();
@@ -1772,7 +1800,7 @@ function syncMystery(st){
   });
 }
 function partyLaunched(g){ const m = { key: g.key, name: g.name, s: g.s, rank: g.rank, ...(g.hit ? { hit: true } : {}) }; if (Party.isHost) return hostRecordGuess(Party.me.id, m);
-  const n = Party.st && Party.st.round ? Party.st.round.n : 0; if (!Party.pending || Party.pending.n !== n) Party.pending = { n, gs: [], at: 0 };
+  const n = Party.st && Party.st.round ? Party.st.round.n : 0, gid = Party.st && Party.st.gid; if (!Party.pending || Party.pending.n !== n || Party.pending.gid !== gid) Party.pending = { n, gid, gs: [], at: 0 };
   Party.pending.gs.push(m); Party.pending.at = performance.now(); send({ t: 'guess', g: m }); }
 // after a connection blip, anything the host never got is sent again (the host ignores duplicates)
 function partyResend(st){
@@ -1781,7 +1809,7 @@ function partyResend(st){
   if (st.phase === 'pick' && st.round.sun === me && MP && MP.n === st.round.n && now - MP.at > 2500){ MP.at = now; send({ t: 'pick', n: MP.n, core: MP.core }); }
   if (st.phase !== 'round') return;
   const P = Party.pending;
-  if (P && P.n === st.round.n && now - P.at > 2500){ const have = st.guesses && st.guesses[me] || [];
+  if (P && P.n === st.round.n && P.gid === st.gid && now - P.at > 2500){ const have = st.guesses && st.guesses[me] || [];
     const miss = P.gs.filter(g => !have.some(x => x.key === g.key || (g.hit && x.hit))); if (miss.length){ P.at = now; miss.forEach(g => send({ t: 'guess', g })); } }
   // only a finish from THIS round: when the next round's first state arrives, RACE still holds the last race's finish
   if (st.round.mode === 'race' && Party.finRound === st.round.n && window.RACE_ON && RACE.me && RACE.me.fin != null && st.fin && !st.fin[me] && now - (Party.finAt || 0) > 2500){
@@ -1821,6 +1849,7 @@ function tickPBar(){
   const left = Math.max(0, (Party.deadline - performance.now()) / 1000), k = left / st.settings.secs;
   f.style.width = (k * 100) + '%'; f.style.background = left < 10 ? '#ff4848' : '#3ee6c4';
   t.textContent = `ROUND ${st.round.n}/${roundsOf(st)}${isSunSt(st) ? ' · ' + st.round.tname.toUpperCase() : ''} · ${Math.ceil(left)}s`;
+  if (isSunSt(st)) sunHintTick(st, left);
   if (left <= 0 && G && G.mode === 'party' && !G.done){ G.done = true; partyDone(); setFB("Time's up!", false); }
   if (left > 0 && left < 5.5 && Math.ceil(left) !== tickPBar.last){ tickPBar.last = Math.ceil(left); tone(440, .06, 'square', .03); }
 }
