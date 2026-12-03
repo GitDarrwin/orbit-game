@@ -269,6 +269,11 @@ input[type=text].czin{font-size:24px;padding:4px 10px;width:100%;box-shadow:0 0 
 #mele .mbro{position:absolute;bottom:4%;height:min(78vh,120vw);width:auto;filter:drop-shadow(8px 8px 0 #05041a);animation:mslideL .55s cubic-bezier(.15,1.5,.4,1) .15s both,mbob .6s steps(2) 1s infinite}
 #mele.ml .mbro{left:15%}
 #mele.mr .mbro{right:15%;transform:scaleX(-1);animation-name:mslideR,mbob}
+#mele .mpic{position:absolute;bottom:7%;height:min(50vh,58vw);width:auto;aspect-ratio:1;object-fit:cover;image-rendering:auto;border:clamp(5px,1vw,10px) solid #f4f2ff;outline:clamp(3px,.6vw,6px) solid #d4202a;box-shadow:10px 10px 0 #05041a;animation:mpicL .55s cubic-bezier(.15,1.5,.4,1) .15s both,mbob .6s steps(2) 1s infinite}
+#mele.ml .mpic{left:6%;rotate:-3deg}
+#mele.mr .mpic{right:6%;rotate:3deg;animation-name:mpicR,mbob}
+@keyframes mpicL{from{transform:translateX(-130vw) rotate(-14deg)}}
+@keyframes mpicR{from{transform:translateX(130vw) rotate(14deg)}}
 #mele .mtop,#mele .mname,#mele .mcry,#mele .mcry2,#mele .mtap{position:absolute;font-family:'Press Start 2P',monospace;text-align:center;width:60%}
 #mele.ml .mtop,#mele.ml .mname,#mele.ml .mcry,#mele.ml .mcry2,#mele.ml .mtap{right:3%}
 #mele.mr .mtop,#mele.mr .mname,#mele.mr .mcry,#mele.mr .mcry2,#mele.mr .mtap{left:3%}
@@ -279,7 +284,7 @@ input[type=text].czin{font-size:24px;padding:4px 10px;width:100%;box-shadow:0 0 
 #mele .mtap{bottom:4%;font-size:9px;color:#ffc2c8;opacity:.8;animation:mpop .3s 2s both}
 #mele i{position:absolute;width:22px;height:22px;transform:scale(0);box-shadow:0 0 0 4px #05041a;animation:mboom .6s ease-out both}
 #mele.mr i{animation-name:mboom}
-@media (max-aspect-ratio:1/1){ #mele .mbig{top:auto;bottom:47%;width:min(46vw,300px)} #mele.ml .mbig{left:6%} #mele.mr .mbig{right:6%} #mele.ml .mbro{left:30%} #mele.mr .mbro{right:30%} #mele .mbro{height:min(52vh,92vw);bottom:3%} #mele .mtop,#mele .mname,#mele .mcry,#mele .mcry2,#mele .mtap{width:94%;left:3%;right:3%} #mele .mname{top:16%} #mele .mcry{top:34%} #mele .mcry2{top:43%} #mele .mtop{top:5%} }
+@media (max-aspect-ratio:1/1){ #mele .mbig{top:auto;bottom:44%;width:min(38vw,240px)} #mele .mpic{height:min(46vh,62vw)} #mele.ml .mbig{left:6%} #mele.mr .mbig{right:6%} #mele.ml .mbro{left:30%} #mele.mr .mbro{right:30%} #mele .mbro{height:min(52vh,92vw);bottom:3%} #mele .mtop,#mele .mname,#mele .mcry,#mele .mcry2,#mele .mtap{width:94%;left:3%;right:3%} #mele .mname{top:14%} #mele .mcry{top:29%} #mele .mcry2{top:36%} #mele .mtop{top:5%} }
 @keyframes mspin{to{transform:rotate(360deg)}}
 @keyframes mbob{50%{translate:0 -1.2%}}
 @keyframes mstripe{from{transform:translateY(-50%) rotate(-8deg) scaleX(0)}}
@@ -685,19 +690,19 @@ body.home #home{display:block}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=70"></script>
-<script src="look.js?v=70"></script>
-<script src="app.js?v=70"></script>
-<script src="raceaudio.js?v=70"></script>
-<script src="race3d.js?v=70"></script>
-<script src="race.js?v=70"></script>
-<script src="lastcallaudio.js?v=70"></script>
-<script src="lastcall3d.js?v=70"></script>
-<script src="lastcall.js?v=70"></script>
-<script src="customize.js?v=70"></script>
-<script src="share.js?v=70"></script>
-<script src="home.js?v=70"></script>
-<script src="polish.js?v=70"></script>
-<script src="discord.js?v=70"></script>
+<script src="config.js?v=71"></script>
+<script src="look.js?v=71"></script>
+<script src="app.js?v=71"></script>
+<script src="raceaudio.js?v=71"></script>
+<script src="race3d.js?v=71"></script>
+<script src="race.js?v=71"></script>
+<script src="lastcallaudio.js?v=71"></script>
+<script src="lastcall3d.js?v=71"></script>
+<script src="lastcall.js?v=71"></script>
+<script src="customize.js?v=71"></script>
+<script src="share.js?v=71"></script>
+<script src="home.js?v=71"></script>
+<script src="polish.js?v=71"></script>
+<script src="discord.js?v=71"></script>
 </body>
 </html>

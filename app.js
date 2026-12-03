@@ -692,16 +692,19 @@ function meleUnlock(){
   el.innerHTML = `<div class="mrays"></div><div class="mstripe"></div>${boom}
     <div class="mbig"><b class="mpole"></b>${Array.from({ length: 24 }, (_, k) => `<span style="background-image:url(${tongaFlag()});background-position:${(k / 23 * 100).toFixed(3)}% 0;animation-delay:${-k * .07}s"></span>`).join('')}</div>
     <div class="mtop">NEW BRO UNLOCKED!</div>
-    <img class="mbro" src="${meleSprite()}" alt="Mele">
+    <img class="mpic" src="assets/mele.jpg" alt="Mele">
     <div class="mname">MELE</div>
     <div class="mcry">MATE MA'A TONGA!</div><div class="mcry2">TONGA 'E! ${tongaFlagSvg(22)}</div>
     <div class="mtap">tap to carry on</div>`;
   document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
   // the sound: a whoosh, the slam, a fanfare, and the cry
   tone(180, .35, 'sawtooth', .05, 900); tone(90, .3, 'square', .07, 40, .32);
-  meleJam(.45);
+  // her song (the drop lands as she slams in); the synth sting if it can't play
+  let song = null;
+  if (!muted){ song = new Audio('assets/mele.mp3'); song.volume = .85; song.play().catch(() => meleJam(.45)); }
   const shake = document.getElementById('app') || document.body; shake.classList.add('mshake'); setTimeout(() => shake.classList.remove('mshake'), 500);
-  const close = () => { if (!el.isConnected || el.classList.contains('off')) return; el.classList.add('off'); setTimeout(() => el.remove(), 450); };
+  const close = () => { if (!el.isConnected || el.classList.contains('off')) return; el.classList.add('off'); setTimeout(() => el.remove(), 450);
+    if (song){ const s0 = song; let v = s0.volume; const f = setInterval(() => { v -= .1; if (v <= 0){ clearInterval(f); s0.pause(); } else s0.volume = v; }, 50); } };
   el.onclick = close; setTimeout(close, 4600);
 }
 
