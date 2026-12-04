@@ -14,7 +14,7 @@ export default async (req) => {
     p.av = m && m.ok ? avatarURL(guild, p.id, m.data, m.data.user || {}) : avatarURL(guild, p.id);
   }));
   const png = await renderCard(mode, day, players);
-  return new Response(png, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=31536000, immutable', 'netlify-cdn-cache-control': 'public, max-age=31536000, immutable' } });
+  return new Response(png, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=31536000, immutable', 'netlify-cdn-cache-control': 'public, max-age=31536000, immutable, durable' } });
 };
 
 export const config = { path: '/api/discord-card' };

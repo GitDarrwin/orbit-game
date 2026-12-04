@@ -1,6 +1,6 @@
 // Called by the game (inside Discord) when someone finishes the Daily or Mystery Sun.
 // Saves their result and posts / updates the server's message for the day ("Ana and Kasun were playing").
-import { store, dayNum, discord, json, dayMessage, playersFor, channelCandidates, orbitChannel, avatarURL } from '../lib/orbit.mjs';
+import { store, dayNum, discord, json, dayMessage, playersFor, channelCandidates, orbitChannel, avatarURL, warmCards } from '../lib/orbit.mjs';
 
 const GRID = new Set(['🌕', '🌔', '🌓', '🌒', '🔥', '🟠', '🟡', '🔵', '☀️', '🧊', '☀']);
 const int = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+v || 0)));
@@ -42,6 +42,7 @@ export default async (req) => {
   } else if (p.av !== av){ p.av = av; await S.setJSON(key, p); }     // picture changed: keep the results card current
 
   const msg = dayMessage(day, await playersFor(S, day, guild_id), guild_id);
+  await warmCards(msg);   // draw the pictures first, so they're ready when Discord asks
   const mkey = `msg/${day}/${guild_id}`;
   const edit = async m => { const r = await discord(`/channels/${m.channel}/messages/${m.id}`, { method: 'PATCH', body: msg }); return r.ok; };
   let saved = await S.get(mkey, { type: 'json' });

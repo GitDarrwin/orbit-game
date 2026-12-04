@@ -42,6 +42,13 @@ export function cardURL(day, guild, mode, players){
   const q = `d=${day}&g=${guild}&m=${mode}&v=${v}`;
   return `${SITE}/api/discord-card?${q}&s=${sign(q)}`;
 }
+// Draw the message's result pictures before Discord asks for them. Discord fetches a picture the moment a message is
+// posted or edited, gives up if it's slow (a cold start plus everyone's profile pictures), and never retries that link.
+// Asking first puts the finished picture in the CDN, so Discord's fetch is instant.
+export async function warmCards(msg){
+  const urls = (msg.embeds || []).map(e => e.image && e.image.url).filter(Boolean);
+  await Promise.all(urls.map(u => fetch(u, { signal: AbortSignal.timeout(6000) }).then(r => r.arrayBuffer()).catch(() => {})));
+}
 export function cardOK(sp){
   const q = `d=${sp.get('d')}&g=${sp.get('g')}&m=${sp.get('m')}&v=${sp.get('v')}`;
   return /^\d{1,6}$/.test(sp.get('d') || '') && /^\d{5,25}$/.test(sp.get('g') || '') && ['daily', 'mystery'].includes(sp.get('m')) && sp.get('s') === sign(q);
