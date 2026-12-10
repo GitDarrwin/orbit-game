@@ -34,10 +34,14 @@ export default async (req) => {
   const p = (await S.get(key, { type: 'json' })) || { id: me.data.id };
   const already = !!p[mode];
   const av = avatarURL(guild_id, me.data.id, member.data, me.data);
-  if (!already){
-    p.name = name; p.av = av;
-    const ranks = Array.isArray(b.ranks) ? b.ranks.slice(0, 12).map(r => int(r, 0, 5000)) : undefined;
-    p[mode] = mode === 'daily' ? { score: int(b.score, 0, 800), best: int(b.best, 0, 5000), grid, ...(ranks ? { ranks } : {}) } : { won: !!b.won, k: int(b.k, 1, 6), grid };
+  const ranks = Array.isArray(b.ranks) ? b.ranks.slice(0, 12).map(r => int(r, 0, 5000)) : undefined;
+  const got = mode === 'daily' ? { score: int(b.score, 0, 800), best: int(b.best, 0, 5000), grid, ...(ranks ? { ranks } : {}) } : { won: !!b.won, k: int(b.k, 1, 6), grid };
+  // Played on two devices (phone and computer keep separate progress)? The second game already knew the answer, so of
+  // two different finishes the WORSE one stands: a Mystery Sun solved in 1/6 after a 5/6 elsewhere still shows 5/6.
+  const worse = (o, n) => mode === 'daily' ? n.score < o.score : (o.won && !n.won) || (o.won === n.won && n.k > o.k);
+  if (!already || worse(p[mode], got)){
+    if (already) console.log(`[discord-result] ${me.data.username} sent a worse ${mode} result (another device?): keeping that one`);
+    p.name = name; p.av = av; p[mode] = got;
     await S.setJSON(key, p);
   } else if (p.av !== av){ p.av = av; await S.setJSON(key, p); }     // picture changed: keep the results card current
 

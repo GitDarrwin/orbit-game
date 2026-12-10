@@ -80,7 +80,7 @@
     D.user = auth.user; D.token = access_token; D.channelId = sdk.channelId; D.guildId = sdk.guildId;
     if (!store.get('orbit:name', '')){ const nm = (auth.user.global_name || auth.user.username || '').replace(/[^\w .-]/g, '').trim().slice(0, 12); if (nm) store.set('orbit:name', nm); }
     D.live = true; update(); D.paint();
-    if (D.pending){ const r = D.pending; D.pending = null; D.report(r); }
+    if (D.pending && D.pending.length){ const rs = D.pending; D.pending = null; rs.forEach(r => D.report(r)); }
     setInterval(update, 2000);
   }
   // send a finished Daily / Mystery Sun to the channel's results post (needs the ORBIT bot in that server)
@@ -91,22 +91,25 @@
     : !D.guildId ? 'In a DM: results only post in server channels'
     : 'Signed in · Daily and Mystery Sun results post in this server';
   D.paint = () => { const el = document.getElementById('dcLine'); if (el) el.textContent = D.line(); };
-  D.report = r => {
+  D.report = (r, tries = 0) => {
     if (D.failed){ say('NOT POSTED: DISCORD SIGN-IN FAILED'); return; }
-    if (!D.live){ D.pending = r; return; }                                    // still signing in: send once ready
+    if (!D.live){ (D.pending = D.pending || []).push(r); return; }           // still signing in: send once ready (Daily and Mystery Sun can both be waiting)
     if (!D.token || !D.channelId){ say('NOT POSTED: NO CHANNEL'); return; }
     if (!D.guildId){ say('NOT POSTED: RESULTS ONLY POST IN SERVERS, NOT DMS'); return; }
-    say('POSTING RESULT TO DISCORD…');
+    if (!tries) say('POSTING RESULT TO DISCORD…');
+    // a slow or dropped reply (a cold server, a flaky phone connection) is tried again twice before giving up
+    const again = why => { if (tries < 2){ console.warn('[orbit] results post failed, trying again:', why); setTimeout(() => D.report(r, tries + 1), tries ? 8000 : 3000); return true; } return false; };
     fetch('/.proxy/api/discord-result', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...r, access_token: D.token, channel_id: D.channelId, guild_id: D.guildId }) })
       .then(x => x.json().catch(() => ({ ok: false, error: 'http ' + x.status }))).then(j => {
         if (j.posted || j.edited) say(j.already ? 'RESULT IS IN THE CHANNEL POST' : 'RESULT POSTED TO THE CHANNEL');
+        else if (/^http 5/.test(j.error || '') && again(j.error)) return;
         else { console.warn('[orbit] results post:', j);
           say(/not in this server/i.test(j.error || '') ? 'ADD THE ORBIT BOT TO THIS SERVER TO POST RESULTS'
             : /access|permission/i.test(j.error || '') || j.status === 403 ? "ORBIT BOT CAN'T POST IN ANY CHANNEL HERE"
             : j.error === 'bot not configured' ? 'RESULTS BOT NOT SET UP YET'
             : 'COULD NOT POST: ' + String(j.error || 'unknown').toUpperCase().slice(0, 40)); }
-      }).catch(e => { console.warn('[orbit] results post failed', e); say('COULD NOT REACH THE SERVER'); });
+      }).catch(e => { if (!again(e)) { console.warn('[orbit] results post failed', e); say('COULD NOT REACH THE SERVER'); } });
   };
   init().catch(e => { console.warn('[orbit] Discord setup failed; the game still works, just without status updates.', e);
     D.failed = String(e && e.message || e).slice(0, 60); D.paint(); setTimeout(() => say('DISCORD SIGN-IN FAILED: ' + D.failed.toUpperCase()), 1500); });
