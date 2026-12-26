@@ -81,6 +81,7 @@
     if (!store.get('orbit:name', '')){ const nm = (auth.user.global_name || auth.user.username || '').replace(/[^\w .-]/g, '').trim().slice(0, 12); if (nm) store.set('orbit:name', nm); }
     D.live = true; update(); D.paint();
     if (D.pending && D.pending.length){ const rs = D.pending; D.pending = null; rs.forEach(r => D.report(r)); }
+    if (D.guildId) D.sync();
     setInterval(update, 2000);
   }
   // send a finished Daily / Mystery Sun to the channel's results post (needs the ORBIT bot in that server)
@@ -91,6 +92,14 @@
     : !D.guildId ? 'In a DM: results only post in server channels'
     : 'Signed in · Daily and Mystery Sun results post in this server';
   D.paint = () => { const el = document.getElementById('dcLine'); if (el) el.textContent = D.line(); };
+  // today's results from your other devices (phone vs laptop keep separate progress): the game shows them as played
+  D.sync = (tries = 0) => {
+    if (!D.token || !D.guildId || !D.channelId || typeof dayNum !== 'function') return;
+    fetch('/.proxy/api/discord-result', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sync: true, day: dayNum(), access_token: D.token, channel_id: D.channelId, guild_id: D.guildId }) })
+      .then(x => x.json()).then(j => { if (j && j.ok && typeof orbitRemote === 'function') orbitRemote(j); })
+      .catch(e => { if (tries < 1) setTimeout(() => D.sync(tries + 1), 4000); else console.warn('[orbit] could not fetch today\'s results', e); });
+  };
   D.report = (r, tries = 0) => {
     if (D.failed){ say('NOT POSTED: DISCORD SIGN-IN FAILED'); return; }
     if (!D.live){ (D.pending = D.pending || []).push(r); return; }           // still signing in: send once ready (Daily and Mystery Sun can both be waiting)

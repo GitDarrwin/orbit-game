@@ -895,7 +895,7 @@ function finish(){
   if (G.mode === 'daily'){
     store.set('orbit:dp:'+G.day, null);
     store.set('orbit:d:'+G.day, {g:G.guesses.map(g=>g.key), gs:G.guesses.map(g=>({key:g.key,name:g.name,s:g.s,rank:g.rank})), total});
-    if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: G.day, score: total, best: bestRank(G.guesses), grid: G.guesses.map(g => TIERG(g).em).join(''), ranks: G.guesses.map(g => g.rank || 0) });
+    if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: G.day, score: total, best: bestRank(G.guesses), grid: G.guesses.map(g => TIERG(g).em).join(''), ranks: G.guesses.map(g => g.rank || 0), words: G.guesses.map(g => g.name) });
     const st = store.get('orbit:stats', {played:0,streak:0,best:0,last:0});
     if (st.last !== G.day){ st.played++; st.streak = st.last === G.day-1 ? st.streak+1 : 1; st.last = G.day; st.best = Math.max(st.best,total); store.set('orbit:stats', st);
       if (typeof LOOK !== 'undefined') LOOK.best('bs', st.streak); }
@@ -1040,7 +1040,7 @@ async function startMystery(){
     prog.gs.forEach(g => { G.guesses.push(g); if (g.rank && !g.hit) addPlanet(g, { instant: true, noPts: true }); if (!g.hit) showClue(true); });
     G.landed = G.guesses.length;
     if (saved){ G.done = true; G.score = saved.score; if (saved.won) revealMystery(true); else coreEl.textContent = word.w.toUpperCase(); renderHUD(); showDock(false);
-      if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'mystery', day: n, won: !!saved.won, k: saved.gs.length, grid: saved.gs.map(g => g.hit ? '☀️' : g.far ? '🧊' : TIER(g.s).em).join('') });
+      if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'mystery', day: n, won: !!saved.won, k: saved.gs.length, grid: saved.gs.map(g => g.hit ? '☀️' : g.far ? '🧊' : TIER(g.s).em).join(''), words: saved.gs.map(g => g.name) });
       setTimeout(() => G && G.mode === 'mystery' && mysteryCard(), 600); return; }
     renderHUD();
   }
@@ -1093,7 +1093,7 @@ function mysteryEnd(won){
   if (won && !store.get('orbit:m:' + n, null) && typeof LOOK !== 'undefined') LOOK.bump('mw');
   if (won){ store.set('orbit:m:' + n, { won: true, score: G.score, gs: G.guesses.map(g => ({ key: g.key, name: g.name, s: g.s, rank: g.rank, hit: !!g.hit, far: !!g.far })) }); store.set('orbit:mp:' + n, null); }
   const em = G.guesses.map(g => g.hit ? '☀️' : g.far ? '🧊' : TIER(g.s).em).join('');
-  if (!G.reported && window.DISCORD && DISCORD.report){ G.reported = true; DISCORD.report({ mode: 'mystery', day: n, won, k, grid: em }); }
+  if (!G.reported && window.DISCORD && DISCORD.report){ G.reported = true; DISCORD.report({ mode: 'mystery', day: n, won, k, grid: em, words: G.guesses.map(g => g.name) }); }
   mysteryCard(won);
 }
 // the Mystery Sun results card (also what SEE RESULTS opens after a Mystery Sun)
@@ -1142,6 +1142,37 @@ function picker(){
   $('#pkRace').onclick = () => startSoloRace(store.get('orbit:pack', 'all'));
   $('#pkBack').onclick = intro;
 }
+// Inside Discord: today's Daily / Mystery Sun finished on another device (phone vs laptop keep separate progress) is
+// written into this device's save, so it shows as played (with the same board) instead of a fresh run.
+async function orbitRemote(j){
+  const n = j.day; if (n !== dayNum()) return;
+  let changed = false;
+  try {
+    if (j.daily && Array.isArray(j.daily.words) && j.daily.words.length && !store.get('orbit:d:' + n, null)){
+      const W = await loadWord(dailyWord(n));
+      const gs = j.daily.words.map(w => find(W, w)).filter(e => e && !e.far).map(e => ({ key: e.key, name: e.name, s: e.s, rank: e.rank }));
+      if (gs.length){
+        store.set('orbit:d:' + n, { g: gs.map(g => g.key), gs, total: j.daily.score, remote: true }); store.set('orbit:dp:' + n, null);
+        const st = store.get('orbit:stats', { played: 0, streak: 0, best: 0, last: 0 });
+        if (st.last !== n){ st.played++; st.streak = st.last === n - 1 ? st.streak + 1 : 1; st.last = n; st.best = Math.max(st.best, j.daily.score); store.set('orbit:stats', st); }
+        changed = 'daily';
+      }
+    }
+    if (j.mystery && Array.isArray(j.mystery.words) && j.mystery.words.length && !store.get('orbit:m:' + n, null)){
+      const W = await loadWord(mysteryWord(n)), grid = [...String(j.mystery.grid || '').replace(/\uFE0F/g, '')];
+      const gs = j.mystery.words.map((w, i) => { const hit = grid[i] === '☀', e = !hit && find(W, w);
+        return hit ? { key: W.core, name: W.w, s: 100, rank: 0, hit: true, far: false } : e && !e.far ? { key: e.key, name: e.name, s: e.s, rank: e.rank, hit: false, far: false } : { key: norm(w), name: w, s: 0, rank: 0, hit: false, far: true }; });
+      store.set('orbit:m:' + n, { won: !!j.mystery.won, score: j.mystery.won ? (MYS_PTS[gs.length - 1] || 10) : 0, gs, remote: true }); store.set('orbit:mp:' + n, null);
+      changed = changed || 'mystery';
+    }
+  } catch (e){ console.warn('[orbit] could not apply results from another device', e); return; }
+  if (!changed) return;
+  toast('TODAY\'S RESULT FROM YOUR OTHER DEVICE IS LOADED');
+  // on a menu: redraw it so it says VIEW TODAY'S ORBIT; mid-way through a fresh copy of that game: show the real one
+  if (G && !G.done && G.mode === 'daily' && store.get('orbit:d:' + n, null)) restoreDaily(n, store.get('orbit:d:' + n));
+  else if (G && !G.done && G.mode === 'mystery' && store.get('orbit:m:' + n, null)) startMystery();
+  else if (!document.body.classList.contains('ingame') && !document.body.classList.contains('inparty')) intro();
+}
 async function restoreDaily(n, saved){
   document.body.classList.add('ingame');
   stopRace();
@@ -1154,7 +1185,7 @@ async function restoreDaily(n, saved){
   const got = new Set(saved.g); G.word.entries.slice(0,10).filter(e=>!got.has(e.key)).slice(0,5).forEach(e => addPlanet(e,{ghost:true,instant:true}));
   renderHUD(); showDock(false); setFB(''); results();
   // inside Discord: make sure today's result is in the channel's post (the server ignores repeats)
-  if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: n, score: saved.total ?? G.guesses.reduce((a, g) => a + ptsOf(g.s), 0), best: bestRank(G.guesses), grid: G.guesses.map(g => TIERG(g).em).join(''), ranks: G.guesses.map(g => g.rank || 0) });
+  if (window.DISCORD && DISCORD.report) DISCORD.report({ mode: 'daily', day: n, score: saved.total ?? G.guesses.reduce((a, g) => a + ptsOf(g.s), 0), best: bestRank(G.guesses), grid: G.guesses.map(g => TIERG(g).em).join(''), ranks: G.guesses.map(g => g.rank || 0), words: G.guesses.map(g => g.name) });
 }
 
 function results(){

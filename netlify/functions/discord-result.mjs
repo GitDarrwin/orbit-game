@@ -16,13 +16,19 @@ export default async (req) => {
   const { access_token, channel_id, guild_id, mode } = b || {}, day = int(b && b.day, 0, 1e6);
   const bad = why => { console.log('[discord-result] refused:', why); return json({ error: why }, 400); };
   if (typeof access_token !== 'string' || access_token.length > 200 || !ID.test(channel_id || '') || !ID.test(guild_id || '')) return bad('bad request');
-  if (mode !== 'daily' && mode !== 'mystery') return bad('bad mode');
+  if (!b.sync && mode !== 'daily' && mode !== 'mystery') return bad('bad mode');
   if (Math.abs(day - dayNum()) > 1) return bad(`wrong day (${day}, server says ${dayNum()})`);
   const grid = typeof b.grid === 'string' ? [...b.grid.replace(/️/g, '')].filter(ch => GRID.has(ch)).slice(0, 12).join('').replace(/☀/g, '☀️') : '';
 
   // who is this, and are they really in that server? (so nobody can post as someone else, or into other servers)
   const me = await discord('/users/@me', { token: access_token });
   if (!me.ok || !me.data.id){ console.log('[discord-result] could not identify the player:', me.status); return json({ error: 'not signed in' }, 401); }
+  // "what did I already play today?": the game asks this on sign-in, so a Daily finished on your phone shows as
+  // finished on your laptop too (each device keeps its own progress otherwise)
+  if (b.sync){
+    const r = (await store().get(`res/${day}/${guild_id}/${me.data.id}`, { type: 'json' })) || {};
+    return json({ ok: true, day, daily: r.daily || null, mystery: r.mystery || null });
+  }
   const member = await discord(`/guilds/${guild_id}/members/${me.data.id}`);
   if (!member.ok){ console.log(`[discord-result] ${me.data.username} not found in server ${guild_id}: ${member.status}`);
     return json({ ok: false, status: 403, error: member.status === 403 || member.status === 404 ? 'ORBIT bot is not in this server' : 'could not check server' }); }
@@ -35,7 +41,9 @@ export default async (req) => {
   const already = !!p[mode];
   const av = avatarURL(guild_id, me.data.id, member.data, me.data);
   const ranks = Array.isArray(b.ranks) ? b.ranks.slice(0, 12).map(r => int(r, 0, 5000)) : undefined;
-  const got = mode === 'daily' ? { score: int(b.score, 0, 800), best: int(b.best, 0, 5000), grid, ...(ranks ? { ranks } : {}) } : { won: !!b.won, k: int(b.k, 1, 6), grid };
+  const words = Array.isArray(b.words) ? b.words.slice(0, 12).map(w => String(w).toLowerCase().replace(/[^a-z' -]/g, '').slice(0, 24)) : undefined;   // so another device can show the same board
+  const got = mode === 'daily' ? { score: int(b.score, 0, 800), best: int(b.best, 0, 5000), grid, ...(ranks ? { ranks } : {}), ...(words ? { words } : {}) }
+                               : { won: !!b.won, k: int(b.k, 1, 6), grid, ...(words ? { words } : {}) };
   // Played on two devices (phone and computer keep separate progress)? The second game already knew the answer, so of
   // two different finishes the WORSE one stands: a Mystery Sun solved in 1/6 after a 5/6 elsewhere still shows 5/6.
   const worse = (o, n) => mode === 'daily' ? n.score < o.score : (o.won && !n.won) || (o.won === n.won && n.k > o.k);
@@ -43,7 +51,7 @@ export default async (req) => {
     if (already) console.log(`[discord-result] ${me.data.username} sent a worse ${mode} result (another device?): keeping that one`);
     p.name = name; p.av = av; p[mode] = got;
     await S.setJSON(key, p);
-  } else if (p.av !== av){ p.av = av; await S.setJSON(key, p); }     // picture changed: keep the results card current
+  } else if (p.av !== av || (words && !p[mode].words)){ p.av = av; if (words && !p[mode].words) p[mode].words = words; await S.setJSON(key, p); }   // picture changed / board words arrived
 
   const msg = dayMessage(day, await playersFor(S, day, guild_id), guild_id);
   await warmCards(msg);   // draw the pictures first, so they're ready when Discord asks
