@@ -662,6 +662,15 @@ body.home #home{display:block}
 #shareOv .shc>img{align-self:center;height:min(62vh,640px);height:min(58dvh,640px);width:auto;max-width:100%;object-fit:contain;box-shadow:0 0 0 3px #000,0 0 0 5px #ffd23f,0 12px 40px rgba(0,0,0,.6);background:#05041a;-webkit-touch-callout:default}
 #shareOv .btn{margin:0}
 #shareOv .btn .pi{height:1.2em;width:auto;vertical-align:-3px;margin-right:6px}
+/* ---- Christmas (xmas.js turns body.xmas on, Dec 1 - Jan 6) ---- */
+#xsnow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9000;image-rendering:pixelated}
+#bXmas.off svg,#hXmas.off svg{opacity:.4}
+body.xmas{--teal:#5ad889;--tealD:#22984f;--tealL:#cbffdc;--pink:#ff4f5e}
+body.xmas .logo h1,body.xmas .hword{color:transparent!important;text-shadow:none!important;background:var(--xlogo) center/contain no-repeat;image-rendering:auto}
+body.xmas .logo h1{width:min(340px,84vw);height:clamp(108px,29vw,130px);letter-spacing:0}
+body.xmas .hword{width:230px;height:88px;top:40px;font-size:0!important}
+body.xmas .card{background-image:var(--xband);background-repeat:repeat-x;background-position:top left;background-size:auto 16px;padding-top:30px}
+body.xmas .hud .ttl{color:#fff;text-shadow:1px 1px 0 #c8202f,2px 2px 0 #8e1220,3px 3px 0 #05041a}
 </style>
 </head>
 <body>
@@ -679,7 +688,7 @@ body.home #home{display:block}
 <div class="hud">
   <div class="ttl" id="hTitle">ORBIT</div>
   <div class="dots" id="dots"></div>
-  <div class="right"><span class="score" id="hScore">0 PTS</span><button class="icon" id="bMute" title="Sound"></button><button class="icon" id="bHelp" title="How to play">?</button></div>
+  <div class="right"><span class="score" id="hScore">0 PTS</span><button class="icon" id="bXmas" title="Snow" hidden><svg viewBox="0 0 9 9" width="16" height="16" shape-rendering="crispEdges"><path fill="#dff1ff" d="M4 0h1v9H4zM0 4h9v1H0zM1 1h1v1H1zM7 1h1v1H7zM1 7h1v1H1zM7 7h1v1H7zM2 2h1v1H2zM6 2h1v1H6zM2 6h1v1H2zM6 6h1v1H6zM3 0h3v1H3zM3 8h3v1H3zM0 3h1v3H0zM8 3h1v3H8z"/></svg></button><button class="icon" id="bMute" title="Sound"></button><button class="icon" id="bHelp" title="How to play">?</button></div>
 </div>
 
 <div id="pbar"></div>
@@ -699,19 +708,20 @@ body.home #home{display:block}
 <div id="racePop"></div>
 <div id="raceCount"></div>
 
-<script src="config.js?v=77"></script>
-<script src="look.js?v=77"></script>
-<script src="app.js?v=77"></script>
-<script src="raceaudio.js?v=77"></script>
-<script src="race3d.js?v=77"></script>
-<script src="race.js?v=77"></script>
-<script src="lastcallaudio.js?v=77"></script>
-<script src="lastcall3d.js?v=77"></script>
-<script src="lastcall.js?v=77"></script>
-<script src="customize.js?v=77"></script>
-<script src="share.js?v=77"></script>
-<script src="home.js?v=77"></script>
-<script src="polish.js?v=77"></script>
-<script src="discord.js?v=77"></script>
+<script src="config.js?v=78"></script>
+<script src="look.js?v=78"></script>
+<script src="app.js?v=78"></script>
+<script src="raceaudio.js?v=78"></script>
+<script src="race3d.js?v=78"></script>
+<script src="race.js?v=78"></script>
+<script src="lastcallaudio.js?v=78"></script>
+<script src="lastcall3d.js?v=78"></script>
+<script src="lastcall.js?v=78"></script>
+<script src="customize.js?v=78"></script>
+<script src="share.js?v=78"></script>
+<script src="home.js?v=78"></script>
+<script src="polish.js?v=78"></script>
+<script src="xmas.js?v=78"></script>
+<script src="discord.js?v=78"></script>
 </body>
 </html>

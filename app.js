@@ -418,6 +418,7 @@ function frame(t){
   sunBoost = Math.max(0, sunBoost - dt*0.004);
   const sr = sunR + Math.sin(t/380)*0.5 + sunBoost*3;
   drawSun(t, sr);
+  if (window.XMAS && XMAS.on) XMAS.sun(cx, CX, CY, sr);   // seasonal: Santa hat
   // front halves of rings, then front planets
   orbitPath(R, '#1f1b52', true, 3);
   if (focus && focus.state === 'orbit') orbitPath(focus.r, shade(focus.c,.7), true, 2);
@@ -490,6 +491,7 @@ function drawPlanet(p, t){
   if (p.ringed) ringDraw(p, r, false);
   sphere(p.x, p.y, r, p.pal, L, p.tex, t);
   if (p.ringed) ringDraw(p, r, true);
+  if (window.XMAS && XMAS.on) XMAS.cap(cx, p.x, p.y, r);   // seasonal: ornament cap
   if (p.moon){                                                     // four sparkles orbiting the moon, each twinkling in turn
     for (let k = 0; k < 4; k++){
       const a = t * .0009 + k * Math.PI / 2, d = r + 3.5 + Math.sin(t * .004 + k) * 1.2, tw = Math.sin(t * .006 + k * 1.7);

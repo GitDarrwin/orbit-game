@@ -96,6 +96,7 @@ function homeFrame(t){
   const draw = q => {
     if (q.p.k === HOME.hover){ const r = q.p.r + 4 + Math.sin(sec * 6) * .8; for (let i = 0; i < 28; i += 2){ const a = i / 28 * 6.28 + sec; px(q.x + Math.cos(a) * r, q.y + Math.sin(a) * r, '#fff3b0'); } }
     x.drawImage(q.p.spr, Math.round(q.x - q.p.spr.width / 2), Math.round(q.y - q.p.spr.height / 2));
+    if (window.XMAS && XMAS.on && !q.p.ringed) XMAS.cap(x, q.x, q.y, q.p.r);
     if (q.p.k === 'party') moons.forEach(m => { const a = m.a + sec * m.sp; x.drawImage(m.cv, Math.round(q.x + Math.cos(a) * m.d - m.cv.width / 2), Math.round(q.y + Math.sin(a) * m.d * .7 - m.cv.height / 2)); });
     if (q.p.k === 'mystery') for (let i = 0; i < 5; i++){ const a = Math.random() * 6.28, d = q.p.r + 1.5 + Math.random() * 2.5; px(q.x + Math.cos(a) * d, q.y + Math.sin(a) * d, Math.random() < .5 ? '#ffd23f' : '#ff8c1a'); }
   };
@@ -104,6 +105,7 @@ function homeFrame(t){
   for (let k = 0; k < 18; k++){ const a = k / 18 * 6.28 + sec * .12, len = sr * (k % 2 ? .32 : .55) * (.8 + .25 * Math.sin(sec * 3 + k * 1.7));
     for (let d = sr + 2; d < sr + 2 + len; d += 2) px(cx + Math.cos(a) * d, cy + Math.sin(a) * d, d < sr + len * .5 ? '#ffd23f' : '#ff8c1a'); }
   x.drawImage(sun, Math.round(cx - sun.width / 2), Math.round(cy - sun.height / 2));
+  if (window.XMAS && XMAS.on) XMAS.sun(x, cx, cy, sr);   // seasonal: Santa hat
   pos.filter(q => !q.back).forEach(draw);
   pos.forEach(q => { const el = document.getElementById('hp-' + q.p.k); if (el) el.style.transform = `translate(${Math.round(q.x * L)}px,${Math.round((q.y - q.p.r) * L - 3)}px)`; });
 }
@@ -129,7 +131,7 @@ function homeIntro({ n, done, st, ch }){
       ${streak ? `<div class="hpill" data-tip="${streak}-day streak. Play the daily every day to keep it going." aria-label="${streak} day streak"><img src="${ICONS.fire}" alt="">${streak} DAY${streak > 1 ? 'S' : ''}</div>` : ''}
       ${bm ? `<div class="hpill moon" data-tip="${bm} Blue Moon${bm > 1 ? 's' : ''}: the times you found the #1 closest word." aria-label="${bm} Blue Moons"><img src="${BM_ICON()}" alt="">${bm}</div>` : ''}
       <button class="hpill hcz czbtn" id="hCz" data-tip="Your car, boat, planets and avatar">CUSTOMIZE${typeof czDot === 'function' ? czDot() : ''}</button>
-      <button class="icon" id="hMute" aria-label="Sound">${ic(muted ? 'noteOff' : 'note')}</button><button class="icon" id="hHelp" aria-label="How to play">?</button>
+      ${window.XMAS && XMAS.inSeason() ? `<button class="icon${XMAS.on ? "" : " off"}" id="hXmas" aria-label="Snow" title="Snow on / off">${document.getElementById('bXmas') ? document.getElementById('bXmas').innerHTML : '*'}</button>` : ''}<button class="icon" id="hMute" aria-label="Sound">${ic(muted ? 'noteOff' : 'note')}</button><button class="icon" id="hHelp" aria-label="How to play">?</button>
     </div>
     ${pl('mystery', 'MYSTERY SUN', mysDone ? 'see your result' : 'guess the hidden word', '#e3cfff')}
     ${pl('race', 'RACE', 'every word is a boost', '#ffb3cb')}
@@ -158,6 +160,7 @@ function homeIntro({ n, done, st, ch }){
   go('hp-lastcall', () => lastCall('', intro));
   go('hMute', () => { $('#bMute').click(); document.getElementById('hMute').innerHTML = ic(muted ? 'noteOff' : 'note'); });
   go('hHelp', help); go('hHow', help);
+  go('hXmas', () => { XMAS.toggle(); const b = document.getElementById('hXmas'); if (b) b.classList.toggle('off', !XMAS.on); });
   go('hCz', () => customize());
   return true;
 }
