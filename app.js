@@ -966,6 +966,7 @@ async function intro(){
     <button class="btn ghost wide" id="bExtras">EXTRAS<span class="new">NEW</span></button>
     <button class="btn ghost wide czbtn" id="bCz">CUSTOMIZE${czDot()}</button>
     <div class="center mute small" style="margin-top:12px"><span class="nw">Played ${st.played}</span> · <span class="nw">Streak ${st.streak}</span> · <span class="nw">Best ${st.best}</span>${store.get('orbit:bm', 0) ? `<br><span class="nw" style="color:#9fd4ff"><img class="pi" src="${BM_ICON()}" alt="" style="height:1em;vertical-align:-2px;margin-right:4px">${store.get('orbit:bm', 0)} Blue Moon${store.get('orbit:bm', 0) > 1 ? 's' : ''}</span>` : ''}<br>Next daily in <span id="cd">${untilMidnight()}</span></div>
+    ${window.XMAS && XMAS.inSeason() ? `<div class="center" style="margin-top:10px"><button class="xsw${XMAS.on ? '' : ' off'}" id="bXsw">${document.getElementById('bXmas') ? document.getElementById('bXmas').innerHTML : ''}<span>SNOW ${XMAS.on ? 'ON' : 'OFF'}</span></button></div>` : ''}
     ${window.IN_DISCORD ? `<div class="center small" id="dcLine" style="margin-top:10px;color:var(--teal)">${window.DISCORD && DISCORD.line ? esc(DISCORD.line()) : 'Signing in to Discord…'}</div>` : ''}
     <div class="center mute small" style="margin-top:8px">${window.IN_DISCORD ? '' : `<a href="${RATE_URL}" target="_blank" rel="noopener" class="rate" onclick="store.set('orbit:rated', true)">★ Rate ORBIT</a> · <a href="${KOFI_URL}" target="_blank" rel="noopener" class="kofi">☕ Support</a> · `}<a href="privacy.html" style="color:inherit">Privacy</a> · <a href="terms.html" style="color:inherit">Terms</a></div>`);
   tickCD();
@@ -973,6 +974,8 @@ async function intro(){
   // and binding that one left the home's SEE RESULTS / PLAY dead until another menu replaced the card
   const root = typeof HOME !== 'undefined' && HOME.on ? document.getElementById('home') : $('#card');
   const on = (id, fn) => { const b = root && root.querySelector('#' + id); if (b) b.onclick = fn; };
+  // the Christmas switch, reachable from the phone menu too (the top bar sits behind the menu card there)
+  on('bXsw', () => { XMAS.toggle(); const b = root.querySelector('#bXsw'); if (b){ b.classList.toggle('off', !XMAS.on); b.querySelector('span').textContent = 'SNOW ' + (XMAS.on ? 'ON' : 'OFF'); } });
   if (ch) on('bCh', () => start('challenge', ch.w, ch));
   on('bDaily', () => done ? restoreDaily(n, done) : start('daily', dailyWord(n)));
   on('bUnl', picker);
